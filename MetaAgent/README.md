@@ -30,11 +30,6 @@ The finite state machine has several features:
 🔄 **State Traceback**: The agent can traceback the state of the system when the task fails.   
 
 
-
-## 📹 Demo Video  
-
-<video src="https://github.com/Mercury7353/MetaAgent/assets/73fde677-fad0-4109-b18a-15f26fdcb42e"> </video> 
-
 ## 🚀 Quick Start    
 ### Install
 To set up the environment of MetaAgent, please run the following command:
@@ -73,9 +68,5 @@ python app.py
 - Use autodesign/Optimization.py to optimize the FSM  
 - Use autodesign/evaluate/general_test.py to test the FSM  
 
-## 🤝 Support  
-
-### Contact Us  
-📮 Email: zhangyaolun5@gmail.com  
 
 
