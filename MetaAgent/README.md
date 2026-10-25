@@ -6,11 +6,8 @@
   <img src="/images/face.png" alt="image" width="250"/>
 </p>
 
-## 🎆 News
-- [2025/5] Accepted to ICML2025.
 
 ## 👀 Overview  
-![image](/images/compare.png)
 MetaAgent is a framework that can be used to build your own multi-agent system  automatically by **one line of prompt**.  
 The Open-Sourced framework 
 
