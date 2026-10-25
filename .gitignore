@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+# MetaAgent runtime output
+MetaAgent/workspace/
+MetaAgent/tools/extensions/
+MetaAgent/mas_iteration_*.json
+MetaAgent/cases_iteration_*.jsonl
+.pytest_cache/
+*.egg-info/

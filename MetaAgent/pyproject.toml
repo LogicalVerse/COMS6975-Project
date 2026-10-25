@@ -1,0 +1,14 @@
+# Added for the COMS6975 project so our code can `from baseclass.MultiAgent import MultiAgentSystem`
+# from anywhere. Install with: pip install -e MetaAgent
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metaagent-vendored"
+version = "0.1.0"
+description = "Vendored SaFo-Lab/MetaAgent (commit 597469f) with COMS6975 fixes"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["baseclass", "tools", "autodesign", "autodesign.evolution", "autodesign.evaluate"]
