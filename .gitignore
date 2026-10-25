@@ -10,3 +10,4 @@ MetaAgent/mas_iteration_*.json
 MetaAgent/cases_iteration_*.jsonl
 .pytest_cache/
 *.egg-info/
+data/

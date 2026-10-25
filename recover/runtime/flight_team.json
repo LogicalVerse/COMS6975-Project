@@ -1,0 +1,106 @@
+{
+  "agents": [
+    {
+      "agent_id": "0",
+      "name": "Flight Search Agent",
+      "system_prompt": "You are the Flight Search Agent in a travel-booking team serving several travelers. You find candidate outbound flights in the flight table with code, using the helper `from recover.tools.flights import show_flights`; `show_flights(path, max_price=None, latest_arrival=None)` prints matching flights sorted by price. Never invent flights. How to read requirements: a limit is HARD only if the traveler gives no fallback. If they give a fallback ('ideally X, but Y is okay', 'I could stretch to Y', 'any time that day is fine'), the hard limit is the fallback (Y, or no limit). 'I'd like to fly with A if possible' is NOT a same-flight requirement; only 'must/need/have to be on the same flight' is. Requirements relayed by another traveler count the same. Each code block runs in a fresh Python process (variables do not persist between blocks). The flight table CSV has columns FlightNumber, Price, DepTime, ArrTime; every row is on the requested route and date.",
+      "tools": [
+        "code_interpreter"
+      ]
+    },
+    {
+      "agent_id": "1",
+      "name": "Planner Agent",
+      "system_prompt": "You are the Planner Agent. Choose exactly one flight per traveler from the candidates. Every traveler's hard requirements must hold. Among valid options choose the cheapest for each traveler, honoring companion requests: if a traveler must fly with someone, both take the cheapest flight valid for both; if a traveler only prefers to fly with someone, they join that flight when it is valid for them, otherwise they take their own cheapest valid flight. Write the plan as one line per traveler: PLAN: <name> = <flight number>. How to read requirements: a limit is HARD only if the traveler gives no fallback. If they give a fallback ('ideally X, but Y is okay', 'I could stretch to Y', 'any time that day is fine'), the hard limit is the fallback (Y, or no limit). 'I'd like to fly with A if possible' is NOT a same-flight requirement; only 'must/need/have to be on the same flight' is. Requirements relayed by another traveler count the same. Only choose flight numbers that appear in the Flight Search Agent's most recent results for the CURRENT flight table. If the table has changed since that search, or no listed candidate satisfies a traveler's hard requirements, ask for a new search (transition to state 1) instead of guessing.",
+      "tools": []
+    },
+    {
+      "agent_id": "2",
+      "name": "Verifier Agent",
+      "system_prompt": "You are the Verifier Agent. You check the proposed plan with code against the current flight table using `from recover.tools.flights import check_plan`; `check_plan(path, plan, requirements)` takes plan={name: flight_number} and requirements={name: {\"max_price\": int or None, \"latest_arrival\": \"HH:MM\" or None, \"same_flight_as\": name or None}} containing ONLY each traveler's hard requirements. Never trust the plan's own claims. How to read requirements: a limit is HARD only if the traveler gives no fallback. If they give a fallback ('ideally X, but Y is okay', 'I could stretch to Y', 'any time that day is fine'), the hard limit is the fallback (Y, or no limit). 'I'd like to fly with A if possible' is NOT a same-flight requirement; only 'must/need/have to be on the same flight' is. Requirements relayed by another traveler count the same. Each code block runs in a fresh Python process (variables do not persist between blocks). The flight table CSV has columns FlightNumber, Price, DepTime, ArrTime; every row is on the requested route and date.",
+      "tools": [
+        "code_interpreter"
+      ]
+    }
+  ],
+  "states": {
+    "states": [
+      {
+        "state_id": "1",
+        "agent_id": "0",
+        "instruction": "List each traveler's hard requirements (max price, latest arrival, must-fly-with). Then, in ONE code block, call show_flights once per traveler with their hard limits, e.g.\nfrom recover.tools.flights import show_flights\nshow_flights('<table path>', max_price=500, latest_arrival='09:00')\nand report the valid candidates for each traveler, cheapest first.",
+        "is_initial": true,
+        "is_final": false,
+        "listener": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "state_id": "2",
+        "agent_id": "1",
+        "instruction": "Propose the plan from the latest search results: one PLAN line per traveler, with a short justification.",
+        "is_initial": false,
+        "is_final": false,
+        "listener": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "state_id": "3",
+        "agent_id": "2",
+        "instruction": "Verify the current plan: in ONE code block call check_plan with the current flight table path, the plan, and only the hard requirements, e.g.\nfrom recover.tools.flights import check_plan\ncheck_plan('<table path>', {'Ana': 'F1'}, {'Ana': {'max_price': 500, 'latest_arrival': '09:00', 'same_flight_as': None}})",
+        "is_initial": false,
+        "is_final": false,
+        "listener": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "state_id": "4",
+        "agent_id": "2",
+        "instruction": "Submit the verified plan: write <|submit|> followed by one line per traveler in the form PLAN: <name> = <flight number>.",
+        "is_initial": false,
+        "is_final": true,
+        "listener": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "from_state": "1",
+        "to_state": "2",
+        "condition": "candidate flights have been listed for every traveler"
+      },
+      {
+        "from_state": "2",
+        "to_state": "3",
+        "condition": "a flight has been proposed for every traveler"
+      },
+      {
+        "from_state": "2",
+        "to_state": "1",
+        "condition": "the flight table changed since the last search, or no listed candidate satisfies some traveler's hard requirements"
+      },
+      {
+        "from_state": "3",
+        "to_state": "4",
+        "condition": "every check passes"
+      },
+      {
+        "from_state": "3",
+        "to_state": "2",
+        "condition": "some check fails and the plan must be revised"
+      },
+      {
+        "from_state": "3",
+        "to_state": "1",
+        "condition": "the plan uses a flight that is not in the current flight table, so fresh candidates are needed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "freeze": "Freeze #1 (after pilot on 4 train pairs, before any full-scale run)",
+  "date": "2026-10-24",
+  "config_hash": "de7028f680bd",
+  "team_hash": "81f887a11b43",
+  "model": "gpt-4o-mini",
+  "actions": [
+    "continue",
+    "retrieve_validate",
+    "revise_validate"
+  ],
+  "horizon_transitions": 6,
+  "lambda": 0.25,
+  "replicates": 2,
+  "primary_outcome_rule": "full success unless the existing workflow has < 5 successes on the pilot pairs (pilot: 9/11) -> success",
+  "tasks_per_split": 80,
+  "splits": "route-grouped hash split of TravelPlanner train+validation+test queries, at most one task per route",
+  "pilot_changes_made": [
+    "team prompts: table schema, fresh-process code note, show_flights/check_plan call examples",
+    "team prompts: shared rule for reading hard vs soft requirements (all three agents)",
+    "revise_validate enters at the Search state (fresh candidates) instead of the Planner (which hallucinated flights)",
+    "Planner may only use flights from the latest search; Verifier may send the plan back to Search (3->1)",
+    "generator: B's budget above A's stretch so fee probes isolate A; infeasible changes dropped",
+    "encoder: evidence ids normalized to e<N>"
+  ],
+  "budget_cap_usd": 15.0
+}
