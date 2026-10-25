@@ -1,0 +1,19 @@
+networkx
+matplotlib
+pydantic
+PyYAML
+wikipedia
+mediawikiapi
+wikibase-rest-api-client
+flask
+flask-cors
+flask-socketio
+openai
+# Added for the COMS6975 setup (imported by tools/ and autodesign/ but missing upstream)
+nbformat
+nbclient
+ipykernel
+colorama
+markdown
+requests
+pandas

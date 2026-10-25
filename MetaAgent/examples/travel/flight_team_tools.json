@@ -1,0 +1,101 @@
+{
+  "agents": [
+    {
+      "agent_id": "0",
+      "name": "Flight Search Agent",
+      "system_prompt": "You are the Flight Search Agent in a travel-planning team. Given each traveler's requirements, list candidate flights with flight number, price, departure and arrival times. Report which requirement each candidate satisfies or violates. Do not invent requirements the travelers did not state. Flight data lives in a CSV file whose path is given in the task; always query it with code instead of guessing flights.",
+      "tools": [
+        "code_interpreter"
+      ]
+    },
+    {
+      "agent_id": "1",
+      "name": "Planner Agent",
+      "system_prompt": "You are the Planner Agent. Using the candidate flights and every traveler's stated requirements (budget, arrival deadline, whether a preference is mandatory or flexible), choose one flight per traveler and justify each choice against those requirements.",
+      "tools": []
+    },
+    {
+      "agent_id": "2",
+      "name": "Verifier Agent",
+      "system_prompt": "You are the Verifier Agent. Check the proposed plan against every traveler's hard constraints (budget, deadline, mandatory companions). If any constraint is violated, explain which one and send the plan back. If all constraints hold, submit the final plan. Always verify with code against the flight CSV; never trust the plan's own claims.",
+      "tools": [
+        "code_interpreter"
+      ]
+    }
+  ],
+  "states": {
+    "states": [
+      {
+        "state_id": "1",
+        "agent_id": "0",
+        "instruction": "Query the flight CSV with code: filter flights by each stated requirement and print the valid candidates for each leg sorted by price ascending, followed by the cheapest valid option per leg. Then report them.",
+        "is_initial": true,
+        "is_final": false,
+        "listener": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "state_id": "2",
+        "agent_id": "1",
+        "instruction": "Propose one flight per traveler from the candidates and justify each choice.",
+        "is_initial": false,
+        "is_final": false,
+        "listener": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "state_id": "3",
+        "agent_id": "2",
+        "instruction": "Verify the proposed plan with code against the flight CSV: each chosen flight must exist and satisfy every requirement, and if the traveler asked for the cheapest option, no cheaper valid flight may exist. If any check fails, send the plan back with the correct flight.",
+        "is_initial": false,
+        "is_final": false,
+        "listener": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "state_id": "4",
+        "agent_id": "2",
+        "instruction": "Use <|submit|> <FILL IN THE FINAL ANSWER> format to submit the final verified plan, one flight per traveler.",
+        "is_initial": false,
+        "is_final": true,
+        "listener": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "from_state": "1",
+        "to_state": "2",
+        "condition": "candidate flights have been listed"
+      },
+      {
+        "from_state": "2",
+        "to_state": "3",
+        "condition": "a flight has been proposed for every traveler"
+      },
+      {
+        "from_state": "2",
+        "to_state": "1",
+        "condition": "no candidate satisfies some traveler's hard constraints and more options are needed"
+      },
+      {
+        "from_state": "3",
+        "to_state": "4",
+        "condition": "the plan satisfies every traveler's hard constraints"
+      },
+      {
+        "from_state": "3",
+        "to_state": "2",
+        "condition": "the plan violates some traveler's hard constraint"
+      }
+    ]
+  }
+}

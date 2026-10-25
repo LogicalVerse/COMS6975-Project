@@ -1,0 +1,15 @@
+
+### For OpenAI
+#OPENAI_API_KEY: <your-key>
+#OPENAI_API_BASE: https://api.openai-proxy.org/v1
+
+### For Azure OpenAI
+API_VERSION: 
+AZURE_OPENAI_API_KEY:
+AZURE_OPENAI_API_BASE: 
+
+
+### For VLLM
+#OPENAI_API_BASE: http://localhost:8000/v1
+#OPENAI_API_KEY: 1234
+
