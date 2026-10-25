@@ -12,6 +12,11 @@ import json
 
 DEFAULT_MODEL = "gpt-4o"
 
+# Callers (e.g. a cost ledger) can register hooks: PRE_CALL_HOOKS run before every API request with (model,)
+# and may raise to block it; USAGE_HOOKS run after with (model, usage) where usage is the OpenAI usage object.
+PRE_CALL_HOOKS = []
+USAGE_HOOKS = []
+
 
 def _mock_enabled():
     return os.getenv("METAAGENT_MOCK", "0") not in ("", "0", "false", "False")
@@ -34,7 +39,8 @@ class LLM():
         else:
             self.client = OpenAI(
                 api_key=os.getenv("OPENAI_API_KEY"),
-                base_url=os.getenv("OPENAI_BASE_URL") or os.getenv("OPENAI_API_BASE") or None
+                base_url=os.getenv("OPENAI_BASE_URL") or os.getenv("OPENAI_API_BASE") or None,
+                max_retries=int(os.getenv("METAAGENT_MAX_RETRIES", "6"))
             )
         self.messages = [{"role": "system", "content": system_prompt}]
         self.system_prompt = system_prompt
@@ -48,12 +54,17 @@ class LLM():
             rsp = self._mock_reply(message)
             self.messages.append({"role": "assistant", "content": rsp})
             return rsp
+        model = model or self.model
+        for hook in PRE_CALL_HOOKS:
+            hook(model)
         response = self.client.chat.completions.create(
-            model=model or self.model,
+            model=model,
             messages=self.messages,
             temperature=temperature
         )
-        rsp = response.choices[0].message.content
+        for hook in USAGE_HOOKS:
+            hook(model, response.usage)
+        rsp = response.choices[0].message.content or ""
         self.messages.append({"role": "assistant", "content": rsp})
         self.token_cost += response.usage.total_tokens
         self.prompt_tokens += response.usage.prompt_tokens

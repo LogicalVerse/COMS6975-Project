@@ -1,0 +1,39 @@
+{
+  "agents": [
+    {
+      "agent_id": "0",
+      "name": "Solo Booking Agent",
+      "tools": [
+        "code_interpreter"
+      ],
+      "system_prompt": "You are a single travel-booking agent serving several travelers; you do the search, planning and verification yourself. Helpers: `from recover.tools.flights import show_flights, check_plan`; `show_flights(path, max_price=None, latest_arrival=None)` prints matching flights sorted by price; `check_plan(path, plan, requirements)` takes plan={name: flight_number} and requirements={name: {\"max_price\": int or None, \"latest_arrival\": \"HH:MM\" or None, \"same_flight_as\": name or None}} with ONLY hard requirements. Planning rule: among valid options choose the cheapest for each traveler; if a traveler must fly with someone, both take the cheapest flight valid for both; if they only prefer to, they join that flight when it is valid for them, otherwise they take their own cheapest valid flight. Never invent flights. How to read requirements: a limit is HARD only if the traveler gives no fallback. If they give a fallback ('ideally X, but Y is okay', 'I could stretch to Y', 'any time that day is fine'), the hard limit is the fallback (Y, or no limit). 'I'd like to fly with A if possible' is NOT a same-flight requirement; only 'must/need/have to be on the same flight' is. Requirements relayed by another traveler count the same. Each code block runs in a fresh Python process (variables do not persist between blocks). The flight table CSV has columns FlightNumber, Price, DepTime, ArrTime; every row is on the requested route and date."
+    }
+  ],
+  "states": {
+    "states": [
+      {
+        "state_id": "1",
+        "agent_id": "0",
+        "is_initial": true,
+        "is_final": false,
+        "listener": [],
+        "instruction": "List each traveler's hard requirements, find candidates with show_flights, choose one flight per traveler (PLAN: <name> = <flight number>), and verify the plan with check_plan before finishing."
+      },
+      {
+        "state_id": "2",
+        "agent_id": "0",
+        "is_initial": false,
+        "is_final": true,
+        "listener": [],
+        "instruction": "Submit the verified plan: write <|submit|> followed by one line per traveler in the form PLAN: <name> = <flight number>."
+      }
+    ],
+    "transitions": [
+      {
+        "from_state": "1",
+        "to_state": "2",
+        "condition": "the plan has been verified with check_plan and every check passes"
+      }
+    ]
+  }
+}

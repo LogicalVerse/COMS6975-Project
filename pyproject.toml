@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recover"
+version = "0.1.0"
+description = "Learning what to remember and when to intervene in multi-agent systems (COMS6975)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn", "sqlalchemy>=2", "psycopg[binary]", "mcp"]
+
+[tool.setuptools.packages.find]
+include = ["recover*"]
+
+[tool.setuptools.package-data]
+recover = ["runtime/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "MetaAgent/tests"]
