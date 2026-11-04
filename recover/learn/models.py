@@ -91,8 +91,10 @@ class MealyController:
     """
     name = "mealy"
 
-    def __init__(self, memory_budget=config.MEMORY_BUDGET, min_gain=0.005, min_support=3):
-        self.memory_budget, self.min_gain, self.min_support = memory_budget, min_gain, min_support
+    def __init__(self, memory_budget=None, min_gain=None, min_support=3):
+        self.memory_budget = config.MEMORY_BUDGET if memory_budget is None else memory_budget
+        self.min_gain = config.MEALY_MIN_GAIN if min_gain is None else min_gain
+        self.min_support = min_support
         self.tree = None
         self.used = []
 

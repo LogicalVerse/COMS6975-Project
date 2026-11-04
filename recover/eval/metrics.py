@@ -52,3 +52,25 @@ def cluster_bootstrap_diff(task_ids, a, b, n_boot=2000, seed=0):
         diffs.append((a[rows] - b[rows]).mean())
     return {"mean": float((a - b).mean()), "lo": float(np.percentile(diffs, 2.5)),
             "hi": float(np.percentile(diffs, 97.5))}
+
+
+def two_way_bootstrap_diff(task_ids, a, b, n_boot=4000, seed=0):
+    """Mean of (a - b) with a 95% interval that resamples source tasks AND acquisition seeds.
+
+    a, b: arrays (n_seeds, n_contexts) with matching seeds. Resampling seeds keeps model-fitting variance in the
+    interval; resampling tasks keeps task variance. Seeds are paired because both arms share seed labels."""
+    d = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
+    tasks = sorted(set(task_ids))
+    index = {t: i for i, t in enumerate(tasks)}
+    cols = np.array([index[t] for t in task_ids])
+    sums = np.zeros((d.shape[0], len(tasks)))
+    for s in range(d.shape[0]):
+        np.add.at(sums[s], cols, d[s])
+    counts = np.bincount(cols, minlength=len(tasks)).astype(float)
+    rng = np.random.RandomState(seed)
+    boots = np.empty(n_boot)
+    for i in range(n_boot):
+        seeds = rng.randint(0, d.shape[0], d.shape[0])
+        picks = rng.randint(0, len(tasks), len(tasks))
+        boots[i] = sums[seeds][:, picks].mean(axis=0).sum() / counts[picks].sum()
+    return {"mean": float(d.mean()), "lo": float(np.percentile(boots, 2.5)), "hi": float(np.percentile(boots, 97.5))}

@@ -15,25 +15,45 @@ Return ONLY a JSON object {"records": [...]}; each record has:
   "subject": traveler the fact is about (may differ from the speaker),
   "speaker": who said it,
   "kind": "budget" | "arrival_deadline" | "companion" | "preference",
-  "value": budget in dollars, deadline as HH:MM, companion's name, or the preference text,
+  "value": budget in dollars, deadline as HH:MM (24-hour time of day), companion's name, or the preference text,
   "strength": budget -> "strict" or "flexible"; arrival_deadline -> "mandatory" or "flexible";
               companion -> "must" or "prefer"; preference -> "none",
   "limit": the relaxed maximum the traveler accepts if they gave one (dollars or HH:MM), else null,
-  "source_event_ids": ids of the messages the record comes from.
-Extract only what was said. Do not infer requirements nobody stated."""
+  "source_event_ids": ids of the messages the record comes from, as quoted strings such as "e7".
+A first-person statement ("I", "my") is about its speaker: subject = speaker.
+Extract only what was said. Do not infer requirements nobody stated.
+Rules:
+- A requirement with a fallback ("ideally X, but up to Y", "I could stretch to Y", "anything before Y works") has
+  strength "flexible" and limit Y. "Any time that day is fine" means flexible with limit "23:59".
+- Without a fallback ("hard limit", "firm", "can't go over", "must", "non-negotiable"), strength is strict or mandatory
+  and limit is null.
+- Never record the trip date as a deadline.
+- "Must / need / have to be on the same flight" is companion strength "must". "I'd like to be on X's flight if
+  possible" is "prefer". The value is the OTHER traveler's name.
+- A requirement relayed by someone else belongs to the traveler it is about (subject), with that speaker.
+- Emit one budget and one arrival_deadline record for every traveler who states one in these messages."""
 
 STRENGTHS = {"budget": {"strict", "flexible"}, "arrival_deadline": {"mandatory", "flexible"},
              "companion": {"must", "prefer"}, "preference": {"none"}}
 
 
+TIME_RE = re.compile(r"^(\d{1,2}):(\d{2})$")
+
+
+ENCODE_ATTEMPTS = 3
+
+
 def _parse(text):
+    """Records from a reply, or None if it is not parseable (callers retry instead of losing a session)."""
     m = re.search(r"\{.*\}", text or "", re.DOTALL)
     if not m:
-        return []
+        return None
+    # The model sometimes writes ids unquoted ([e7]), which is invalid JSON.
+    body = re.sub(r"(?<=[\[,\s])(e\d+)(?=\s*[,\]])", r'"\1"', m.group(0))
     try:
-        data = json.loads(m.group(0))
+        data = json.loads(body)
     except json.JSONDecodeError:
-        return []
+        return None
     out = []
     for r in data.get("records", []):
         kind = r.get("kind")
@@ -50,24 +70,23 @@ def _parse(text):
     return out
 
 
-# Encoder v2 (post-hoc, added after the v1 audit on 2026-10-25): explicit strength rules, time-of-day only
-# deadlines, every traveler covered, and a consistency rule (a record with a relaxed limit is flexible).
-SYSTEM_V2 = SYSTEM + """
-Rules:
-- A requirement with a fallback ("ideally X, but up to Y", "I could stretch to Y", "anything before Y works")
-  has strength "flexible" and "limit" Y. "Any time that day is fine" -> flexible with limit "23:59".
-- Without a fallback ("hard limit", "can't go over", "must", "non-negotiable"), strength is strict/mandatory and
-  limit is null.
-- arrival_deadline values are times of day (HH:MM, 24-hour). Never record the trip date as a deadline.
-- Requirements relayed by another person belong to the traveler they are about (subject), with that speaker.
-- Emit a budget and an arrival_deadline record for every traveler who states one in these messages."""
-
-TIME_RE = re.compile(r"^(\d{1,2}):(\d{2})$")
+def _as_number(value):
+    digits = str(value or "0").replace(",", "")
+    return int(digits.replace(":", "")) if digits.replace(":", "").isdigit() else 0
 
 
-def normalize_v2(records):
+def normalize(records, events=()):
+    """Consistency rules: a relaxed limit means flexible; deadlines must be times of day; and a statement belongs to
+    its speaker unless its text names someone else (a relayed requirement), with speakers taken from the messages."""
+    by_id = {e["event_id"]: e for e in events}
     out = []
     for r in records:
+        sources = [by_id[i] for i in r["source_event_ids"] if i in by_id]
+        if sources:
+            r["speaker"] = sources[0]["speaker"]
+            named = any(r["subject"].lower() in e["text"].lower() for e in sources)
+            if not named or (r["kind"] == "companion" and r["subject"].lower() == (r["value"] or "").lower()):
+                r["subject"] = r["speaker"]
         if r["kind"] == "arrival_deadline":
             m = TIME_RE.match(r["value"] or "")
             if not m:
@@ -76,33 +95,35 @@ def normalize_v2(records):
         if r["kind"] in ("budget", "arrival_deadline"):
             if r["limit_value"]:
                 r["strength"] = "flexible"
+                if _as_number(r["limit_value"]) < _as_number(r["value"]):   # the relaxed limit is always the larger
+                    r["value"], r["limit_value"] = r["limit_value"], r["value"]
             elif r["strength"] is None:
                 r["strength"] = "strict" if r["kind"] == "budget" else "mandatory"
         out.append(r)
     return out
 
 
-def encode_session(scenario, session, prior_records=(), version="v1"):
+def encode_session(scenario, session, prior_records=()):
     msgs = [e for e in scenario.events if e["session"] == session]
     known = sorted({r["subject"] for r in prior_records})
     body = "\n".join(f'{e["event_id"]} | {e["speaker"]}: {e["text"]}' for e in msgs)
     prompt = (f"Travelers mentioned so far: {', '.join(known) or 'none'}.\n"
               f"Messages from session {session} (id | speaker: text):\n{body}")
-    llm = LLM(system_prompt=SYSTEM if version == "v1" else SYSTEM_V2)
-    with get_ledger().track(f"encode:{scenario.scenario_id}:s{session}", "encoder" if version == "v1" else "encoder_v2"):
-        reply = llm.chat(prompt, temperature=0.0)
-    records = _parse(reply)
-    return records if version == "v1" else normalize_v2(records)
+    for _ in range(ENCODE_ATTEMPTS):
+        llm = LLM(system_prompt=SYSTEM)
+        with get_ledger().track(f"encode:{scenario.scenario_id}:s{session}", "encoder"):
+            reply = llm.chat(prompt, temperature=0.0, response_format={"type": "json_object"})
+        records = _parse(reply)
+        if records:
+            return normalize(records, msgs)
+    raise ValueError(f"encoder returned nothing usable for {scenario.scenario_id} session {session}")
 
 
-STATUS = {"v1": "confirmed", "v2": "enc_v2"}
-
-
-def encode_scenario(store, scenario, version="v1"):
+def encode_scenario(store, scenario):
     records = []
     for session in sorted({e["session"] for e in scenario.events}):
-        new = encode_session(scenario, session, records, version)
-        store.put_records(scenario.scenario_id, session, new, status=STATUS[version])
+        new = encode_session(scenario, session, records)
+        store.put_records(scenario.scenario_id, session, new)
         records += new
     return records
 

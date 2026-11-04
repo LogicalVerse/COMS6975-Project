@@ -2,13 +2,15 @@
 
 Actions (the coordinator chooses the *first* one; the fixed MetaAgent FSM continues for at most H transitions):
   continue           keep the current plan; no LLM calls
-  retrieve_validate  retrieve the original statements about affected travelers, then the Verifier re-checks the
-                     current plan against the updated table; if a check fails the FSM sends it back for revision
-  revise_validate    retrieve the same statements, then the Search agent lists fresh candidates from the updated
-                     table, the Planner re-plans the affected travelers and the Verifier checks the result
+  retrieve_validate  give every agent the hard limits from memory and the original statements about affected
+                     travelers, then the Verifier re-checks the current plan against the updated table; if a check
+                     fails the FSM sends it back for revision
+  revise_validate    the same retrieval, then the Search agent lists fresh candidates from the updated table, the
+                     Planner re-plans the affected travelers and the Verifier checks the result
   existing_team      (baseline, not a coordinator action) the change is appended and the team re-runs its normal
                      workflow from the initial state, with no retrieval
 """
+import json
 import os
 
 from recover import config
@@ -52,8 +54,39 @@ def retrieve_evidence(store, scenario, names, records=None):
     return [by_id[i] for i in ids if i in by_id]
 
 
+def memory_requirements(names, records, change):
+    """Hard limits per traveler from structured memory, with any requirement update in the change applied."""
+    latest = {}
+    for r in records:
+        latest[((r["subject"] or "").lower(), r["kind"])] = r
+    out = {}
+    for name in names:
+        budget = latest.get((name.lower(), "budget"))
+        deadline = latest.get((name.lower(), "arrival_deadline"))
+        companion = latest.get((name.lower(), "companion"))
+        out[name] = {"max_price": _number((budget["limit_value"] or budget["value"]) if budget else None),
+                     "latest_arrival": (deadline["limit_value"] or deadline["value"]) if deadline else None,
+                     "same_flight_as": companion["value"] if companion and companion["strength"] == "must" else None}
+    if change.requirement:
+        out[change.requirement["traveler"]]["latest_arrival"] = change.requirement["deadline"]
+    return out
+
+
+def _number(value):
+    digits = str(value).replace(",", "") if value is not None else ""
+    return int(float(digits)) if digits.replace(".", "", 1).isdigit() else None
+
+
 def change_message(change):
-    return f"[Session 3] {change.text}\nThe current flight table is now: {change.table_path}"
+    return (f"[Session 3] {change.text}\nThe current flight table is now: {change.table_path}\n"
+            "Flights printed by show_flights with a traveler's limits already satisfy those limits, so do not re-compare "
+            "prices or times by hand; check_plan decides whether a plan is valid.")
+
+
+def memory_message(requirements):
+    return ("Team memory holds each traveler's hard limits as confirmed from their original statements. This replaces any "
+            "earlier reading; every agent uses it, and any REQUIREMENTS line you write must copy it exactly:\n"
+            f"REQUIREMENTS: {json.dumps(requirements)}")
 
 
 def run_initial(scenario, spec=None, max_transitions=10, run_prefix="initial"):
@@ -140,6 +173,7 @@ def run_action(store, scenario, initial_run, change, action, rep, spec=None, rec
         row.update(completed=True, plan=plan0, success=score["success"], satisfaction=score["satisfaction"],
                    plan_changed=False, usd=0.0, tokens=0, path=[], output="", trace=[])
         return row
+    records = store.get_records(scenario.scenario_id) if records is None else records
     evidence = [] if action == "existing_team" else retrieve_evidence(
         store, scenario, affected_travelers(plan0, change), records)
     mas = CheckpointableMAS.restore(spec, initial_run["snapshot"])
@@ -150,8 +184,10 @@ def run_action(store, scenario, initial_run, change, action, rep, spec=None, rec
     purpose = "ablation" if label else ("existing_team" if action == "existing_team" else "replay")
     with get_ledger().track(row["key"], purpose) as cost:
         mas.broadcast(change_message(change))
+        if action != "existing_team":   # the existing team has no memory service, so it re-reads the conversation
+            mas.broadcast(memory_message(memory_requirements(names, records, change)))
         result = mas.run(entry[action], prefix=intervention_prefix(action, scenario, plan0, change, evidence),
-                         max_transitions=config.HORIZON_TRANSITIONS)
+                         max_transitions=config.HORIZON_TRANSITIONS, single_search=True)
     plan = parse_plan(result.output, names) if result.completed else {}
     score = checker.check_plan(plan, after, table)
     row.update(completed=result.completed, plan=plan, success=score["success"], satisfaction=score["satisfaction"],

@@ -23,10 +23,13 @@ def _load_dotenv(path):
 
 _load_dotenv(ROOT / ".env")
 DATA_DIR = Path(os.getenv("RECOVER_DATA_DIR", ROOT / "data"))
-TP_DIR = DATA_DIR / "travelplanner"
+TP_DIR = Path(os.getenv("RECOVER_TP_DIR", ROOT / "data" / "travelplanner"))
 TABLE_DIR = DATA_DIR / "flight_tables"
 RUN_DIR = DATA_DIR / "runs"
-LEDGER_PATH = DATA_DIR / "ledger.jsonl"
+LEDGER_PATH = Path(os.getenv("RECOVER_LEDGER_PATH", DATA_DIR / "ledger.jsonl"))   # shared across passes
+TUNED_PATH = Path(os.getenv("RECOVER_TUNED_PATH", DATA_DIR / "tuned.json"))
+FREEZE_PATH = Path(os.getenv("RECOVER_FREEZE_PATH", ROOT / "experiments" / "manifest_freeze2.json"))
+SEAL_PATH = Path(os.getenv("RECOVER_SEAL_PATH", ROOT / "experiments" / "final_seal.json"))
 DB_URL = os.getenv("RECOVER_DB_URL", f"sqlite:///{DATA_DIR / 'recover.db'}")
 
 # Worker / encoder / coordinator model. gpt-4o-mini passed our handoff and TravelPlanner checks and fits a $25 budget.
@@ -44,7 +47,7 @@ BUDGET_CAP_USD = float(os.getenv("RECOVER_BUDGET_USD", "15"))
 
 # Recovery study parameters (declared before the pilot).
 ACTIONS = ("continue", "retrieve_validate", "revise_validate")
-HORIZON_TRANSITIONS = 6        # H: FSM transitions allowed after the intervention
+HORIZON_TRANSITIONS = 8        # H: FSM transitions allowed after the intervention (6 in the first pass)
 MAX_TURNS_PER_STATE = 4
 LAMBDA = 0.25                  # weight of normalized recovery cost in J = 1 - U + lambda * C
 OBSERVE_COST_FLOOR = 0.05      # acquisition cost of a zero-token label, as a fraction of the median replay cost
@@ -53,7 +56,9 @@ MIN_PILOT_SUCCESSES = 5        # fallback rule: below this, the primary outcome 
 
 # Scenario generation.
 SEED = 6975
-N_TASKS_PER_SPLIT = int(os.getenv("RECOVER_TASKS_PER_SPLIT", "80"))
+N_TASKS_PER_SPLIT = int(os.getenv("RECOVER_TASKS_PER_SPLIT", "80"))   # train tasks; also the burned held-out tasks
+N_FINAL_TASKS = int(os.getenv("RECOVER_FINAL_TASKS", "69"))           # unused held-out routes: the final split
+DEV_FRACTION = 0.25            # share of train routes used only for hyperparameter selection
 PAIR_MIX = {"deadline": 0.4, "budget": 0.4, "companion": 0.2}
 
 # Learning / acquisition.
@@ -61,7 +66,11 @@ ENSEMBLE_SIZE = 10
 TREE_MAX_DEPTH = 4
 TREE_MIN_LEAF = 3
 MEMORY_BUDGET = 4              # max predicates a compact controller may retain
-ACQ_SEEDS = 5
+ACQ_SEEDS = 20
+MEALY_MIN_GAIN = 0.005
+CPU_USD_PER_HOUR = 0.05        # selection overhead is charged to the acquisition budget at this rate
+CPU_USD_PER_HOUR_SENSITIVITY = 5.0
+ANALYSIS_WORKERS = int(os.getenv("RECOVER_ANALYSIS_WORKERS", "8"))
 ACQ_SEED_LABELS = 12
 ACQ_EPSILON = 0.1
 ACQ_CANDIDATES = 40            # candidates scored per decision-aware step
@@ -69,9 +78,16 @@ ACQ_HYPOTHETICALS = 3
 BUDGET_FRACTIONS = (0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0)
 
 
+# Hyperparameters selected on the dev split (written by the `tune` stage).
+if TUNED_PATH.exists():
+    globals().update(json.loads(TUNED_PATH.read_text()))
+
+
 def config_hash():
+    # Environment plumbing (paths, cap, parallelism) does not affect results, so it is not part of the hash.
+    skip = {"DB_URL", "BUDGET_CAP_USD", "ANALYSIS_WORKERS"}
     values = {k: v for k, v in globals().items()
-              if k.isupper() and isinstance(v, (int, float, str, tuple, dict))}
+              if k.isupper() and k not in skip and isinstance(v, (int, float, str, tuple, dict))}
     blob = json.dumps({k: (list(v) if isinstance(v, tuple) else v) for k, v in values.items()},
                       sort_keys=True, default=str)
     return hashlib.sha256(blob.encode()).hexdigest()[:12]

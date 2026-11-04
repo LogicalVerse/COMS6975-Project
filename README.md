@@ -5,21 +5,36 @@ COMS6975 (Agentic Capability and Reliability, Fall 2026) — Ayush Verma, Arya S
 **Research question:** at equal acquisition cost, can targeted (decision-aware) replay learn compact memory and
 recovery policies more efficiently than passive collection, random replay, or uncertainty sampling?
 
-**Status (2026-10-25):** first pass complete. Every component is implemented and tested, the full study has
-run on 80 + 80 TravelPlanner-derived tasks with `gpt-4o-mini`, and results are in
-`experiments/results_first_pass.{json,log}`. Spend: **$9.37** recorded by the ledger (about $1 of earlier
-setup tests was not recorded). See [Results](#results-first-pass) and [Things to be done](#things-to-be-done).
+**Status (2026-11-04):** the second pass is complete and its final analysis is sealed. The pre-declared primary
+contrast is supported on 69 unseen tasks, with important limits below. A live prompt app and a comparison on fresh
+free-form prompts are also done. Recorded spend: **$21.43** (about $1 of early setup tests was not recorded).
+
+## Results in brief
+
+| Question | Answer |
+|---|---|
+| Does decision-aware acquisition beat random? (primary) | **Yes, modestly:** -0.016 [-0.020, -0.012] in J, mostly at small budgets |
+| Does it beat uncertainty sampling? | **No clear difference:** -0.002 [-0.005, +0.002] |
+| Does the learned controller beat practical baselines? | **Yes:** J 0.207 vs 0.286 for the full-history LLM and 0.453 for the existing team |
+| Does the learned controller find anything a person could not write? | **No:** it matched a hand-written rule on all 251 final change points |
+| Does the Mealy (FSM) controller beat the flat one? | **No:** J 0.261 vs 0.207 |
+| Does the live app work on free-form prompts? | **Yes:** 29 of 30 prompts understood, 48 of 48 updates read correctly |
 
 ---
 
 ## Contents
 - [Quick start](#quick-start)
-- [Running the study](#running-the-study)
+- [Try it: live prompts](#try-it-live-prompts)
+- [Reproducing the study](#reproducing-the-study)
 - [Repository layout](#repository-layout)
 - [How it works](#how-it-works)
+- [What is trained and what is not](#what-is-trained-and-what-is-not)
 - [What we did](#what-we-did)
-- [Results (first pass)](#results-first-pass)
+- [Final results](#final-results)
+- [Live comparison](#live-comparison)
+- [First pass vs second pass](#first-pass-vs-second-pass)
 - [Assumptions](#assumptions)
+- [Limitations](#limitations)
 - [Things to be done](#things-to-be-done)
 - [Important information](#important-information)
 - [Troubleshooting](#troubleshooting)
@@ -28,243 +43,403 @@ setup tests was not recorded). See [Results](#results-first-pass) and [Things to
 
 ## Quick start
 
-Requirements: Python 3.10+, Docker (for PostgreSQL), an OpenAI API key.
+New here? **[GETTING_STARTED.md](GETTING_STARTED.md)** walks through setup, Docker, the database, the code and the rules
+for rerunning experiments. It was tested on a clean copy of the repo.
+
+Requirements: Python 3.10+, Docker Desktop running, and an OpenAI API key for real runs.
 
 ```bash
-python3.11 -m venv .venv
-.venv/bin/pip install -r MetaAgent/requirements.txt pytest
-.venv/bin/pip install -e MetaAgent -e .          # MetaAgent + our `recover` package, importable anywhere
-cp .env.example .env                              # then fill in OPENAI_API_KEY (never commit .env)
-docker compose up -d                              # PostgreSQL 16 on localhost:5433
-.venv/bin/python -m pytest                        # 24 offline tests, no API calls, ~20 s
+./setup.sh                                  # environment, .env, PostgreSQL, data, offline tests; no API cost
+# add OPENAI_API_KEY to .env
+.venv/bin/python -m recover.app chat        # type a trip, then a change
 ```
 
-`.env` keys:
-
-| Key | Purpose |
+| `.env` key | Purpose |
 |---|---|
 | `OPENAI_API_KEY` | Required for real runs. |
-| `METAAGENT_MODEL` | Worker / encoder / coordinator model. Default and tested: `gpt-4o-mini`. |
-| `RECOVER_DB_URL` | `postgresql+psycopg://recover:recover@localhost:5433/recover`. Omit to use SQLite in `data/`. |
-| `RECOVER_BUDGET_USD` | Hard spending cap across all recorded calls (default 15). Calls are refused once reached. |
-| `OPENAI_BASE_URL` | Optional: any OpenAI-compatible endpoint (vLLM on university GPUs, OpenRouter, ...). |
+| `METAAGENT_MODEL` | Worker, encoder and coordinator model. Tested with `gpt-4o-mini`. |
+| `RECOVER_DB_URL` | PostgreSQL URL. Omit to use SQLite in `data/`. |
+| `RECOVER_BUDGET_USD` | Hard cap on recorded spend. Calls are refused once it is reached. |
+| `OPENAI_BASE_URL` | Optional: any OpenAI-compatible endpoint. |
 
-## Running the study
+### Not included in a fresh clone
 
-Full pipeline (resumable; finished work is detected in the database and skipped):
+These are excluded from git on purpose. `./setup.sh` recreates everything needed to run the project, except your key.
 
-```bash
-./experiments/run_all.sh                         # ~2.5 h wall time, ~$9 with gpt-4o-mini, WORKERS=12 by default
-.venv/bin/python -m recover.pipeline analyze     # ~25 min CPU, no API cost -> data/results/report.json + log
-.venv/bin/python -m recover.pipeline status      # spend by purpose and progress counts
-```
-
-Individual stages (all take `--split train|heldout`, `--limit N` pairs, `--workers W`):
-
-| Stage | What it does | Cost (first pass) |
+| Item | What it is | How you get it |
 |---|---|---|
-| `data` | Download TravelPlanner, build route-grouped splits, generate paired scenarios | free |
-| `initial` | Team plans each history from scratch; saves final + mid-run checkpoints | $0.65 |
-| `encode` | Encoder v1 turns session messages into memory records | $0.08 |
-| `changes` | Change events + compact working state at each change | free |
-| `bank` | Replays every action x 2 replicates from each checkpoint | $5.90 |
-| `baselines` | Held-out: existing-team runs, full-history and living-spec coordinators | $0.92 |
-| `fidelity` | Restores 12 mid-run checkpoints twice and compares with the originals | $0.03 |
-| `memory2` | Post-hoc encoder v2 + gold-memory diagnostic working states | $0.09 |
-| `ablations` | Summarized / role-scoped worker context, single agent, gpt-4o slice | $1.71 |
-| `analyze` | Gates, acquisition comparison, held-out evaluation, audits, statistics | free |
+| `.env` | Your API key and settings | `setup.sh` copies `.env.example`. **Add `OPENAI_API_KEY` yourself.** Never commit this file. |
+| `.venv/` | Python environment | `setup.sh` |
+| `data/travelplanner/` | TravelPlanner downloads | `setup.sh` |
+| `data/ledger.jsonl` | Spend record, per clone | Created by the first API call; the spending cap counts from here |
+| `data/flight_tables/` | Flight tables for your trips | Created as you use the app or run stages |
+| `data/pass2/`, `data/results/` | Our working files | Not needed to run the app. Final results are copied to `experiments/`. |
+| PostgreSQL databases | Stored in a Docker volume, not in the repo | `setup.sh` creates them **empty** |
+| `MetaAgent/workspace/`, `tools/extensions/` | MetaAgent runtime logs | Created when MetaAgent runs |
+| `__pycache__/`, `.pytest_cache/`, `*.egg-info/` | Python build files | Created automatically |
 
-Small smoke test before spending anything: `--limit 2` on `initial`/`encode`/`changes`/`bank` costs a few cents.
-Offline end-to-end test of the whole pipeline with a scripted LLM: `pytest tests/test_pipeline_e2e.py`.
+The trained controller (`experiments/controller.pkl`), results and figures **are** in git, so the live app works straight
+after setup. The study's replay data is not: to browse it, get a database dump from whoever ran it, as shown in
+[GETTING_STARTED.md](GETTING_STARTED.md#9-sharing-the-data).
 
-Inspect a team or watch it run (from `MetaAgent/`):
+## Try it: live prompts
+
+Type a trip in plain English. The system reads the route and each traveler's limits, stores the original message and
+structured memory in PostgreSQL, and has the MetaAgent team book real TravelPlanner flights. Then type a change: the
+trained controller chooses continue, retrieve or revise, and the decision is stored.
 
 ```bash
-cd MetaAgent
-../.venv/bin/python cli.py show ../recover/runtime/flight_team.json        # states, transitions, Mermaid diagram
-../.venv/bin/python cli.py run examples/travel/flight_team.json "..." --mock   # walk an FSM offline
+app() { .venv/bin/python -m recover.app "$@"; }   # a shortcut for this terminal
+app routes --match Denver                # 282 routes have flight tables
+app new 'Maya and Leo are flying from Denver to Atlanta. Maya: I can spend at most $400 and I absolutely must land by 16:00. Leo: Ideally under $300, but I could stretch to $600. Any arrival that day is fine, and I would like to be on the flight with Maya if possible.'
+app update <project> 'Bad news, flight F3527451 was just cancelled by the airline.'
+app flights <project>                    # the trip's flights, with who is booked
+app show <project>                       # what PostgreSQL holds
+app chat                                 # the same thing, interactively
 ```
 
-MCP server over the memory store: `.venv/bin/python -m recover.memory.mcp_server` (stdio).
+That example, as tested: Leo's limit was read as the $600 fallback, "I'd like to" as a preference rather than a
+requirement, and after the cancellation the controller chose `revise_validate` and the team rebooked both travelers.
+
+- **Tested prompts:** [experiments/sample_prompts.md](experiments/sample_prompts.md) has eight, with their updates.
+- **Updates it understands:** a cancellation, a delay with a new arrival time, a fee or new price, a traveler's new deadline.
+- **What it refuses:** routes with no flight table, flights not in the table, and any other kind of update.
+- **When no flight fits:** it says so with a `warning` rather than confirming a plan. Tested with a deadline that no
+  flight within budget could meet.
+- **A safety fix after the comparison:** the encoder could store a time as a budget's limit, which silently removed the
+  budget. The app now repairs this (`repair_records`). The encoder used for the sealed study is unchanged.
+- **The controller:** `experiments/controller.pkl` is the flat controller trained on the second-pass bank, so a fresh
+  clone can run the app. Rebuilding it needs that bank: run `python -m recover.app export` with the bank in `recover2`.
+
+## Reproducing the study
+
+```bash
+./experiments/run_pass2.sh train    # all train tasks, gates' inputs, tuning on the dev split; no final-split access
+./experiments/run_pass2.sh freeze   # fingerprints code and settings; unlocks the final split
+./experiments/run_pass2.sh final    # final-split runs plus the one-time sealed analysis
+./experiments/autopilot.sh          # the checks and steps above, unattended; stops at the first failure
+.venv/bin/python -m recover.figures experiments/results_second_pass.json experiments/results_first_pass.json experiments/figures
+.venv/bin/python -m recover.app_eval --pairs 15     # live comparison (needs the live environment above)
+```
+
+Expected for a fresh run: about 1 hour of runs plus 1 hour of analysis, and about $7 with `gpt-4o-mini`. Stages are
+resumable. **The seal is committed, so the final analysis refuses to rerun here;** a real rerun needs a new final split.
+
+| Second-pass stage | Spend on the accepted run |
+|---|---|
+| Planning + encoding, both splits | about $0.60 |
+| Train replays | about $2.50 |
+| Final replays | about $2.30 |
+| Existing-team baseline | about $0.60 |
+| LLM coordinators | under $0.10 |
+| Analysis, figures | free |
+
+Total second-pass spend was about $12, because two gate failures forced train replays to be redone.
 
 ## Repository layout
 
 ```
 MetaAgent/                 vendored SaFo-Lab/MetaAgent @597469f with our fixes (see MetaAgent/UPSTREAM.md)
 recover/
-  config.py                every frozen study parameter (model, H, lambda, budgets, seeds, ...)
-  ledger.py                cost ledger + hard spending cap (hooks into MetaAgent's LLM class)
-  pipeline.py              CLI stages listed above
-  analysis.py              gates, acquisition curves, held-out comparison, audits, ablation comparison
-  data/travelplanner.py    TravelPlanner -> per-task outbound flight tables, route-grouped splits
-  tasks/                   hidden traveler spec, scenario + change generator, oracle solver, checker
-  runtime/                 checkpointable MetaAgent runner, recovery actions, team specs (JSON)
-  tools/flights.py         user-visible tools the agents call (show_flights, check_plan)
-  memory/                  PostgreSQL store, encoder (v1, v2, gold), compact predicates, MCP server
-  learn/                   replay bank, tree ensemble, flat + Mealy controllers, acquisition strategies
-  eval/                    lookup evaluation, clustered bootstrap, LLM coordinator baselines
+  config.py                every study setting (model, H, lambda, budgets, seeds, ...)
+  ledger.py                cost ledger + hard spending cap
+  freeze.py                freeze and seal: locks the final split and allows one final analysis
+  pipeline.py              CLI stages
+  analysis.py              tuning, gates' inputs, sealed final analysis
+  figures.py               all report figures (PNG, PDF, CSV)
+  app.py, app_eval.py      live prompt app; comparison on fresh free-form prompts
+  data/travelplanner.py    TravelPlanner -> flight tables; train, burned and final splits; dev routes
+  tasks/                   hidden spec, scenario and change generator, oracle solver, checker
+  runtime/                 checkpointable runner, recovery actions, team specs
+  tools/flights.py         tools the agents call (show_flights, check_plan)
+  memory/                  PostgreSQL store, encoder, compact predicates, MCP server
+  learn/                   replay bank, tree ensemble, flat + Mealy controllers, acquisition
+  eval/                    lookup evaluation, bootstrap intervals, LLM coordinators
 tests/                     offline tests (scripted LLM, SQLite)
-experiments/               run_all.sh, freeze manifest, first-pass results
-docker-compose.yml         local PostgreSQL
-data/                      (git-ignored) downloads, flight tables, ledger, results
+experiments/               plan, manifests, seal, results, figures, sample prompts, controller
+data/                      (git-ignored) downloads, tables, ledger, working results
+setup.sh                   one-command setup; GETTING_STARTED.md is the guide for new people
 ```
 
 ## How it works
 
-1. **Tasks.** Each TravelPlanner query ships its own flight options. We take the first outbound leg (same-day
-   flights, at least 4 options). Each task becomes a *pair* of two-traveler, two-session histories that differ in
-   exactly one statement:
-   - `deadline` pair: A's arrival deadline is mandatory vs flexible ("ideally 09:00, anything before 12:00 works");
-   - `budget` pair: A's budget is strict vs can stretch to a higher limit;
-   - `companion` pair (control): B must vs prefers to fly with A.
-   A hidden spec, an oracle solver and a deterministic checker score plans. Workers never see them.
-2. **Team.** A fixed MetaAgent FSM team (`recover/runtime/flight_team.json`): Search (code) -> Planner -> Verifier
-   (code) -> submit. `CheckpointableMAS` runs MetaAgent's FSM as a loop so every agent's message history and the
-   next state can be snapshotted to JSON and restored into a fresh team.
-3. **Memory.** The encoder turns each session's messages into typed records (subject, speaker, kind, value,
-   strength, limit) with pointers to the original statements. At a change, a fixed library of 22 observable
-   yes/no predicates is computed from records + plan + change notice: the *compact working state*.
-4. **Changes and actions.** After the initial plan, each history gets up to two changes: a probe of its
-   distinguishing fact (flight delay / per-passenger fee / A's new deadline) and either a cancellation of A's
-   flight or a harmless update to a flight nobody is on. The coordinator picks the *first* action:
-   - `continue`: keep the plan (no LLM calls);
-   - `retrieve_validate`: retrieve the affected travelers' original statements, Verifier re-checks the plan;
-   - `revise_validate`: same retrieval, Search lists fresh candidates, Planner re-plans, Verifier checks.
-   The fixed FSM then continues for at most H = 6 transitions.
-5. **Replay bank.** From every checkpoint we execute every action twice (plus the `existing_team` baseline) and
-   score each outcome with the hidden checker. Loss: `J = 1 - success + 0.25 * cost / median_initial_cost`.
-6. **Learning.** A bootstrap ensemble of 10 depth-4 regression trees predicts J(predicates, action).
-   - *flat* controller: argmin over predicted J using all predicates;
-   - *flat_k*: same, restricted to the 4 most important predicates;
-   - *Mealy* controller: abstract states from at most 4 predicates; a state is split only if it lowers the
-     shared-action penalty G(z) = min_a mean J(h, a) - mean min_a J(h, a).
-7. **Acquisition.** Strategies buy (context, action, replicate) labels from the training bank at equal cost:
-   `passive` (random behaviour policy, one action per context), `random`, `uncertainty` (ensemble spread per
-   cost), `decision` (expected reduction in posterior decision regret per cost, from hypothetical outcomes and
-   cheap refits, 10% exploration). All start from the same 12 seed labels; 5 seeds.
-8. **Evaluation.** A controller only chooses the first action, so its held-out outcome is the recorded outcome
-   of that action (replicate 2; replicate 1 is used only to pick the empirical oracle). Baselines: always-X
-   rules, empirical oracle, full-history LLM coordinator, living-spec coordinator, existing team. Differences
-   use 95% bootstrap intervals clustered by source task.
+1. **Tasks.** Each TravelPlanner query ships its own flight options. We take the first outbound leg. Each task
+   becomes a *pair* of two-traveler, two-session histories that differ in one statement: A's deadline mandatory vs
+   flexible, A's budget strict vs stretchable, or B must vs prefers to fly with A (a control). A hidden spec, an
+   oracle solver and a deterministic checker score plans. Workers never see them.
+2. **Team.** A fixed MetaAgent FSM team: Search (code) -> Planner -> Verifier (code) -> submit. `CheckpointableMAS`
+   runs the FSM as a loop, so every agent's messages and the next state can be saved and restored into a fresh team.
+3. **Memory.** The encoder turns messages into typed records (subject, speaker, kind, value, strength, limit) that
+   point back to the original statements. At a change, 22 observable yes/no predicates form the compact working state.
+4. **Changes and actions.** Each history gets up to two changes: a probe of its distinguishing fact, then a
+   cancellation of A's flight or a harmless update. The coordinator picks the *first* action:
+   - `continue`: keep the plan, no LLM calls;
+   - `retrieve_validate`: give all agents the hard limits from memory and the original statements, then re-check;
+   - `revise_validate`: the same retrieval, then search, re-plan and verify.
+   The fixed FSM then continues for at most H = 8 transitions, and a repeat search is refused.
+5. **Replay bank.** Every action runs twice from every checkpoint and is scored by the hidden checker.
+   Loss: `J = 1 - success + 0.25 * cost / median_planning_cost`. Lower is better.
+6. **Learning.** A bootstrap ensemble of regression trees predicts J(predicates, action). *flat* uses all predicates;
+   *flat_k* the 4 most important; *Mealy* keeps at most 4 and splits a state only if that lowers the shared-action penalty.
+7. **Acquisition.** `passive`, `random`, `uncertainty` and `decision` buy labels from the training bank at equal cost,
+   including selection overhead at $0.05 per CPU-hour, from the same seed labels, over 20 seeds.
+8. **Evaluation.** A controller chooses only the first action, so its outcome is the recorded outcome of that action.
+   Replicate 1 picks the oracle's action and replicate 2 is reported. Intervals resample tasks and seeds.
+
+## What is trained and what is not
+
+No LLM is trained or fine-tuned. "Training run" in this repo means running the fixed team on training tasks to
+collect replay outcomes; it does not change any model weights.
+
+| Component | Trained? |
+|---|---|
+| Decision trees that pick the recovery action (flat controller) | **Yes** |
+| Mealy controller, which keeps at most 4 memory predicates | **Yes**, built from those trees' predictions |
+| `gpt-4o-mini` workers (Search, Planner, Verifier) | No, fixed prompts |
+| Event encoder | No, fixed prompt |
+| Full-history and living-spec coordinators (baselines) | No, prompted only |
+
+- **What the trees learn from:** replay results. Each row is the situation at a change (yes/no predicates), the
+  action taken, and its outcome (success and cost). They predict each action's loss, and the coordinator picks the
+  lowest. Training takes seconds on a CPU, and the trees never see final-split answers.
+- **Fixing the team is not training.** Training tasks also show where agents break, and we fix prompts and the runner
+  so the same fixed team behaves more reliably. Agents do not memorise flights or answers. The hidden checker is
+  fixed, and the final tasks stay unseen until everything is frozen, so those fixes are tested on fresh tasks.
 
 ## What we did
 
-1. **Set up MetaAgent** and fixed what blocked it: forced Azure, hardcoded gpt-4o, fragile `<STATE_TRANS>`
-   parsing (now tolerant, with the valid transitions listed at every step), code blocks mangled ("python"
-   deleted, truncated at tags), prompts duplicated on reuse, logs tied to the working directory, leaked keys
-   removed. Full list in `MetaAgent/UPSTREAM.md`.
-2. **Built the `recover` package**: data adapter, scenario/change generator, oracle + checker, checkpointable
-   runner, recovery actions, PostgreSQL store, encoder, predicates, MCP server, learners, acquisition, evaluation,
-   cost ledger with hard cap, resumable pipeline, offline tests.
-3. **Pilot** on 4 train pairs (train data only) and fixed the team before freezing:
-   - prompts now state the table schema, that code blocks run in fresh processes, and exact helper calls;
-   - one shared rule for reading hard vs soft requirements in all three agents;
-   - `revise_validate` enters at Search (the Planner, without tools, was inventing flight numbers);
-   - the Planner may only use flights from the latest search; the Verifier can send the plan back to Search;
-   - generator fixes (B's budget never affected by A's fee probe; infeasible changes dropped).
-   Recorded in `experiments/manifest_freeze1.json` (config hash `de7028f680bd`, team hash `81f887a11b43`).
-4. **Full run**: 320 histories, 564 change points, 3,120 bank replays, 737 coordinator decisions, 12 fidelity
-   checks, then audits, diagnostics and ablations.
-5. **Post-hoc changes made after seeing held-out results** (reported as such):
-   - encoder v2 (clearer strength rules + consistency normalization); the pre-registered v1 stays primary;
-   - fitted controllers now use a canonical label order (bug fix: results had depended on purchase order).
+**First pass (2026-10-24).** Set up and fixed MetaAgent (full list in `MetaAgent/UPSTREAM.md`), built the `recover`
+package, and ran 80 + 80 tasks. The primary result was only partly supported, and we had seen the held-out results
+before making changes. Results stay in `experiments/results_first_pass.*`.
 
-## Results (first pass)
+**Second pass (2026-11-04).** The plan was written first, in [experiments/PLAN_second_pass.md](experiments/PLAN_second_pass.md).
 
-Held-out: 289 change points from 80 tasks. J is lower-is-better. Full numbers in `experiments/results_first_pass.log`.
+| Item | What changed |
+|---|---|
+| Encoder | Found that unquoted ids (`[e7]`) broke the JSON and silently dropped whole sessions: about 145 of 320 histories had lost at least one. Added JSON mode, id repair, retries, explicit rules, and speaker/subject normalization. |
+| Unfinished recoveries | Agents share one `REQUIREMENTS` line; H raised from 6 to 8; recovery actions now give all agents the hard limits from memory; a repeat search is refused; agents are told printed candidates already satisfy their limits. |
+| Selection overhead | Charged to the acquisition budget at a declared CPU price, with a sensitivity run at 100x that price. |
+| Statistics | 20 seeds, a dev split, and intervals that resample both tasks and seeds. |
+| Clean evaluation | The 80 first-pass held-out tasks are burned. The 69 unused routes became the final split, locked by a code fingerprint and scored once. |
+| Figures | 11 figures, each with a CSV of its numbers. |
+| Live app | Plain-English intake, PostgreSQL storage, trained controller, tested sample prompts, comparison on fresh prompts. |
 
-| Claim | Verdict | Evidence |
+**Two gate failures, on training data only.** The gates stopped the run twice before the freeze. Thresholds were not changed:
+
+1. Recoveries finished about 89% of the time against a 95% gate. In 122 of 130 failures, the team's own requirements
+   line misread a limit while memory was right. Fix: the actions now hand over memory's limits.
+2. Retrieve finished 93.9%. The model was re-comparing numbers by hand ("$210 exceeds $240") and searching again.
+   Fix: the runner refuses a repeat search, and agents are told to trust the tool. Both fixes apply to every recovery
+   run, including the existing team, because neither is a memory feature.
+
+The final gates passed: valid plans 100%, retrieve finished 95.7%, revise 96.8%, encoder fields 97-100%, restored runs 100% valid.
+
+## Final results
+
+Sealed on 2026-11-04. **251 change points from 69 unseen tasks**, 20 seeds, `gpt-4o-mini`, outcome = full-task success.
+Full numbers: [results_second_pass.log](experiments/results_second_pass.log). Figures are in `experiments/figures/` with CSVs.
+
+### Primary result
+
+| Contrast (flat controller, mean J over budgets below 100%) | Difference | 95% interval |
 |---|---|---|
-| Checkpoints restore faithfully | Supported | 12/12 restored runs valid; 96% same plan as original; replicates agree 95% |
-| Workers are competent | Supported | 317/320 initial plans valid (99%) |
-| Action choice matters (headroom) | Supported | oracle J 0.191 vs best fixed action 0.437; gap 0.245 [0.21, 0.29] |
-| **Decision-aware > random acquisition (primary)** | **Partly** | v1: better at 5% budget (-0.055 [-0.075, -0.037]) and 50%, slightly worse at 75%; mean over budgets 0.317 vs 0.329. Gold memory: better at every budget up to 50% (-0.11 to -0.03) |
-| Learned controller > practical baselines | Mostly | beats fixed rules (-0.12), existing team (-0.13), living spec (-0.039 [-0.069, -0.012]) |
-| ... > full-history LLM coordinator | No (tie) | -0.006 [-0.035, +0.022] with v1; better only with gold memory (-0.035 [-0.065, -0.003]) |
-| Compact memory suffices | Supported | 4 predicates (J 0.307) match all 15 used (0.316) |
-| Mealy controller > flat predictor | Not supported | worse with every memory source (0.340 vs 0.316) |
-| Encoder preserves distinctions | Not supported | v1 accuracy: A's budget strength 45%, deadline strength 61% (v2: 85% / 81%, but companion 45%) |
-| Multi-agent team > single agent | Weakly | initial plans 100% vs 83% (n=24); revise recovery 90% vs 71% (n=31, CI touches 0) |
-| Retrieval compensates for compressed context | Partly | summarized context: retrieve_validate 88% -> 76% (-12 pts [-19, -5]); role-scoped: no loss |
+| **Decision-aware minus random (primary)** | **-0.0163** | **[-0.0200, -0.0124]** |
+| Decision-aware minus passive | -0.0139 | [-0.0184, -0.0097] |
+| Decision-aware minus uncertainty | -0.0016 | [-0.0049, +0.0015] |
+| Primary, overhead at $5 per CPU-hour (100x) | -0.0131 | [-0.0169, -0.0089] |
 
-Other findings:
-- The learned controller rarely intervenes unnecessarily (3% vs 44% for the full-history coordinator) and costs
-  half as much, but succeeds less often (81% vs 93%): it misses invalidations because the encoder misreads strengths.
-- `retrieve_validate` is almost never the best action; the decision is effectively continue vs revise.
-- Nearly all recovery failures are runs that hit H = 6 transitions or stall (Planner/Verifier loops), not wrong plans.
-- gpt-4o workers (n = 17): retrieve_validate 100% vs 82% success, at 14-18x the cost.
-- Bootstrap intervals resample tasks only; seed-to-seed variation of a controller's J is about 0.01-0.04.
+The primary contrast is supported, because the whole interval is below zero. How to read it:
+
+- **The gain is at small budgets.** It is -0.050 at 5% of the budget, -0.032 at 10% and -0.012 at 20%, and about zero
+  from 50%. Above that, every strategy has enough data.
+- **Uncertainty sampling does about as well,** at far less compute: 2 CPU seconds per seed vs 175.
+- **It does not carry over to the Mealy controller:** +0.0000 [-0.0059, +0.0059] against random.
+
+![Learning curves](experiments/figures/fig1_learning_curves.png)
+
+![Acquisition effects](experiments/figures/fig2_acquisition_effects.png)
+
+### Systems on the final split
+
+| System | J | Success | Cost | Unnecessary interventions |
+|---|---|---|---|---|
+| Empirical oracle | 0.176 | 96.4% | 0.56 | 0% |
+| **Learned flat** | **0.207** | 96.1% | 0.67 | 0% |
+| Learned flat, 4 predicates | 0.259 | 96.0% | 0.88 | 32% |
+| Learned Mealy | 0.261 | 96.0% | 0.88 | 26% |
+| Full-history LLM | 0.286 | 93.6% | 0.89 | 50% |
+| Living-spec LLM | 0.289 | 94.4% | 0.93 | 50% |
+| Always retrieve | 0.326 | 97.2% | 1.19 | 100% |
+| Always revise | 0.382 | 96.0% | 1.37 | 100% |
+| Always continue | 0.418 | 58.2% | 0 | 0% |
+| Existing team | 0.453 | 93.6% | 1.56 | 20% |
+
+Cost is in median planning runs. Learned rows include encoding cost and LLM rows their decision calls; the oracle and
+fixed rules have no decision cost.
+
+Learned flat minus full-history is -0.079 [-0.096, -0.061], minus living spec -0.082 [-0.100, -0.064], and minus the
+existing team -0.246 [-0.305, -0.191]. Always retrieve has the highest success, at nearly double the learned cost.
+
+![Success vs cost](experiments/figures/fig3_tradeoff.png)
+
+![Learned vs baselines](experiments/figures/fig4_learned_vs_baselines.png)
+
+### What memory preserved
+
+On probes of the fact that distinguishes each history pair, the learned flat controller intervened on 100% of broken
+plans and 0% of still-valid ones. The full-history LLM did 78% and 34%. This is the project's core idea working:
+the same event gets a different response depending on what was remembered.
+
+![Paired decisions](experiments/figures/fig6_paired_decisions.png)
+
+### The limit on that result
+
+**The flat controller made exactly the same choice as a hand-written rule on all 251 final change points:** if the
+change hits the plan and cancels it or passes a stored limit, revise; otherwise continue. Details are in
+`experiments/posthoc_rule_baseline.json`, and the rule was written after seeing the results, so it is post-hoc.
+
+So the learned controller rediscovered what our hand-designed predicates already encode. Its value here is that it found
+the rule from replay outcomes without being given it. The main practical gain comes from accurate structured memory
+plus a simple decision, not from a sophisticated learned policy. The same point explains why gold memory adds nothing
+now: the encoder is accurate enough on template text that both give J = 0.207.
+
+### Other findings
+
+- **Action choice matters:** the oracle beats the best fixed action by 0.150 [0.134, 0.165]. The best action depends
+  on the change (Figure 5), and `retrieve_validate` is rarely the single best choice (5 of 251).
+- **Compact memory:** the Mealy controller kept 3 predicates and its online updates matched batch decisions 100% of the
+  time, but flat with all predicates is clearly better here. The sequential FSM adds no value in this setting.
+- **Remaining failures** are mostly stalls, plus a few plans missing a deadline. Recoveries finished 98.0% (retrieve)
+  and 96.8% (revise) of the time.
+- **Encoder on the final split:** 97-100% on every field, on template-generated text.
+- **Fidelity:** 12 of 12 restored runs valid, but 75% gave the same plan as the original, so restored runs differ in
+  detail. Replicates agree on success 98% of the time.
+
+![Best action by change](experiments/figures/fig5_best_action.png)
+
+![Success by change type](experiments/figures/fig7_success_by_change.png)
+
+## Live comparison
+
+Scored on routes the study never used, with free-form wording unlike our templates, against answers fixed when each
+prompt was built. 30 histories from 15 task pairs gave 48 change points from 14 tasks (one task produced none).
+See [experiments/app_eval.json](experiments/app_eval.json).
+
+Pipeline: **29 of 30** prompts understood, **27 of 30** initial plans valid, **48 of 48** updates read correctly.
+
+| System | Valid plan | Mean cost per change | J | Our J minus theirs [95%] |
+|---|---|---|---|---|
+| **Our system** | 93.8% | $0.00076 | **0.177** | |
+| Full-history LLM | 91.7% | $0.00086 | 0.214 | -0.037 [-0.117, +0.059] |
+| Always retrieve | 93.8% | $0.00173 | 0.325 | -0.148 [-0.208, -0.103] |
+| Always continue | 68.8% | $0 | 0.313 | -0.136 [-0.251, -0.009] |
+| Always revise | 91.7% | $0.00227 | 0.427 | -0.250 [-0.334, -0.189] |
+| Existing team | 91.7% | $0.00232 | 0.434 | -0.257 [-0.355, -0.170] |
+
+**Reading it:** our system matches the best success rate at about 44% of the cost of always retrieving and a third of
+the existing team's. It is clearly better than the existing team and all three fixed rules. Its lead over the full-history
+LLM is **not statistically clear** on this small sample. These prompts are authored diagnostics, so this shows the
+pipeline works on new wording, not that it generalises.
+
+![Live comparison](experiments/figures/fig11_live_comparison.png)
+
+## First pass vs second pass
+
+The two passes used different tasks and different systems, so these are descriptive, not a controlled comparison.
+
+| Measure | First pass | Second pass |
+|---|---|---|
+| Tasks scored | 80 (already seen) | 69 (unseen, sealed) |
+| Primary contrast | Partly supported, 5 seeds | Supported, 20 seeds, two-way intervals |
+| Encoder: A's budget strength | 45% | 100% |
+| Retrieve / revise success | 91.3% / 93.1% | 97.2% / 96.0% |
+| Learned flat J | 0.316 | 0.207 |
+| Full-history LLM J | 0.321 | 0.286 |
+| Learned flat vs full-history | Tie | Learned better |
+
+![Encoder accuracy](experiments/figures/fig8_encoder_accuracy.png)
+
+![Recovery success](experiments/figures/fig9_recovery.png)
+
+Context, single-agent and gpt-4o ablations were not rerun, so these remain first-pass results:
+
+![Ablations](experiments/figures/fig10_ablations.png)
 
 ## Assumptions
 
 Data and tasks
-- Only the first outbound leg of each TravelPlanner query; same-day flights; at least 4 options; overnight
-  arrivals dropped. This is a *flight-planning adaptation derived from TravelPlanner*, not TravelPlanner results.
-- Our own splits: route-grouped hash split of the train + validation + test queries, at most one task per route.
-- TravelPlanner's flight options are used as given and frozen; changes write new table versions.
+- Only the first outbound leg of each query; same-day flights; at least 4 options; overnight arrivals dropped. This is
+  a *flight-planning adaptation derived from TravelPlanner*, not TravelPlanner results.
+- Our own route-grouped splits, at most one task per route: 80 train (25% of routes form the dev split), 80 burned, 69 final.
+- Flight tables are used as given; changes write new versions. The live app uses a route's stored date, not one you type.
 
 Scenarios
-- Template-generated messages, two travelers, two sessions, paired histories differing in one statement.
-- Only traveler A's attributes are probed; B's budget sits above A's stretch limit so probes never affect B.
-- Change notices arrive in structured form (airline feed / requirement form); changes that leave no feasible
-  plan are dropped. About 30% of A's deadline statements are relayed by B (speaker differs from subject).
+- Template-generated messages, two travelers, two simulated sessions, histories differing in one statement.
+- Only traveler A's attributes are probed; changes that leave no feasible plan are dropped.
+- Change notices arrive in structured form in the study. The live app reads them from text.
 
 Outcome, cost, actions
-- Success = every hard constraint satisfied (assigned an existing flight, budget, deadline, must-fly-with).
-  Choosing the cheapest option is instructed but not scored. Not finishing within H = 6 transitions fails.
-- Pre-declared rule: if the existing workflow had fewer than 5 pilot successes, use constraint satisfaction.
-  It had 9/11, so the primary outcome is full success.
-- Cost = USD from token counts at recalled list prices (gpt-4o-mini $0.15 / $0.60 per 1M in / out),
-  normalized by the median initial-run cost. lambda = 0.25. Zero-token labels cost 5% of a median replay.
-- The coordinator chooses only the first action; the fixed team continues. All models are frozen (no
-  fine-tuning); gpt-4o-mini at temperature 0.2; encoder and coordinators at temperature 0.
+- Success = every hard constraint satisfied. Choosing the cheapest option is instructed but not scored. Not finishing
+  within H = 8 transitions fails.
+- Pre-declared rule: fewer than 5 existing-team pilot successes would switch the outcome. It had 9, so full success stands.
+- Cost = USD from exact token counts at recalled list prices (gpt-4o-mini $0.15 / $0.60 per 1M in / out). lambda = 0.25.
+- The coordinator chooses only the first action; the fixed team continues.
+- CPU is priced at a declared $0.05 per hour. Zero-token labels cost 5% of a median replay.
 
 Learning and evaluation
-- A fixed, hand-designed library of 22 predicates is the candidate memory; memory budget 4 predicates.
-- Lookup evaluation is valid because the continuation after the first action is fixed.
-- Replicate 1 selects the oracle action, replicate 2 is reported. Acquisition is simulated over the
-  precomputed bank; actual bank cost is reported separately from simulated acquisition cost.
-- No dev split: hyperparameters were declared before the pilot rather than tuned.
+- A hand-designed library of 22 predicates is the candidate memory; memory budget 4 for the compact controllers.
+- Tuned on dev: tree depth 6, leaf 1, Mealy gain 0.001. Grids were small and declared in `recover/analysis.py`.
+- Acquisition is simulated over a precomputed bank. Bank cost is separate from simulated acquisition cost.
+
+## Limitations
+
+- **Generalisation:** one flight domain, template text in the sealed study, and authored prompts in the live test.
+- **Predicates carry the knowledge.** A hand-written rule matches the learned controller, so this does not show learning
+  beyond the features we designed.
+- **Small effect:** the primary gain is 0.016 in J, concentrated at small budgets, and equal to uncertainty sampling.
+- **Multi-session is simulated.** The team reads the sessions as one conversation; there are no real resumed sessions.
+- **Multi-user is partial.** There is no identity or permission layer, no concurrency handling, and no event-driven service.
+- **Compact memory drives decisions, not workers.** Workers keep full context, apart from the first-pass ablations.
+- **MCP** works and is tested, but the study's agents do not call it.
+- **Three actions** instead of the proposal's six; clarify, validate-only and escalate are not built.
+- **The LLM coordinators use our improved actions,** so the comparison is about who chooses the action, not the whole system.
+- **Fixes were developed on training data** over several iterations. The sealed split is the safeguard for that.
+- **Multiplicity:** only the primary contrast was pre-declared; other intervals are not corrected.
+- **Live app:** one change at a time from the original checkpoint context, no airline data, and no real booking.
 
 ## Things to be done
 
-Highest value first:
-1. **Fix the encoder.** It is the main bottleneck (gold memory improves both the controller and the acquisition
-   result). Options: structured-output / JSON-schema extraction, per-traveler extraction, a verification pass,
-   or a stronger model for the encoder only. Re-run `memory2` + `analyze` (encoder changes need no new replays).
-2. **Reduce unfinished recoveries:** raise H or stop Planner/Verifier loops (e.g. Verifier must state which
-   requirement failed; Planner must re-search after two rejections). Needs new replays (~$6 for both banks).
-3. **Improve the Mealy controller** (lookahead / pairwise splits, tuned min_gain) or report it as a negative result.
-4. **Statistics:** more acquisition seeds; include model-fitting variance in the intervals; a dev split for
-   the controller hyperparameters.
-5. **Realism:** an externally authored change set (e.g. MemoryArena group travel) alongside our generated one;
-   more than two travelers / sessions; free-form (non-template) messages.
-6. **Optional arms:** the `clarify` action with a simulated user; a fine-tuned or few-shot LLM coordinator
-   trained on the replay bank; an open-weight worker model via vLLM on university GPUs.
-7. **Write-up:** related-work comparison (Gated-Memory Routing, Dependency-Guided Rollback Repair, Zero-Replay
-   Debugging, state abstraction / value of information) and the report.
+1. **Write the final report.** Figures, tables and the plan are ready.
+2. **Free-form evidence.** A sealed test on externally written messages (for example MemoryArena group travel).
+3. **Harder decisions.** Add cases where the right action is not computable from one predicate, such as ambiguity needing `clarify`.
+4. **Real sessions and users.** Actual resumes, identity and concurrency, if the project needs that scope.
+5. **Mealy controller.** Improve splitting, or report it as a negative result.
+6. **Related work.** Compare against Gated-Memory Routing, Dependency-Guided Rollback Repair and Zero-Replay Debugging,
+   reading the papers rather than relying on summaries.
+7. **Handoff.** Share a database dump, because the replay data lives only in the Docker volume. See GETTING_STARTED.md.
 
 ## Important information
 
-- **Never commit `.env`** or paste API keys in chat. Rotate the course key if it was ever shared in plain text.
-- **Budget:** every LLM call goes through `recover/ledger.py`; `data/ledger.jsonl` is the source of truth for
-  spend. Raise `RECOVER_BUDGET_USD` deliberately. Develop with `--limit 2`, mock mode, or the offline tests.
-- **Checkpoints are tied to the team spec.** Editing `recover/runtime/flight_team.json` changes the team hash:
-  old snapshots refuse to restore and new replays are stored under new keys, so initial runs must be redone.
-- **Frozen decisions** live in `recover/config.py` and `experiments/manifest_freeze1.json`. Record any change and
-  label results produced after looking at held-out data as post-hoc.
-- **Do not claim** a first multi-user memory system, a guaranteed gain over full-history context, official
-  TravelPlanner scores, or generality beyond this flight setting.
-- Use `gpt-4o` only for small slices: it costs about 15x more per run than `gpt-4o-mini`.
-- The agents' code runs unsandboxed on your machine (subprocess); it only needs to read the flight CSVs.
+- **Never commit `.env`** or paste API keys in chat. Rotate the course key, because it was shared in plain text.
+- **The final split is spent.** `experiments/final_seal.json` records the one run. Do not tune on it, and do not report
+  a rerun as confirmatory.
+- **Budget:** `data/ledger.jsonl` is the source of truth. The cap is $23, and your credit limit is what matters.
+- **Checkpoints are tied to the team spec.** Editing `flight_team.json` makes old snapshots refuse to restore.
+- **Do not claim** a first multi-user memory system, learning beyond the predicates, a win over uncertainty sampling,
+  official TravelPlanner scores, or generality beyond this flight setting.
+- **Agent code runs unsandboxed** on your machine, in a subprocess.
+- **The first pass** is at commit `b00e83b`. `experiments/run_all.sh` is retired.
 
 ## Troubleshooting
 
 | Symptom | Fix |
 |---|---|
-| `CERTIFICATE_VERIFY_FAILED` on download (python.org Python on macOS) | already handled with `requests`; or run `Install Certificates.command` |
-| `Cannot connect to the Docker daemon` | start Docker Desktop, then `docker compose up -d` |
-| `BudgetExceeded` | spend reached `RECOVER_BUDGET_USD`; check `pipeline status` before raising it |
-| `Snapshot was taken with a different team specification` | the team JSON changed; re-run the `initial` stage |
-| Agents stall at a handoff | use `gpt-4o-mini` or stronger; inspect `trace` in `replay_results` or `runs.snapshot` |
-| Tests touch the real database | they set their own temporary SQLite DB in `tests/conftest.py`; run `pytest` from the repo root |
+| `CERTIFICATE_VERIFY_FAILED` on download | Already handled with `requests`; or run `Install Certificates.command` |
+| `Cannot connect to the Docker daemon` | Start Docker Desktop, then `docker compose up -d` |
+| `BudgetExceeded` | Spend reached `RECOVER_BUDGET_USD`; check `status` before raising it |
+| `The final split is locked` | Run the `freeze` stage after tuning |
+| `Code or settings changed since the freeze` | A tracked file or setting changed; revert it or freeze again before the final run |
+| `It may only run once` | The final analysis is sealed; this is deliberate |
+| `No trained controller yet` | Restore `experiments/controller.pkl` from git |
+| `No flight table for ...` | Use a route from `python -m recover.app routes` |
+| `Snapshot was taken with a different team specification` | The team JSON changed; rerun `initial` |

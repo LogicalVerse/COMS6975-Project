@@ -9,6 +9,11 @@ _TMP = tempfile.mkdtemp(prefix="recover_test_")
 os.environ["RECOVER_DATA_DIR"] = _TMP
 os.environ["RECOVER_DB_URL"] = f"sqlite:///{_TMP}/test.db"
 os.environ["RECOVER_TASKS_PER_SPLIT"] = "3"
+os.environ["RECOVER_FINAL_TASKS"] = "3"
+os.environ["RECOVER_LEDGER_PATH"] = f"{_TMP}/ledger.jsonl"
+os.environ["RECOVER_FREEZE_PATH"] = f"{_TMP}/freeze.json"
+os.environ["RECOVER_SEAL_PATH"] = f"{_TMP}/seal.json"
+os.environ["RECOVER_ANALYSIS_WORKERS"] = "1"
 os.environ["OPENAI_API_KEY"] = "test-key-not-used"
 
 import pytest  # noqa: E402
@@ -23,7 +28,7 @@ def _table_path(messages):
     return paths[-1] if paths else None
 
 
-def scripted_chat(self, message, temperature=0.2, model=None):
+def scripted_chat(self, message, temperature=0.2, model=None, response_format=None):
     """Plays the encoder, coordinators and the three team roles from the system prompt."""
     self.messages.append({"role": "user", "content": message})
     sp = self.system_prompt
@@ -41,7 +46,7 @@ def scripted_chat(self, message, temperature=0.2, model=None):
     elif "recovery coordinator" in sp:
         reply = '{"action": "retrieve_validate", "reason": "scripted"}'
     elif sp.startswith("You are the Flight Search Agent"):
-        reply = "Candidates listed. <STATE_TRANS>: 2"
+        reply = "REQUIREMENTS: {} Candidates listed. <STATE_TRANS>: 2"
     elif sp.startswith("You are the Planner Agent"):
         plan = PLAN_ANSWER.get(_table_path(self.messages), {})
         reply = "\n".join(f"PLAN: {k} = {v}" for k, v in plan.items()) + "\n<STATE_TRANS>: 3"

@@ -1,0 +1,84 @@
+{
+ "outcome": "success",
+ "existing_team_pilot_successes": 9,
+ "tuned": {
+  "TREE_MAX_DEPTH": 6,
+  "TREE_MIN_LEAF": 1,
+  "MEALY_MIN_GAIN": 0.001
+ },
+ "dev_scores_flat": {
+  "(3, 1)": 0.2668805497300433,
+  "(3, 3)": 0.2668805497300433,
+  "(3, 5)": 0.2668805497300433,
+  "(4, 1)": 0.24193725020238785,
+  "(4, 3)": 0.24193725020238785,
+  "(4, 5)": 0.23910426639979093,
+  "(6, 1)": 0.17807263014973515,
+  "(6, 3)": 0.17807263014973515,
+  "(6, 5)": 0.17807263014973515
+ },
+ "dev_scores_mealy": {
+  "0.001": 0.22033185234291836,
+  "0.0025": 0.22033185234291836,
+  "0.005": 0.22033185234291836,
+  "0.01": 0.22572875564933037,
+  "0.02": 0.25427691758511445
+ },
+ "competence_train": {
+  "ran": 160,
+  "valid_initial_plan": 1.0,
+  "median_initial_usd": 0.00161175
+ },
+ "fidelity": {
+  "checkpoints": 12,
+  "original_valid": 1.0,
+  "restored_valid": 1.0,
+  "restored_same_plan_as_original": 0.75,
+  "restored_reps_agree": 0.8333333333333334
+ },
+ "headroom_train": {
+  "contexts": 279,
+  "oracle_action_mix": {
+   "continue": 162,
+   "revise_validate": 113,
+   "retrieve_validate": 4
+  },
+  "fixed_action_J": {
+   "continue": 0.45161290322580644,
+   "retrieve_validate": 0.3611249543423548,
+   "revise_validate": 0.376866793090393
+  },
+  "best_fixed_action": "retrieve_validate",
+  "gap_best_fixed_minus_oracle": {
+   "mean": 0.16730412244755,
+   "lo": 0.1474116743153612,
+   "hi": 0.1866915696687064
+  },
+  "success_by_action": {
+   "continue": 0.5483870967741935,
+   "retrieve_validate": 0.956989247311828,
+   "revise_validate": 0.967741935483871
+  },
+  "completed_by_action": {
+   "continue": 1.0,
+   "retrieve_validate": 0.956989247311828,
+   "revise_validate": 0.967741935483871
+  },
+  "replicate_agreement": 0.9767025089605734,
+  "valid_after_rate": 0.5483870967741935
+ },
+ "encoder_audit_train": {
+  "histories_without_records": 0,
+  "accuracy": {
+   "budget_strength(A)": 1.0,
+   "budget_strength(B)": 1.0,
+   "budget_value(A)": 1.0,
+   "budget_value(B)": 1.0,
+   "companion(B)": 0.9727272727272728,
+   "deadline_strength(A)": 1.0,
+   "deadline_strength(B)": 0.99375,
+   "deadline_value(A)": 1.0,
+   "deadline_value(B)": 1.0
+  }
+ }
+}

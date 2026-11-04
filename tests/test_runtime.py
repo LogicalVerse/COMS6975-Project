@@ -36,3 +36,26 @@ def test_restore_rejects_other_team(scripted_llm):
         raise AssertionError("expected ValueError")
     except ValueError:
         pass
+
+
+def test_single_search_refuses_a_repeat_search(scripted_llm, monkeypatch):
+    from baseclass import LLM as llm_module
+    planner_replies = iter(["need more <STATE_TRANS>: 1", "still need more <STATE_TRANS>: 1", "PLAN: Maya = F1\n<STATE_TRANS>: 3"])
+    searches = []
+
+    def chat(self, message, temperature=0.2, model=None, response_format=None):
+        if self.system_prompt.startswith("You are the Flight Search Agent"):
+            searches.append(1)
+            reply = "<STATE_TRANS>: 2"
+        elif self.system_prompt.startswith("You are the Planner Agent"):
+            reply = next(planner_replies)
+        else:
+            reply = "<|submit|>\nPLAN: Maya = F1" if "final step" in message else "<STATE_TRANS>: 4"
+        self.messages.append({"role": "assistant", "content": reply})
+        return reply
+
+    monkeypatch.setattr(llm_module.LLM, "chat", chat)
+    mas = CheckpointableMAS(load_team())
+    result = mas.run("1", user_input="Book.", max_transitions=8, single_search=True)
+    assert result.completed and result.path == ["1", "2", "3", "4"]   # the planner's repeat requests were refused
+    assert len(searches) == 1

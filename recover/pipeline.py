@@ -5,9 +5,12 @@
     python -m recover.pipeline encode   --split train   # memory records from sessions 1-2
     python -m recover.pipeline changes  --split train   # change events + compact working state at each change
     python -m recover.pipeline bank     --split train   # replay every action x replicate from each checkpoint
-    python -m recover.pipeline baselines                # held-out: existing team runs + LLM coordinators
+    python -m recover.pipeline baselines                # final split: existing team runs + LLM coordinators
     python -m recover.pipeline fidelity                 # restore mid-run checkpoints and compare outcomes
-    python -m recover.pipeline analyze                  # gates, acquisition simulation, held-out evaluation
+    python -m recover.pipeline memory2  --split train   # gold-memory diagnostic working states
+    python -m recover.pipeline tune                     # train-only gates; pick hyperparameters on the dev split
+    python -m recover.pipeline freeze                   # fingerprint everything; unlocks the final split
+    python -m recover.pipeline final                    # the sealed, one-time final analysis
     python -m recover.pipeline status                   # spend and progress
 """
 import argparse
@@ -16,7 +19,7 @@ import sys
 import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from recover import config
+from recover import config, freeze
 from recover.ledger import BudgetExceeded, get_ledger
 from recover.memory.store import Store
 
@@ -53,7 +56,11 @@ def stage_data(store, args):
     from recover.data import travelplanner as tp
     from recover.tasks.generator import generate_scenarios
     tp.download()
-    splits = tp.make_splits(tp.load_tasks(), n_per_split=args.tasks or config.N_TASKS_PER_SPLIT)
+    all_tasks = tp.load_tasks()
+    splits = tp.make_splits(all_tasks, n_per_split=args.tasks or config.N_TASKS_PER_SPLIT, n_final=config.N_FINAL_TASKS)
+    burned = {t.route for t in splits.pop("heldout")}   # first-pass held-out routes are never used again
+    if burned & {t.route for t in splits["final"]}:
+        raise RuntimeError("final split overlaps the burned held-out routes")
     for split, scenarios in generate_scenarios(splits).items():
         for s in scenarios:
             store.put_scenario(s)
@@ -61,6 +68,8 @@ def stage_data(store, args):
 
 
 def _scenarios(store, args):
+    if args.split == "final":
+        freeze.require_frozen()
     sc = store.get_scenarios(args.split)
     if args.limit:
         pairs = sorted({s.pair_id for s in sc})[:args.limit]
@@ -107,24 +116,18 @@ def stage_changes(store, args):
 
 
 def stage_memory2(store, args):
-    """Post-hoc memory variants: encoder v2 records, and gold (hidden-spec) records as a diagnostic upper bound.
-    Stores the working state at every change as '<change_id>|v2' and '<change_id>|gold'."""
-    from recover.memory.encoder import encode_scenario, gold_records
+    """Gold (hidden-spec) working states: a diagnostic upper bound on encoding, stored as '<change_id>|gold'."""
+    from recover.memory.encoder import gold_records
     from recover.memory.state import compute_predicates, observe_change
     from recover.tasks import checker
     runs = _initial_runs(store)
-    for split in ("train", "heldout"):
-        args.split = split
-        scen = [s for s in _scenarios(store, args) if runs.get(s.scenario_id, {}).get("valid")]
-        todo = [s for s in scen if not store.get_records(s.scenario_id, status="enc_v2")]
-        _parallel(todo, lambda s: encode_scenario(store, s, version="v2"), args.workers, f"encode_v2:{split}")
-        for s in scen:
-            table0 = checker.load_table(s.table_path)
-            v2, gold = store.get_records(s.scenario_id, status="enc_v2"), gold_records(s)
-            for ch in store.get_changes(s.scenario_id):
-                for tag, recs in (("v2", v2), ("gold", gold)):
-                    preds = compute_predicates(recs, runs[s.scenario_id]["plan"], table0, observe_change(ch))
-                    store.put_working_state(f"{ch.change_id}|{tag}", s.scenario_id, preds, config.config_hash())
+    for s in _scenarios(store, args):
+        if not runs.get(s.scenario_id, {}).get("valid"):
+            continue
+        table0, gold = checker.load_table(s.table_path), gold_records(s)
+        for ch in store.get_changes(s.scenario_id):
+            preds = compute_predicates(gold, runs[s.scenario_id]["plan"], table0, observe_change(ch))
+            store.put_working_state(f"{ch.change_id}|gold", s.scenario_id, preds, config.config_hash())
 
 
 ABLATIONS = {   # variant -> (team file, worker context, model override, held-out pairs)
@@ -143,7 +146,7 @@ def stage_ablations(store, args):
     from recover.runtime.actions import replay_key, run_action, run_initial
     from recover.runtime.mas import load_team, TEAM_PATH
     variants = args.variant.split(",") if args.variant else list(ABLATIONS)
-    args.split = "heldout"
+    args.split = "final"
     for variant in variants:
         team_file, context, model, pairs = ABLATIONS[variant]
         if model:
@@ -208,7 +211,7 @@ def stage_baselines(store, args):
     from recover.runtime.actions import replay_key, run_action
     from recover.runtime.mas import load_team
     spec = load_team()
-    args.split = "heldout"
+    args.split = "final"
     runs = _initial_runs(store)
     scen = [s for s in _scenarios(store, args) if runs.get(s.scenario_id, {}).get("valid")]
     have = {d["key"] for d in store.get_decisions()}
@@ -271,9 +274,18 @@ def stage_fidelity(store, args):
     out_path.write_text(json.dumps(results, indent=1))
 
 
-def stage_analyze(store, args):
-    from recover.analysis import run_analysis
-    run_analysis(store, seeds=args.seeds)
+def stage_tune(store, args):
+    from recover.analysis import run_tuning
+    run_tuning(store)
+
+
+def stage_freeze(store, args):
+    print(json.dumps(freeze.freeze(args.note), indent=2))
+
+
+def stage_final(store, args):
+    from recover.analysis import run_final
+    run_final(store, seeds=args.seeds)
 
 
 def stage_status(store, args):
@@ -287,8 +299,9 @@ def stage_status(store, args):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("stage", choices=["data", "initial", "encode", "changes", "bank", "baselines", "fidelity",
-                                     "memory2", "ablations", "analyze", "status"])
-    p.add_argument("--split", default="train", choices=["train", "heldout"])
+                                     "memory2", "ablations", "tune", "freeze", "final", "status"])
+    p.add_argument("--split", default="train", choices=["train", "final"])
+    p.add_argument("--note", default="", help="freeze: free-text note stored in the manifest")
     p.add_argument("--limit", type=int, default=None, help="only the first N pairs (tasks) of the split")
     p.add_argument("--tasks", type=int, default=None, help="tasks per split for the data stage")
     p.add_argument("--workers", type=int, default=8)

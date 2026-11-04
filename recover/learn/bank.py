@@ -50,11 +50,11 @@ class Bank:
                        for r in ([1] if a == "continue" else range(1, config.REPLICATES + 1)))]
 
 
-def build_bank(store, split, initial_runs, use_satisfaction=False, source="v1"):
+def build_bank(store, split, initial_runs, use_satisfaction=False, source="encoder"):
     """Assemble contexts of `split` whose initial plan was valid and whose replays are complete.
 
-    `source` selects the compact working state: "v1" (pre-registered encoder), "v2" (post-hoc encoder) or
-    "gold" (hidden-spec records; diagnostic only). Outcomes are identical across sources."""
+    `source` selects the compact working state: "encoder" (the frozen encoder) or "gold" (hidden-spec records;
+    diagnostic only). Outcomes are identical across sources."""
     from recover.memory.state import compute_predicates, observe_change
     from recover.tasks import checker
     scen = {s.scenario_id: s for s in store.get_scenarios(split)}
@@ -71,17 +71,17 @@ def build_bank(store, split, initial_runs, use_satisfaction=False, source="v1"):
         for ch in store.get_changes(sid):
             if ch.change_id not in by_change:
                 continue
-            key = ch.change_id if source == "v1" else f"{ch.change_id}|{source}"
+            key = ch.change_id if source == "encoder" else f"{ch.change_id}|{source}"
             if key in states:
                 preds = states[key]["predicates"]
-            elif source != "v1":
+            elif source != "encoder":
                 raise KeyError(f"missing {source} working state for {ch.change_id}; run the memory2 stage")
             else:
                 preds = compute_predicates(store.get_records(sid), run["plan"], checker.load_table(s.table_path),
                                            observe_change(ch))
             ctx = len(change_ids)
             for r in by_change[ch.change_id]:
-                if r["action"] in config.ACTIONS or r["action"] == "existing_team":
+                if r["action"] in config.ACTIONS or r["action"] == "existing_team":   # ablation rows stay out
                     outcomes[(ctx, r["action"], r["rep"])] = {
                         "success": bool(r["success"]), "satisfaction": r["satisfaction"], "usd": r["usd"],
                         "plan_changed": bool(r["plan_changed"]), "completed": bool(r["completed"])}
@@ -91,7 +91,7 @@ def build_bank(store, split, initial_runs, use_satisfaction=False, source="v1"):
             valid.append(bool(ch.plan_valid_after))
     norm = statistics.median([r["usd"] for r in initial_runs.values() if r["usd"]] or [1.0])
     bank = Bank(change_ids, task_ids, np.array(rows).reshape(len(rows), len(PREDICATES)), outcomes, valid, norm,
-                use_satisfaction, {"source": source})
+                use_satisfaction, {"source": source, "routes": {s.task_id: s.route for s in scen.values()}})
     keep = bank.complete_contexts()
     return subset(bank, keep)
 

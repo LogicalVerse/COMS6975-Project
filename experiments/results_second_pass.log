@@ -1,0 +1,430 @@
+[initial] 10/138 (failed 0)  spent $17.965
+[initial] 20/138 (failed 0)  spent $17.981
+[initial] 30/138 (failed 0)  spent $18.000
+[initial] 40/138 (failed 0)  spent $18.017
+[initial] 50/138 (failed 0)  spent $18.032
+[initial] 60/138 (failed 0)  spent $18.047
+[initial] 70/138 (failed 0)  spent $18.065
+[initial] 80/138 (failed 0)  spent $18.084
+[initial] 90/138 (failed 0)  spent $18.100
+[initial] 100/138 (failed 0)  spent $18.115
+[initial] 110/138 (failed 0)  spent $18.134
+[initial] 120/138 (failed 0)  spent $18.151
+[initial] 130/138 (failed 0)  spent $18.168
+[initial] finished: 138 ok, 0 failed, spent so far $18.178
+[encode] 10/137 (failed 0)  spent $18.181
+[encode] 20/137 (failed 0)  spent $18.184
+[encode] 30/137 (failed 0)  spent $18.188
+[encode] 40/137 (failed 0)  spent $18.191
+[encode] 50/137 (failed 0)  spent $18.194
+[encode] 60/137 (failed 0)  spent $18.197
+[encode] 70/137 (failed 0)  spent $18.200
+[encode] 80/137 (failed 0)  spent $18.203
+[encode] 90/137 (failed 0)  spent $18.206
+[encode] 100/137 (failed 0)  spent $18.209
+[encode] 110/137 (failed 0)  spent $18.211
+[encode] 120/137 (failed 0)  spent $18.215
+[encode] 130/137 (failed 0)  spent $18.217
+[encode] finished: 137 ok, 0 failed, spent so far $18.219
+changes: 251 new change events
+bank: 1255 replays to run
+[bank] 10/1255 (failed 0)  spent $18.226
+[bank] 20/1255 (failed 0)  spent $18.249
+[bank] 30/1255 (failed 0)  spent $18.270
+[bank] 40/1255 (failed 0)  spent $18.280
+[bank] 50/1255 (failed 0)  spent $18.296
+[bank] 60/1255 (failed 0)  spent $18.312
+[bank] 70/1255 (failed 0)  spent $18.335
+[bank] 80/1255 (failed 0)  spent $18.356
+[bank] 90/1255 (failed 0)  spent $18.369
+[bank] 100/1255 (failed 0)  spent $18.387
+[bank] 110/1255 (failed 0)  spent $18.405
+[bank] 120/1255 (failed 0)  spent $18.428
+[bank] 130/1255 (failed 0)  spent $18.443
+[bank] 140/1255 (failed 0)  spent $18.455
+[bank] 150/1255 (failed 0)  spent $18.467
+[bank] 160/1255 (failed 0)  spent $18.482
+[bank] 170/1255 (failed 0)  spent $18.496
+[bank] 180/1255 (failed 0)  spent $18.515
+[bank] 190/1255 (failed 0)  spent $18.531
+[bank] 200/1255 (failed 0)  spent $18.549
+[bank] 210/1255 (failed 0)  spent $18.570
+[bank] 220/1255 (failed 0)  spent $18.589
+[bank] 230/1255 (failed 0)  spent $18.603
+[bank] 240/1255 (failed 0)  spent $18.614
+[bank] 250/1255 (failed 0)  spent $18.636
+[bank] 260/1255 (failed 0)  spent $18.648
+[bank] 270/1255 (failed 0)  spent $18.669
+[bank] 280/1255 (failed 0)  spent $18.685
+[bank] 290/1255 (failed 0)  spent $18.708
+[bank] 300/1255 (failed 0)  spent $18.721
+[bank] 310/1255 (failed 0)  spent $18.732
+[bank] 320/1255 (failed 0)  spent $18.745
+[bank] 330/1255 (failed 0)  spent $18.765
+[bank] 340/1255 (failed 0)  spent $18.781
+[bank] 350/1255 (failed 0)  spent $18.795
+[bank] 360/1255 (failed 0)  spent $18.815
+[bank] 370/1255 (failed 0)  spent $18.832
+[bank] 380/1255 (failed 0)  spent $18.846
+[bank] 390/1255 (failed 0)  spent $18.856
+[bank] 400/1255 (failed 0)  spent $18.877
+[bank] 410/1255 (failed 0)  spent $18.889
+[bank] 420/1255 (failed 0)  spent $18.900
+[bank] 430/1255 (failed 0)  spent $18.917
+[bank] 440/1255 (failed 0)  spent $18.939
+[bank] 450/1255 (failed 0)  spent $18.963
+[bank] 460/1255 (failed 0)  spent $18.981
+[bank] 470/1255 (failed 0)  spent $19.005
+[bank] 480/1255 (failed 0)  spent $19.025
+[bank] 490/1255 (failed 0)  spent $19.043
+[bank] 500/1255 (failed 0)  spent $19.056
+[bank] 510/1255 (failed 0)  spent $19.067
+[bank] 520/1255 (failed 0)  spent $19.090
+[bank] 530/1255 (failed 0)  spent $19.113
+[bank] 540/1255 (failed 0)  spent $19.136
+[bank] 550/1255 (failed 0)  spent $19.157
+[bank] 560/1255 (failed 0)  spent $19.176
+[bank] 570/1255 (failed 0)  spent $19.190
+[bank] 580/1255 (failed 0)  spent $19.204
+[bank] 590/1255 (failed 0)  spent $19.219
+[bank] 600/1255 (failed 0)  spent $19.230
+[bank] 610/1255 (failed 0)  spent $19.251
+[bank] 620/1255 (failed 0)  spent $19.276
+[bank] 630/1255 (failed 0)  spent $19.300
+[bank] 640/1255 (failed 0)  spent $19.323
+[bank] 650/1255 (failed 0)  spent $19.338
+[bank] 660/1255 (failed 0)  spent $19.357
+[bank] 670/1255 (failed 0)  spent $19.371
+[bank] 680/1255 (failed 0)  spent $19.388
+[bank] 690/1255 (failed 0)  spent $19.398
+[bank] 700/1255 (failed 0)  spent $19.419
+[bank] 710/1255 (failed 0)  spent $19.436
+[bank] 720/1255 (failed 0)  spent $19.465
+[bank] 730/1255 (failed 0)  spent $19.487
+[bank] 740/1255 (failed 0)  spent $19.505
+[bank] 750/1255 (failed 0)  spent $19.519
+[bank] 760/1255 (failed 0)  spent $19.535
+[bank] 770/1255 (failed 0)  spent $19.558
+[bank] 780/1255 (failed 0)  spent $19.570
+[bank] 790/1255 (failed 0)  spent $19.590
+[bank] 800/1255 (failed 0)  spent $19.602
+[bank] 810/1255 (failed 0)  spent $19.626
+[bank] 820/1255 (failed 0)  spent $19.638
+[bank] 830/1255 (failed 0)  spent $19.656
+[bank] 840/1255 (failed 0)  spent $19.669
+[bank] 850/1255 (failed 0)  spent $19.681
+[bank] 860/1255 (failed 0)  spent $19.699
+[bank] 870/1255 (failed 0)  spent $19.716
+[bank] 880/1255 (failed 0)  spent $19.726
+[bank] 890/1255 (failed 0)  spent $19.736
+[bank] 900/1255 (failed 0)  spent $19.749
+[bank] 910/1255 (failed 0)  spent $19.764
+[bank] 920/1255 (failed 0)  spent $19.776
+[bank] 930/1255 (failed 0)  spent $19.792
+[bank] 940/1255 (failed 0)  spent $19.812
+[bank] 950/1255 (failed 0)  spent $19.824
+[bank] 960/1255 (failed 0)  spent $19.845
+[bank] 970/1255 (failed 0)  spent $19.861
+[bank] 980/1255 (failed 0)  spent $19.874
+[bank] 990/1255 (failed 0)  spent $19.893
+[bank] 1000/1255 (failed 0)  spent $19.912
+[bank] 1010/1255 (failed 0)  spent $19.930
+[bank] 1020/1255 (failed 0)  spent $19.945
+[bank] 1030/1255 (failed 0)  spent $19.976
+[bank] 1040/1255 (failed 0)  spent $19.988
+[bank] 1050/1255 (failed 0)  spent $20.007
+[bank] 1060/1255 (failed 0)  spent $20.018
+[bank] 1070/1255 (failed 0)  spent $20.044
+[bank] 1080/1255 (failed 0)  spent $20.055
+[bank] 1090/1255 (failed 0)  spent $20.079
+[bank] 1100/1255 (failed 0)  spent $20.092
+[bank] 1110/1255 (failed 0)  spent $20.115
+[bank] 1120/1255 (failed 0)  spent $20.133
+[bank] 1130/1255 (failed 0)  spent $20.144
+[bank] 1140/1255 (failed 0)  spent $20.174
+[bank] 1150/1255 (failed 0)  spent $20.186
+[bank] 1160/1255 (failed 0)  spent $20.206
+[bank] 1170/1255 (failed 0)  spent $20.218
+[bank] 1180/1255 (failed 0)  spent $20.234
+[bank] 1190/1255 (failed 0)  spent $20.252
+[bank] 1200/1255 (failed 0)  spent $20.276
+[bank] 1210/1255 (failed 0)  spent $20.291
+[bank] 1220/1255 (failed 0)  spent $20.311
+[bank] 1230/1255 (failed 0)  spent $20.326
+[bank] 1240/1255 (failed 0)  spent $20.344
+[bank] 1250/1255 (failed 0)  spent $20.360
+[bank] finished: 1255 ok, 0 failed, spent so far $20.367
+[coordinators] 10/388 (failed 0)  spent $20.368
+[coordinators] 20/388 (failed 0)  spent $20.370
+[coordinators] 30/388 (failed 0)  spent $20.371
+[coordinators] 40/388 (failed 0)  spent $20.372
+[coordinators] 50/388 (failed 0)  spent $20.374
+[coordinators] 60/388 (failed 0)  spent $20.376
+[coordinators] 70/388 (failed 0)  spent $20.377
+[coordinators] 80/388 (failed 0)  spent $20.379
+[coordinators] 90/388 (failed 0)  spent $20.380
+[coordinators] 100/388 (failed 0)  spent $20.382
+[coordinators] 110/388 (failed 0)  spent $20.383
+[coordinators] 120/388 (failed 0)  spent $20.385
+[coordinators] 130/388 (failed 0)  spent $20.387
+[coordinators] 140/388 (failed 0)  spent $20.388
+[coordinators] 150/388 (failed 0)  spent $20.389
+[coordinators] 160/388 (failed 0)  spent $20.391
+[coordinators] 170/388 (failed 0)  spent $20.393
+[coordinators] 180/388 (failed 0)  spent $20.394
+[coordinators] 190/388 (failed 0)  spent $20.396
+[coordinators] 200/388 (failed 0)  spent $20.397
+[coordinators] 210/388 (failed 0)  spent $20.399
+[coordinators] 220/388 (failed 0)  spent $20.400
+[coordinators] 230/388 (failed 0)  spent $20.402
+[coordinators] 240/388 (failed 0)  spent $20.403
+[coordinators] 250/388 (failed 0)  spent $20.405
+[coordinators] 260/388 (failed 0)  spent $20.406
+[coordinators] 270/388 (failed 0)  spent $20.408
+[coordinators] 280/388 (failed 0)  spent $20.410
+[coordinators] 290/388 (failed 0)  spent $20.411
+[coordinators] 300/388 (failed 0)  spent $20.412
+[coordinators] 310/388 (failed 0)  spent $20.414
+[coordinators] 320/388 (failed 0)  spent $20.416
+[coordinators] 330/388 (failed 0)  spent $20.417
+[coordinators] 340/388 (failed 0)  spent $20.418
+[coordinators] 350/388 (failed 0)  spent $20.420
+[coordinators] 360/388 (failed 0)  spent $20.422
+[coordinators] 370/388 (failed 0)  spent $20.424
+[coordinators] 380/388 (failed 0)  spent $20.425
+[coordinators] finished: 388 ok, 0 failed, spent so far $20.426
+[existing_team] 10/251 (failed 0)  spent $20.456
+[existing_team] 20/251 (failed 0)  spent $20.481
+[existing_team] 30/251 (failed 0)  spent $20.506
+[existing_team] 40/251 (failed 0)  spent $20.530
+[existing_team] 50/251 (failed 0)  spent $20.558
+[existing_team] 60/251 (failed 0)  spent $20.580
+[existing_team] 70/251 (failed 0)  spent $20.603
+[existing_team] 80/251 (failed 0)  spent $20.628
+[existing_team] 90/251 (failed 0)  spent $20.656
+[existing_team] 100/251 (failed 0)  spent $20.673
+[existing_team] 110/251 (failed 0)  spent $20.702
+[existing_team] 120/251 (failed 0)  spent $20.727
+[existing_team] 130/251 (failed 0)  spent $20.756
+[existing_team] 140/251 (failed 0)  spent $20.785
+[existing_team] 150/251 (failed 0)  spent $20.820
+[existing_team] 160/251 (failed 0)  spent $20.847
+[existing_team] 170/251 (failed 0)  spent $20.871
+[existing_team] 180/251 (failed 0)  spent $20.893
+[existing_team] 190/251 (failed 0)  spent $20.913
+[existing_team] 200/251 (failed 0)  spent $20.937
+[existing_team] 210/251 (failed 0)  spent $20.964
+[existing_team] 220/251 (failed 0)  spent $20.988
+[existing_team] 230/251 (failed 0)  spent $21.015
+[existing_team] 240/251 (failed 0)  spent $21.040
+[existing_team] 250/251 (failed 0)  spent $21.056
+[existing_team] finished: 251 ok, 0 failed, spent so far $21.056
+train 279 contexts, final 251 contexts
+-- memory source encoder
+-- memory source gold
+
+==== PRIMARY: decision minus random, flat controller, encoder memory, mean J over budgets < 1.0 ====
+-0.0163 [-0.0200, -0.0124]  supported=True
+
+outcome: success | final 251 contexts from 69 tasks | seeds 20
+
+==== GATES ====
+{
+ "competence_final": {
+  "ran": 138,
+  "valid_initial_plan": 0.9927536231884058,
+  "median_initial_usd": 0.001614225
+ },
+ "headroom_final": {
+  "contexts": 251,
+  "oracle_action_mix": {
+   "continue": 149,
+   "revise_validate": 97,
+   "retrieve_validate": 5
+  },
+  "fixed_action_J": {
+   "continue": 0.41832669322709165,
+   "retrieve_validate": 0.3264694605456494,
+   "revise_validate": 0.3816273118605164
+  },
+  "best_fixed_action": "retrieve_validate",
+  "gap_best_fixed_minus_oracle": {
+   "mean": 0.1500733194483798,
+   "lo": 0.13386078751162162,
+   "hi": 0.16532019344726565
+  },
+  "success_by_action": {
+   "continue": 0.5816733067729084,
+   "retrieve_validate": 0.9721115537848606,
+   "revise_validate": 0.9601593625498008
+  },
+  "completed_by_action": {
+   "continue": 1.0,
+   "retrieve_validate": 0.9800796812749004,
+   "revise_validate": 0.9681274900398407
+  },
+  "replicate_agreement": 0.9800796812749004,
+  "valid_after_rate": 0.5816733067729084
+ },
+ "encoder_audit_final": {
+  "histories_without_records": 1,
+  "accuracy": {
+   "budget_strength(A)": 1.0,
+   "budget_strength(B)": 1.0,
+   "budget_value(A)": 1.0,
+   "budget_value(B)": 1.0,
+   "companion(B)": 0.9734513274336283,
+   "deadline_strength(A)": 1.0,
+   "deadline_strength(B)": 1.0,
+   "deadline_value(A)": 0.9927007299270073,
+   "deadline_value(B)": 1.0
+  }
+ }
+}
+
+==== FINAL-SPLIT SYSTEMS (J lower is better) ====
+oracle                         J=0.176 success=0.964 cost=0.562 unnecessary=0.000 
+learned_flat[encoder]          J=0.207 success=0.961 cost=0.669 unnecessary=0.000 mem=18.9
+learned_flat[gold]             J=0.207 success=0.960 cost=0.670 unnecessary=0.000 mem=19.9
+learned_flat_k[gold]           J=0.234 success=0.953 cost=0.747 unnecessary=0.111 mem=4.0
+learned_flat_k[encoder]        J=0.259 success=0.960 cost=0.875 unnecessary=0.315 mem=4.0
+learned_mealy[gold]            J=0.260 success=0.959 cost=0.874 unnecessary=0.254 mem=3.1
+learned_mealy[encoder]         J=0.261 success=0.960 cost=0.884 unnecessary=0.259 mem=3.0
+full_history                   J=0.286 success=0.936 cost=0.887 unnecessary=0.500 
+living_spec                    J=0.289 success=0.944 cost=0.933 unnecessary=0.500 
+always_retrieve_validate       J=0.326 success=0.972 cost=1.194 unnecessary=1.000 
+always_revise_validate         J=0.382 success=0.960 cost=1.367 unnecessary=1.000 
+always_continue                J=0.418 success=0.582 cost=0.000 unnecessary=0.000 
+existing_team                  J=0.453 success=0.936 cost=1.556 unnecessary=0.199 
+
+==== MEMORY SOURCE encoder ====
+Mealy retained: ['hits_plan', 'chg_delay', 'aff_deadline_mandatory'] | online-consistent: 1.0
+if hits_plan:
+  if chg_delay:
+    if aff_deadline_mandatory:
+      -> revise_validate
+    else:
+      -> continue
+  else:
+    -> revise_validate
+else:
+  -> continue
+
+mean J over budgets < 1.0: {"flat": {"passive": 0.19849536996285136, "random": 0.20086304857318482, "uncertainty": 0.1861953159500238, "decision": 0.18460865748287994}, "flat_k": {"passive": 0.2317835299421259, "random": 0.24171416648243374, "uncertainty": 0.22588105027523134, "decision": 0.22554290566774562}, "mealy": {"passive": 0.23061906211765495, "random": 0.23430814781403406, "uncertainty": 0.23529835724778456, "decision": 0.2343088581840213}}
+overhead CPU s per seed: {"passive": 0.0031454999999997344, "random": 0.01626149999999984, "uncertainty": 2.3460923500000024, "decision": 175.18035525}
+-- flat
+   passive      0.05:0.235  0.1:0.212  0.2:0.186  0.35:0.186  0.5:0.186  0.75:0.186  1.0:0.186
+   random       0.05:0.244  0.1:0.218  0.2:0.193  0.35:0.186  0.5:0.183  0.75:0.181  1.0:0.181
+   uncertainty  0.05:0.203  0.1:0.188  0.2:0.182  0.35:0.181  0.5:0.181  0.75:0.183  1.0:0.181
+   decision     0.05:0.195  0.1:0.186  0.2:0.182  0.35:0.180  0.5:0.184  0.75:0.181  1.0:0.181
+-- flat_k
+   passive      0.05:0.276  0.1:0.235  0.2:0.220  0.35:0.220  0.5:0.220  0.75:0.220  1.0:0.220
+   random       0.05:0.259  0.1:0.263  0.2:0.233  0.35:0.234  0.5:0.231  0.75:0.231  1.0:0.233
+   uncertainty  0.05:0.227  0.1:0.219  0.2:0.215  0.35:0.226  0.5:0.229  0.75:0.239  1.0:0.233
+   decision     0.05:0.225  0.1:0.215  0.2:0.209  0.35:0.235  0.5:0.238  0.75:0.232  1.0:0.233
+-- mealy
+   passive      0.05:0.256  0.1:0.236  0.2:0.223  0.35:0.223  0.5:0.223  0.75:0.223  1.0:0.223
+   random       0.05:0.255  0.1:0.230  0.2:0.226  0.35:0.232  0.5:0.230  0.75:0.233  1.0:0.235
+   uncertainty  0.05:0.238  0.1:0.237  0.2:0.239  0.35:0.236  0.5:0.235  0.75:0.226  1.0:0.235
+   decision     0.05:0.240  0.1:0.236  0.2:0.231  0.35:0.233  0.5:0.235  0.75:0.231  1.0:0.234
+decision minus others (two-way 95% CI; negative favours decision-aware):
+  flat   decision_minus_random        -0.0163 [-0.0200,-0.0124]
+  flat   decision_minus_uncertainty   -0.0016 [-0.0049,+0.0015]
+  flat   decision_minus_passive       -0.0139 [-0.0184,-0.0097]
+  flat_k decision_minus_random        -0.0162 [-0.0253,-0.0065]
+  flat_k decision_minus_uncertainty   -0.0003 [-0.0071,+0.0066]
+  flat_k decision_minus_passive       -0.0062 [-0.0162,+0.0037]
+  mealy  decision_minus_random        +0.0000 [-0.0059,+0.0059]
+  mealy  decision_minus_uncertainty   -0.0010 [-0.0062,+0.0039]
+  mealy  decision_minus_passive       +0.0037 [-0.0056,+0.0137]
+decision minus random by budget:
+  flat   0.05:-0.050[-0.063,-0.035]  0.1:-0.032[-0.044,-0.021]  0.2:-0.012[-0.018,-0.006]  0.35:-0.005[-0.009,-0.002]  0.5:+0.001[-0.003,+0.006]  0.75:+0.000[-0.001,+0.002]
+  mealy  0.05:-0.016[-0.030,-0.002]  0.1:+0.006[-0.009,+0.020]  0.2:+0.005[-0.004,+0.015]  0.35:+0.001[-0.008,+0.011]  0.5:+0.005[-0.002,+0.013]  0.75:-0.001[-0.007,+0.004]
+overhead sensitivity: {"usd_per_cpu_hour": 5.0, "flat_decision_minus_random": {"mean": -0.013127534669607225, "lo": -0.016917897748062325, "hi": -0.008936002201303746}}
+learned minus baselines (two-way 95% CI):
+  learned_flat_minus_always_continue             -0.212 [-0.261,-0.163]
+  learned_flat_minus_always_retrieve_validate    -0.120 [-0.135,-0.103]
+  learned_flat_minus_always_revise_validate      -0.175 [-0.197,-0.153]
+  learned_flat_minus_oracle                      +0.030 [+0.023,+0.040]
+  learned_flat_minus_full_history                -0.079 [-0.096,-0.061]
+  learned_flat_minus_living_spec                 -0.082 [-0.100,-0.064]
+  learned_flat_minus_existing_team               -0.246 [-0.305,-0.191]
+  learned_mealy_minus_always_continue            -0.158 [-0.209,-0.107]
+  learned_mealy_minus_always_retrieve_validate   -0.066 [-0.084,-0.048]
+  learned_mealy_minus_always_revise_validate     -0.121 [-0.142,-0.099]
+  learned_mealy_minus_oracle                     +0.084 [+0.071,+0.098]
+  learned_mealy_minus_full_history               -0.025 [-0.047,-0.002]
+  learned_mealy_minus_living_spec                -0.028 [-0.049,-0.008]
+  learned_mealy_minus_existing_team              -0.192 [-0.249,-0.138]
+
+==== MEMORY SOURCE gold ====
+Mealy retained: ['hits_plan', 'chg_delay', 'aff_deadline_mandatory'] | online-consistent: None
+if hits_plan:
+  if chg_delay:
+    if aff_deadline_mandatory:
+      -> revise_validate
+    else:
+      -> continue
+  else:
+    -> revise_validate
+else:
+  -> continue
+
+mean J over budgets < 1.0: {"flat": {"passive": 0.20240814035823773, "random": 0.20622106825191602, "uncertainty": 0.19010410827348156, "decision": 0.18763136825845755}, "flat_k": {"passive": 0.2240934536193567, "random": 0.22964017459164687, "uncertainty": 0.2192709023434612, "decision": 0.21542802617769002}, "mealy": {"passive": 0.23097816263976453, "random": 0.2359418211922146, "uncertainty": 0.2353225963071756, "decision": 0.23563166979507433}}
+overhead CPU s per seed: {"passive": 0.0040495999999998755, "random": 0.01995005000000023, "uncertainty": 3.175222449999997, "decision": 227.37408605000005}
+-- flat
+   passive      0.05:0.240  0.1:0.214  0.2:0.190  0.35:0.190  0.5:0.190  0.75:0.190  1.0:0.190
+   random       0.05:0.256  0.1:0.229  0.2:0.197  0.35:0.189  0.5:0.184  0.75:0.182  1.0:0.182
+   uncertainty  0.05:0.222  0.1:0.191  0.2:0.182  0.35:0.182  0.5:0.181  0.75:0.183  1.0:0.182
+   decision     0.05:0.202  0.1:0.192  0.2:0.183  0.35:0.183  0.5:0.183  0.75:0.183  1.0:0.183
+-- flat_k
+   passive      0.05:0.258  0.1:0.232  0.2:0.214  0.35:0.214  0.5:0.214  0.75:0.214  1.0:0.214
+   random       0.05:0.273  0.1:0.254  0.2:0.221  0.35:0.208  0.5:0.213  0.75:0.209  1.0:0.208
+   uncertainty  0.05:0.244  0.1:0.218  0.2:0.214  0.35:0.215  0.5:0.212  0.75:0.214  1.0:0.208
+   decision     0.05:0.232  0.1:0.228  0.2:0.209  0.35:0.211  0.5:0.206  0.75:0.206  1.0:0.209
+-- mealy
+   passive      0.05:0.253  0.1:0.236  0.2:0.224  0.35:0.224  0.5:0.224  0.75:0.224  1.0:0.224
+   random       0.05:0.266  0.1:0.248  0.2:0.225  0.35:0.223  0.5:0.224  0.75:0.229  1.0:0.235
+   uncertainty  0.05:0.256  0.1:0.233  0.2:0.232  0.35:0.235  0.5:0.235  0.75:0.219  1.0:0.235
+   decision     0.05:0.248  0.1:0.232  0.2:0.231  0.35:0.233  0.5:0.234  0.75:0.235  1.0:0.234
+decision minus others (two-way 95% CI; negative favours decision-aware):
+  flat   decision_minus_random        -0.0186 [-0.0232,-0.0143]
+  flat   decision_minus_uncertainty   -0.0025 [-0.0074,+0.0016]
+  flat   decision_minus_passive       -0.0148 [-0.0203,-0.0097]
+  flat_k decision_minus_random        -0.0142 [-0.0214,-0.0074]
+  flat_k decision_minus_uncertainty   -0.0038 [-0.0130,+0.0047]
+  flat_k decision_minus_passive       -0.0087 [-0.0156,-0.0023]
+  mealy  decision_minus_random        -0.0003 [-0.0076,+0.0072]
+  mealy  decision_minus_uncertainty   +0.0003 [-0.0049,+0.0055]
+  mealy  decision_minus_passive       +0.0047 [-0.0039,+0.0138]
+decision minus random by budget:
+  flat   0.05:-0.054[-0.074,-0.035]  0.1:-0.038[-0.052,-0.024]  0.2:-0.014[-0.022,-0.007]  0.35:-0.006[-0.012,-0.000]  0.5:-0.000[-0.004,+0.004]  0.75:+0.000[-0.002,+0.004]
+  mealy  0.05:-0.018[-0.038,+0.002]  0.1:-0.016[-0.032,+0.000]  0.2:+0.005[-0.006,+0.018]  0.35:+0.010[-0.000,+0.022]  0.5:+0.010[+0.003,+0.020]  0.75:+0.006[+0.001,+0.013]
+learned minus baselines (two-way 95% CI):
+  learned_flat_minus_always_continue             -0.211 [-0.260,-0.162]
+  learned_flat_minus_always_retrieve_validate    -0.119 [-0.134,-0.103]
+  learned_flat_minus_always_revise_validate      -0.174 [-0.197,-0.152]
+  learned_flat_minus_oracle                      +0.031 [+0.023,+0.040]
+  learned_flat_minus_full_history                -0.078 [-0.096,-0.060]
+  learned_flat_minus_living_spec                 -0.082 [-0.100,-0.064]
+  learned_flat_minus_existing_team               -0.246 [-0.305,-0.190]
+  learned_mealy_minus_always_continue            -0.158 [-0.210,-0.108]
+  learned_mealy_minus_always_retrieve_validate   -0.067 [-0.085,-0.048]
+  learned_mealy_minus_always_revise_validate     -0.122 [-0.144,-0.100]
+  learned_mealy_minus_oracle                     +0.084 [+0.070,+0.097]
+  learned_mealy_minus_full_history               -0.026 [-0.048,-0.003]
+  learned_mealy_minus_living_spec                -0.029 [-0.050,-0.008]
+  learned_mealy_minus_existing_team              -0.193 [-0.249,-0.139]
+
+==== RECOVERY FAILURES ====
+  existing_team|cancel                 {'did_not_finish:stall': 3, 'violates:deadline': 1}
+  existing_team|delay                  {'did_not_finish:stall': 3}
+  existing_team|fee                    {'did_not_finish:stall': 6, 'did_not_finish:horizon': 2, 'violates:deadline': 1}
+  retrieve_validate|cancel             {'did_not_finish:stall': 3, 'violates:deadline': 2}
+  retrieve_validate|delay              {'did_not_finish:stall': 4}
+  retrieve_validate|fee                {'did_not_finish:stall': 4, 'violates:deadline': 2}
+  revise_validate|cancel               {'did_not_finish:stall': 4, 'violates:deadline': 2}
+  revise_validate|delay                {'did_not_finish:stall': 2}
+  revise_validate|fee                  {'did_not_finish:stall': 5, 'violates:deadline': 2}
+
+spend: $21.056

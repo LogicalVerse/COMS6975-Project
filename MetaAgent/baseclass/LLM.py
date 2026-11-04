@@ -48,7 +48,7 @@ class LLM():
         self.prompt_tokens = 0
         self.completion_tokens = 0
 
-    def chat(self, message, temperature=0.2, model=None):
+    def chat(self, message, temperature=0.2, model=None, response_format=None):
         self.messages.append({"role": "user", "content": message})
         if self.mock:
             rsp = self._mock_reply(message)
@@ -57,10 +57,12 @@ class LLM():
         model = model or self.model
         for hook in PRE_CALL_HOOKS:
             hook(model)
+        extra = {"response_format": response_format} if response_format else {}
         response = self.client.chat.completions.create(
             model=model,
             messages=self.messages,
-            temperature=temperature
+            temperature=temperature,
+            **extra
         )
         for hook in USAGE_HOOKS:
             hook(model, response.usage)

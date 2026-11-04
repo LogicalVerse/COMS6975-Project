@@ -7,7 +7,7 @@ name = "recover"
 version = "0.1.0"
 description = "Learning what to remember and when to intervene in multi-agent systems (COMS6975)"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "scikit-learn", "sqlalchemy>=2", "psycopg[binary]", "mcp"]
+dependencies = ["numpy", "pandas", "scikit-learn", "sqlalchemy>=2", "psycopg[binary]", "mcp", "matplotlib", "requests", "pytest"]
 
 [tool.setuptools.packages.find]
 include = ["recover*"]

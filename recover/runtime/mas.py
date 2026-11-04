@@ -110,8 +110,12 @@ class CheckpointableMAS(MultiAgentSystem):
                 instruction += CODE_TOOL_PROMPT
         return instruction
 
-    def run(self, state_id, user_input=None, prefix="", max_transitions=10, transitions=0, on_transition=None):
+    def run(self, state_id, user_input=None, prefix="", max_transitions=10, transitions=0, on_transition=None,
+            single_search=False):
         """Run from `state_id` until a final state, a stall, or `max_transitions` transitions.
+
+        `single_search` refuses a second visit to the initial (search) state in this run: the flight table does not
+        change during a recovery, so a repeat search returns the same flights and only burns transitions.
 
         `user_input` is broadcast to every agent (MetaAgent's semantics for the initial state); `prefix` is
         prepended to the first state's instruction only (used to inject an intervention). `on_transition`
@@ -144,6 +148,12 @@ class CheckpointableMAS(MultiAgentSystem):
                                    "If it is an error, fix the code and run it again.) Once the step is complete, "
                                    "report the information the next agent needs.\n" + self.transition_options(state_id))
                     next_state = None
+                    continue
+                if next_state and single_search and next_state == self.initial_state() and next_state in path:
+                    next_state = None
+                    instruction = ("The current flight table was already searched in this recovery and the results are "
+                                   "above; another search would return the same flights. Do not search again. Work from "
+                                   "those results, then " + self.transition_options(state_id))
                     continue
                 if next_state:
                     break

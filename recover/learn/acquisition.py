@@ -2,7 +2,8 @@
 
 Each strategy starts from the same seed labels and buys (context, action, replicate) outcomes until a budget
 is spent; only purchased outcomes are visible to it. Costs are the recorded replay costs (zero-token labels
-are charged OBSERVE_COST_FLOOR x median replay cost). Selection overhead is measured in CPU seconds.
+are charged OBSERVE_COST_FLOOR x median replay cost), and selection overhead is charged to the same budget at a
+declared CPU price.
   passive     a uniformly random behaviour policy visits contexts in random order and logs one action each
   random      uniformly random unpurchased node
   uncertainty node with the highest ensemble spread of predicted J, per unit cost
@@ -29,8 +30,9 @@ def seed_labels(bank, rng):
 
 
 class Simulator:
-    def __init__(self, bank, strategy, seed):
+    def __init__(self, bank, strategy, seed, cpu_usd_per_hour=config.CPU_USD_PER_HOUR):
         self.bank, self.strategy, self.seed = bank, strategy, seed
+        self.cpu_usd_per_hour = cpu_usd_per_hour
         self.rng = np.random.RandomState(seed)
         self.nodes = bank.nodes()
         self.median_replay = statistics.median([bank.outcomes[n]["usd"] for n in self.nodes if n[1] != "continue"]
@@ -105,7 +107,9 @@ class Simulator:
         while self.spent < budget:
             t0 = time.process_time()
             batch = self._next_batch()
-            self.overhead_s += time.process_time() - t0
+            elapsed = time.process_time() - t0
+            self.overhead_s += elapsed
+            self.spent += elapsed / 3600 * self.cpu_usd_per_hour
             if not batch:
                 break
             for n in batch:
