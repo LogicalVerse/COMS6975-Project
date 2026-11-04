@@ -1,0 +1,48 @@
+{
+ "rule_revise": {
+  "J": 0.1813347567912452,
+  "success": 0.9601593625498008,
+  "U": 0.9601593625498008,
+  "cost": 0.5659764773641839,
+  "unnecessary_intervention": 0.0,
+  "revise_on_valid": 0.0,
+  "action_mix": {
+   "revise_validate": 0.41832669322709165,
+   "continue": 0.5816733067729084
+  }
+ },
+ "rule_retrieve": {
+  "J": 0.23378053903739432,
+  "success": 0.9721115537848606,
+  "U": 0.9721115537848606,
+  "cost": 0.8235683712890195,
+  "unnecessary_intervention": 0.0,
+  "revise_on_valid": 0.0,
+  "action_mix": {
+   "retrieve_validate": 0.41832669322709165,
+   "continue": 0.5816733067729084
+  }
+ },
+ "flat_seed0": {
+  "J": 0.1813347567912452,
+  "success": 0.9601593625498008,
+  "U": 0.9601593625498008,
+  "cost": 0.5659764773641839,
+  "unnecessary_intervention": 0.0,
+  "revise_on_valid": 0.0,
+  "action_mix": {
+   "revise_validate": 0.41832669322709165,
+   "continue": 0.5816733067729084
+  }
+ },
+ "flat_minus_rule_revise": {
+  "mean": 0.0,
+  "lo": 0.0,
+  "hi": 0.0
+ },
+ "flat_minus_rule_retrieve": {
+  "mean": -0.05244578224614914,
+  "lo": -0.06968379028406312,
+  "hi": -0.034868529599383385
+ }
+}

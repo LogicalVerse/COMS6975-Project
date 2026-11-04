@@ -10,6 +10,7 @@
 - Model from `METAAGENT_MODEL` (upstream hardcoded gpt-4o); honours `OPENAI_BASE_URL`.
 - Azure only when `AZURE_OPENAI_API_KEY` is set (upstream forced Azure for every worker agent).
 - Separate prompt/completion token counters; `METAAGENT_MOCK=1` offline mode with scripted replies.
+- `PRE_CALL_HOOKS` / `USAGE_HOOKS` (used by our cost ledger and spending cap); `max_retries` via `METAAGENT_MAX_RETRIES`.
 
 `baseclass/MultiAgent.py`
 - Transition tags parsed with a tolerant, case-insensitive regex (`<STATE_TRANS>:3`, `**3**`, `<State_TRANS>`).

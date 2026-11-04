@@ -1,0 +1,11 @@
+system,plan_still_valid,n,pct_intervening
+oracle,False,37,94.5945945945946
+oracle,True,53,0.0
+learned_flat,False,37,100.0
+learned_flat,True,53,0.0
+learned_mealy,False,37,100.0
+learned_mealy,True,53,71.69811320754717
+full_history,False,37,78.37837837837837
+full_history,True,53,33.9622641509434
+living_spec,False,37,83.78378378378379
+living_spec,True,53,52.83018867924528

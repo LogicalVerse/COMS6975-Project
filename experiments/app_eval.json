@@ -1,0 +1,2345 @@
+{
+ "summary": {
+  "histories": 30,
+  "change_points": 48,
+  "tasks": 14,
+  "memory_correct": 0.9666666666666667,
+  "initial_plan_valid": 0.9,
+  "change_read_correctly": 1.0,
+  "systems": {
+   "our_system": {
+    "success": 0.9375,
+    "mean_usd": 0.000755046875,
+    "J": 0.17690104166666668,
+    "unnecessary_runs": 0.030303030303030304
+   },
+   "existing_team": {
+    "success": 0.9166666666666666,
+    "mean_usd": 0.002316603125,
+    "J": 0.43433380681818184,
+    "unnecessary_runs": 1.0
+   },
+   "full_history": {
+    "success": 0.9166666666666666,
+    "mean_usd": 0.0008638375,
+    "J": 0.21421780303030302,
+    "unnecessary_runs": 0.30303030303030304
+   },
+   "always_continue": {
+    "success": 0.6875,
+    "mean_usd": 0.0,
+    "J": 0.3125,
+    "unnecessary_runs": 0.0
+   },
+   "always_retrieve": {
+    "success": 0.9375,
+    "mean_usd": 0.0017304718749999997,
+    "J": 0.32469270833333336,
+    "unnecessary_runs": 1.0
+   },
+   "always_revise": {
+    "success": 0.9166666666666666,
+    "mean_usd": 0.00226559375,
+    "J": 0.4266051136363636,
+    "unnecessary_runs": 1.0
+   }
+  },
+  "our_minus": {
+   "existing_team": {
+    "mean": -0.25743276515151514,
+    "lo": -0.3553963151737968,
+    "hi": -0.17036198669938016
+   },
+   "full_history": {
+    "mean": -0.03731676136363636,
+    "lo": -0.11730610638297871,
+    "hi": 0.05852989789196308
+   },
+   "always_continue": {
+    "mean": -0.13559895833333332,
+    "lo": -0.2506692268439108,
+    "hi": -0.009121700124062942
+   },
+   "always_retrieve": {
+    "mean": -0.14779166666666668,
+    "lo": -0.20764818191481135,
+    "hi": -0.10316529255319151
+   },
+   "always_revise": {
+    "mean": -0.249704071969697,
+    "lo": -0.3340502082156973,
+    "hi": -0.18892912767379688
+   }
+  }
+ },
+ "cases": [
+  {
+   "prompt": "Zoe and Leo are flying from San Francisco to Dallas.\nZoe: Absolute max for my ticket is $730. I've got to be on the ground in Dallas no later than 13:00.\nLeo: Ticket cap for me is $970, and any arrival that day is fine. Seat me on Zoe's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-a438ea20",
+   "route": "San Francisco->Dallas",
+   "task": "test-739",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Zoe": "F3702852",
+    "Leo": "F3702852"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3702852 is delayed and will now arrive at 13:55.",
+     "type": "delay",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": false,
+       "usd": 0.00199695,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": false,
+       "usd": 6.48e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": false,
+       "usd": 0.0021273,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0053775,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": false,
+       "usd": 0.00199695,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3666567 is delayed and will now arrive at 19:21.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.3e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0027672,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00111885,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0025093500000000005,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Zoe and Leo are flying from San Francisco to Dallas.\nZoe: Absolute max for my ticket is $730. Would love to land by 13:00, although 16:00 is my real cutoff.\nLeo: Ticket cap for me is $970, and any arrival that day is fine. Seat me on Zoe's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-6e24585a",
+   "route": "San Francisco->Dallas",
+   "task": "test-739",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Zoe": "F3817357",
+    "Leo": "F3817357"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3817357 is delayed and will now arrive at 14:35.",
+     "type": "delay",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.584999999999999e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00203985,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0010579499999999998,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0021309,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3817357 has been cancelled.",
+     "type": "cancel",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0020835000000000003,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0021463500000000004,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00196995,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0028393500000000005,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0020835000000000003,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Ravi and Priya are flying from New Orleans to Miami.\nRavi: $300 is all I've got for the flight, not a cent more. Touchdown after 20:00 is a dealbreaker.\nPriya: I can pay up to $520. I don't care when we land that day. Same plane as Ravi would be nice but it's not essential.",
+   "project": "live-7ea59f7e",
+   "route": "New Orleans->Miami",
+   "task": "validation-91",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Ravi": "F3660109",
+    "Priya": "F3660109"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3660109 now carries a mandatory fee of $122 per passenger, so its total price is $310.",
+     "type": "fee",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.00189735,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": false,
+       "usd": 6.75e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0019375500000000001,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00354615,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00189735,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3660109 has been cancelled.",
+     "type": "cancel",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0018193500000000002,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0018816000000000002,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00278115,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0030529500000000005,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0018193500000000002,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Ravi and Priya are flying from New Orleans to Miami.\nRavi: Aim for $300; if it comes to it I can go as high as $400. Touchdown after 20:00 is a dealbreaker.\nPriya: I can pay up to $520. I don't care when we land that day. Same plane as Ravi would be nice but it's not essential.",
+   "project": "live-e82810ec",
+   "route": "New Orleans->Miami",
+   "task": "validation-91",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Ravi": "F3605014",
+    "Priya": "F3605014"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3605014 now carries a mandatory fee of $68 per passenger, so its total price is $385.",
+     "type": "fee",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.45e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0025185000000000003,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0008839499999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0021273,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3605014 has been cancelled.",
+     "type": "cancel",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0020115,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.00208095,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00227325,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0031247999999999996,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0020115,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Ravi and Diego are flying from Denver to Seattle.\nRavi: Don't book me anything above $360. 18:00 arrival at the latest, my presentation depends on it.\nDiego: My limit is $710; timing doesn't matter to me. Seat me on Ravi's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-c13bdcc1",
+   "route": "Denver->Seattle",
+   "task": "validation-32",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {},
+   "plan_valid": false,
+   "changes": []
+  },
+  {
+   "prompt": "Ravi and Diego are flying from Denver to Seattle.\nRavi: Don't book me anything above $360. Try for 18:00. Anything up to 21:00 still works for me.\nDiego: My limit is $710; timing doesn't matter to me. Seat me on Ravi's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-5dbb0b73",
+   "route": "Denver->Seattle",
+   "task": "validation-32",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Ravi": "F3519512",
+    "Diego": "F3519512"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3519512 is delayed and will now arrive at 19:55.",
+     "type": "delay",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 5.88e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0031606499999999997,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00096615,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0029500499999999996,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3519512 has been cancelled.",
+     "type": "cancel",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.00334125,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.00340305,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0029017499999999994,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00371685,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00334125,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Noah and Nora are flying from Charlotte to Cleveland.\nNoah: Absolute max for my ticket is $180. Would love to land by 20:30, although 23:30 is my real cutoff.\nNora: Ticket cap for me is $470, and any arrival that day is fine. Same plane as Noah would be nice but it's not essential.",
+   "project": "live-86dcd650",
+   "route": "Charlotte->Cleveland",
+   "task": "test-865",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Noah": "F3631275",
+    "Nora": "F3631275"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3631275 now carries a mandatory fee of $162 per passenger, so its total price is $275.",
+     "type": "fee",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.00183735,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": false,
+       "usd": 6.840000000000001e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0018294,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00311865,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00183735,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F4058089 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0009567,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0019749,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00089235,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00187065,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Noah and Nora are flying from Charlotte to Cleveland.\nNoah: Hoping for $180 or less, though $370 wouldn't kill me. Would love to land by 20:30, although 23:30 is my real cutoff.\nNora: Ticket cap for me is $470, and any arrival that day is fine. Same plane as Noah would be nice but it's not essential.",
+   "project": "live-23021db9",
+   "route": "Charlotte->Cleveland",
+   "task": "test-865",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Noah": "F3631275",
+    "Nora": "F3631275"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3631275 now carries a mandatory fee of $217 per passenger, so its total price is $330.",
+     "type": "fee",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.45e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0020648999999999997,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0008450999999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0019234499999999997,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3631275 has been cancelled.",
+     "type": "cancel",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.00204495,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0021078,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0018475499999999999,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00270225,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00204495,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Elif and Diego are flying from Dayton to Charlotte.\nElif: $160 is all I've got for the flight, not a cent more. Touchdown after 09:00 is a dealbreaker.\nDiego: I can pay up to $390. I don't care when we land that day.",
+   "project": "live-8ca64078",
+   "route": "Dayton->Charlotte",
+   "task": "test-597",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Elif": "F3787861",
+    "Diego": "F3787861"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3796521 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0008350499999999998,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0016872,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0007723499999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0019612500000000003,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Elif and Diego are flying from Dayton to Charlotte.\nElif: $160 is all I've got for the flight, not a cent more. 09:00 would be great, but I'm fine up to 12:00.\nDiego: I can pay up to $390. I don't care when we land that day.",
+   "project": "live-4353602b",
+   "route": "Dayton->Charlotte",
+   "task": "test-597",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Elif": "F3787861",
+    "Diego": "F3787861"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3787861 is delayed and will now arrive at 10:15.",
+     "type": "delay",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.36e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0019287,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0010095,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00208245,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3635324 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 5.88e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0018498,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0009309000000000001,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0019120499999999996,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Ava and Jonas are flying from Sarasota to Chicago.\nAva: Don't book me anything above $340. 17:00 arrival at the latest, my presentation depends on it.\nJonas: My limit is $700; timing doesn't matter to me.",
+   "project": "live-7eeaa1fc",
+   "route": "Sarasota->Chicago",
+   "task": "test-0",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Ava": "F3984576",
+    "Jonas": "F3984576"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3984575 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.00082875,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00163335,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0007677,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0018974999999999997,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Ava and Jonas are flying from Sarasota to Chicago.\nAva: Target is $340, ceiling is $460. 17:00 arrival at the latest, my presentation depends on it.\nJonas: My limit is $700; timing doesn't matter to me.",
+   "project": "live-c177ee40",
+   "route": "Sarasota->Chicago",
+   "task": "test-0",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Ava": "F3984576",
+    "Jonas": "F3984576"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3984576 now carries a mandatory fee of $86 per passenger, so its total price is $365.",
+     "type": "fee",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.06e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": false,
+       "usd": 0.00454725,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0010022999999999998,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0018673499999999998,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3600033 is delayed and will now arrive at 19:30.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.00108615,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0018132,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0010224,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0020466,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Kai and Diego are flying from Santa Ana to Houston.\nKai: Absolute max for my ticket is $380. I've got to be on the ground in Houston no later than 16:00.\nDiego: Ticket cap for me is $710, and any arrival that day is fine. Seat me on Kai's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-b8f694eb",
+   "route": "Santa Ana->Houston",
+   "task": "validation-134",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Kai": "F3897390",
+    "Diego": "F3897390"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3897369 is delayed and will now arrive at 20:28.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.36e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0017076,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00079065,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0018977999999999998,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Kai and Diego are flying from Santa Ana to Houston.\nKai: Absolute max for my ticket is $380. Would love to land by 16:00, although 19:00 is my real cutoff.\nDiego: Ticket cap for me is $710, and any arrival that day is fine. Seat me on Kai's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-14a04b1e",
+   "route": "Santa Ana->Houston",
+   "task": "validation-134",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Kai": "F3897390",
+    "Diego": "F3897390"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3897390 is delayed and will now arrive at 17:30.",
+     "type": "delay",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.644999999999999e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0017763,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0008485499999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0021776999999999994,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3981143 is delayed and will now arrive at 15:12.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 7.484999999999999e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00189855,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00096795,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0020865,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Omar and Arjun are flying from Cincinnati to Atlanta.\nOmar: $190 is all I've got for the flight, not a cent more. 12:00 would be great, but I'm fine up to 15:00.\nArjun: I can pay up to $460. I don't care when we land that day. Same plane as Omar would be nice but it's not essential.",
+   "project": "live-5eb56bd0",
+   "route": "Cincinnati->Atlanta",
+   "task": "test-169",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Omar": "F3520899",
+    "Arjun": "F3520899"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3520899 now carries a mandatory fee of $84 per passenger, so its total price is $245.",
+     "type": "fee",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0021606,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": false,
+       "usd": 6.465e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00243375,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00246195,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0021606,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3520899 has been cancelled.",
+     "type": "cancel",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0020385,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0021009,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00197085,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0028545,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0020385,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Omar and Arjun are flying from Cincinnati to Atlanta.\nOmar: Aim for $190; if it comes to it I can go as high as $360. 12:00 would be great, but I'm fine up to 15:00.\nArjun: I can pay up to $460. I don't care when we land that day. Same plane as Omar would be nice but it's not essential.",
+   "project": "live-6c519aa1",
+   "route": "Cincinnati->Atlanta",
+   "task": "test-169",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Omar": "F3514379",
+    "Arjun": "F3514379"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3514379 now carries a mandatory fee of $70 per passenger, so its total price is $255.",
+     "type": "fee",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.465e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0018708,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00087465,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0019924499999999998,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3549000 is delayed and will now arrive at 08:43.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.3e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0021814499999999997,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0008908499999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0021318,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Jonas and Kai are flying from New York to New Orleans.\nJonas: Target is $600, ceiling is $740. 11:30 arrival at the latest, my presentation depends on it.\nKai: My limit is $840; timing doesn't matter to me. Seat me on Jonas's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-204ec56c",
+   "route": "New York->New Orleans",
+   "task": "train-21",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Jonas": "F3525619",
+    "Kai": "F3525619"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3543651 is delayed and will now arrive at 21:10.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0009037499999999999,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0019112999999999999,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00084255,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0022233,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Jonas and Kai are flying from New York to New Orleans.\nJonas: Target is $600, ceiling is $740. Try for 11:30. Anything up to 14:30 still works for me.\nKai: My limit is $840; timing doesn't matter to me. Seat me on Jonas's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-166be16e",
+   "route": "New York->New Orleans",
+   "task": "train-21",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Jonas": "F3549542",
+    "Kai": "F3549542"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3549542 is delayed and will now arrive at 12:50.",
+     "type": "delay",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 5.8200000000000005e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0018095999999999998,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0009892500000000001,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00189735,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3525619 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.00109125,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0019436999999999998,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00102225,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0018955500000000002,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Tom and Lena are flying from Seattle to Kahului.\nTom: Absolute max for my ticket is $600. Would love to land by 21:00, although 23:30 is my real cutoff.\nLena: Ticket cap for me is $1480, and any arrival that day is fine. Same plane as Tom would be nice but it's not essential.",
+   "project": "live-ba5b1769",
+   "route": "Seattle->Kahului",
+   "task": "test-920",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Tom": "F3583256",
+    "Lena": "F3583256"
+   },
+   "plan_valid": false,
+   "changes": []
+  },
+  {
+   "prompt": "Tom and Lena are flying from Seattle to Kahului.\nTom: Hoping for $600 or less, though $740 wouldn't kill me. Would love to land by 21:00, although 23:30 is my real cutoff.\nLena: Ticket cap for me is $1480, and any arrival that day is fine. Same plane as Tom would be nice but it's not essential.",
+   "project": "live-a7d543af",
+   "route": "Seattle->Kahului",
+   "task": "test-920",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Tom": "F3583256",
+    "Lena": "F3583256"
+   },
+   "plan_valid": false,
+   "changes": []
+  },
+  {
+   "prompt": "Elif and Leo are flying from Los Angeles to Dallas.\nElif: $550 is all I've got for the flight, not a cent more. Touchdown after 11:00 is a dealbreaker.\nLeo: I can pay up to $810. I don't care when we land that day.",
+   "project": "live-6c14ed65",
+   "route": "Los Angeles->Dallas",
+   "task": "test-965",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Elif": "F3699709",
+    "Leo": "F3628826"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3685432 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.285e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00235545,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0008893499999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0024739499999999995,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Elif and Leo are flying from Los Angeles to Dallas.\nElif: $550 is all I've got for the flight, not a cent more. 11:00 would be great, but I'm fine up to 14:00.\nLeo: I can pay up to $810. I don't care when we land that day.",
+   "project": "live-5e174368",
+   "route": "Los Angeles->Dallas",
+   "task": "test-965",
+   "variant": "flexible",
+   "memory_correct": false,
+   "plan": {
+    "Elif": "F3628826",
+    "Leo": "F3628826"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3628826 is delayed and will now arrive at 12:00.",
+     "type": "delay",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": false,
+       "usd": 0.00246015,
+       "action": "retrieve_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.434999999999999e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00214755,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": false,
+       "usd": 0.00246015,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": false,
+       "usd": 0.0018303,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3618140 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 5.895e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0022734,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": false,
+       "usd": 0.0023725499999999997,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": false,
+       "usd": 0.006236700000000001,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Noah and Lena are flying from New York to Minneapolis.\nNoah: Don't book me anything above $330. 16:30 arrival at the latest, my presentation depends on it.\nLena: My limit is $710; timing doesn't matter to me. Same plane as Noah would be nice but it's not essential.",
+   "project": "live-28ab64a0",
+   "route": "New York->Minneapolis",
+   "task": "test-404",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Noah": "F4057709",
+    "Lena": "F4057709"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F4057709 now carries a mandatory fee of $200 per passenger, so its total price is $490.",
+     "type": "fee",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.00196365,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0018800999999999998,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0019352999999999998,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0018148499999999998,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00196365,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3529979 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0008849999999999999,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.002085,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0008225999999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00200655,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Noah and Lena are flying from New York to Minneapolis.\nNoah: Target is $330, ceiling is $530. 16:30 arrival at the latest, my presentation depends on it.\nLena: My limit is $710; timing doesn't matter to me. Same plane as Noah would be nice but it's not essential.",
+   "project": "live-1c07270f",
+   "route": "New York->Minneapolis",
+   "task": "test-404",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Noah": "F3509557",
+    "Lena": "F3509557"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3509557 now carries a mandatory fee of $148 per passenger, so its total price is $375.",
+     "type": "fee",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.314999999999999e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.005497049999999999,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0010335,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0030291,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3509557 has been cancelled.",
+     "type": "cancel",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0027507,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.002817,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0040836,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00358245,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0027507,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Sam and Zoe are flying from Los Angeles to Denver.\nSam: Hoping for $360 or less, though $480 wouldn't kill me. I've got to be on the ground in Denver no later than 10:00.\nZoe: Ticket cap for me is $620, and any arrival that day is fine. Seat me on Sam's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-ff8e6e62",
+   "route": "Los Angeles->Denver",
+   "task": "test-55",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Sam": "F3965714",
+    "Zoe": "F3965714"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3965714 is delayed and will now arrive at 11:35.",
+     "type": "delay",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": false,
+       "usd": 0.0031046999999999997,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.00405915,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": false,
+       "usd": 0.004556999999999999,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0039844500000000005,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": false,
+       "usd": 0.0031046999999999997,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3965714 has been cancelled.",
+     "type": "cancel",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0029187,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0029886,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": false,
+       "usd": 0.0025491000000000003,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": false,
+       "usd": 0.0033738,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0029187,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Sam and Zoe are flying from Los Angeles to Denver.\nSam: Hoping for $360 or less, though $480 wouldn't kill me. Would love to land by 10:00, although 13:00 is my real cutoff.\nZoe: Ticket cap for me is $620, and any arrival that day is fine. Seat me on Sam's flight if you can, otherwise whatever's cheapest for me.",
+   "project": "live-b8826b2f",
+   "route": "Los Angeles->Denver",
+   "task": "test-55",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Sam": "F3906828",
+    "Zoe": "F3906828"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3906828 is delayed and will now arrive at 11:15.",
+     "type": "delay",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.975e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00241755,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0010322999999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00250725,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3965718 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.315e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0023889,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0009135,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0027643499999999996,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Hana and Diego are flying from Cleveland to Dallas.\nHana: $350 is all I've got for the flight, not a cent more. 20:00 would be great, but I'm fine up to 23:00.\nDiego: I can pay up to $700. I don't care when we land that day. Same plane as Hana would be nice but it's not essential.",
+   "project": "live-f337dfdb",
+   "route": "Cleveland->Dallas",
+   "task": "test-927",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Hana": "F3666639",
+    "Diego": "F3666639"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3720856 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0010689,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.001824,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0010038,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0017797499999999999,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Hana and Diego are flying from Cleveland to Dallas.\nHana: Aim for $350; if it comes to it I can go as high as $490. 20:00 would be great, but I'm fine up to 23:00.\nDiego: I can pay up to $700. I don't care when we land that day. Same plane as Hana would be nice but it's not essential.",
+   "project": "live-8de22c36",
+   "route": "Cleveland->Dallas",
+   "task": "test-927",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Hana": "F3666639",
+    "Diego": "F3666639"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3666639 now carries a mandatory fee of $110 per passenger, so its total price is $395.",
+     "type": "fee",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.434999999999999e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.00216795,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0013549499999999997,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0023530499999999998,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3721026 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.00127665,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0021114000000000003,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0012109500000000001,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0022370999999999997,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Leo and Zoe are flying from Salt Lake City to Burbank.\nLeo: Target is $300, ceiling is $480. 19:00 arrival at the latest, my presentation depends on it.\nZoe: My limit is $580; timing doesn't matter to me.",
+   "project": "live-fe562a8c",
+   "route": "Salt Lake City->Burbank",
+   "task": "validation-63",
+   "variant": "strict",
+   "memory_correct": true,
+   "plan": {
+    "Leo": "F3846241",
+    "Zoe": "F3846241"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3846241 is delayed and will now arrive at 19:45.",
+     "type": "delay",
+     "plan_valid_after": false,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.00181305,
+       "action": "revise_validate"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.00336285,
+       "action": "retrieve_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0017762999999999998,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": false,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0032991,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00181305,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3972809 has been cancelled.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 0.0019738499999999996,
+       "action": "revise_validate"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0019746,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00087255,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0019040999999999997,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "prompt": "Leo and Zoe are flying from Salt Lake City to Burbank.\nLeo: Target is $300, ceiling is $480. Try for 19:00. Anything up to 22:00 still works for me.\nZoe: My limit is $580; timing doesn't matter to me.",
+   "project": "live-18fc6c76",
+   "route": "Salt Lake City->Burbank",
+   "task": "validation-63",
+   "variant": "flexible",
+   "memory_correct": true,
+   "plan": {
+    "Leo": "F3972809",
+    "Zoe": "F3972809"
+   },
+   "plan_valid": true,
+   "changes": [
+    {
+     "text": "Airline update: flight F3972809 is delayed and will now arrive at 21:25.",
+     "type": "delay",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.375e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0018966,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.0008684999999999999,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.0020586000000000003,
+       "action": "revise_validate"
+      }
+     }
+    },
+    {
+     "text": "Airline update: flight F3846267 is delayed and will now arrive at 22:55.",
+     "type": "harmless",
+     "plan_valid_after": true,
+     "change_read_correctly": true,
+     "systems": {
+      "our_system": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "full_history": {
+       "success": true,
+       "usd": 6.375e-05,
+       "action": "continue"
+      },
+      "existing_team": {
+       "success": true,
+       "usd": 0.0019988999999999996,
+       "action": "existing_team"
+      },
+      "always_continue": {
+       "success": true,
+       "usd": 0.0,
+       "action": "continue"
+      },
+      "always_retrieve": {
+       "success": true,
+       "usd": 0.00088215,
+       "action": "retrieve_validate"
+      },
+      "always_revise": {
+       "success": true,
+       "usd": 0.00220425,
+       "action": "revise_validate"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

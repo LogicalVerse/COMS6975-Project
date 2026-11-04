@@ -1,0 +1,15 @@
+# Local PostgreSQL for the memory service / replay bank. Start: docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: recover-pg
+    environment:
+      POSTGRES_USER: recover
+      POSTGRES_PASSWORD: recover
+      POSTGRES_DB: recover
+    ports:
+      - "5433:5432"
+    volumes:
+      - recover-pg-data:/var/lib/postgresql/data
+volumes:
+  recover-pg-data:

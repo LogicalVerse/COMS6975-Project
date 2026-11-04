@@ -1,0 +1,341 @@
+banks: train 275 contexts, held-out 289 contexts
+-- memory source v1
+  acquisition passive seed 0: overhead 0.0s
+  acquisition passive seed 1: overhead 0.0s
+  acquisition passive seed 2: overhead 0.0s
+  acquisition passive seed 3: overhead 0.0s
+  acquisition passive seed 4: overhead 0.0s
+  acquisition random seed 0: overhead 0.0s
+  acquisition random seed 1: overhead 0.0s
+  acquisition random seed 2: overhead 0.0s
+  acquisition random seed 3: overhead 0.0s
+  acquisition random seed 4: overhead 0.0s
+  acquisition uncertainty seed 0: overhead 1.4s
+  acquisition uncertainty seed 1: overhead 1.4s
+  acquisition uncertainty seed 2: overhead 1.3s
+  acquisition uncertainty seed 3: overhead 1.3s
+  acquisition uncertainty seed 4: overhead 1.4s
+  acquisition decision seed 0: overhead 85.1s
+  acquisition decision seed 1: overhead 85.1s
+  acquisition decision seed 2: overhead 84.0s
+  acquisition decision seed 3: overhead 84.9s
+  acquisition decision seed 4: overhead 84.1s
+-- memory source v2
+  acquisition passive seed 0: overhead 0.0s
+  acquisition passive seed 1: overhead 0.0s
+  acquisition passive seed 2: overhead 0.0s
+  acquisition passive seed 3: overhead 0.0s
+  acquisition passive seed 4: overhead 0.0s
+  acquisition random seed 0: overhead 0.0s
+  acquisition random seed 1: overhead 0.0s
+  acquisition random seed 2: overhead 0.0s
+  acquisition random seed 3: overhead 0.0s
+  acquisition random seed 4: overhead 0.0s
+  acquisition uncertainty seed 0: overhead 1.3s
+  acquisition uncertainty seed 1: overhead 1.3s
+  acquisition uncertainty seed 2: overhead 1.3s
+  acquisition uncertainty seed 3: overhead 1.3s
+  acquisition uncertainty seed 4: overhead 1.3s
+  acquisition decision seed 0: overhead 84.4s
+  acquisition decision seed 1: overhead 104.5s
+  acquisition decision seed 2: overhead 115.0s
+  acquisition decision seed 3: overhead 121.0s
+  acquisition decision seed 4: overhead 122.8s
+-- memory source gold
+  acquisition passive seed 0: overhead 0.0s
+  acquisition passive seed 1: overhead 0.0s
+  acquisition passive seed 2: overhead 0.0s
+  acquisition passive seed 3: overhead 0.0s
+  acquisition passive seed 4: overhead 0.0s
+  acquisition random seed 0: overhead 0.0s
+  acquisition random seed 1: overhead 0.0s
+  acquisition random seed 2: overhead 0.0s
+  acquisition random seed 3: overhead 0.0s
+  acquisition random seed 4: overhead 0.0s
+  acquisition uncertainty seed 0: overhead 2.0s
+  acquisition uncertainty seed 1: overhead 2.1s
+  acquisition uncertainty seed 2: overhead 2.1s
+  acquisition uncertainty seed 3: overhead 2.1s
+  acquisition uncertainty seed 4: overhead 2.1s
+  acquisition decision seed 0: overhead 178.4s
+  acquisition decision seed 1: overhead 165.4s
+  acquisition decision seed 2: overhead 168.8s
+  acquisition decision seed 3: overhead 137.2s
+  acquisition decision seed 4: overhead 89.8s
+
+==== GATES ====
+{
+ "competence_train": {
+  "histories": 160,
+  "ran": 160,
+  "valid_initial_plan": 0.9875,
+  "median_initial_usd": 0.001662375
+ },
+ "competence_heldout": {
+  "histories": 160,
+  "ran": 160,
+  "valid_initial_plan": 0.99375,
+  "median_initial_usd": 0.0017257499999999999
+ },
+ "fidelity": {
+  "checkpoints": 12,
+  "original_valid": 1.0,
+  "restored_valid": 1.0,
+  "restored_same_plan_as_original": 0.9583333333333334,
+  "restored_reps_agree": 0.9166666666666666
+ },
+ "headroom_train": {
+  "contexts": 275,
+  "oracle_action_mix": {
+   "continue": 161,
+   "revise_validate": 105,
+   "retrieve_validate": 9
+  },
+  "fixed_action_J": {
+   "continue": 0.44727272727272727,
+   "retrieve_validate": 0.4539083159781082,
+   "revise_validate": 0.4711142861755541
+  },
+  "best_fixed_action": "continue",
+  "oracle_differs_from_best_fixed": 0.41454545454545455,
+  "gap_best_fixed_minus_oracle": {
+   "mean": 0.2401679824348977,
+   "lo": 0.19316642143982504,
+   "hi": 0.2853274091446122
+  },
+  "success_by_action": {
+   "continue": 0.5527272727272727,
+   "retrieve_validate": 0.9090909090909091,
+   "revise_validate": 0.9018181818181819
+  },
+  "replicate_agreement": 0.9581818181818181,
+  "valid_after_rate": 0.5527272727272727
+ },
+ "headroom_heldout": {
+  "contexts": 289,
+  "oracle_action_mix": {
+   "continue": 168,
+   "revise_validate": 116,
+   "retrieve_validate": 5
+  },
+  "fixed_action_J": {
+   "continue": 0.4463667820069204,
+   "retrieve_validate": 0.45057482706643087,
+   "revise_validate": 0.43652314885652155
+  },
+  "best_fixed_action": "revise_validate",
+  "oracle_differs_from_best_fixed": 0.5986159169550173,
+  "gap_best_fixed_minus_oracle": {
+   "mean": 0.24545736374088323,
+   "lo": 0.2108652977415187,
+   "hi": 0.28539792059687613
+  },
+  "success_by_action": {
+   "continue": 0.5536332179930796,
+   "retrieve_validate": 0.9134948096885813,
+   "revise_validate": 0.9307958477508651
+  },
+  "replicate_agreement": 0.9515570934256056,
+  "valid_after_rate": 0.5536332179930796
+ }
+}
+
+primary outcome: success | train contexts 275 | held-out contexts 289
+
+==== ENCODER AUDIT (accuracy vs hidden spec) ====
+  budget_strength(A)       v1=0.454  v2=0.847
+  budget_strength(B)       v1=0.706  v2=0.656
+  budget_value(A)          v1=0.833  v2=0.847
+  budget_value(B)          v1=0.703  v2=0.656
+  companion(B)             v1=0.604  v2=0.445
+  deadline_strength(A)     v1=0.614  v2=0.810
+  deadline_strength(B)     v1=0.428  v2=0.653
+  deadline_value(A)        v1=0.683  v2=0.759
+  deadline_value(B)        v1=0.703  v2=0.656
+
+==== HELD-OUT SYSTEMS (J lower is better) ====
+oracle                         J=0.191 success=0.958 cost=0.598 unnecessary=0.000 
+learned_flat[gold]             J=0.287 success=0.938 cost=0.898 unnecessary=0.194 mem=17
+learned_flat_k[gold]           J=0.304 success=0.934 cost=0.953 unnecessary=0.237 mem=4
+learned_flat_k[v1]             J=0.307 success=0.810 cost=0.467 unnecessary=0.000 mem=4
+learned_flat_k[v2]             J=0.315 success=0.913 cost=0.915 unnecessary=0.237 mem=4
+learned_flat[v1]               J=0.316 success=0.810 cost=0.501 unnecessary=0.031 mem=15
+full_history                   J=0.321 success=0.927 cost=0.995 unnecessary=0.438 
+learned_flat[v2]               J=0.322 success=0.896 cost=0.872 unnecessary=0.237 mem=14
+learned_mealy[v1]              J=0.340 success=0.865 cost=0.820 unnecessary=0.237 mem=2
+learned_mealy[v2]              J=0.347 success=0.931 cost=1.110 unnecessary=0.406 mem=1
+learned_mealy[gold]            J=0.352 success=0.785 cost=0.551 unnecessary=0.106 mem=1
+living_spec                    J=0.354 success=0.903 cost=1.030 unnecessary=0.463 
+always_revise_validate         J=0.437 success=0.931 cost=1.469 unnecessary=1.000 
+existing_team                  J=0.442 success=0.938 cost=1.521 unnecessary=0.306 
+always_continue                J=0.446 success=0.554 cost=0.000 unnecessary=0.000 
+always_retrieve_validate       J=0.451 success=0.913 cost=1.456 unnecessary=1.000 
+
+==== MEMORY SOURCE v1 ====
+Mealy retained: ['aff_budget_strict', 'chg_delay'] | online-consistent: 1.0
+if aff_budget_strict:
+  if chg_delay:
+    -> continue
+  else:
+    -> revise_validate
+else:
+  -> continue
+
+acquisition AUC (mean held-out J over budgets): {"flat": {"passive": 0.3284493398725877, "random": 0.328999782557418, "uncertainty": 0.34208009945649887, "decision": 0.3172045122539912}, "flat_k": {"passive": 0.32709883884607777, "random": 0.3371587009557027, "uncertainty": 0.33787714590678164, "decision": 0.3159593835340398}, "mealy": {"passive": 0.33898222518817295, "random": 0.3338372106497179, "uncertainty": 0.3528937442287078, "decision": 0.32902738863573255}}
+-- flat
+   passive      0.05:0.352  0.10:0.343  0.20:0.321  0.35:0.321  0.50:0.321  0.75:0.321  1.00:0.321
+   random       0.05:0.383  0.10:0.342  0.20:0.320  0.35:0.312  0.50:0.315  0.75:0.310  1.00:0.320
+   uncertainty  0.05:0.354  0.10:0.351  0.20:0.351  0.35:0.367  0.50:0.345  0.75:0.307  1.00:0.320
+   decision     0.05:0.328  0.10:0.328  0.20:0.324  0.35:0.306  0.50:0.295  0.75:0.320  1.00:0.320
+-- flat_k
+   passive      0.05:0.341  0.10:0.340  0.20:0.322  0.35:0.322  0.50:0.322  0.75:0.322  1.00:0.322
+   random       0.05:0.405  0.10:0.374  0.20:0.327  0.35:0.314  0.50:0.320  0.75:0.308  1.00:0.312
+   uncertainty  0.05:0.355  0.10:0.352  0.20:0.348  0.35:0.356  0.50:0.314  0.75:0.329  1.00:0.312
+   decision     0.05:0.333  0.10:0.329  0.20:0.329  0.35:0.309  0.50:0.290  0.75:0.310  1.00:0.312
+-- mealy
+   passive      0.05:0.380  0.10:0.343  0.20:0.330  0.35:0.330  0.50:0.330  0.75:0.330  1.00:0.330
+   random       0.05:0.392  0.10:0.342  0.20:0.313  0.35:0.316  0.50:0.326  0.75:0.317  1.00:0.332
+   uncertainty  0.05:0.361  0.10:0.368  0.20:0.361  0.35:0.368  0.50:0.355  0.75:0.325  1.00:0.332
+   decision     0.05:0.337  0.10:0.342  0.20:0.338  0.35:0.319  0.50:0.305  0.75:0.330  1.00:0.332
+decision-aware minus others (diff in J, 95% cluster CI; negative favours decision-aware):
+  flat   decision_minus_random        0.05:-0.055[-0.075,-0.037]  0.10:-0.014[-0.030,+0.001]  0.20:+0.004[-0.015,+0.022]  0.35:-0.006[-0.019,+0.006]  0.50:-0.021[-0.032,-0.011]  0.75:+0.010[+0.003,+0.017]  1.00:+0.000[+0.000,+0.000]
+  flat   decision_minus_uncertainty   0.05:-0.026[-0.042,-0.010]  0.10:-0.022[-0.031,-0.013]  0.20:-0.027[-0.039,-0.016]  0.35:-0.062[-0.087,-0.040]  0.50:-0.050[-0.073,-0.030]  0.75:+0.013[-0.002,+0.026]  1.00:+0.000[+0.000,+0.000]
+  flat   decision_minus_passive       0.05:-0.024[-0.040,-0.006]  0.10:-0.015[-0.035,+0.006]  0.20:+0.003[-0.016,+0.024]  0.35:-0.015[-0.033,+0.002]  0.50:-0.026[-0.041,-0.012]  0.75:-0.001[-0.017,+0.015]  1.00:-0.001[-0.016,+0.014]
+  mealy  decision_minus_random        0.05:-0.055[-0.078,-0.031]  0.10:+0.000[-0.014,+0.016]  0.20:+0.025[+0.014,+0.036]  0.35:+0.003[-0.005,+0.011]  0.50:-0.021[-0.034,-0.008]  0.75:+0.014[+0.005,+0.024]  1.00:+0.000[+0.000,+0.000]
+  mealy  decision_minus_uncertainty   0.05:-0.024[-0.040,-0.008]  0.10:-0.026[-0.036,-0.015]  0.20:-0.023[-0.036,-0.013]  0.35:-0.049[-0.073,-0.028]  0.50:-0.050[-0.073,-0.029]  0.75:+0.005[-0.008,+0.017]  1.00:+0.000[+0.000,+0.000]
+  mealy  decision_minus_passive       0.05:-0.042[-0.064,-0.018]  0.10:-0.000[-0.022,+0.022]  0.20:+0.007[-0.010,+0.026]  0.35:-0.011[-0.033,+0.010]  0.50:-0.025[-0.040,-0.010]  0.75:+0.000[-0.013,+0.014]  1.00:+0.002[-0.012,+0.015]
+learned minus baselines (J):
+  learned_flat_minus_always_continue               -0.131 [-0.173,-0.091]
+  learned_flat_minus_always_retrieve_validate      -0.135 [-0.173,-0.101]
+  learned_flat_minus_always_revise_validate        -0.121 [-0.168,-0.079]
+  learned_flat_minus_oracle                        +0.125 [+0.103,+0.146]
+  learned_flat_minus_full_history                  -0.006 [-0.035,+0.022]
+  learned_flat_minus_living_spec                   -0.039 [-0.069,-0.012]
+  learned_flat_minus_existing_team                 -0.127 [-0.171,-0.087]
+  learned_mealy_minus_always_continue              -0.106 [-0.160,-0.048]
+  learned_mealy_minus_always_retrieve_validate     -0.111 [-0.147,-0.075]
+  learned_mealy_minus_always_revise_validate       -0.097 [-0.127,-0.067]
+  learned_mealy_minus_oracle                       +0.149 [+0.121,+0.177]
+  learned_mealy_minus_full_history                 +0.018 [-0.014,+0.050]
+  learned_mealy_minus_living_spec                  -0.014 [-0.043,+0.014]
+  learned_mealy_minus_existing_team                -0.102 [-0.137,-0.069]
+
+==== MEMORY SOURCE v2 ====
+Mealy retained: ['hits_plan'] | online-consistent: None
+if hits_plan:
+  -> revise_validate
+else:
+  -> continue
+
+acquisition AUC (mean held-out J over budgets): {"flat": {"passive": 0.32429690200063854, "random": 0.33574951808420883, "uncertainty": 0.31959522628820247, "decision": 0.30337461099328944}, "flat_k": {"passive": 0.3275909947168563, "random": 0.33724365894152947, "uncertainty": 0.3249737545837853, "decision": 0.30664425787865046}, "mealy": {"passive": 0.3585407684650844, "random": 0.3451400134468529, "uncertainty": 0.33575942677675913, "decision": 0.32906595243318426}}
+-- flat
+   passive      0.05:0.378  0.10:0.323  0.20:0.314  0.35:0.314  0.50:0.314  0.75:0.314  1.00:0.314
+   random       0.05:0.406  0.10:0.340  0.20:0.324  0.35:0.323  0.50:0.328  0.75:0.323  1.00:0.306
+   uncertainty  0.05:0.329  0.10:0.324  0.20:0.340  0.35:0.339  0.50:0.294  0.75:0.305  1.00:0.306
+   decision     0.05:0.300  0.10:0.298  0.20:0.321  0.35:0.314  0.50:0.285  0.75:0.300  1.00:0.306
+-- flat_k
+   passive      0.05:0.364  0.10:0.344  0.20:0.317  0.35:0.317  0.50:0.317  0.75:0.317  1.00:0.317
+   random       0.05:0.393  0.10:0.360  0.20:0.334  0.35:0.318  0.50:0.343  0.75:0.310  1.00:0.303
+   uncertainty  0.05:0.344  0.10:0.348  0.20:0.346  0.35:0.319  0.50:0.313  0.75:0.301  1.00:0.303
+   decision     0.05:0.297  0.10:0.313  0.20:0.319  0.35:0.326  0.50:0.282  0.75:0.307  1.00:0.303
+-- mealy
+   passive      0.05:0.415  0.10:0.356  0.20:0.348  0.35:0.348  0.50:0.348  0.75:0.348  1.00:0.348
+   random       0.05:0.414  0.10:0.351  0.20:0.325  0.35:0.326  0.50:0.324  0.75:0.348  1.00:0.327
+   uncertainty  0.05:0.351  0.10:0.337  0.20:0.341  0.35:0.354  0.50:0.316  0.75:0.324  1.00:0.327
+   decision     0.05:0.329  0.10:0.327  0.20:0.332  0.35:0.339  0.50:0.322  0.75:0.327  1.00:0.327
+decision-aware minus others (diff in J, 95% cluster CI; negative favours decision-aware):
+  flat   decision_minus_random        0.05:-0.106[-0.130,-0.082]  0.10:-0.042[-0.055,-0.030]  0.20:-0.003[-0.021,+0.014]  0.35:-0.009[-0.031,+0.012]  0.50:-0.043[-0.062,-0.026]  0.75:-0.023[-0.037,-0.009]  1.00:+0.000[+0.000,+0.000]
+  flat   decision_minus_uncertainty   0.05:-0.029[-0.042,-0.016]  0.10:-0.026[-0.038,-0.016]  0.20:-0.018[-0.028,-0.009]  0.35:-0.026[-0.040,-0.012]  0.50:-0.009[-0.020,+0.001]  0.75:-0.006[-0.011,+0.000]  1.00:+0.000[+0.000,+0.000]
+  flat   decision_minus_passive       0.05:-0.078[-0.099,-0.058]  0.10:-0.025[-0.041,-0.008]  0.20:+0.008[-0.008,+0.024]  0.35:-0.000[-0.020,+0.021]  0.50:-0.029[-0.045,-0.014]  0.75:-0.014[-0.029,+0.003]  1.00:-0.007[-0.024,+0.010]
+  mealy  decision_minus_random        0.05:-0.085[-0.114,-0.054]  0.10:-0.024[-0.046,-0.001]  0.20:+0.007[+0.001,+0.013]  0.35:+0.012[+0.001,+0.024]  0.50:-0.002[-0.022,+0.016]  0.75:-0.021[-0.036,-0.005]  1.00:+0.000[+0.000,+0.000]
+  mealy  decision_minus_uncertainty   0.05:-0.022[-0.031,-0.012]  0.10:-0.010[-0.023,+0.002]  0.20:-0.009[-0.015,-0.004]  0.35:-0.015[-0.023,-0.008]  0.50:+0.007[-0.011,+0.023]  0.75:+0.003[-0.001,+0.007]  1.00:+0.000[+0.000,+0.000]
+  mealy  decision_minus_passive       0.05:-0.085[-0.123,-0.045]  0.10:-0.029[-0.067,+0.010]  0.20:-0.015[-0.036,+0.006]  0.35:-0.009[-0.027,+0.009]  0.50:-0.026[-0.038,-0.014]  0.75:-0.021[-0.047,+0.007]  1.00:-0.021[-0.047,+0.007]
+learned minus baselines (J):
+  learned_flat_minus_always_continue               -0.125 [-0.179,-0.065]
+  learned_flat_minus_always_retrieve_validate      -0.129 [-0.166,-0.095]
+  learned_flat_minus_always_revise_validate        -0.115 [-0.145,-0.088]
+  learned_flat_minus_oracle                        +0.131 [+0.102,+0.161]
+  learned_flat_minus_full_history                  +0.000 [-0.031,+0.031]
+  learned_flat_minus_living_spec                   -0.033 [-0.063,-0.002]
+  learned_flat_minus_existing_team                 -0.121 [-0.152,-0.089]
+  learned_mealy_minus_always_continue              -0.100 [-0.161,-0.032]
+  learned_mealy_minus_always_retrieve_validate     -0.104 [-0.147,-0.066]
+  learned_mealy_minus_always_revise_validate       -0.090 [-0.106,-0.074]
+  learned_mealy_minus_oracle                       +0.156 [+0.124,+0.190]
+  learned_mealy_minus_full_history                 +0.025 [-0.007,+0.059]
+  learned_mealy_minus_living_spec                  -0.008 [-0.042,+0.028]
+  learned_mealy_minus_existing_team                -0.096 [-0.124,-0.064]
+
+==== MEMORY SOURCE gold ====
+Mealy retained: ['aff_deadline_mandatory'] | online-consistent: None
+if aff_deadline_mandatory:
+  -> revise_validate
+else:
+  -> continue
+
+acquisition AUC (mean held-out J over budgets): {"flat": {"passive": 0.30063648261648834, "random": 0.3016542512833897, "uncertainty": 0.2911052333434549, "decision": 0.2536939013281203}, "flat_k": {"passive": 0.3152243692299697, "random": 0.3276433999592504, "uncertainty": 0.2983668828714851, "decision": 0.27340884612957034}, "mealy": {"passive": 0.33501043935076924, "random": 0.32943074594217636, "uncertainty": 0.3344266670283394, "decision": 0.3029003368560436}}
+-- flat
+   passive      0.05:0.358  0.10:0.315  0.20:0.286  0.35:0.286  0.50:0.286  0.75:0.286  1.00:0.286
+   random       0.05:0.383  0.10:0.334  0.20:0.304  0.35:0.287  0.50:0.272  0.75:0.267  1.00:0.264
+   uncertainty  0.05:0.271  0.10:0.345  0.20:0.329  0.35:0.291  0.50:0.261  0.75:0.277  1.00:0.264
+   decision     0.05:0.273  0.10:0.247  0.20:0.249  0.35:0.228  0.50:0.241  0.75:0.273  1.00:0.264
+-- flat_k
+   passive      0.05:0.366  0.10:0.317  0.20:0.305  0.35:0.305  0.50:0.305  0.75:0.305  1.00:0.305
+   random       0.05:0.387  0.10:0.353  0.20:0.322  0.35:0.306  0.50:0.328  0.75:0.307  1.00:0.291
+   uncertainty  0.05:0.293  0.10:0.352  0.20:0.310  0.35:0.267  0.50:0.273  0.75:0.302  1.00:0.291
+   decision     0.05:0.280  0.10:0.247  0.20:0.264  0.35:0.277  0.50:0.270  0.75:0.284  1.00:0.291
+-- mealy
+   passive      0.05:0.367  0.10:0.356  0.20:0.324  0.35:0.324  0.50:0.324  0.75:0.324  1.00:0.324
+   random       0.05:0.405  0.10:0.358  0.20:0.313  0.35:0.314  0.50:0.306  0.75:0.310  1.00:0.300
+   uncertainty  0.05:0.354  0.10:0.364  0.20:0.342  0.35:0.366  0.50:0.321  0.75:0.293  1.00:0.300
+   decision     0.05:0.317  0.10:0.327  0.20:0.310  0.35:0.302  0.50:0.281  0.75:0.283  1.00:0.300
+decision-aware minus others (diff in J, 95% cluster CI; negative favours decision-aware):
+  flat   decision_minus_random        0.05:-0.110[-0.134,-0.087]  0.10:-0.087[-0.105,-0.069]  0.20:-0.055[-0.070,-0.038]  0.35:-0.059[-0.074,-0.045]  0.50:-0.031[-0.050,-0.013]  0.75:+0.006[-0.002,+0.015]  1.00:+0.000[+0.000,+0.000]
+  flat   decision_minus_uncertainty   0.05:+0.002[-0.009,+0.014]  0.10:-0.098[-0.119,-0.079]  0.20:-0.080[-0.099,-0.061]  0.35:-0.063[-0.086,-0.040]  0.50:-0.019[-0.042,+0.001]  0.75:-0.004[-0.017,+0.007]  1.00:+0.000[+0.000,+0.000]
+  flat   decision_minus_passive       0.05:-0.085[-0.105,-0.064]  0.10:-0.069[-0.086,-0.052]  0.20:-0.037[-0.054,-0.020]  0.35:-0.058[-0.076,-0.041]  0.50:-0.045[-0.064,-0.028]  0.75:-0.013[-0.027,+0.001]  1.00:-0.022[-0.036,-0.008]
+  mealy  decision_minus_random        0.05:-0.088[-0.115,-0.058]  0.10:-0.032[-0.049,-0.014]  0.20:-0.003[-0.016,+0.013]  0.35:-0.012[-0.020,-0.004]  0.50:-0.025[-0.039,-0.011]  0.75:-0.027[-0.039,-0.014]  1.00:+0.000[+0.000,+0.000]
+  mealy  decision_minus_uncertainty   0.05:-0.037[-0.054,-0.020]  0.10:-0.037[-0.045,-0.030]  0.20:-0.032[-0.049,-0.015]  0.35:-0.064[-0.087,-0.043]  0.50:-0.040[-0.064,-0.016]  0.75:-0.010[-0.018,-0.003]  1.00:+0.000[+0.000,+0.000]
+  mealy  decision_minus_passive       0.05:-0.050[-0.075,-0.024]  0.10:-0.030[-0.055,-0.003]  0.20:-0.014[-0.031,+0.004]  0.35:-0.022[-0.035,-0.010]  0.50:-0.043[-0.065,-0.023]  0.75:-0.042[-0.053,-0.030]  1.00:-0.024[-0.036,-0.013]
+learned minus baselines (J):
+  learned_flat_minus_always_continue               -0.160 [-0.213,-0.099]
+  learned_flat_minus_always_retrieve_validate      -0.164 [-0.202,-0.128]
+  learned_flat_minus_always_revise_validate        -0.150 [-0.180,-0.121]
+  learned_flat_minus_oracle                        +0.096 [+0.069,+0.126]
+  learned_flat_minus_full_history                  -0.035 [-0.065,-0.003]
+  learned_flat_minus_living_spec                   -0.068 [-0.104,-0.030]
+  learned_flat_minus_existing_team                 -0.156 [-0.190,-0.122]
+  learned_mealy_minus_always_continue              -0.094 [-0.144,-0.044]
+  learned_mealy_minus_always_retrieve_validate     -0.098 [-0.141,-0.057]
+  learned_mealy_minus_always_revise_validate       -0.084 [-0.133,-0.040]
+  learned_mealy_minus_oracle                       +0.161 [+0.127,+0.197]
+  learned_mealy_minus_full_history                 +0.031 [-0.006,+0.068]
+  learned_mealy_minus_living_spec                  -0.002 [-0.045,+0.040]
+  learned_mealy_minus_existing_team                -0.090 [-0.136,-0.045]
+
+==== RECOVERY FAILURES (action|change -> category counts) ====
+  existing_team|cancel                 {'did_not_finish:stall': 4, 'did_not_finish:horizon': 2}
+  existing_team|delay                  {'did_not_finish:horizon': 5}
+  existing_team|fee                    {'did_not_finish:horizon': 6, 'did_not_finish:stall': 2}
+  retrieve_validate|cancel             {'did_not_finish:horizon': 28, 'did_not_finish:stall': 6}
+  retrieve_validate|delay              {'did_not_finish:horizon': 12, 'violates:deadline': 4, 'did_not_finish:stall': 3}
+  retrieve_validate|fee                {'did_not_finish:horizon': 26, 'did_not_finish:stall': 16, 'violates:deadline': 2}
+  retrieve_validate|requirement        {'did_not_finish:horizon': 4}
+  revise_validate|cancel               {'did_not_finish:horizon': 26, 'did_not_finish:stall': 5, 'invented_or_cancelled_flight': 1}
+  revise_validate|delay                {'did_not_finish:horizon': 19, 'did_not_finish:stall': 1}
+  revise_validate|fee                  {'did_not_finish:horizon': 31, 'did_not_finish:stall': 8}
+  revise_validate|harmless             {'did_not_finish:horizon': 2}
+  revise_validate|requirement          {'did_not_finish:horizon': 5}
+
+==== ABLATIONS (matched contexts, replicate 1) ====
+  summarized|retrieve_validate         {"n": 41, "success_variant": 0.7560975609756098, "success_main": 0.8780487804878049, "usd_variant": 0.0013411865853658537, "usd_main": 0.002125331707317073, "success_diff": {"mean": -0.12195121951219512, "lo": -0.18604651162790697, "hi": -0.05}}
+  summarized|revise_validate           {"n": 41, "success_variant": 0.8292682926829268, "success_main": 0.8780487804878049, "usd_variant": 0.0014549560975609754, "usd_main": 0.002402414634146341, "success_diff": {"mean": -0.04878048780487805, "lo": -0.225, "hi": 0.10810810810810811}}
+  role_scoped|retrieve_validate        {"n": 41, "success_variant": 0.926829268292683, "success_main": 0.8780487804878049, "usd_variant": 0.002163991463414634, "usd_main": 0.0021253317073170732, "success_diff": {"mean": 0.04878048780487805, "lo": 0.0, "hi": 0.11627906976744186}}
+  role_scoped|revise_validate          {"n": 41, "success_variant": 0.8780487804878049, "success_main": 0.8780487804878049, "usd_variant": 0.002608119512195122, "usd_main": 0.0024024146341463416, "success_diff": {"mean": 0.0, "lo": -0.09523809523809523, "hi": 0.09523809523809523}}
+  solo|retrieve_validate               {"n": 31, "success_variant": 0.8387096774193549, "success_main": 0.8709677419354839, "usd_variant": 0.002635064516129032, "usd_main": 0.0021687870967741934, "success_diff": {"mean": -0.03225806451612903, "lo": -0.2667307692307692, "hi": 0.17142857142857143}}
+  solo|revise_validate                 {"n": 31, "success_variant": 0.7096774193548387, "success_main": 0.9032258064516129, "usd_variant": 0.0027347129032258056, "usd_main": 0.002297356451612903, "success_diff": {"mean": -0.1935483870967742, "lo": -0.3793103448275862, "hi": 0.0}}
+  gpt-4o|retrieve_validate             {"n": 17, "success_variant": 1.0, "success_main": 0.8235294117647058, "usd_variant": 0.031997647058823527, "usd_main": 0.0023111735294117646, "success_diff": {"mean": 0.17647058823529413, "lo": 0.0, "hi": 0.3684210526315789}}
+  gpt-4o|revise_validate               {"n": 17, "success_variant": 0.8823529411764706, "success_main": 0.8823529411764706, "usd_variant": 0.04050632352941176, "usd_main": 0.002230614705882353, "success_diff": {"mean": 0.0, "lo": 0.0, "hi": 0.0}}
+  solo|initial_planning                {"n": 24, "valid_solo": 0.8333333333333334, "valid_team": 1.0, "usd_solo": 0.0016623437499999998, "usd_team": 0.0016533875, "same_plan_as_team": 0.7916666666666666}
+
+spend: $9.368
+exit=0
