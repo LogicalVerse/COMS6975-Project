@@ -409,14 +409,16 @@ Learning and evaluation
 
 ## Things to be done
 
-1. **Write the final report.** Figures, tables and the plan are ready.
-2. **Free-form evidence.** A sealed test on externally written messages (for example MemoryArena group travel).
-3. **Harder decisions.** Add cases where the right action is not computable from one predicate, such as ambiguity needing `clarify`.
-4. **Real sessions and users.** Actual resumes, identity and concurrency, if the project needs that scope.
-5. **Mealy controller.** Improve splitting, or report it as a negative result.
-6. **Related work.** Compare against Gated-Memory Routing, Dependency-Guided Rollback Repair and Zero-Replay Debugging,
+1. **Finish the final report.** A draft is in `report/report.tex` (`report/report.pdf`). Check it against the course format, and read the cited papers in full.
+2. **Next training round.** Ayush will run the third pass on new routes from the 3.8M-row database; see section 13 of GETTING_STARTED.md. It needs a new key.
+3. **Hedged-phrase labels.** Each teammate fills in `experiments/hedge_labels_sheet.md` independently, on branch `Arya/database_pass`. See `PLAN_hard_cases.md`.
+4. **Free-form evidence.** A sealed test on externally written messages (for example MemoryArena group travel).
+5. **Harder decisions.** Add cases where the right action is not computable from one predicate, such as ambiguity needing `clarify`.
+6. **Real sessions and users.** Actual resumes, identity and concurrency, if the project needs that scope.
+7. **Mealy controller.** Improve splitting, or report it as a negative result.
+8. **Related work.** Compare against Gated-Memory Routing, Dependency-Guided Rollback Repair and Zero-Replay Debugging,
    reading the papers rather than relying on summaries.
-7. **Handoff.** Share a database dump, because the replay data lives only in the Docker volume. See GETTING_STARTED.md.
+9. **Handoff.** Share a database dump, because the replay data lives only in the Docker volume. See GETTING_STARTED.md.
 
 ## Important information
 

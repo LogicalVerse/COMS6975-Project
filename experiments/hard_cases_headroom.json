@@ -1,0 +1,78 @@
+{
+ "cases": 480,
+ "fit": 365,
+ "test": 115,
+ "by_family": {
+  "hedged": {
+   "n": 26,
+   "ideal": 0.10192307692307694,
+   "learned": 0.2426923076923077,
+   "hand_rule": 0.21326923076923077,
+   "best_fixed": 0.4230769230769231,
+   "learned_mix": {
+    "clarify": 12,
+    "escalate": 5,
+    "retrieve_validate": 9
+   }
+  },
+  "superseded": {
+   "n": 31,
+   "ideal": 0.11653225806451614,
+   "learned": 0.21137096774193548,
+   "hand_rule": 0.1266935483870968,
+   "best_fixed": 0.5483870967741935,
+   "learned_mix": {
+    "clarify": 21,
+    "escalate": 10
+   }
+  },
+  "cascade": {
+   "n": 27,
+   "ideal": 0.1712962962962963,
+   "learned": 0.1712962962962963,
+   "hand_rule": 0.187962962962963,
+   "best_fixed": 0.6930555555555552,
+   "learned_mix": {
+    "escalate": 10,
+    "retrieve_validate": 10,
+    "continue": 7
+   }
+  },
+  "no_alternative": {
+   "n": 31,
+   "ideal": 0.125,
+   "learned": 0.125,
+   "hand_rule": 0.125,
+   "best_fixed": 0.125,
+   "learned_mix": {
+    "escalate": 31
+   }
+  },
+  "all": {
+   "n": 115,
+   "ideal": 0.1283695652173913,
+   "learned": 0.1857608695652174,
+   "hand_rule": 0.16019565217391304,
+   "best_fixed": 0.6380434782608696,
+   "learned_mix": {
+    "clarify": 33,
+    "escalate": 56,
+    "retrieve_validate": 19,
+    "continue": 7
+   }
+  }
+ },
+ "observable_upper_bound": {
+  "hedged": 0.1455769230769231,
+  "superseded": 0.11653225806451614,
+  "cascade": 0.1712962962962963,
+  "no_alternative": 0.125,
+  "all": 0.13823913043478261
+ },
+ "learned_by_training_size": {
+  "40": 0.19804347826086954,
+  "80": 0.18902173913043477,
+  "160": 0.17947826086956523,
+  "365": 0.1857608695652174
+ }
+}

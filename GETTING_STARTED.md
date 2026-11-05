@@ -367,3 +367,77 @@ Agent-written code runs unsandboxed on your machine, so read `tools/flights.py` 
 - [ ] `SELECT * FROM decisions;` in `recover_live` shows your decisions
 
 Then read the [README results](README.md#final-results) and the code in the section 7 order.
+
+## 13. Running the next training round (third pass)
+
+For whoever runs the next round. This trains a new controller on routes the project has never used, from the full TravelPlanner
+sandbox database (3.8M flight rows), and evaluates it on a fresh sealed test. The earlier sealed results are not affected.
+
+**Be clear on what this does.** The flight rows are not training examples. Training comes from agent replays, which cost money per
+task. A bigger run gives a larger, independent test and narrower intervals. It may not improve the numbers, and it does not address
+the finding that the controller matched a simple rule. Report whatever it shows.
+
+### What to update first
+
+| Update | How |
+|---|---|
+| Get the code | `git fetch origin && git checkout Arya/database_pass && git pull` |
+| Refresh setup | `./setup.sh` (Docker must be running) |
+| Add your key | Put `OPENAI_API_KEY` in `.env`, with at least **$15** of credit. Never paste it in chat. |
+| Choose the size | `N` = tasks for each of training and testing. Use the **same `N` in every command**. |
+| Spending cap | `RECOVER_BUDGET_USD` in `.env`. Your ledger starts at $0, so the default $23 covers `N=150`. |
+
+The flight database downloads automatically on the first run (59 MB, no key needed).
+
+| `N` | Approximate cost | Final test size vs the 69 tasks so far |
+|---|---|---|
+| 80 | $7 | Slightly larger |
+| **150 (recommended)** | **$13** | About double |
+| 250 | $22 | About 3.6 times; raise the cap first |
+
+### Run it, in this order
+
+```bash
+# 1. Small real check: about $0.10. All plans should be valid.
+N=150 LIMIT=2 ./experiments/run_pass3.sh train
+
+# 2. Full training run: about 45 minutes and $6. Includes tuning.
+N=150 ./experiments/run_pass3.sh train > data/pass3/results/train.log 2>&1
+
+# 3. Gates. Every line must say PASS.
+.venv/bin/python experiments/check_gates.py data/pass3/results/tuning.json
+
+# 4. Lock everything. This unlocks the final split.
+N=150 ./experiments/run_pass3.sh freeze
+
+# 5. Final test and sealed analysis: about 1-2 hours and $7. This can only succeed once.
+N=150 ./experiments/run_pass3.sh final > data/pass3/results/final.log 2>&1
+
+# 6. Save the results and draw the figures.
+cp data/pass3/results/final_report.json experiments/pass3/results.json
+cp data/pass3/results/final.log experiments/pass3/results.log
+cp data/pass3/results/tuning.json experiments/pass3/tuning.json
+.venv/bin/python -m recover.figures experiments/pass3/results.json experiments/results_first_pass.json experiments/pass3/figures
+```
+
+Stages resume, so if a run stops, repeat the same command and finished work is skipped. `N=150 ./experiments/run_pass3.sh status`
+shows spend and progress.
+
+### Rules
+
+- **If a gate fails, stop before step 4.** Find the cause in the training traces and fix it. Do not lower a threshold or touch the final
+  split. Past causes are in `experiments/PLAN_second_pass.md`.
+- **Changing `flight_team.json`** invalidates checkpoints: planning and replays must be redone, which costs money again.
+- **After step 4, change nothing.** Any edit to the tracked code or settings locks the final split.
+- **Step 5 runs once.** Do not delete `experiments/pass3/final_seal.json` to rerun it.
+- **The primary contrast stays the same:** decision-aware minus random, flat controller, mean J over budgets below 100%. It is supported
+  only if the whole 95% interval is below zero.
+
+### When it finishes
+
+1. Commit `experiments/pass3/` under your own name.
+2. Add a third-pass results section to `README.md`. Keep the second-pass results as they are, and report any null result plainly.
+3. Update `report/report.tex` if the report will use these numbers.
+
+This exact flow has been tested on 3 pairs up to step 1 and with offline tests. A full run on database tasks has not been done yet, so
+treat the first full run as the real test, and check step 1 before spending more.

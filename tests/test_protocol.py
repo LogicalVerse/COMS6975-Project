@@ -74,3 +74,18 @@ def test_memory_requirements_use_hard_limits_and_apply_updates():
     update = SimpleNamespace(requirement={"traveler": "Noah", "deadline": "08:00"})
     req = memory_requirements(["Noah", "Ines"], records, update)
     assert req["Ines"]["same_flight_as"] == "Noah" and req["Noah"]["latest_arrival"] == "08:00"
+
+
+def test_database_tasks_exclude_used_routes_and_pick_one_day(tmp_path):
+    rows = ["Flight Number,Price,DepTime,ArrTime,ActualElapsedTime,FlightDate,OriginCityName,DestCityName,Distance"]
+    for day in ("2022-03-01", "2022-03-02"):
+        for i in range(5):
+            rows.append(f"F{day[-1]}{i},{100 + i},0{i + 1}:00,0{i + 2}:00,1 hours,{day},Reno,Boise,400.0")
+    rows += [f"G{i},100,06:00,07:00,1 hours,2022-03-01,Reno,Tulsa,900.0" for i in range(5)]    # excluded route
+    rows += [f"H{i},100,23:00,01:00,2 hours,2022-03-01,Reno,Omaha,900.0" for i in range(5)]    # overnight only
+    path = tmp_path / "flights.csv"
+    path.write_text("\n".join(rows))
+    tasks = tp.load_database_tasks(path, exclude_routes={"Reno->Tulsa"})
+    assert [t.route for t in tasks] == ["Reno->Boise"] and len(tasks[0].flights) == 5
+    assert tasks == tp.load_database_tasks(path, exclude_routes={"Reno->Tulsa"})   # deterministic
+    assert isinstance(tasks[0].flights[0]["Price"], int)
