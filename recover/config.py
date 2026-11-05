@@ -58,6 +58,7 @@ MIN_PILOT_SUCCESSES = 5        # fallback rule: below this, the primary outcome 
 SEED = 6975
 N_TASKS_PER_SPLIT = int(os.getenv("RECOVER_TASKS_PER_SPLIT", "80"))   # train tasks; also the burned held-out tasks
 N_FINAL_TASKS = int(os.getenv("RECOVER_FINAL_TASKS", "69"))           # unused held-out routes: the final split
+DATA_SOURCE = os.getenv("RECOVER_DATA_SOURCE", "queries")   # "queries" (TravelPlanner tasks) or "database" (full sandbox)
 DEV_FRACTION = 0.25            # share of train routes used only for hyperparameter selection
 PAIR_MIX = {"deadline": 0.4, "budget": 0.4, "companion": 0.2}
 

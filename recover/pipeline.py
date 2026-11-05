@@ -57,6 +57,16 @@ def stage_data(store, args):
     from recover.tasks.generator import generate_scenarios
     tp.download()
     all_tasks = tp.load_tasks()
+    if config.DATA_SOURCE == "database":
+        # Routes used by the earlier passes (or in the query files) are excluded, so every task here is unseen.
+        tp.download_database()
+        tasks = tp.load_database_tasks(exclude_routes={t.route for t in all_tasks})
+        splits = tp.make_database_splits(tasks, args.tasks or config.N_TASKS_PER_SPLIT, config.N_FINAL_TASKS)
+        for split, scenarios in generate_scenarios(splits).items():
+            for s in scenarios:
+                store.put_scenario(s)
+            print(f"{split}: {len(scenarios)} histories from {len(splits[split])} database tasks")
+        return
     splits = tp.make_splits(all_tasks, n_per_split=args.tasks or config.N_TASKS_PER_SPLIT, n_final=config.N_FINAL_TASKS)
     burned = {t.route for t in splits.pop("heldout")}   # first-pass held-out routes are never used again
     if burned & {t.route for t in splits["final"]}:

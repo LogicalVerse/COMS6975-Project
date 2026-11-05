@@ -8,9 +8,10 @@ import csv
 import hashlib
 import random
 import re
+import zipfile
+from dataclasses import dataclass, field
 
 import requests
-from dataclasses import dataclass, field
 
 from recover import config
 
@@ -100,6 +101,61 @@ def make_splits(tasks, n_per_split=config.N_TASKS_PER_SPLIT, seed=config.SEED, n
         if split == "heldout" and n_final:
             out["final"] = chosen[n_per_split:n_per_split + n_final]
     return out
+
+
+DB_FID = "1pF1Sw6pBmq2sFkJvm-LzJOqrmfWoQgxE"     # the authors' full sandbox database (README, step 2)
+DB_FLIGHTS = config.ROOT / "data" / "tp_database" / "raw" / "database" / "flights" / "clean_Flights_2022.csv"
+MAX_DB_OPTIONS = 40    # keeps agent prompts a similar size to the query-based tasks
+
+
+def download_database():
+    """Fetch and unpack the sandbox database (59 MB zip, 3.8M flight rows). Skipped if already present."""
+    if DB_FLIGHTS.exists():
+        return DB_FLIGHTS
+    root = DB_FLIGHTS.parents[3]
+    root.mkdir(parents=True, exist_ok=True)
+    resp = requests.get(f"https://drive.usercontent.google.com/download?id={DB_FID}&export=download&confirm=t", timeout=600)
+    resp.raise_for_status()
+    archive = root / "database.zip"
+    archive.write_bytes(resp.content)
+    with zipfile.ZipFile(archive) as z:
+        z.extractall(root / "raw", [n for n in z.namelist() if n.endswith(".csv") and "__MACOSX" not in n])
+    return DB_FLIGHTS
+
+
+def load_database_tasks(path=DB_FLIGHTS, exclude_routes=()):
+    """One task per route from the sandbox database: routes not in `exclude_routes`, on one deterministically chosen day
+    with MIN_OPTIONS to MAX_DB_OPTIONS same-day flights. A row is not a training example; tasks are."""
+    import pandas as pd
+    df = pd.read_csv(path, usecols=["Flight Number", "Price", "DepTime", "ArrTime", "FlightDate", "OriginCityName", "DestCityName"])
+    df = df[df["ArrTime"] > df["DepTime"]]     # same rule as parse_leg: overnight clock times cannot be compared
+    tasks = []
+    excluded = set(exclude_routes)
+    for (origin, dest), group in df.groupby(["OriginCityName", "DestCityName"]):
+        route = f"{origin}->{dest}"
+        if route in excluded:
+            continue
+        counts = group["FlightDate"].value_counts()
+        days = sorted(counts[(counts >= MIN_OPTIONS) & (counts <= MAX_DB_OPTIONS)].index)
+        if not days:
+            continue
+        digest = hashlib.sha256(route.encode()).hexdigest()
+        day = days[int(digest, 16) % len(days)]
+        rows = group[group["FlightDate"] == day]
+        flights = [{"FlightNumber": r["Flight Number"], "Price": int(r["Price"]), "DepTime": r["DepTime"], "ArrTime": r["ArrTime"]}
+                   for r in rows.to_dict("records")]
+        tasks.append(Task(f"db-{digest[:10]}", origin, dest, day, flights))
+    return tasks
+
+
+def make_database_splits(tasks, n_train, n_final, seed=config.SEED):
+    """Route-grouped train and final splits from database tasks (each task is already a distinct route)."""
+    rng = random.Random(seed + 3)
+    shuffled = sorted(tasks, key=lambda t: t.task_id)
+    rng.shuffle(shuffled)
+    train = [t for t in shuffled if split_of(t.route) == "train"]
+    final = [t for t in shuffled if split_of(t.route) == "heldout"]
+    return {"train": train[:n_train], "final": final[:n_final]}
 
 
 def is_dev(route):

@@ -11,3 +11,8 @@ MetaAgent/cases_iteration_*.jsonl
 .pytest_cache/
 *.egg-info/
 /data/
+report/*.aux
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
+report/*.log
