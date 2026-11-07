@@ -51,3 +51,10 @@ def test_a_time_stored_as_a_budget_limit_cannot_remove_the_budget():
     assert deadline["limit_value"] == "23:59"
     tom = app.travelers_from_memory(fixed, ["Tom"])[0]
     assert (tom.hard_budget, tom.hard_deadline) == (700, "23:59")
+
+
+def test_a_midnight_arrival_limit_means_no_limit():
+    bad = [{"subject": "Diego", "speaker": "Diego", "kind": "arrival_deadline", "value": "00:00", "limit_value": None,
+            "strength": "flexible", "source_event_ids": ["e3"]}]
+    diego = app.travelers_from_memory(app.repair_records(bad), ["Diego"])[0]
+    assert diego.hard_deadline == "23:59"

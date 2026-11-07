@@ -1,6 +1,6 @@
 # Project handoff
 
-For Ayush, Sriya and Arya. State of `main` at commit `41979dd`, checked on 2026-11-06. This file is not committed. The team decides
+For Ayush, Sriya and Arya. State of `main` at commit `41979dd`, checked on 2026-11-06 (status of items 2-3 and two known problems updated 2026-11-07). The team decides
 what to do with it and with the open items below.
 
 For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [README.md](README.md) and `report/report.tex`.
@@ -15,7 +15,7 @@ For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [
 | Corrected acquisition method | Built by Ayush; run only on a scripted stand-in team, not on LLMs |
 | Third pass | **Not run.** Readiness audit says not ready; team decisions are pending. |
 | Final report | Text rewritten in `report/report.tex`; `report/report.pdf` is out of date |
-| Offline tests | 106 of 106 pass, no API calls |
+| Offline tests | All pass (107 after the 2026-11-07 fixes), no API calls |
 
 ## Midterm plan: show half the project
 
@@ -112,7 +112,7 @@ Flight <Ravi's flight> is delayed and will now arrive at 20:40.
 Expected: the firm trip gives `revise_validate` and rebooks Ravi; the flexible trip gives `continue` at $0.
 
 Before presenting:
-- Check that `requirements` shows Diego's limit as `23:59` or `null`. If it shows `00:00`, start the trip again (see known problems).
+- Check that `requirements` shows Diego's limit as `23:59` or `null`. A `00:00` limit is now dropped automatically (see known problems).
 - Check that Ravi's flight lands before 20:40, so that the update really is a delay.
 - Run it once beforehand. LLM output varies, and the flights booked can differ.
 
@@ -125,11 +125,11 @@ These are not done. The team can decide who takes each one.
    ```bash
    cd report && latexmk -pdf report.tex && latexmk -c
    ```
-2. **Correct the replay cost line and the ledger total** in `report/report.tex`, line 83.
+2. **Done 2026-11-07.** ~~Correct the replay cost line and the ledger total~~ in `report/report.tex`, line 83.
    - "about $0.0048 and 12 calls per replay": accepted replays averaged **$0.00216 and 5.6 LLM turns**. The higher cost figure seems to
      include reruns from failed attempts, so either correct it or say that it includes them.
    - "$21.43 in total": the ledger was at **$21.62** on 2026-11-06, plus about $1 of early tests that were never logged.
-3. **Fix the guide's delay example** in `GETTING_STARTED.md`, lines 124, 129 and 130. Change 19:30 to **20:40**. In testing, Ravi's flexible
+3. **Done 2026-11-07.** ~~Fix the guide's delay example~~ in `GETTING_STARTED.md`, lines 124, 129 and 130. Change 19:30 to **20:40**. In testing, Ravi's flexible
    flight landed at 20:05, so "delayed to 19:30" moved it earlier.
 
 ### Decisions for the third pass
@@ -160,8 +160,8 @@ Use `recover.heldout`, as section 13 of the guide explains. `experiments/run_pas
 |---|---|---|
 | **Three travelers failed** | A cancellation did not finish. It warned, but still showed the cancelled flight as the plan. | 1 of 1 tries; three travelers are essentially untested |
 | **Plans are valid, not cheapest** | $1,061 when $732 was possible, and $505 vs $332. Agents are told to pick the cheapest, but nothing scores it. | 3 of the trips checked |
-| **"Timing doesn't matter" misread as `00:00`** | Makes a good plan look invalid | About 1 in 30 trips |
-| **Reanalysis rewrites a tracked file** | `experiments/review/pass2_reanalysis.py` changes `fig_labels.pdf` on every run. Restore it with `git checkout -- experiments/review/fig_labels.pdf`. | Every run |
+| **"Timing doesn't matter" misread as `00:00`** | Made a good plan look invalid. **Fixed 2026-11-07:** the live app drops a `00:00` arrival limit (`repair_records`); the study encoder is unchanged. | About 1 in 30 trips |
+| **Reanalysis rewrote a tracked file** | **Fixed 2026-11-07:** `fig_labels.pdf` is now written without a timestamp, so reruns leave git clean. | Was every run |
 
 Live-demo results were checked by hand on `main`. All other numbers here come from `experiments/results_second_pass.json`,
 `experiments/app_eval.json` and Ayush's `experiments/review/pass2_reanalysis.json`.

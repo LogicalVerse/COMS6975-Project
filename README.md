@@ -8,7 +8,7 @@ recovery policies more efficiently than passive collection, random replay, or un
 **Status (2026-11-06):** the second pass is complete and its final analysis is sealed (2026-11-04). A post-seal
 review (below) found that its primary acquisition result is confounded. The code now includes a checkpoint-replay
 harness, corrected acquisition and a third-pass protocol, but the third pass has not run. Recorded spend: **$21.43**
-(about $1 of early setup tests was not recorded); nothing was spent after the seal.
+at the seal and $21.62 by 2026-11-06 after live-demo checks (about $1 of early setup tests was not recorded).
 
 ## Class-project summary after review (2026-11-06)
 

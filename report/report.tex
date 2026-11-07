@@ -80,7 +80,7 @@ Final (sealed, now exposed) & 69 & 138 & 251\\\bottomrule
 
 \textbf{Protocol.} Pass 1 was exploratory. Before pass 2 we fixed the primary analysis: decision-aware minus random, flat controller, mean $J$ over budget fractions below 1, two-way bootstrap over tasks and 20 seeds, supported only if the whole 95\% interval is below 0. We tuned on dev, froze code by fingerprint and ran the final analysis once (sealed 2026-11-04). Everything in \S\ref{sec:acq} beyond the sealed numbers is exploratory and post-seal. It is listed in \texttt{experiments/protocol\_changes.json} and computed by \texttt{experiments/review/pass2\_reanalysis.py} from the sealed rows only.
 
-\textbf{Resources.} Workers, encoder and coordinators used \texttt{gpt-4o-mini}. The ledger recorded \$21.06 across passes 1--2 (\$11.69 in pass 2: \$10.25 of replays, about \$0.0048 and 12 calls per replay) and \$21.43 in total. Prices are list prices at study time, and token counts are exact. All learning runs on CPU.
+\textbf{Resources.} Workers, encoder and coordinators used \texttt{gpt-4o-mini}. The ledger recorded \$21.06 across passes 1--2 (\$11.69 in pass 2: \$10.25 of replays, including attempts rerun after two gate failures) and \$21.43 in total at the seal. An accepted final-split recovery replay cost \$0.0021 on average. Live-demo checks after the seal brought the ledger to \$21.62 by 2026-11-06, and about \$1 of early setup tests was never logged. Prices are list prices at study time, and token counts are exact. All learning runs on CPU.
 
 \section{Results}\label{sec:results}
 \textbf{Every recomputable sealed number recomputes.} Success and $J$ for the fixed systems, the coordinators and the oracle recompute exactly from the sealed per-context rows.

@@ -121,13 +121,13 @@ Ravi and Diego are flying from Denver to Seattle. Ravi: Don't book me anything a
 **The same update for both:**
 
 ```text
-Flight <Ravi's flight> is delayed and will now arrive at 19:30.
+Flight <Ravi's flight> is delayed and will now arrive at 20:40.
 ```
 
 | Trip | Expected `action` | Why |
 |---|---|---|
-| Firm deadline | `revise_validate` | 19:30 breaks the 18:00 limit, so Ravi is rebooked |
-| Flexible deadline | `continue` | 19:30 is inside the 21:00 limit, so no work and $0 |
+| Firm deadline | `revise_validate` | 20:40 breaks the 18:00 limit, so Ravi is rebooked |
+| Flexible deadline | `continue` | 20:40 is inside the 21:00 limit, so no work and $0 |
 
 A summary saying only "Ravi is booked" could not tell these apart. The memory can.
 

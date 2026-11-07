@@ -105,7 +105,7 @@ def main():
     ax[1].set_xlabel("labels bought"), ax[1].set_ylabel("final-split loss J (flat)")
     ax[1].legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(OUT / "fig_labels.pdf")
+    fig.savefig(OUT / "fig_labels.pdf", metadata={"CreationDate": None})   # no timestamp, so reruns leave git clean
     fig.savefig(OUT / "fig_labels.png", dpi=150)
     return out
 

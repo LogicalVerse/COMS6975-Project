@@ -88,7 +88,9 @@ def repair_records(records):
             if not any(x["kind"] == "arrival_deadline" and x["subject"] == r["subject"] for x in records):
                 out.append({**r, "kind": "arrival_deadline", "value": time_limit, "strength": "flexible", "limit_value": time_limit})
         out.append(r)
-    return out
+    # An arrival limit of 00:00 can never be met by a same-day flight. The encoder writes it for "timing doesn't
+    # matter" (about 1 in 30 live trips), which made good plans look invalid; "by midnight" also means no limit.
+    return [r for r in out if not (r["kind"] == "arrival_deadline" and (r["limit_value"] or r["value"]) == "00:00")]
 
 
 def new_trip(store, prompt, tasks=None, run=True):
