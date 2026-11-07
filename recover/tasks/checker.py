@@ -4,7 +4,11 @@ This is the hidden evaluator. Workers get a separate, user-visible validation to
 that only checks the requirements the workers themselves pass in.
 """
 import csv
+import hashlib
+import io
+import os
 
+from recover import config
 from recover.tasks.spec import to_min
 
 
@@ -13,12 +17,37 @@ def load_table(path):
         return {r["FlightNumber"]: {**r, "Price": int(r["Price"])} for r in csv.DictReader(f)}
 
 
+def _csv_text(flights):
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=["FlightNumber", "Price", "DepTime", "ArrTime"])
+    w.writeheader()
+    for row in sorted(flights, key=lambda r: r["DepTime"]):
+        w.writerow({k: row[k] for k in w.fieldnames})
+    return buf.getvalue()
+
+
 def write_table(path, flights):
     with open(path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["FlightNumber", "Price", "DepTime", "ArrTime"])
-        w.writeheader()
-        for row in sorted(flights, key=lambda r: r["DepTime"]):
-            w.writerow({k: row[k] for k in w.fieldnames})
+        f.write(_csv_text(flights))
+
+
+def put_table(flights, owner):
+    """Write an immutable flight table and return its path. The name is a hash of (owner, content): it reveals
+    nothing about the scenario or change to the agents who read it, and each version gets its own file."""
+    text = _csv_text(flights)
+    path = config.TABLE_DIR / f"{hashlib.sha256((owner + chr(10) + text).encode()).hexdigest()[:16]}.csv"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(text, newline="")
+        os.chmod(tmp, 0o444)   # read-only: a branch's tool code cannot silently rewrite a shared version
+        os.replace(tmp, path)
+    return str(path)
+
+
+def sha_file(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def valid_for(traveler, flight):

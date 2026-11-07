@@ -1,0 +1,199 @@
+{
+ "model_id": "ee64ee8ccc74d0e3",
+ "record_schema": 1,
+ "features": [
+  "chg_cancel",
+  "chg_delay",
+  "chg_fee",
+  "chg_requirement",
+  "hits_plan",
+  "hits_two",
+  "aff_deadline_mandatory",
+  "aff_budget_strict",
+  "aff_must_companion",
+  "delay_after_pref",
+  "delay_after_limit",
+  "fee_over_budget",
+  "fee_over_limit",
+  "req_violates_plan",
+  "memory_gap",
+  "plan_shared",
+  "relayed_statement",
+  "b_prefers_companion",
+  "any_window",
+  "any_meal",
+  "any_loyalty",
+  "any_carryon"
+ ],
+ "actions": [
+  "continue",
+  "retrieve_validate",
+  "revise_validate"
+ ],
+ "fallback": "retrieve_validate",
+ "predicate_code": "fbc8e774820d",
+ "lambda": 0.25,
+ "memory_budget": 4,
+ "memory_cost_J": 0.01,
+ "policies": {
+  "flat": {
+   "kind": "predictor",
+   "reads": [
+    "chg_cancel",
+    "chg_delay",
+    "chg_fee",
+    "chg_requirement",
+    "hits_plan",
+    "hits_two",
+    "aff_deadline_mandatory",
+    "aff_must_companion",
+    "delay_after_pref",
+    "delay_after_limit",
+    "fee_over_budget",
+    "fee_over_limit",
+    "b_prefers_companion",
+    "any_window",
+    "any_meal",
+    "any_loyalty",
+    "any_carryon"
+   ],
+   "memory_size": 17
+  },
+  "flat_k": {
+   "kind": "predictor",
+   "reads": [
+    "chg_delay",
+    "chg_fee",
+    "hits_plan",
+    "fee_over_limit"
+   ],
+   "memory_size": 4
+  },
+  "flat_same": {
+   "kind": "predictor",
+   "reads": [
+    "hits_plan"
+   ],
+   "memory_size": 1
+  },
+  "compact": {
+   "kind": "compact",
+   "reads": [
+    "hits_plan"
+   ],
+   "memory_size": 1
+  }
+ },
+ "versions": {
+  "python": "3.12.12",
+  "numpy": "2.5.4",
+  "sklearn": "1.9.1"
+ },
+ "code": {
+  "learn/policy.py": "7e4eb8510e49",
+  "learn/models.py": "0cdb40f330be",
+  "learn/records.py": "8ffd3aeda898",
+  "memory/state.py": "fbc8e774820d"
+ },
+ "created": "2026-11-06T23:48:20+00:00",
+ "data_note": "STAND-IN DATA (tests/standin.py scripted team, experiments/standin_demo.py --tasks 60 --noise 0.15): pipeline demonstration only, NOT evidence about LLM agents, NOT for deployment",
+ "records": {
+  "source": "harness",
+  "n": 1110,
+  "excluded": {},
+  "c0_usd": 0.001249875,
+  "predicate_code": "fbc8e774820d",
+  "records_sha": "09c690a7efac1c01",
+  "n_train": 1110,
+  "used": 895,
+  "include_dev": false,
+  "tasks": 48,
+  "contexts": 179
+ },
+ "tree": {
+  "n_trees": 10,
+  "max_depth": 4,
+  "min_leaf": 3,
+  "seed": 0
+ },
+ "policy_thresholds": {
+  "min_support": 2,
+  "min_confidence": 0.75
+ },
+ "compact": {
+  "tests": [
+   {
+    "leaf": [],
+    "splits": [
+     "hits_plan"
+    ],
+    "new_predicates": [
+     "hits_plan"
+    ],
+    "gain_structure_half": 0.09921,
+    "gain_estimation_half": 0.12772,
+    "lower_bound": 0.10256,
+    "alpha": 0.0304,
+    "memory_charge": 0.01,
+    "accepted": true
+   },
+   {
+    "leaf": [
+     [
+      "hits_plan",
+      true
+     ]
+    ],
+    "splits": [
+     "chg_delay",
+     "aff_deadline_mandatory"
+    ],
+    "new_predicates": [
+     "aff_deadline_mandatory",
+     "chg_delay"
+    ],
+    "gain_structure_half": 0.02935,
+    "gain_estimation_half": 0.01754,
+    "lower_bound": 0.00155,
+    "alpha": 0.0076,
+    "memory_charge": 0.02,
+    "accepted": false
+   }
+  ],
+  "leaves": [
+   {
+    "path": [
+     [
+      "hits_plan",
+      true
+     ]
+    ],
+    "contexts": 123,
+    "action": "revise_validate",
+    "shared_best": "revise_validate",
+    "residual_penalty": 0.08798,
+    "penalty_lower": 0.06571,
+    "status": "separable_unretained",
+    "would_separate": [
+     "chg_fee",
+     "fee_over_budget"
+    ]
+   },
+   {
+    "path": [
+     [
+      "hits_plan",
+      false
+     ]
+    ],
+    "contexts": 56,
+    "action": "continue",
+    "shared_best": "continue",
+    "residual_penalty": 0.0,
+    "penalty_lower": 0.0,
+    "status": "resolved"
+   }
+  ],
+  "excluded_incomplete_contexts": 0
+ }
+}

@@ -80,10 +80,7 @@ def build_pair(task, split, rng, pair_type):
         events = _render_events(task, a, b, relay, templates)
         scenarios.append(Scenario(sid, task.task_id, split, task.route, task.origin, task.dest, task.date,
                                   f"{task.task_id}-{pair_type}", pair_type, variant, [a, b], events,
-                                  str(config.TABLE_DIR / sid / "v0.csv"), {"max": to_hhmm(m), "stretch": stretch}))
-    for s in scenarios:
-        (config.TABLE_DIR / s.scenario_id).mkdir(parents=True, exist_ok=True)
-        checker.write_table(s.table_path, task.flights)
+                                  checker.put_table(task.flights, sid), {"max": to_hhmm(m), "stretch": stretch}))
     return scenarios
 
 
@@ -150,9 +147,7 @@ def spec_after(scenario, change):
 
 
 def _finish(scenario, change, plan, table):
-    path = config.TABLE_DIR / scenario.scenario_id / f"{change.change_id}.csv"
-    checker.write_table(path, table.values())
-    change.table_path = str(path)
+    change.table_path = checker.put_table(table.values(), scenario.scenario_id)
     after = spec_after(scenario, change)
     change.plan_valid_after = checker.check_plan(plan, after, table)["success"]
     change.feasible_after = checker.oracle_plan(after, table) is not None

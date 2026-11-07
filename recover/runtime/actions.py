@@ -89,10 +89,10 @@ def memory_message(requirements):
             f"REQUIREMENTS: {json.dumps(requirements)}")
 
 
-def run_initial(scenario, spec=None, max_transitions=10, run_prefix="initial"):
+def run_initial(scenario, spec=None, max_transitions=10, run_prefix="initial", hooks=()):
     """Plan from scratch; returns plan, scoring, cost, final snapshot and a mid-run snapshot (at the Planner)."""
     spec = spec or load_team()
-    mas = CheckpointableMAS(spec)
+    mas = CheckpointableMAS(spec, hooks=hooks)
     mid = {}
 
     def on_transition(m, next_state, transitions):
@@ -152,7 +152,7 @@ def role_scope_context(mas):
 
 
 def run_action(store, scenario, initial_run, change, action, rep, spec=None, records=None, entry=None, label="",
-               context="full"):
+               context="full", hooks=()):
     """Execute one checkpoint/change/action replicate in an isolated branch and score it.
 
     Ablation arguments: `entry` overrides the entry state per action (other teams), `label` is appended to the
@@ -176,7 +176,7 @@ def run_action(store, scenario, initial_run, change, action, rep, spec=None, rec
     records = store.get_records(scenario.scenario_id) if records is None else records
     evidence = [] if action == "existing_team" else retrieve_evidence(
         store, scenario, affected_travelers(plan0, change), records)
-    mas = CheckpointableMAS.restore(spec, initial_run["snapshot"])
+    mas = CheckpointableMAS.restore(spec, initial_run["snapshot"], hooks=hooks)
     if context == "summarized":
         summarize_context(mas, plan0)
     elif context == "role_scoped":

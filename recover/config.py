@@ -24,7 +24,10 @@ def _load_dotenv(path):
 _load_dotenv(ROOT / ".env")
 DATA_DIR = Path(os.getenv("RECOVER_DATA_DIR", ROOT / "data"))
 TP_DIR = Path(os.getenv("RECOVER_TP_DIR", ROOT / "data" / "travelplanner"))
-TABLE_DIR = DATA_DIR / "flight_tables"
+# Agent-visible flight tables. Held-out runs put them in their own tree, apart from the store and ledger (which hold
+# hidden specs and costs), so a table path never leads an agent's code to evaluator data.
+TABLE_DIR = Path(os.getenv("RECOVER_TABLE_DIR", DATA_DIR / "flight_tables"))
+TP_DB_DIR = Path(os.getenv("RECOVER_TP_DB_DIR", ROOT / "data" / "tp_database"))
 RUN_DIR = DATA_DIR / "runs"
 LEDGER_PATH = Path(os.getenv("RECOVER_LEDGER_PATH", DATA_DIR / "ledger.jsonl"))   # shared across passes
 TUNED_PATH = Path(os.getenv("RECOVER_TUNED_PATH", DATA_DIR / "tuned.json"))
@@ -34,6 +37,9 @@ DB_URL = os.getenv("RECOVER_DB_URL", f"sqlite:///{DATA_DIR / 'recover.db'}")
 
 # Worker / encoder / coordinator model. gpt-4o-mini passed our handoff and TravelPlanner checks and fits a $25 budget.
 MODEL = os.getenv("METAAGENT_MODEL", "gpt-4o-mini")
+
+# Model for the LLM coordinator baselines (full history, living spec); defaults to the workers' model.
+COORDINATOR_MODEL = os.getenv("RECOVER_COORDINATOR_MODEL", MODEL)
 
 # USD per 1M tokens (input, cached input, output). List prices as recalled when the study was set up;
 # token counts in the ledger are exact, dollar figures are only as accurate as this table.
@@ -67,6 +73,9 @@ ENSEMBLE_SIZE = 10
 TREE_MAX_DEPTH = 4
 TREE_MIN_LEAF = 3
 MEMORY_BUDGET = 4              # max predicates a compact controller may retain
+MEMORY_COST_J = 0.01           # loss charged per retained predicate per decision: a distinction must buy >= 0.01 J
+POLICY_MIN_SUPPORT = 2         # predictor falls back unless >= this many training replicates share the state & action
+POLICY_MIN_CONFIDENCE = 0.75   # ...and >= this share of bootstrap trees agree on the best action
 ACQ_SEEDS = 20
 MEALY_MIN_GAIN = 0.005
 CPU_USD_PER_HOUR = 0.05        # selection overhead is charged to the acquisition budget at this rate

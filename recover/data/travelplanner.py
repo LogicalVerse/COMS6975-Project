@@ -15,7 +15,8 @@ import requests
 
 from recover import config
 
-HF_BASE = "https://huggingface.co/datasets/osunlp/TravelPlanner/resolve/main"
+HF_REVISION = "8736504ecfc31b7f8b7e40122873c337e83fff7c"   # pinned dataset commit (last modified 2024-07-14)
+HF_BASE = f"https://huggingface.co/datasets/osunlp/TravelPlanner/resolve/{HF_REVISION}"
 SPLITS = ("train", "validation", "test")
 LEG_RE = re.compile(r"Flight from (.+?) to (.+?) on (\d{4}-\d{2}-\d{2})")
 ROW_RE = re.compile(r"^\s*(F\d+)\s+(\d+)\s+(\d{2}:\d{2})\s+(\d{2}:\d{2})\s+.*?(\d{4}-\d{2}-\d{2})")
@@ -104,7 +105,7 @@ def make_splits(tasks, n_per_split=config.N_TASKS_PER_SPLIT, seed=config.SEED, n
 
 
 DB_FID = "1pF1Sw6pBmq2sFkJvm-LzJOqrmfWoQgxE"     # the authors' full sandbox database (README, step 2)
-DB_FLIGHTS = config.ROOT / "data" / "tp_database" / "raw" / "database" / "flights" / "clean_Flights_2022.csv"
+DB_FLIGHTS = config.TP_DB_DIR / "raw" / "database" / "flights" / "clean_Flights_2022.csv"
 MAX_DB_OPTIONS = 40    # keeps agent prompts a similar size to the query-based tasks
 
 
@@ -156,6 +157,24 @@ def make_database_splits(tasks, n_train, n_final, seed=config.SEED):
     train = [t for t in shuffled if split_of(t.route) == "train"]
     final = [t for t in shuffled if split_of(t.route) == "heldout"]
     return {"train": train[:n_train], "final": final[:n_final]}
+
+
+def dataset_manifest():
+    """SHA-256 of every data file the study reads, so a frozen protocol can prove which version it used."""
+    def sha(path):
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        return h.hexdigest()
+    out = {"hf_dataset": "osunlp/TravelPlanner", "hf_revision": HF_REVISION, "database_drive_id": DB_FID,
+           "queries": {s: sha(config.TP_DIR / f"{s}.csv") for s in SPLITS if (config.TP_DIR / f"{s}.csv").exists()}}
+    if DB_FLIGHTS.exists():
+        out["database_flights_csv"] = sha(DB_FLIGHTS)
+    zip_path = DB_FLIGHTS.parents[3] / "database.zip"
+    if zip_path.exists():
+        out["database_zip"] = sha(zip_path)
+    return out
 
 
 def is_dev(route):

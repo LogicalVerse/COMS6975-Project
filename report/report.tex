@@ -4,158 +4,158 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 \setlist{nosep,leftmargin=*}
-\newcommand{\J}{J}
-\title{\Large\bf Learning What to Remember and When to Intervene\\in Multi-Agent Systems}
+\title{\Large\bf When Should a Multi-Agent Team Intervene After a Change?\\A Checkpoint-Replay Measurement Study}
 \author{Ayush Verma (av3334) \quad Arya Shidore (as7870) \quad Sriya Rallabandi (sr4326)\\COMS 6975, Agentic Capability and Reliability, Fall 2026}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-When something changes during a multi-agent task, a team must decide whether to continue, re-check or redo its work. The right answer can depend on a detail that summaries lose: whether a requirement was firm or flexible. We ask whether targeted replay can learn compact memory and recovery policies more efficiently than passive, random or uncertainty-based data collection at equal cost. We wrap a fixed MetaAgent team with checkpointing, structured memory in PostgreSQL and a small trained coordinator, and evaluate on flight tasks adapted from TravelPlanner. In a pre-registered analysis on 69 unseen tasks (251 change points), decision-aware acquisition beat random acquisition by $-0.016$ in loss (95\% interval $[-0.020, -0.012]$), mostly at small budgets, but did not differ from uncertainty sampling. The learned controller clearly beat practical baselines, including a full-history LLM coordinator ($0.207$ vs $0.286$). However, it made the same choice as a simple post-hoc rule on every test point, and a later simulation found a hand-written rule ahead of a learner on harder cases. Our main conclusion is that accurate structured memory delivered most of the gain, and that learning adds value only where the right action is genuinely statistical.
+When a booking changes mid-task, a multi-agent team can keep its plan, re-check it, or redo it. We built a checkpoint-and-replay harness around a fixed MetaAgent team and measured every first action from the same saved state on flight tasks adapted from TravelPlanner. We set out to show that decision-aware replay acquisition learns better recovery policies than random, passive or uncertainty-based collection at equal cost. On a one-time sealed test (69 tasks, 251 change points) it beat random acquisition by $-0.016$ loss $[-0.020,-0.012]$. A post-seal review finds that this result does not isolate decision-awareness. The cost-weighted strategies bought 2.8 times as many labels as random at the smallest budget. Uncertainty sampling, which also divides by cost, captured 84\% of the gain. The scorers also used each candidate's realized cost before it was revealed. What the study does support is a measurement result. On success alone, always re-validating was best (97.2\%). A memory-grounded selective policy matched the oracle's success within a point and halved recovery cost. It wins on our loss only when a failure is worth fewer than about 44 median planning runs ($\lambda>0.023$). A five-predicate rule over structured memory reproduced the learned controller's choice on every test point. We frame the work as a systems and measurement contribution and state the experiment that would test the learning claim.
 \end{abstract}
 
 \section{Introduction}
-A workflow state such as ``plan validated'' can hide why a plan was valid. Two travelers can both be booked on one flight while one must land by 09:00 and the other merely prefers to. If that flight is delayed, only one plan is broken. Keeping every message preserves this difference but says nothing about what matters next. Summarising can erase it. Reacting to every change wastes valid work.
+Two travelers share a flight. One must land by 09:00, the other merely prefers to. If the flight is delayed to 09:25, only one plan is broken. A team that kept every message can tell the difference but pays to re-read. A team that summarized may have erased it. A team that always re-validates is safe but wasteful. We ask \emph{when an intervention is worth paying for}. We originally asked whether that decision could be \emph{learned more cheaply by choosing which replays to run}.
 
-We call the goal \emph{decision-preserving memory}: keep enough history to choose a good recovery action without unnecessary retrieval or revision. Our question is: \textbf{at equal acquisition cost, can targeted replay learn compact memory and recovery policies more efficiently than passive collection or random and uncertainty-based probing?}
+\paragraph{Research statement.} Using counterfactual replays of every first recovery action from identical saved states, we measure how much a recovery choice matters for task success and cost, and which information makes the choice. We report how far a learned controller and decision-aware acquisition go beyond simple rules over structured memory.
 
-We make three contributions:
+\paragraph{Contributions supported by our results.}
 \begin{enumerate}
-\item A budgeted acquisition method that buys replay experiments by expected reduction in decision regret per cost.
-\item A controlled evaluation with a frozen protocol and a one-time sealed test, against strong practical baselines.
-\item Evidence on where learning adds value. Learning matched, and did not exceed, simple logic over accurate memory.
+\item \textbf{A checkpoint-replay harness} that resumes a fixed multi-agent team from a verified saved state. It applies one change in an isolated branch and scores each first action with a hidden checker separated from agent-visible tools (\S\ref{sec:system}; 106 offline tests).
+\item \textbf{A measurement of the action-selection regime.} Choosing the first action matters through cost, not success. A selective policy over structured memory matches the oracle's success within a point at about half the cost of always re-validating, and beats re-validation only for $\lambda > 0.023$ (\S\ref{sec:results}).
+\item \textbf{A negative result on learning.} The learned controller equaled a five-predicate rule, and compression into a ``finite-state'' controller lost 0.05 loss. The sealed acquisition gain is explained largely by label count and cost-weighting (\S\ref{sec:acq}).
 \end{enumerate}
+We do not claim a new acquisition algorithm with demonstrated benefit. The corrected method (\S\ref{sec:evsi}) has been run only on a scripted stand-in team.
 
 \section{Related Work}
-MetaAgent \cite{zhang2025} automatically builds finite-state multi-agent systems and supplies our orchestration. TravelPlanner \cite{xie2024} provides a travel-planning benchmark and sandbox with nearly four million records.
+MetaAgent \cite{zhang2025} builds finite-state multi-agent systems and supplies our team. TravelPlanner \cite{xie2024} supplies queries and a sandbox flight database. We use only routes and flight rows, and our scores are not TravelPlanner scores.
 
-Gated-Memory Routing \cite{rajib2026} learns memory-write, retrieval and halting decisions for multi-agent collaboration. It is the closest work on learned memory, though it does not address recovery after a change or which replays to buy. Dependency-Guided Rollback Repair \cite{wang2026} selectively repairs a faulty memory after a failure and reports a trade-off between immediate repair and recurrence. Our work instead trains a policy for future changes. DoVer \cite{ma2025} tests failure hypotheses through interventions, and Zero-Replay Debugging \cite{cha2026} predicts high-effect events to reduce replay use; both target debugging rather than memory or action policies. Counterfactual Rollout Replay \cite{li2026} uses forkable environments as process rewards for training a policy model, while we train only a small controller and keep workers fixed. StateGuard \cite{liao2026} manages validity-aware state for long-horizon data agents. TriCEGAR \cite{koohestani2026} learns abstractions from traces for runtime verification. Our state-splitting rule draws on approximate state abstraction \cite{abel2016}.
+\textbf{Closest work.} Jiang et al.\ \cite{jiang2026} learn when a human consultation is worth its cost to an LLM agent. They compute consultation value offline by Monte Carlo rollouts of the executor and distill it into a lightweight predictor that allocates a consultation budget at deployment. Our controller is the same pattern: offline counterfactual rollouts distilled into a cheap first-action predictor. Our object is a recovery action after a change rather than a consultation. Their work makes our controller a variant of a known recipe. Our remaining question was which rollouts to buy, and the evidence below is weak on that.
 
-\section{System}
-\textbf{Team.} A fixed MetaAgent finite-state team runs Search, Planner and Verifier agents with \texttt{gpt-4o-mini}. We run its state machine as an explicit loop, so that every agent's messages and the next state can be saved to PostgreSQL and restored into a fresh team.
+\textbf{Value of information.} Our acquisition score is an instance of decision-theoretic active learning that trades expected value of a label against its cost \cite{kapoor2007}. Its one-step lookahead is a knowledge-gradient-style policy \cite{frazier2008}. The value of a single measurement can be non-concave and zero until several are taken \cite{frazier2010}, which we observe with tree models (\S\ref{sec:evsi}).
 
-\textbf{Memory.} An LLM encoder turns messages into typed records (subject, speaker, kind, value, strength, limit), each pointing back to its original statement. When a change arrives, a library of 22 observable yes/no predicates forms the compact working state.
+\textbf{Memory and repair in agent systems.} Gated-memory routing \cite{rajib2026} learns write, retrieve and halt decisions. Dependency-guided rollback repair \cite{wang2026} repairs faulty memories after a failure. StateGuard \cite{liao2026} manages validity-aware state for data agents. DoVer \cite{ma2025} and zero-replay debugging \cite{cha2026} use interventions or predictions to debug multi-agent traces. Counterfactual rollout replay \cite{li2026} uses forkable environments as process rewards for training a policy model. We keep workers fixed and train only a small controller. Our compact controller borrows the shared-action penalty of approximate state abstraction \cite{abel2016}, but in our code it reduces to feature selection plus a decision tree.
 
-\textbf{Recovery actions.} A coordinator picks the first action, and the fixed team then continues for at most $H=8$ transitions:
-\begin{itemize}
-\item \texttt{continue}: keep the plan, with no LLM calls.
-\item \texttt{retrieve\_validate}: give all agents the hard limits from memory and the original statements, then re-check.
-\item \texttt{revise\_validate}: the same retrieval, then search, re-plan and verify.
-\end{itemize}
+\section{System}\label{sec:system}
+\textbf{Team.} A fixed three-agent MetaAgent FSM (Search, Planner, Verifier) uses \texttt{gpt-4o-mini} at temperature 0.2, with at most 4 turns per state. Agents call two tools in a code sandbox. \texttt{show\_flights} lists flights under given limits, and \texttt{check\_plan} checks a plan against limits the agents supply. We run the FSM as an explicit loop so that every agent's messages, the next state and the transition count can be saved and restored.
+
+\textbf{Memory.} An LLM encoder (temperature 0, JSON mode) turns each session's messages into typed records: subject, speaker, kind, value, strength, limit and source event ids. At a change, 22 yes/no predicates computed from the records, the plan, the pre-change table and the structured change notice form the decision-time state. Examples are whether the change hits the plan, whether a delay passes a stored hard limit, and whether memory is missing a limit.
+
+\textbf{Actions.} \texttt{continue} keeps the plan with no LLM call. \texttt{retrieve\_validate} broadcasts the hard limits from memory and the original statements, then enters at the Verifier. \texttt{revise\_validate} does the same but enters at Search. The team then runs for at most $H=8$ transitions, and a repeat search is refused. The \emph{existing team} baseline broadcasts the change only and enters at Search under the same limits.
+
+\textbf{Harness (post-seal, \S\ref{sec:limits}).} The current code adds explicit project, user and session ids, an event log committed once with each result, and checkpoints that include prompts, model settings, memory version, artifact hashes and continuation-code hashes. A branch refuses to resume if any of these changed. Flight tables have opaque content-addressed paths, and agents' code runs with no credentials and cannot import the evaluator.
 
 \section{Method}
-\textbf{Loss.} For context $c$ and first action $a$,
-\begin{equation}
-\J(c,a) = \mathbb{E}\left[1 - U + \lambda C\right],
-\end{equation}
-where $U$ is full-task success judged by a hidden checker, $C$ is recovery cost in median planning runs, and $\lambda=0.25$.
+\textbf{Loss.} For change point $c$ and first action $a$,
+$J(c,a)=1-U+\lambda\,C/c_0$, where $U$ is full-task success under a hidden checker that tests assignment, budget, deadline and same-flight constraints. $C$ is the recovery USD, $c_0$ the median initial planning cost, and $\lambda=0.25$, fixed before the pilot. We report $U$ and $C$ separately throughout.
 
-\textbf{Replay bank.} From each checkpoint we execute each action twice and record outcome and cost. Results are stored per checkpoint, change, action and replicate, so they can be reused across comparisons. Only small decision trees are trained. No LLM is trained or fine-tuned.
+\textbf{Replay bank.} From each post-plan checkpoint we executed every action, twice for LLM actions and once for \texttt{continue}, and stored node-level outcomes for reuse in every comparison.
 
-\textbf{Controllers.} A bootstrap ensemble of ten regression trees predicts $\J$ from the predicates and action. The \emph{flat} controller takes the action with the lowest predicted loss. The \emph{Mealy} controller keeps at most four predicates and splits an abstract state $z$ only when that lowers the shared-action penalty
-\begin{equation}
-G(z)=\min_a \textstyle\sum_i w_i \J(h_i,a) - \sum_i w_i \min_a \J(h_i,a).
-\end{equation}
+\textbf{Controllers.} A bootstrap ensemble of ten depth-limited regression trees predicts $J$ from the 22 predicates and a one-hot action. The \emph{flat} controller takes the argmin. \emph{flat-$k$} keeps the four most important predicates. The pass-2 ``Mealy'' controller partitions states on at most four predicates when a split lowers the shared-action penalty $G(z)=\min_a\sum_i J(h_i,a)-\sum_i\min_a J(h_i,a)$. Its state is recomputed from the full predicate vector, so it is feature selection plus a tree, not a sequential machine. No LLM is trained.
 
-\textbf{Acquisition.} Each strategy buys labels from the training bank at equal cost, from the same seed labels. \emph{Decision-aware} acquisition scores candidates by expected reduction in posterior decision regret per cost, using hypothetical outcomes and cheap refits, with 10\% exploration. The baselines are random, passive (one random action per context) and uncertainty sampling (ensemble spread per cost). CPU overhead is charged to the budget at a declared \$0.05 per hour. Acquisition is simulated over the precomputed bank, and real bank cost is reported separately.
+\textbf{Acquisition as sealed (pass 2).} Strategies bought node labels from the paid bank at equal cumulative cost from shared seed labels, with CPU overhead charged at \$0.05/hour.
+\begin{itemize}
+\item \emph{Decision-aware}: expected reduction in posterior expected regret per cost, using hypothetical outcomes and cheap refits, with 10\% exploration.
+\item \emph{Uncertainty}: ensemble spread per cost.
+\item \emph{Random}: uniform.
+\item \emph{Passive}: one random action per arriving context.
+\end{itemize}
+Two defects, found after the seal, matter for interpretation. Both cost-aware scores divided by each node's \emph{realized} cost, an unrevealed outcome, and random was not cost-weighted.
+
+\textbf{Corrected method (post-seal, stand-in only).}\label{sec:evsi} The current code scores a node by its expected value of sample information, $\mathrm{EVSI}(n)=\tfrac1K\sum_k\tfrac1{|R|}\sum_{x\in R}[f_{m_k}(x,\pi_0(x))-f_{m_k}(x,\pi_k(x))]$, divided by an \emph{expected} cost learned from revealed nodes. Here $f_{m}$ are Poisson-bootstrap trees used as posterior samples, $\pi_0$ and $\pi_k$ are the argmin policies of a cheap refit without and with a hypothetical outcome $y_k=f_{m_k}(x_c,a)+\sigma z_k$, and $R$ is the training pool. It is exactly zero when no decision changes. It is compared with random, cost-weighted random, passive (behaviour policy: the dependency rule, 20\% uniform) and uncertainty under one budget ledger that never overshoots.
 
 \section{Experimental Setup}
-\textbf{Data.} TravelPlanner has 1,225 queries. We take the first outbound leg and keep same-day flights with at least four options, giving 323 usable tasks and 282 routes at one task per route. Each task becomes a pair of two-traveler, two-session histories differing in one statement. We generated the messages and change events, so this is an adaptation of TravelPlanner and our scores are not comparable with official results.
+\textbf{Data.} We use TravelPlanner revision \texttt{8736504e} (queries) and take each query's first outbound leg with at least four same-day flights. That yields 323 tasks on 282 routes, at one task per route. Each task becomes a pair of two-traveler, two-session histories that differ in one statement (a firm vs.\ flexible deadline or budget, or must vs.\ prefer to fly together). In 30\% of histories one traveler's requirement is relayed by the other. Up to two changes follow the validated plan: a probe of the distinguishing fact, and a cancellation or a harmless change. Changes that leave no valid plan were dropped using the hidden oracle, so escalation is never correct. All text is generated from templates. Splits are grouped by route (Table~\ref{tab:splits}), but 41 of 69 final routes share both cities with training routes.
 
 \begin{table}[t]\centering\small
 \begin{tabular}{lrrr}\toprule
 Split & Tasks & Histories & Changes\\\midrule
 Train pool & 59 & 118 & 206\\
 Dev & 21 & 42 & 73\\
-Burned (first pass) & 80 & 160 & 289\\
-Final (sealed) & 69 & 138 & 251\\\bottomrule
+Burned (pass 1) & 80 & 160 & 289\\
+Final (sealed, now exposed) & 69 & 138 & 251\\\bottomrule
 \end{tabular}
-\caption{Route-grouped splits. Burned tasks were seen during a first pass and are excluded from all claims here.}\label{tab:splits}
+\caption{Route-grouped splits. Burned tasks were seen in pass 1 and support no claim.}\label{tab:splits}
 \end{table}
 
-\textbf{Protocol.} A first pass reached only partial support, and we had looked at its held-out results, so we treated it as exploratory. Before the second pass we wrote a plan fixing the primary analysis, then tuned on the dev split and ran pre-set gates on training data. A code fingerprint locked the final split until a freeze, and the final analysis could run once. Table~\ref{tab:splits} gives the splits.
+\textbf{Protocol.} Pass 1 was exploratory. Before pass 2 we fixed the primary analysis: decision-aware minus random, flat controller, mean $J$ over budget fractions below 1, two-way bootstrap over tasks and 20 seeds, supported only if the whole 95\% interval is below 0. We tuned on dev, froze code by fingerprint and ran the final analysis once (sealed 2026-11-04). Everything in \S\ref{sec:acq} beyond the sealed numbers is exploratory and post-seal. It is listed in \texttt{experiments/protocol\_changes.json} and computed by \texttt{experiments/review/pass2\_reanalysis.py} from the sealed rows only.
 
-The primary contrast was decision-aware minus random, for the flat controller with encoder memory, using mean $\J$ over budgets below 100\%. It counts as supported only if the whole 95\% interval is below zero. Intervals resample both tasks and 20 seeds. All other contrasts are secondary and uncorrected.
+\textbf{Resources.} Workers, encoder and coordinators used \texttt{gpt-4o-mini}. The ledger recorded \$21.06 across passes 1--2 (\$11.69 in pass 2: \$10.25 of replays, about \$0.0048 and 12 calls per replay) and \$21.43 in total. Prices are list prices at study time, and token counts are exact. All learning runs on CPU.
 
-\textbf{Baselines.} We compare a full-history LLM coordinator and a living-specification coordinator, which use the same actions; the existing team without memory; fixed always-action rules; and an empirical oracle.
-
-\section{Results}
-\textbf{Acquisition.} The primary contrast was supported (Table~\ref{tab:primary}). The gain sits at small budgets, at $-0.050$ with 5\% of the budget, $-0.032$ at 10\%, $-0.012$ at 20\%, and about zero from 50\% (Figure~\ref{fig:curves}). It survived a 100-fold CPU price. It did not differ from uncertainty sampling, which used 2 CPU seconds per seed against 175, and it did not extend to the Mealy controller ($+0.000$, $[-0.006, +0.006]$).
+\section{Results}\label{sec:results}
+\textbf{Every recomputable sealed number recomputes.} Success and $J$ for the fixed systems, the coordinators and the oracle recompute exactly from the sealed per-context rows.
 
 \begin{table}[t]\centering\small
-\begin{tabular}{lrr}\toprule
-Contrast (flat controller) & Diff. & 95\% interval\\\midrule
-\textbf{Decision vs random} & \textbf{$-$0.0163} & \textbf{[$-$0.0200, $-$0.0124]}\\
-Decision vs passive & $-$0.0139 & [$-$0.0184, $-$0.0097]\\
-Decision vs uncertainty & $-$0.0016 & [$-$0.0049, +0.0015]\\
-Primary at \$5/CPU-hour & $-$0.0131 & [$-$0.0169, $-$0.0089]\\\bottomrule
+\begin{tabular}{lrrr}\toprule
+System & Success & Cost & $J$\\\midrule
+Oracle (rep 1 picks, rep 2 scores) & 96.4\% & 0.56 & 0.176\\
+Learned flat (reads 19 predicates) & 96.1\% & 0.67 & 0.207\\
+Learned flat-$k$ (4) & 96.0\% & 0.87 & 0.259\\
+``Mealy'' (3) & 96.0\% & 0.88 & 0.261\\
+Full-history LLM & 93.6\% & 0.89 & 0.286\\
+Living-spec LLM & 94.4\% & 0.93 & 0.289\\
+Always retrieve-validate & \textbf{97.2\%} & 1.19 & 0.326\\
+Always revise-validate & 96.0\% & 1.37 & 0.382\\
+Always continue & 58.2\% & 0 & 0.418\\
+Existing team & 93.6\% & 1.56 & 0.453\\\bottomrule
 \end{tabular}
-\caption{Acquisition contrasts: mean $\J$ over budgets below 100\%. Negative favours decision-aware.}\label{tab:primary}
+\caption{Sealed final split (251 change points, 69 tasks). Cost is recovery cost in median planning runs, including decision calls and, for learned controllers, the encoder.}\label{tab:systems}
 \end{table}
 
-\begin{figure*}[t]\centering
-\includegraphics[width=0.82\textwidth]{../experiments/figures/fig1_learning_curves.pdf}
-\caption{Loss on the final split against acquisition budget, for the flat controller. Gold memory is a diagnostic only.}\label{fig:curves}
-\end{figure*}
+\textbf{Selection matters through cost, not success.} Always re-validating had the highest success (Table~\ref{tab:systems}). Against it, the learned controller's $J$ advantage of $-0.120$ comes entirely from cost ($-0.132$), while success cost it $+0.012$. Against the full-history coordinator ($-0.079$), 70\% is cost and 30\% success: the coordinator intervened on 55 of 93 harmless changes and continued on 8 broken plans. Against the existing team ($-0.246$), 90\% is cost, because it re-runs the workflow on every change. A $\lambda$ sweep over the same rows puts the break-even with always-retrieve at $\lambda=0.023$. Selective intervention wins only when one failure is worth fewer than about 44 median planning runs. At $\lambda=0$, always-retrieve is best.
 
-\textbf{Deployed systems.} Table~\ref{tab:systems} shows that the learned flat controller came close to the oracle and beat the full-history coordinator by $-0.079$ $[-0.096,-0.061]$ and the existing team by $-0.246$ $[-0.305,-0.191]$. The Mealy controller was worse than flat, so we found no value in sequential structure here.
-
-\begin{table}[t]\centering\small
-\begin{tabular}{lrrrr}\toprule
-System & $\J$ & Succ. & Cost & Unnec.\\\midrule
-Empirical oracle & 0.176 & 96.4\% & 0.56 & 0\%\\
-\textbf{Learned flat} & \textbf{0.207} & 96.1\% & 0.67 & 0\%\\
-Learned Mealy & 0.261 & 96.0\% & 0.88 & 26\%\\
-Full-history LLM & 0.286 & 93.6\% & 0.89 & 50\%\\
-Living-spec LLM & 0.289 & 94.4\% & 0.93 & 50\%\\
-Always retrieve & 0.326 & 97.2\% & 1.19 & 100\%\\
-Always revise & 0.382 & 96.0\% & 1.37 & 100\%\\
-Always continue & 0.418 & 58.2\% & 0 & 0\%\\
-Existing team & 0.453 & 93.6\% & 1.56 & 20\%\\\bottomrule
-\end{tabular}
-\caption{Final split. Cost is in median planning runs. ``Unnec.'' is the share of still-valid plans that received an intervention.}\label{tab:systems}
-\end{table}
-
-\textbf{Decision-preserving memory.} On probes of the distinguishing fact, the flat controller intervened on 100\% of broken plans and 0\% of still-valid ones, against 78\% and 34\% for the full-history coordinator (Figure~\ref{fig:paired}). The same event received a different response depending on what was remembered.
+\textbf{Memory, not learning, made the choice.} The flat controller intervened on 100\% of broken probes and 0\% of still-valid ones, against 78\% and 34\% for the full-history coordinator (Figure~\ref{fig:paired}). A five-predicate rule, written after the seal, matched its choice on all 251 points: revise if the change hits the plan and cancels it or passes a stored limit, otherwise continue. Compressing the state cost 0.05 loss: flat-$k$ and ``Mealy'' were both worse than flat. Encoder accuracy on template text was 97--100\%.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{../experiments/figures/fig6_paired_decisions.pdf}
-\caption{Share of probes with an intervention. Good memory is high on the left and low on the right.}\label{fig:paired}
+\caption{Share of probes receiving an intervention, by whether the plan was still valid.}\label{fig:paired}
 \end{figure}
 
-\textbf{The limit of the learning result.} After the sealed run, we found that a seed-0 flat controller chose exactly the same action as a simple rule on all 251 points: if the change hits the plan and cancels it or passes a stored limit, revise; otherwise continue. The rule was written after seeing results, so this is post-hoc. It shows that the controller rediscovered what our predicates already encode. The learning found this rule from outcomes without being given it, but the practical gain comes from accurate memory plus a simple decision.
+\subsection{Acquisition}\label{sec:acq}
+\textbf{As preregistered,} decision-aware minus random was $-0.0163$ $[-0.0200,-0.0124]$, so it was supported. Against uncertainty sampling it was $-0.0016$ $[-0.0049,+0.0015]$, and for ``Mealy'' $+0.000$ $[-0.006,+0.006]$. The gain was $-0.050$ at a 5\% budget, $-0.032$ at 10\%, $-0.012$ at 20\% and about 0 from 50\%.
 
-\textbf{What fixed the system.} The largest improvements were engineering findings, all made on training data. A silent parsing failure had dropped sessions in about 145 of 320 first-pass histories. After the fix, encoder accuracy reached 97--100\% on the final split, on template text. Gates then stopped the run twice before the freeze. Recoveries failed because agents misread limits or repeated searches, and both issues were fixed without changing any threshold.
+\textbf{Exploratory review.} At the 5\% budget decision-aware bought 202 labels and uncertainty 204, but random only 73 and passive 80 (Figure~\ref{fig:labels}). Uncertainty sampling, which shares the per-cost denominator but not the decision objective, recovered $-0.042$ of the $-0.050$ gain. Comparing each strategy with random's curve at the same number of labels leaves $-0.013$ for decision-aware, $-0.004$ for uncertainty and $-0.006$ for passive at 5\%, shrinking with budget. Because the cost-aware scores also used unrevealed realized costs, we cannot separate decision-awareness from cost information in this run. The per-context, per-seed arrays needed to recompute these intervals live only in the pass-2 database.
 
-\textbf{Live prompts.} We built a prompt interface over PostgreSQL and tested it on routes the study had not used, with free-form wording. It understood 29 of 30 trips, and 27 of 30 initial plans were valid. Across 48 changes it succeeded 93.8\% of the time at \$0.00076 per change. It beat the existing team ($-0.257$, $[-0.355,-0.170]$) and all fixed rules, but its lead over the full-history coordinator was not clear ($-0.037$, $[-0.117,+0.059]$). These prompts were written by us, so this shows only that the pipeline handles new wording.
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{../experiments/review/fig_labels.pdf}
+\caption{Sealed pass-2 curves. Left: labels bought by budget. Right: final-split loss against labels bought. The cost-aware strategies sit near random's curve once label count is accounted for.}\label{fig:labels}
+\end{figure}
 
-\section{Can Harder Cases Restore a Role for Learning?}
-We then designed four harder case types: hedged wording, superseded requirements, must-fly cascades, and no-alternative cases. We added simulated \texttt{clarify} and \texttt{escalate} actions, and set a gate in advance: stop if a rule ties on paper. On 115 scored simulated cases, a hand-written rule scored $0.160$ against $0.186$ for a learner, and more training data did not close the gap. Most remaining headroom was in hedged wording, where the base rates were our own placeholders. We therefore did not run a paid pilot.
+\textbf{Corrected method, stand-in only.} With expected costs and a cost-weighted random control, on a scripted stand-in team (not LLMs), single-observation EVSI was zero for most candidates, as non-concave value of information predicts \cite{frazier2010}. On the deployed policy no strategy differed from cost-weighted random. A regenerated bank with identical success outcomes moved the 10-seed contrasts by more than their intervals, so these development results are not evidence.
 
-This is a simulation, one author wrote both the rule and the generator, and fixed worker reliability removes a source of learnable variation, so it is suggestive only. It does sharpen the lesson: when requirements are observable and outcomes follow from them, code beats learning.
+\section{Ablations and Failure Analysis}
+\textbf{Worker context (pass 1, burned, $n=41$).} Summarizing worker context lowered retrieve-validate success by 12 points $[-19,-5]$. This failure is partly constructed: the summary keeps only the plan. Role-scoped context changed success by $+4.9$ $[0,+12]$.
 
-\section{Limitations}
+\textbf{Single agent (pass 1, $n=31$).} A solo agent's initial plans were valid 83\% of the time against 100\% for the team. Recovery success differed by $-3$ $[-27,+17]$ points for retrieve and $-19$ $[-38,0]$ for revise. These intervals are too wide for a claim.
+
+\textbf{Stronger model (pass 1, $n=17$).} \texttt{gpt-4o} raised retrieve-validate success by 18 points $[0,+37]$ at 16 times the cost.
+
+\textbf{Failures.} On the final split, 14 of the existing team's 16 failures and most LLM-action failures were stalls or horizon hits (turn or transition limits), not wrong plans. The existing team ran under recovery limits ($H=8$, one search), not its own planning limits (10 transitions). Its success is therefore a lower bound. Its loss gap is 90\% cost in any case.
+
+\section{Limitations and Threats}\label{sec:limits}
 \begin{itemize}
-\item One flight domain, with generated messages and changes in the sealed study.
-\item The predicate library was hand-designed.
-\item Multi-session behavior is simulated. There is no real session resumption, identity layer or concurrency.
-\item Compact memory drives coordinator decisions, while workers keep full context.
-\item We evaluated 69 tasks rather than the proposed 120, and three actions rather than six.
-\item Ablations on worker context and single-agent recovery come from the first pass, on small samples.
-\item Only the primary contrast was pre-declared.
+\item \textbf{Privileged paths.} In passes 1--2, agent-visible table paths named the hidden scenario variant (e.g.\ \texttt{\ldots-deadline-strict/v0.csv}). This may have changed worker success in either direction. It is fixed in the current code but not re-measured.
+\item \textbf{Unrevealed costs and cost-weighting} confound the acquisition result (\S\ref{sec:acq}).
+\item \textbf{Exposure.} The final split is exposed, and the five-predicate rule and every analysis in \S\ref{sec:acq} are post hoc.
+\item \textbf{Synthetic scope.} The work uses one domain, template text, two travelers, a single change per checkpoint and three actions (no clarify or escalate). Changes were filtered to be feasible, and sessions are concatenated at planning time.
+\item \textbf{Information asymmetry.} The LLM coordinators were not shown the booked flights' table rows (fixed since).
+\item \textbf{Lost replicates.} Replicate agreement was 98\%, so action-level noise is small, but the per-seed arrays and traces are not in the repository.
+\item \textbf{Not supported.} We do not measure persistent recurrence after recovery, real multi-user identity, or any held-out third pass.
 \end{itemize}
 
+\section{Reproduction}
+\texttt{python3.12 -m venv .venv \&\& .venv/bin/pip install -r requirements-lock.txt \&\& .venv/bin/pip install -e MetaAgent -e .} reproduces the environment: 106 offline tests passed in a fresh copy. \texttt{python experiments/review/pass2\_reanalysis.py} checks the seal hash and regenerates every number in \S\ref{sec:results}--\S\ref{sec:acq} that does not need the database. Re-running pass 2 needs Docker, an API key and about \$12. The held-out third pass is specified in \texttt{experiments/heldout/preregistration.json} and runs with \texttt{python -m recover.heldout} (audit, freeze, train, final, analyze; projected \$26). It is blocked on decisions listed there.
+
 \section{Conclusion}
-Decision-aware acquisition beat random collection in a pre-registered test, but modestly, and it did not beat uncertainty sampling. Decision-preserving memory worked: the system separated histories that a summary would merge, at lower cost than practical baselines. The controller, however, matched a simple rule, so memory quality rather than policy sophistication drove the gain. Future work should test settings where the answer is statistical, using independently collected human labels for ambiguous language and externally written messages.
+On this task family, recovery quality depends on accurate structured memory and a simple rule. Learning and acquisition add little that a rule over the right predicates does not already give. The most important weakness is that the only confirmatory acquisition result is confounded by label count and by unrevealed cost information. The single experiment most likely to resolve it reruns the preregistered contrast with the corrected scorer against a cost-weighted random control. It should use a fresh replay bank of held-out routes collected with opaque table paths: the frozen third pass (150 + 150 database routes, 20 seeds). If decision-aware acquisition does not beat cost-weighted random there, the learning claim should be dropped.
 
-\section*{Reproducibility}
-Code, plans, manifests, the sealed result and all figures are in the project repository. \texttt{GETTING\_STARTED.md} gives setup steps tested on a clean copy. Total recorded API spend was about \$21.60, including reruns and a small \texttt{gpt-4o} comparison.
-
-\begin{thebibliography}{10}\small
+\begin{thebibliography}{12}\small
 \bibitem{abel2016} D. Abel, D. Hershkowitz, M. Littman. Near optimal behavior via approximate state abstraction. ICML 2016.
 \bibitem{cha2026} H. Cha, D. Weon, D. H. Kang. Knowledge-based zero-replay debugging of multi-agent LLM traces. arXiv:2606.14805, 2026.
-\bibitem{koohestani2026} R. Koohestani, A. G\"orpelio\u{g}lu, E. Klimov, B. Kulahcioglu Ozkan, M. Izadi. TriCEGAR: a trace-driven abstraction mechanism for agentic AI. arXiv:2601.22997, 2026.
+\bibitem{frazier2008} P. I. Frazier, W. B. Powell, S. Dayanik. A knowledge-gradient policy for sequential information collection. SIAM J. Control Optim. 47(5):2410--2439, 2008.
+\bibitem{frazier2010} P. I. Frazier, W. B. Powell. Paradoxes in learning and the marginal value of information. Decision Analysis 7(4):378--403, 2010.
+\bibitem{jiang2026} S. Jiang, K. Pahwa, Y. Zhang, Y. Zhang, W. Xia, S. Soatto. Learning when human decisions matter: executor-relative consultation value for LLM agents. arXiv:2611.05814, 2026.
+\bibitem{kapoor2007} A. Kapoor, E. Horvitz, S. Basu. Selective supervision: guiding supervised learning with decision-theoretic active learning. IJCAI 2007.
 \bibitem{li2026} Y. Li, H. Wang, X. Chen, Y. Cao, X. Tang. Counterfactual rollout replay: forkable environments as free process rewards for software engineering agents. arXiv:2609.33875, 2026.
 \bibitem{liao2026} W. Liao, Z. Wang, J. Zhang, J. Jin, Y. Xu, Z. Dou. StateGuard: analytical-state management with validity-aware intervention for long-horizon data agents. arXiv:2609.34134, 2026.
 \bibitem{ma2025} M. Ma, J. Zhang, F. Yang, Y. Kang, Q. Lin, S. Rajmohan, D. Zhang. DoVer: intervention-driven auto debugging for LLM multi-agent systems. arXiv:2512.06749, 2025.

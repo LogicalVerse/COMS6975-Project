@@ -9,6 +9,36 @@ recovery policies more efficiently than passive collection, random replay, or un
 contrast is supported on 69 unseen tasks, with important limits below. A live prompt app and a comparison on fresh
 free-form prompts are also done. Recorded spend: **$21.43** (about $1 of early setup tests was not recorded).
 
+## Class-project summary after review (2026-11-06)
+
+A skeptical post-seal review (exploratory; nothing sealed was rerun or rescored) changes how the results should be read.
+The paper draft (`report/report.tex`) is now framed as a **systems and measurement study**, not a new learning algorithm.
+
+- **What holds.** A checkpoint-replay harness that measures every first recovery action from the same saved state.
+  On the sealed split, choosing the action matters through **cost, not success**:
+  - always re-validating had the highest success (97.2%);
+  - a selective policy over structured memory matched the oracle's success within a point at about half the cost;
+  - selective intervention beats always re-validating only when one failure is worth fewer than about 44 planning
+    runs (λ > 0.023).
+- **What does not hold as stated.** The sealed acquisition win (-0.016 vs random) is confounded:
+  - decision-aware bought 2.8x random's labels at the 5% budget;
+  - uncertainty sampling, which also divides by cost, captured 84% of the gain;
+  - both cost-aware scorers used each node's *realized* (unrevealed) cost.
+- **Learned controller vs a rule.** The learned controller equals a five-predicate rule. The compact "Mealy" controller
+  is feature selection plus a tree, and compression cost 0.05 J.
+- **Defects found and fixed in code, not re-measured.**
+  - Agent-visible table paths named the hidden variant in passes 1-2.
+  - LLM coordinators lacked the booked flights' rows.
+  - Agents' code could import the evaluator.
+- **Records.** Defects, new work and withdrawn claims are in `experiments/protocol_changes.json`. The numbers come from
+  `experiments/review/pass2_reanalysis.py`, and `requirements-lock.txt` is the environment that passed 106/106 tests in
+  a fresh copy.
+- **Next decisive experiment.** The frozen third pass, `python -m recover.heldout` (projected about $26). It compares
+  corrected decision-aware acquisition against cost-weighted random on fresh held-out routes, and is blocked on the
+  decisions in `experiments/heldout/preregistration.json`.
+
+The table below is the original sealed summary, kept unchanged for the record.
+
 ## Results in brief
 
 | Question | Answer |

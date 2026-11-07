@@ -44,6 +44,18 @@ decisions = Table("decisions", meta,
                   Column("key", String, primary_key=True), Column("system", String, index=True),
                   Column("change_id", String), Column("action", String), Column("usd", Float),
                   Column("rationale", Text))
+# Harness (recover/runtime/harness.py): evidence log, checkpoints, and outcome rows of isolated branches.
+run_events = Table("run_events", meta,
+                   Column("run_id", String, primary_key=True), Column("seq", Integer, primary_key=True),
+                   Column("project_id", String, index=True), Column("session_id", String), Column("user_id", String),
+                   Column("kind", String), Column("data", JSON))
+checkpoints = Table("checkpoints", meta,
+                    Column("checkpoint_id", String, primary_key=True), Column("project_id", String, index=True),
+                    Column("run_id", String), Column("data", JSON))
+# latest attempt per project run / branch key; earlier attempts' events stay in run_events under their own run_id
+outcomes = Table("outcomes", meta,
+                 Column("key", String, primary_key=True), Column("checkpoint_id", String, index=True),
+                 Column("status", String), Column("attempt", Integer), Column("data", JSON))
 working_states = Table("working_states", meta,
                        Column("change_id", String, primary_key=True), Column("scenario_id", String),
                        Column("predicates", JSON), Column("version", String))
@@ -164,6 +176,45 @@ class Store:
 
     def get_working_states(self):
         return {r["change_id"]: r for r in self._rows(select(working_states))}
+
+    # harness: a run's events and its result row are committed together, once (re-committing replaces, never appends)
+    def commit_run(self, events, checkpoint=None, outcome=None):
+        def fn(conn):
+            for run_id in {e["run_id"] for e in events}:
+                conn.execute(delete(run_events).where(run_events.c.run_id == run_id))
+            if events:
+                conn.execute(insert(run_events), events)
+            for table, key, row in ((checkpoints, "checkpoint_id", checkpoint), (outcomes, "key", outcome)):
+                if row is not None:
+                    conn.execute(delete(table).where(table.c[key] == row[key]))
+                    conn.execute(insert(table).values(**row))
+        self._write(fn)
+
+    def get_run_events(self, run_id=None, project_id=None):
+        stmt = select(run_events)
+        if run_id is not None:
+            stmt = stmt.where(run_events.c.run_id == run_id)
+        if project_id is not None:
+            stmt = stmt.where(run_events.c.project_id == project_id)
+        return sorted(self._rows(stmt), key=lambda r: (r["run_id"], r["seq"]))
+
+    def get_checkpoint(self, checkpoint_id=None, run_id=None):
+        stmt = select(checkpoints).where(checkpoints.c.checkpoint_id == checkpoint_id) if checkpoint_id else \
+            select(checkpoints).where(checkpoints.c.run_id == run_id)
+        rows = self._rows(stmt)
+        return rows[0]["data"] if rows else None
+
+    def get_checkpoints(self):
+        return [r["data"] for r in self._rows(select(checkpoints))]
+
+    def get_outcome(self, key):
+        rows = self._rows(select(outcomes).where(outcomes.c.key == key))
+        return rows[0] if rows else None
+
+    def get_outcomes(self, checkpoint_id=None):
+        stmt = select(outcomes) if checkpoint_id is None else select(outcomes).where(
+            outcomes.c.checkpoint_id == checkpoint_id)
+        return self._rows(stmt)
 
     def reset(self):
         meta.drop_all(self.engine)

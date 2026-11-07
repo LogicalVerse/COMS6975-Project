@@ -24,9 +24,10 @@ def design(X, actions):
 
 
 class Ensemble:
-    def __init__(self, n=config.ENSEMBLE_SIZE, seed=0, features=None):
+    def __init__(self, n=config.ENSEMBLE_SIZE, seed=0, features=None, max_depth=None, min_leaf=None):
         self.n, self.seed = n, seed
         self.features = features          # column subset of X (None = all predicates)
+        self.max_depth, self.min_leaf = max_depth, min_leaf   # None = config values at fit time
         self.trees = []
 
     def _x(self, X):
@@ -38,7 +39,8 @@ class Ensemble:
         self.trees = []
         for b in range(self.n):
             idx = rng.randint(0, len(y), len(y))
-            t = DecisionTreeRegressor(max_depth=config.TREE_MAX_DEPTH, min_samples_leaf=config.TREE_MIN_LEAF,
+            t = DecisionTreeRegressor(max_depth=self.max_depth or config.TREE_MAX_DEPTH,
+                                      min_samples_leaf=self.min_leaf or config.TREE_MIN_LEAF,
                                       random_state=self.seed * 1000 + b)
             self.trees.append(t.fit(X[idx], np.asarray(y)[idx]))
         return self

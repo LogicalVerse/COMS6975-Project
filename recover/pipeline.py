@@ -246,7 +246,7 @@ def stage_baselines(store, args):
             store.put_decision({"key": f"spec_doc|{s.scenario_id}", "system": "spec_doc", "change_id": None,
                                 "action": None, "usd": usd, "rationale": doc})
             for ch in store.get_changes(s.scenario_id):
-                action, d_usd, reason = co.living_spec_decide(doc, runs[s.scenario_id]["plan"], ch)
+                action, d_usd, reason = co.living_spec_decide(doc, runs[s.scenario_id]["plan"], ch, s.table_path)
                 store.put_decision({"key": f"living_spec|{ch.change_id}", "system": "living_spec",
                                     "change_id": ch.change_id, "action": action, "usd": d_usd, "rationale": reason})
 

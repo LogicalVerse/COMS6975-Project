@@ -1,0 +1,332 @@
+{
+ "note": "EXPLORATORY, post-seal; not part of the preregistered analysis",
+ "contexts": 251,
+ "tasks": 69,
+ "norm_usd_recovered": 0.001612425,
+ "recomputed_vs_sealed": {
+  "always_continue": {
+   "success": [
+    0.5817,
+    0.5817
+   ],
+   "J": [
+    0.4183,
+    0.4183
+   ]
+  },
+  "always_retrieve_validate": {
+   "success": [
+    0.9721,
+    0.9721
+   ],
+   "J": [
+    0.3265,
+    0.3265
+   ]
+  },
+  "always_revise_validate": {
+   "success": [
+    0.9602,
+    0.9602
+   ],
+   "J": [
+    0.3816,
+    0.3816
+   ]
+  },
+  "full_history": {
+   "success": [
+    0.9363,
+    0.9363
+   ]
+  },
+  "living_spec": {
+   "success": [
+    0.9442,
+    0.9442
+   ]
+  },
+  "oracle": {
+   "success": [
+    0.9641,
+    0.9641
+   ]
+  },
+  "existing_team": {
+   "success": [
+    0.9363,
+    0.9363
+   ]
+  }
+ },
+ "overheads_inferred_cost_units": {
+  "full_history": 0.0527,
+  "living_spec": 0.0947,
+  "learned_flat_encoder": 0.1017
+ },
+ "decomposition_lambda_0.25": {
+  "always_continue": {
+   "J_diff": -0.2116,
+   "from_success": -0.3785,
+   "from_cost": 0.1669
+  },
+  "always_retrieve_validate": {
+   "J_diff": -0.1197,
+   "from_success": 0.012,
+   "from_cost": -0.1317
+  },
+  "always_revise_validate": {
+   "J_diff": -0.1749,
+   "from_success": -0.0,
+   "from_cost": -0.1749
+  },
+  "full_history": {
+   "J_diff": -0.0787,
+   "from_success": -0.0239,
+   "from_cost": -0.0548
+  },
+  "living_spec": {
+   "J_diff": -0.0822,
+   "from_success": -0.0159,
+   "from_cost": -0.0663
+  },
+  "existing_team": {
+   "J_diff": -0.246,
+   "from_success": -0.0239,
+   "from_cost": -0.2221
+  }
+ },
+ "lambda_sweep": {
+  "0.0": {
+   "always_continue": 0.4183,
+   "always_retrieve_validate": 0.0279,
+   "always_revise_validate": 0.0398,
+   "full_history": 0.0637,
+   "living_spec": 0.0558,
+   "learned_flat": 0.0398,
+   "existing_team": 0.0637,
+   "oracle_in_sample": 0.0239,
+   "best_system": "always_retrieve_validate"
+  },
+  "0.01": {
+   "always_continue": 0.4183,
+   "always_retrieve_validate": 0.0398,
+   "always_revise_validate": 0.0535,
+   "full_history": 0.0726,
+   "living_spec": 0.0651,
+   "learned_flat": 0.0465,
+   "existing_team": 0.0793,
+   "oracle_in_sample": 0.0294,
+   "best_system": "always_retrieve_validate"
+  },
+  "0.02": {
+   "always_continue": 0.4183,
+   "always_retrieve_validate": 0.0518,
+   "always_revise_validate": 0.0672,
+   "full_history": 0.0815,
+   "living_spec": 0.0744,
+   "learned_flat": 0.0532,
+   "existing_team": 0.0949,
+   "oracle_in_sample": 0.035,
+   "best_system": "always_retrieve_validate"
+  },
+  "0.05": {
+   "always_continue": 0.4183,
+   "always_retrieve_validate": 0.0876,
+   "always_revise_validate": 0.1082,
+   "full_history": 0.1081,
+   "living_spec": 0.1024,
+   "learned_flat": 0.0732,
+   "existing_team": 0.1415,
+   "oracle_in_sample": 0.0515,
+   "best_system": "learned_flat"
+  },
+  "0.1": {
+   "always_continue": 0.4183,
+   "always_retrieve_validate": 0.1473,
+   "always_revise_validate": 0.1766,
+   "full_history": 0.1524,
+   "living_spec": 0.149,
+   "learned_flat": 0.1066,
+   "existing_team": 0.2193,
+   "oracle_in_sample": 0.0792,
+   "best_system": "learned_flat"
+  },
+  "0.25": {
+   "always_continue": 0.4183,
+   "always_retrieve_validate": 0.3265,
+   "always_revise_validate": 0.3816,
+   "full_history": 0.2855,
+   "living_spec": 0.2889,
+   "learned_flat": 0.2068,
+   "existing_team": 0.4527,
+   "oracle_in_sample": 0.162,
+   "best_system": "learned_flat"
+  },
+  "0.5": {
+   "always_continue": 0.4183,
+   "always_retrieve_validate": 0.6251,
+   "always_revise_validate": 0.7234,
+   "full_history": 0.5073,
+   "living_spec": 0.5221,
+   "learned_flat": 0.3737,
+   "existing_team": 0.8417,
+   "oracle_in_sample": 0.2985,
+   "best_system": "learned_flat"
+  },
+  "1.0": {
+   "always_continue": 0.4183,
+   "always_retrieve_validate": 1.2222,
+   "always_revise_validate": 1.407,
+   "full_history": 0.9508,
+   "living_spec": 0.9885,
+   "learned_flat": 0.7075,
+   "existing_team": 1.6196,
+   "oracle_in_sample": 0.4183,
+   "best_system": "always_continue"
+  }
+ },
+ "break_even_lambda_learned_vs_always_retrieve": 0.0227,
+ "acquisition_labels": {
+  "passive": {
+   "0.05": {
+    "labels": 80.0,
+    "J": 0.2351
+   },
+   "0.1": {
+    "labels": 161.5,
+    "J": 0.212
+   },
+   "0.2": {
+    "labels": 280.5,
+    "J": 0.186
+   },
+   "0.35": {
+    "labels": 280.5,
+    "J": 0.186
+   },
+   "0.5": {
+    "labels": 280.5,
+    "J": 0.186
+   },
+   "0.75": {
+    "labels": 280.5,
+    "J": 0.186
+   },
+   "1.0": {
+    "labels": 280.5,
+    "J": 0.186
+   }
+  },
+  "random": {
+   "0.05": {
+    "labels": 72.75,
+    "J": 0.2443
+   },
+   "0.1": {
+    "labels": 140.9,
+    "J": 0.2184
+   },
+   "0.2": {
+    "labels": 279.05,
+    "J": 0.1932
+   },
+   "0.35": {
+    "labels": 486.5,
+    "J": 0.1855
+   },
+   "0.5": {
+    "labels": 699.05,
+    "J": 0.1827
+   },
+   "0.75": {
+    "labels": 1049.15,
+    "J": 0.1811
+   },
+   "1.0": {
+    "labels": 1395.0,
+    "J": 0.1814
+   }
+  },
+  "uncertainty": {
+   "0.05": {
+    "labels": 203.7,
+    "J": 0.2027
+   },
+   "0.1": {
+    "labels": 287.15,
+    "J": 0.188
+   },
+   "0.2": {
+    "labels": 417.2,
+    "J": 0.1817
+   },
+   "0.35": {
+    "labels": 570.85,
+    "J": 0.181
+   },
+   "0.5": {
+    "labels": 722.4,
+    "J": 0.181
+   },
+   "0.75": {
+    "labels": 1005.1,
+    "J": 0.1828
+   },
+   "1.0": {
+    "labels": 1395.0,
+    "J": 0.1814
+   }
+  },
+  "decision": {
+   "0.05": {
+    "labels": 201.75,
+    "J": 0.1947
+   },
+   "0.1": {
+    "labels": 274.7,
+    "J": 0.1862
+   },
+   "0.2": {
+    "labels": 386.5,
+    "J": 0.1816
+   },
+   "0.35": {
+    "labels": 556.6,
+    "J": 0.1802
+   },
+   "0.5": {
+    "labels": 727.7,
+    "J": 0.1836
+   },
+   "0.75": {
+    "labels": 1066.6,
+    "J": 0.1813
+   },
+   "1.0": {
+    "labels": 1394.6,
+    "J": 0.1815
+   }
+  }
+ },
+ "label_matched_vs_random_curve": {
+  "decision": {
+   "0.05": -0.0126,
+   "0.1": -0.0077,
+   "0.2": -0.0076,
+   "0.35": -0.0044
+  },
+  "uncertainty": {
+   "0.05": -0.0042,
+   "0.1": -0.0049,
+   "0.2": -0.0063,
+   "0.35": -0.0034
+  },
+  "passive": {
+   "0.05": -0.0064,
+   "0.1": -0.0026,
+   "0.2": -0.0071,
+   "0.35": -0.0071
+  }
+ }
+}

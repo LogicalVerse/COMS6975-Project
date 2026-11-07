@@ -37,11 +37,14 @@ class Ledger:
 
     # -- attribution -------------------------------------------------------------------------------------
     @contextmanager
-    def track(self, tag, purpose):
-        """Attribute calls in this thread to `tag`; yields a dict accumulating tokens and USD for the block."""
+    def track(self, tag, purpose, cap_usd=None):
+        """Attribute calls in this thread to `tag`; yields a dict accumulating tokens and USD for the block.
+        Blocks nest: a call counts toward every enclosing block (attribution goes to the innermost tag).
+        `cap_usd` also refuses calls once this block has spent that much (e.g. a branch's remaining budget);
+        the call that crosses the cap still completes, so a block can overshoot by one call."""
         totals = {"prompt": 0, "completion": 0, "cached": 0, "usd": 0.0, "calls": 0}
         previous = getattr(self._local, "ctx", None)
-        self._local.ctx = (tag, purpose, totals)
+        self._local.ctx = (tag, purpose, totals, cap_usd, previous)
         try:
             yield totals
         finally:
@@ -51,17 +54,25 @@ class Ledger:
     def before_call(self, model):
         if self.spent_usd >= self.cap_usd:
             raise BudgetExceeded(f"Budget cap ${self.cap_usd:.2f} reached (spent ${self.spent_usd:.4f}).")
+        ctx = getattr(self._local, "ctx", None)
+        while ctx:
+            if ctx[3] is not None and ctx[2]["usd"] >= ctx[3]:
+                raise BudgetExceeded(f"{ctx[0]}: block cap ${ctx[3]:.4f} reached (spent ${ctx[2]['usd']:.4f}).")
+            ctx = ctx[4]
 
     def after_call(self, model, usage):
         cached = getattr(getattr(usage, "prompt_tokens_details", None), "cached_tokens", 0) or 0
         usd = estimate_usd(model, usage.prompt_tokens, usage.completion_tokens, cached)
-        tag, purpose, totals = getattr(self._local, "ctx", None) or ("untracked", "untracked", None)
-        if totals is not None:
+        ctx = getattr(self._local, "ctx", None)
+        tag, purpose = ctx[:2] if ctx else ("untracked", "untracked")
+        while ctx:
+            totals = ctx[2]
             totals["prompt"] += usage.prompt_tokens
             totals["completion"] += usage.completion_tokens
             totals["cached"] += cached
             totals["usd"] += usd
             totals["calls"] += 1
+            ctx = ctx[4]
         entry = {"t": time.time(), "model": model, "tag": tag, "purpose": purpose, "prompt": usage.prompt_tokens,
                  "completion": usage.completion_tokens, "cached": cached, "usd": usd}
         with self._lock:

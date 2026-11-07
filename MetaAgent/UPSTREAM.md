@@ -25,6 +25,10 @@
 - Logs go to `MetaAgent/workspace/` regardless of cwd (`METAAGENT_WORKSPACE` overrides).
 - `max_turns_per_state` constructor argument (upstream hardcoded 4).
 
+`tools/code_executor.py`
+- `execute_code(..., env=None)`: optional environment for the subprocess (the study passes a scrubbed one, so agent
+  code cannot read API keys or reach the evaluator/store modules).
+
 Other
 - `baseclass/MultiAgent.py`, `config.yaml`: removed API keys that were committed upstream.
 - `requirements.txt`: added packages the code imports but upstream did not list.

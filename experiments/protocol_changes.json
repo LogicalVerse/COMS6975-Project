@@ -1,0 +1,42 @@
+{
+ "purpose": "Every change made after the second-pass seal (2026-11-04), so the sealed evaluation is never confused with later work. Nothing here re-ran or re-scored the sealed final split; the third-pass held-out run has not been started.",
+ "sealed_evaluation": {"report": "experiments/results_second_pass.json", "seal": "experiments/final_seal.json",
+                       "hash_verified": "2026-11-06 (sha256 matches)", "status": "unchanged; exposed after unsealing, so it is no longer a held-out set"},
+ "defects_found_in_sealed_pass2": [
+  {"defect": "Agent-visible flight-table paths contained scenario and change ids (e.g. .../test-194-deadline-strict/v0.csv, ...-c2-harmless.csv), naming the hidden variant",
+   "affects": "every LLM-executed outcome in passes 1-2 (all retrieve/revise/existing-team replays), not the coordinators' inputs",
+   "direction": "unknown; could raise worker success uniformly or unevenly by action", "fixed": "stage 5: content-addressed opaque paths (tasks/checker.put_table)"},
+  {"defect": "Acquisition scores divided by each candidate node's REALIZED cost, an unrevealed outcome",
+   "affects": "pass-2 decision-aware and uncertainty strategies (the primary contrast)", "fixed": "stage 8: expected-cost model from revealed nodes only (learn/acquire.py)"},
+  {"defect": "Cost-weighted strategies were compared with an unweighted random baseline (no cost-weighted random control)",
+   "affects": "pass-2 primary contrast: decision bought 202 labels vs random 73 at the 5% budget", "fixed": "stage 8: cost_random control"},
+  {"defect": "Cost normalizer (median initial-run USD) included final-split runs", "affects": "all pass-2 J values slightly", "fixed": "stage 7: train-only c0"},
+  {"defect": "Full-history and living-spec coordinators were not shown the booked flights' table rows that the rule/learned controllers' predicates use",
+   "affects": "pass-2 coordinator baselines (mostly delay/fee decisions)", "fixed": "stage 6: booked rows added; unparsed replies counted"},
+  {"defect": "Existing-team baseline ran under recovery limits (H=8, single search) rather than its own initial-run limits (10 transitions, no single-search rule)",
+   "affects": "pass-2 existing-team success (14 of its 16 failures were stalls or horizon hits)", "fixed": "not changed; disclosed"},
+  {"defect": "Agents' code ran with the full environment (API key, store URL) and could import the evaluator modules",
+   "affects": "risk only; no evidence of use in logs we could inspect (pass-2 traces live in a database not in the repo)", "fixed": "stage 9: scrubbed tool environment and sandboxed import path; audit probe"},
+  {"defect": "The 'Mealy' controller recomputes its state from the full predicate vector; it is feature selection plus a decision tree, not a sequential machine",
+   "affects": "wording of the FSM contribution", "fixed": "described as such; compact controller with bounded online memory (stage 7)"}
+ ],
+ "new_work_after_seal": [
+  {"stage": 5, "type": "infrastructure", "what": "harness: identity, event log, verified checkpoints, isolated branches (recover/runtime/harness.py)"},
+  {"stage": 6, "type": "pilot design (not run)", "what": "experiments/pilot_headroom.py with a go rule written before any pilot outcome"},
+  {"stage": 7, "type": "method", "what": "explicit training records, predictor with fallbacks, honest compact-memory refinement, versioned bundles"},
+  {"stage": 8, "type": "method", "what": "EVSI acquisition with matched controls; development results on a scripted stand-in only"},
+  {"stage": 9, "type": "protocol (not run)", "what": "held-out runner, draft preregistration with PENDING human decisions, dataset/split pinning"},
+  {"stage": 10, "type": "exploratory review", "what": "experiments/review/pass2_reanalysis.py over sealed rows: success/cost decomposition, lambda sweep, label counts"}
+ ],
+ "withdrawn": [
+  {"claim": "stage 8: decision-aware beats uncertainty sampling on the model argmin (stand-in development, -0.023 [-0.037,-0.009])",
+   "reason": "a fresh-environment rebuild with identical success outcomes (only <1% fake-cost and identifier differences) gave -0.0015, outside that interval: 10-seed development intervals understate trajectory variance"}
+ ],
+ "reproducibility_checks_2026_11_06": [
+  "sealed report hash matches the seal",
+  "all fixed-system success/J numbers in the sealed table recompute exactly from the sealed per-context rows",
+  "fresh copy + fresh venv following setup.sh: 106/106 offline tests pass (requirements-lock.txt records versions)",
+  "stand-in bank regenerated in the fresh environment: identical success outcomes; strategy contrasts not stable (see withdrawn)",
+  "the sealed primary bootstrap itself cannot be recomputed from the repo: per-context x seed arrays and the replay bank live only in the pass-2 PostgreSQL volume"
+ ]
+}

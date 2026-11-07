@@ -298,6 +298,7 @@ def execute_code(
     filename: Optional[str] = None,
     work_dir: Optional[str] = None,
     lang: Optional[str] = "python",
+    env: Optional[dict] = None,
 ) -> str:
     """
     Execute code locally in a subprocess (Linux only).
@@ -337,7 +338,7 @@ def execute_code(
 
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(
-            subprocess.run, cmd, cwd=work_dir, capture_output=True, text=True, timeout=DEFAULT_TIMEOUT
+            subprocess.run, cmd, cwd=work_dir, capture_output=True, text=True, timeout=DEFAULT_TIMEOUT, env=env
         )
         try:
             result = future.result(timeout=DEFAULT_TIMEOUT)

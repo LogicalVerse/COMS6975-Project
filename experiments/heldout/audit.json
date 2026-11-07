@@ -1,0 +1,176 @@
+{
+ "date": "2026-11-06",
+ "ready": false,
+ "checks": [
+  {
+   "check": "preregistration complete (no PENDING decisions)",
+   "ok": false,
+   "detail": [
+    "primary_metric",
+    "primary_policy",
+    "primary_contrast",
+    "spending_cap_usd",
+    "coordinator_model",
+    "go_decision",
+    "sample_size_justification"
+   ],
+   "owner": "human"
+  },
+  {
+   "check": "code committed (science files clean)",
+   "ok": false,
+   "detail": "HEAD 657a6f47149c; 18 uncommitted science files",
+   "owner": "human"
+  },
+  {
+   "check": "dataset pinned and hashes match",
+   "ok": true,
+   "detail": {
+    "revision": "8736504ecfc31b7f8b7e40122873c337e83fff7c",
+    "have": {
+     "queries": {
+      "train": "2c02c4a31bf0",
+      "validation": "0e54b26b13c0",
+      "test": "d1c891868345"
+     },
+     "database_flights_csv": "8dafdb0e3f8b79ce599a1e612a772865295bc226b46e5fb278368f7255b11cee"
+    }
+   },
+   "owner": "auto"
+  },
+  {
+   "check": "source-group split matches preregistered route lists",
+   "ok": true,
+   "detail": {
+    "computed": {
+     "train": "063fca9317176e0b",
+     "final": "a41cddf2f096e725"
+    },
+    "sizes": {
+     "train": 150,
+     "final": 150
+    },
+    "overlap": 0
+   },
+   "owner": "auto"
+  },
+  {
+   "check": "model/provider configured",
+   "ok": false,
+   "detail": {
+    "worker_model": "gpt-4o-mini",
+    "coordinator_model": "gpt-4o-mini",
+    "openai_base_url": "api.openai.com (default)",
+    "api_key_present": false
+   },
+   "owner": "human"
+  },
+  {
+   "check": "spending cap authorized and covers the projection",
+   "ok": false,
+   "detail": {
+    "cap": "PENDING: authorized total for train + final + ablations (projection: `python -m recover.heldout plan`)",
+    "projected": 26.26
+   },
+   "owner": "human"
+  },
+  {
+   "check": "pilot evidence for sample size and seeds",
+   "ok": false,
+   "detail": "experiments/pilot/pilot_headroom.json missing: the capped pilot has not run",
+   "owner": "human"
+  },
+  {
+   "check": "evaluator separated from agent-visible tools",
+   "ok": true,
+   "detail": {
+    "agent_tool_imports": [
+     "csv"
+    ],
+    "evaluator_or_store_importable_by_agent_code": false,
+    "agent_tools_importable": true,
+    "secrets_or_RECOVER_vars_visible": "[]",
+    "table_dir_apart_from_store_and_ledger": true
+   },
+   "owner": "auto"
+  },
+  {
+   "check": "final split untouched before freeze",
+   "ok": true,
+   "detail": "0 final checkpoints",
+   "owner": "auto"
+  }
+ ],
+ "commit": "657a6f47149c96ec81a091b76b900a4e2228ddd2",
+ "model_config": {
+  "worker_model": "gpt-4o-mini",
+  "coordinator_model": "gpt-4o-mini",
+  "encoder_model": "gpt-4o-mini",
+  "worker_temperature": 0.2,
+  "encoder_temperature": 0.0,
+  "coordinator_temperature": 0.0,
+  "prices_usd_per_1M": {
+   "gpt-4o-mini": [
+    0.15,
+    0.075,
+    0.6
+   ],
+   "gpt-4o": [
+    2.5,
+    1.25,
+    10.0
+   ]
+  },
+  "openai_base_url": "api.openai.com (default)",
+  "azure": false,
+  "api_key_present": false,
+  "max_retries": "6",
+  "note": "provider-side model snapshots are not pinned by the alias; record the response model id from the first paid call (ledger 'model' field) in the run log"
+ },
+ "dataset": {
+  "hf_dataset": "osunlp/TravelPlanner",
+  "hf_revision": "8736504ecfc31b7f8b7e40122873c337e83fff7c",
+  "database_drive_id": "1pF1Sw6pBmq2sFkJvm-LzJOqrmfWoQgxE",
+  "queries": {
+   "train": "2c02c4a31bf08599ea84013565a05d9a1a0a1b0c7613ded0ca932fb964780da1",
+   "validation": "0e54b26b13c0b6d50e8683765e930bffca949488c44634e530da899914d40e80",
+   "test": "d1c8918683455ee9986e2e61a1aa31cf8f7a493a775b6d7ff59f26a421b89cc1"
+  },
+  "database_flights_csv": "8dafdb0e3f8b79ce599a1e612a772865295bc226b46e5fb278368f7255b11cee",
+  "database_zip": "de345b0c243cd8c85355a264c5124db5db275327d2a38fa8685c6e69fabb650b"
+ },
+ "fingerprint": {
+  "config": "e9ea4c0a6090",
+  "team": "f8d5ba050994",
+  "solo_team": "3ffc26696344",
+  "encoder_prompt": "edb667b1858c",
+  "files": {
+   "recover/config.py": "9832936ca901",
+   "recover/runtime/harness.py": "a66855ff244b",
+   "recover/runtime/mas.py": "9e47c6930f6a",
+   "recover/runtime/actions.py": "c4822f4e1a5a",
+   "recover/runtime/flight_team.json": "d791c2703adf",
+   "recover/runtime/solo_agent.json": "ac979ef70059",
+   "recover/tools/flights.py": "7b66e80014e6",
+   "recover/tasks/checker.py": "90b306584a9d",
+   "recover/tasks/generator.py": "20d3c789072b",
+   "recover/tasks/spec.py": "7e15aeb81766",
+   "recover/memory/encoder.py": "a1d211f4df5b",
+   "recover/memory/state.py": "fbc8e774820d",
+   "recover/memory/store.py": "0584a7b8a842",
+   "recover/eval/coordinators.py": "b6ef3aed5504",
+   "recover/eval/metrics.py": "663b711c9e3d",
+   "recover/learn/records.py": "ad37be15b638",
+   "recover/learn/policy.py": "7e4eb8510e49",
+   "recover/learn/models.py": "0cdb40f330be",
+   "recover/learn/train.py": "b50ed6faeaf0",
+   "recover/learn/acquire.py": "28be8a400096",
+   "recover/data/travelplanner.py": "f1ef8ebdaff1",
+   "recover/ledger.py": "be2eb066998e",
+   "recover/heldout.py": "c4449273e0f6",
+   "MetaAgent/baseclass/LLM.py": "76847de7d3a7",
+   "MetaAgent/baseclass/MultiAgent.py": "28bff53b62bf",
+   "MetaAgent/tools/code_executor.py": "deda6b8ad6a5"
+  }
+ }
+}
