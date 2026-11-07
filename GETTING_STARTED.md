@@ -43,14 +43,14 @@ was tested on macOS, not Windows.
 ```bash
 git clone <repo-url>
 cd COMS6975-Project
-git checkout Arya/first_pass        # until this is merged
 ./setup.sh                          # about 3-5 minutes; spends no API credits
 ```
 
 If `python3.11` is not installed, use the version you have: `PYTHON=python3.12 ./setup.sh`.
 
 `setup.sh` is safe to run again. It creates `.venv`, installs everything, creates `.env`, starts PostgreSQL, creates the
-databases, downloads the flight data, and runs the offline tests. It should end with a line like `36 passed` and `Done.`
+databases, downloads the flight data, and runs the offline tests. It should end with a line like `106 passed` and `Done.` `requirements-lock.txt` lists the exact package versions of a
+fresh Python 3.12 environment that passed every test, if you need to match it.
 
 Then add your key to `.env` (never commit this file):
 
@@ -264,7 +264,10 @@ Read in this order:
 | 7 | `recover/memory/encoder.py`, `state.py`, `store.py` | Messages to records to yes/no facts to PostgreSQL |
 | 8 | `recover/tasks/generator.py`, `checker.py` | How test scenarios are built and scored |
 | 9 | `recover/learn/models.py`, `acquisition.py` | The controllers and the research method |
-| 10 | `recover/analysis.py`, `freeze.py` | Statistics and the protections on the final split |
+| 10 | `recover/analysis.py`, `freeze.py` | Statistics and the protections on the final split (passes 1-2) |
+| 11 | `recover/runtime/harness.py` | Checkpoint-replay harness: event log, checkpoints, isolated branches, outcomes |
+| 12 | `recover/learn/records.py`, `policy.py`, `train.py` | Replay records, learned and compact controllers, CLI |
+| 13 | `recover/learn/acquire.py`, `recover/heldout.py` | Corrected acquisition and the third-pass protocol (section 13) |
 
 `MetaAgent/` is the vendored framework; `MetaAgent/UPSTREAM.md` lists our changes to it. `tests/` is also useful
 reading: the tests show how each part is meant to behave.
@@ -335,6 +338,8 @@ resumed from a dump.
 | `MetaAgent/` | Vendored framework | Yes |
 | `tests/` | Offline tests | Yes |
 | `experiments/` | Plan, manifests, seal, results, figures, sample prompts, controller | Yes |
+| `experiments/heldout/` | Third-pass preregistration (draft) and readiness audit | Yes |
+| `experiments/review/`, `protocol_changes.json` | Post-seal review: exploratory reanalysis, defects, withdrawn claims | Yes |
 | `data/` | Downloads, flight tables, ledger, working files | No |
 | `.env` | Your key and settings | **No, never** |
 | `.venv/` | Python environment | No |
@@ -355,11 +360,13 @@ resumed from a dump.
 | `The final split is locked` / `It may only run once` | Working as intended; see section 8 |
 | Agents give different answers on repeat runs | Normal. LLM output varies. |
 
-Agent-written code runs unsandboxed on your machine, so read `tools/flights.py` before pointing this at anything sensitive.
+Agent-written code runs in a subprocess on your machine. Its environment is scrubbed (no API keys, and only
+`tools/flights.py` is importable), but it is not a security sandbox: it runs as your user with file access, so read
+`tools/flights.py` before pointing this at anything sensitive.
 
 ## 12. You are set up when
 
-- [ ] `./setup.sh` ends with `36+ passed` and `Done.` (the count may grow)
+- [ ] `./setup.sh` ends with `106 passed` and `Done.` (the count may grow)
 - [ ] `.env` has your key, and `git status` does not list it
 - [ ] The Ravi and Priya trip gives `"valid": true`
 - [ ] A change to a booked flight gives an `action` and a plan
@@ -370,74 +377,77 @@ Then read the [README results](README.md#final-results) and the code in the sect
 
 ## 13. Running the next training round (third pass)
 
-For whoever runs the next round. This trains a new controller on routes the project has never used, from the full TravelPlanner
-sandbox database (3.8M flight rows), and evaluates it on a fresh sealed test. The earlier sealed results are not affected.
+For whoever runs the next round. This trains on routes the project has never used, from the full TravelPlanner sandbox
+database (3.8M flight rows), and evaluates on a fresh held-out split that is scored once. The earlier sealed results are
+not affected.
 
-**Be clear on what this does.** The flight rows are not training examples. Training comes from agent replays, which cost money per
-task. A bigger run gives a larger, independent test and narrower intervals. It may not improve the numbers, and it does not address
-the finding that the controller matched a simple rule. Report whatever it shows.
+**Use `recover.heldout`, not `experiments/run_pass3.sh`.** The post-seal review found that the pass-2 acquisition code,
+which `run_pass3.sh` still runs through `recover.pipeline`, ranks candidates by their recorded costs before those labels
+are bought, and has no cost-weighted random control. `recover/learn/acquire.py` fixes both, and `recover/heldout.py`
+runs the protocol around it. `run_pass3.sh` is kept only as a record. Details are in `experiments/protocol_changes.json`.
 
-### What to update first
+**Be clear on what this does.** The flight rows are not training examples. Training comes from agent replays, which cost
+money per task. A bigger run gives a larger, independent test and narrower intervals. It may not improve the numbers, and
+it does not address the finding that the controller matched a simple rule. Report whatever it shows.
 
-| Update | How |
+### Before anything is spent
+
+| Step | How |
 |---|---|
-| Get the code | `git fetch origin && git checkout Arya/database_pass && git pull` |
-| Refresh setup | `./setup.sh` (Docker must be running) |
-| Add your key | Put `OPENAI_API_KEY` in `.env`, with at least **$15** of credit. Never paste it in chat. |
-| Choose the size | `N` = tasks for each of training and testing. Use the **same `N` in every command**. |
-| Spending cap | `RECOVER_BUDGET_USD` in `.env`. Your ledger starts at $0, so the default $23 covers `N=150`. |
+| Get the code | `git pull` on `main`, then `./setup.sh` (Docker must be running) |
+| Make the team decisions | Every value starting with `PENDING` in `experiments/heldout/preregistration.json`: primary metric, primary policy, primary contrast, spending cap, coordinator model, go/no-go and sample-size justification. Commit the filled-in file. |
+| Add your key | `OPENAI_API_KEY` in `.env`. Never paste it in chat. |
+| Spending cap | Set `RECOVER_BUDGET_USD` in `.env` to cover the preregistered cap plus the pilot. |
 
-The flight database downloads automatically on the first run (59 MB, no key needed).
-
-| `N` | Approximate cost | Final test size vs the 69 tasks so far |
-|---|---|---|
-| 80 | $7 | Slightly larger |
-| **150 (recommended)** | **$13** | About double |
-| 250 | $22 | About 3.6 times; raise the cap first |
+With the default 150 train and 150 final tasks, `plan` projects about **$26** (train $10.82, final $13.63, ablations
+$1.80) and suggests a cap of $34. The flight database downloads automatically on the first run (59 MB, no key needed).
 
 ### Run it, in this order
 
+Each part uses its own database, so nothing mixes with the earlier passes or with each other. The pilot must not share
+the held-out database: `recover.heldout` reuses any train scenarios it finds there.
+
 ```bash
-# 1. Small real check: about $0.10. All plans should be valid.
-N=150 LIMIT=2 ./experiments/run_pass3.sh train
+docker exec recover-pg createdb -U recover recover_pilot       # once
+docker exec recover-pg createdb -U recover recover_heldout     # once
+PG=postgresql+psycopg://recover:recover@localhost:5433
 
-# 2. Full training run: about 45 minutes and $6. Includes tuning.
-N=150 ./experiments/run_pass3.sh train > data/pass3/results/train.log 2>&1
+# 1. Headroom pilot on dev tasks only, hard-capped. The audit needs its output.
+export RECOVER_DB_URL=$PG/recover_pilot
+.venv/bin/python experiments/pilot_headroom.py plan --tasks 21              # no API calls: cost projection
+.venv/bin/python experiments/pilot_headroom.py run --tasks 21 --max-usd 5
+.venv/bin/python experiments/pilot_headroom.py analyze                     # writes experiments/pilot/
 
-# 3. Gates. Every line must say PASS.
-.venv/bin/python experiments/check_gates.py data/pass3/results/tuning.json
-
-# 4. Lock everything. This unlocks the final split.
-N=150 ./experiments/run_pass3.sh freeze
-
-# 5. Final test and sealed analysis: about 1-2 hours and $7. This can only succeed once.
-N=150 ./experiments/run_pass3.sh final > data/pass3/results/final.log 2>&1
-
-# 6. Save the results and draw the figures.
-cp data/pass3/results/final_report.json experiments/pass3/results.json
-cp data/pass3/results/final.log experiments/pass3/results.log
-cp data/pass3/results/tuning.json experiments/pass3/tuning.json
-.venv/bin/python -m recover.figures experiments/pass3/results.json experiments/results_first_pass.json experiments/pass3/figures
+# 2. Held-out protocol.
+export RECOVER_DB_URL=$PG/recover_heldout
+H() { .venv/bin/python -m recover.heldout "$@"; }
+H plan                          # no API calls: run counts and projected cost
+H audit                         # every line must say PASS; exits 1 while anything blocks
+H freeze --note "third pass"    # refuses unless the audit passes; writes experiments/heldout/manifest.json
+H train --workers 6             # paid: train-side replay bank
+H final --workers 6             # paid: final-side bank, deployment baselines, targeted ablations
+H analyze                       # the one sealed analysis: results/, figures/, claims.csv
+H status                        # progress at any time
 ```
 
-Stages resume, so if a run stops, repeat the same command and finished work is skipped. `N=150 ./experiments/run_pass3.sh status`
-shows spend and progress.
+Commit the pilot results and the filled-in preregistration before `audit`: it fails while any code file it tracks has
+uncommitted changes, and `freeze` records the commit.
 
 ### Rules
 
-- **If a gate fails, stop before step 4.** Find the cause in the training traces and fix it. Do not lower a threshold or touch the final
-  split. Past causes are in `experiments/PLAN_second_pass.md`.
-- **Changing `flight_team.json`** invalidates checkpoints: planning and replays must be redone, which costs money again.
-- **After step 4, change nothing.** Any edit to the tracked code or settings locks the final split.
-- **Step 5 runs once.** Do not delete `experiments/pass3/final_seal.json` to rerun it.
-- **The primary contrast stays the same:** decision-aware minus random, flat controller, mean J over budgets below 100%. It is supported
-  only if the whole 95% interval is below zero.
+- **If the audit fails, fix the cause, not the check.** Do not touch the final split to make it pass.
+- **After `freeze`, change nothing.** Paid stages re-check the code fingerprint and the preregistration before every run,
+  and refuse if either changed.
+- **`analyze` runs once.** Do not delete `experiments/heldout/seal.json` to rerun it.
+- **Report the preregistered primary contrast,** whatever it shows. If it fails, say so rather than switching metrics.
+- **Changing `flight_team.json`** invalidates checkpoints, so planning and replays must be redone.
 
 ### When it finishes
 
-1. Commit `experiments/pass3/` under your own name.
-2. Add a third-pass results section to `README.md`. Keep the second-pass results as they are, and report any null result plainly.
+1. Commit `experiments/heldout/` (manifest, results, figures, seal) under your own name.
+2. Add a third-pass results section to `README.md`. Keep the second-pass results as they are, and report any null result
+   plainly.
 3. Update `report/report.tex` if the report will use these numbers.
 
-This exact flow has been tested on 3 pairs up to step 1 and with offline tests. A full run on database tasks has not been done yet, so
-treat the first full run as the real test, and check step 1 before spending more.
+This flow has been tested end to end offline with a stand-in team (`tests/test_heldout.py`), but never with real model
+calls. Treat the pilot as the first real check before spending more.

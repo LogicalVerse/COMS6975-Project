@@ -5,9 +5,10 @@ COMS6975 (Agentic Capability and Reliability, Fall 2026) — Ayush Verma, Arya S
 **Research question:** at equal acquisition cost, can targeted (decision-aware) replay learn compact memory and
 recovery policies more efficiently than passive collection, random replay, or uncertainty sampling?
 
-**Status (2026-11-04):** the second pass is complete and its final analysis is sealed. The pre-declared primary
-contrast is supported on 69 unseen tasks, with important limits below. A live prompt app and a comparison on fresh
-free-form prompts are also done. Recorded spend: **$21.43** (about $1 of early setup tests was not recorded).
+**Status (2026-11-06):** the second pass is complete and its final analysis is sealed (2026-11-04). A post-seal
+review (below) found that its primary acquisition result is confounded. The code now includes a checkpoint-replay
+harness, corrected acquisition and a third-pass protocol, but the third pass has not run. Recorded spend: **$21.43**
+(about $1 of early setup tests was not recorded); nothing was spent after the seal.
 
 ## Class-project summary after review (2026-11-06)
 
@@ -152,7 +153,19 @@ requirement, and after the cancellation the controller chose `revise_validate` a
 .venv/bin/python -m recover.app_eval --pairs 15     # live comparison (needs the live environment above)
 ```
 
-Expected for a fresh run: about 1 hour of runs plus 1 hour of analysis, and about $7 with `gpt-4o-mini`. Stages are
+Post-seal review and the next round:
+
+```bash
+.venv/bin/python experiments/review/pass2_reanalysis.py   # exploratory reanalysis of the sealed rows; free
+.venv/bin/python -m recover.heldout plan                   # third pass: run counts and projected cost; free
+.venv/bin/python -m recover.heldout audit                  # readiness; currently NOT READY (team decisions pending)
+```
+
+The full third-pass order is in [GETTING_STARTED.md, section 13](GETTING_STARTED.md#13-running-the-next-training-round-third-pass).
+`experiments/run_pass3.sh` is superseded: it runs the pass-2 acquisition code, which ranks candidates by costs that
+have not been revealed yet.
+
+Expected for a fresh pass-2 run: about 1 hour of runs plus 1 hour of analysis, and about $7 with `gpt-4o-mini`. Stages are
 resumable. **The seal is committed, so the final analysis refuses to rerun here;** a real rerun needs a new final split.
 
 | Second-pass stage | Spend on the accepted run |
@@ -174,19 +187,23 @@ recover/
   config.py                every study setting (model, H, lambda, budgets, seeds, ...)
   ledger.py                cost ledger + hard spending cap
   freeze.py                freeze and seal: locks the final split and allows one final analysis
-  pipeline.py              CLI stages
+  pipeline.py              CLI stages (passes 1-2)
+  heldout.py               third-pass protocol: audit, plan, freeze, train, final, sealed analysis
   analysis.py              tuning, gates' inputs, sealed final analysis
   figures.py               all report figures (PNG, PDF, CSV)
   app.py, app_eval.py      live prompt app; comparison on fresh free-form prompts
   data/travelplanner.py    TravelPlanner -> flight tables; train, burned and final splits; dev routes
   tasks/                   hidden spec, scenario and change generator, oracle solver, checker
-  runtime/                 checkpointable runner, recovery actions, team specs
+  runtime/                 checkpointable runner, recovery actions, team specs; harness.py = checkpoint-replay harness
   tools/flights.py         tools the agents call (show_flights, check_plan)
   memory/                  PostgreSQL store, encoder, compact predicates, MCP server
-  learn/                   replay bank, tree ensemble, flat + Mealy controllers, acquisition
+  learn/                   replay bank, tree ensemble, flat + Mealy controllers, acquisition (passes 1-2);
+                           records.py, policy.py, train.py, acquire.py = harness records, controllers, corrected acquisition
   eval/                    lookup evaluation, bootstrap intervals, LLM coordinators
-tests/                     offline tests (scripted LLM, SQLite)
+tests/                     offline tests (scripted LLM, stand-in team, SQLite)
 experiments/               plan, manifests, seal, results, figures, sample prompts, controller
+  heldout/                 third-pass preregistration (DRAFT) and readiness audit
+  review/                  post-seal exploratory reanalysis; protocol_changes.json logs defects and withdrawn claims
 data/                      (git-ignored) downloads, tables, ledger, working results
 setup.sh                   one-command setup; GETTING_STARTED.md is the guide for new people
 ```
@@ -439,15 +456,19 @@ Learning and evaluation
 
 ## Things to be done
 
-1. **Finish the final report.** A draft is in `report/report.tex` (`report/report.pdf`). Check it against the course format, and read the cited papers in full.
-2. **Next training round.** Ayush will run the third pass on new routes from the 3.8M-row database; see section 13 of GETTING_STARTED.md. It needs a new key.
-3. **Hedged-phrase labels.** Each teammate fills in `experiments/hedge_labels_sheet.md` independently, on branch `Arya/database_pass`. See `PLAN_hard_cases.md`.
+1. **Finish the final report.** `report/report.tex` was rewritten after the review as a measurement study.
+   `report/report.pdf` is older and must be recompiled. Check it against the course format, and read the cited papers in full.
+2. **Next training round.** Ayush will run the third pass on new routes from the 3.8M-row database with
+   `recover.heldout`; see section 13 of GETTING_STARTED.md. It needs the PENDING decisions in
+   `experiments/heldout/preregistration.json`, a spending cap and a new key.
+3. **Hedged-phrase labels.** Each teammate fills in `experiments/hedge_labels_sheet.md` independently. See `PLAN_hard_cases.md`.
 4. **Free-form evidence.** A sealed test on externally written messages (for example MemoryArena group travel).
 5. **Harder decisions.** Add cases where the right action is not computable from one predicate, such as ambiguity needing `clarify`.
 6. **Real sessions and users.** Actual resumes, identity and concurrency, if the project needs that scope.
 7. **Mealy controller.** Improve splitting, or report it as a negative result.
-8. **Related work.** Compare against Gated-Memory Routing, Dependency-Guided Rollback Repair and Zero-Replay Debugging,
-   reading the papers rather than relying on summaries.
+8. **Related work.** The closest prior work, Jiang et al. 2026 (arXiv:2611.05814), and the value-of-information
+   lineage are now in the report. Still compare against Gated-Memory Routing, Dependency-Guided Rollback Repair and
+   Zero-Replay Debugging, reading the papers rather than relying on summaries.
 9. **Handoff.** Share a database dump, because the replay data lives only in the Docker volume. See GETTING_STARTED.md.
 
 ## Important information
@@ -458,8 +479,10 @@ Learning and evaluation
 - **Budget:** `data/ledger.jsonl` is the source of truth. The cap is $23, and your credit limit is what matters.
 - **Checkpoints are tied to the team spec.** Editing `flight_team.json` makes old snapshots refuse to restore.
 - **Do not claim** a first multi-user memory system, learning beyond the predicates, a win over uncertainty sampling,
-  official TravelPlanner scores, or generality beyond this flight setting.
-- **Agent code runs unsandboxed** on your machine, in a subprocess.
+  that decision-awareness (rather than cheaper labels) drove the pass-2 acquisition gain, official TravelPlanner
+  scores, or generality beyond this flight setting.
+- **Agent code runs in a subprocess on your machine.** Its environment is scrubbed (no API keys; only `tools/flights.py`
+  importable), but it is not a security sandbox.
 - **The first pass** is at commit `b00e83b`. `experiments/run_all.sh` is retired.
 
 ## Troubleshooting
