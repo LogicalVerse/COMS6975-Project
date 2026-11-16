@@ -13,7 +13,7 @@ For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [
 | Memory in PostgreSQL, live prompt app | Working for two travelers; see known problems |
 | Second-pass evaluation | Finished and sealed (69 tasks, 251 change points). The split is now exposed, so it cannot be rerun as a test. |
 | Corrected acquisition method | Built by Ayush; run only on a scripted stand-in team, not on LLMs |
-| Third pass | **Not run.** Readiness audit says not ready; team decisions are pending. |
+| Third pass | **Done and sealed 2026-11-16** (150+150 tasks, $14.00). Primary not supported: -0.0010 [-0.0108, +0.0088]. The dependency rule beat every learned and LLM coordinator. See README, "Third pass: held-out test". |
 | Final report | Text rewritten in `report/report.tex`; `report/report.pdf` is out of date |
 | Offline tests | All pass (107 after the 2026-11-07 fixes), no API calls |
 
@@ -133,7 +133,10 @@ These are not done. The team can decide who takes each one.
    flight landed at 20:05, so "delayed to 19:30" moved it earlier.
 
 ### Decisions for the third pass
-`python -m recover.heldout audit` fails until the `PENDING` values in `experiments/heldout/preregistration.json` are filled in:
+**Done 2026-11-16.** All values were set as in pass 2: J, argmin, random, `gpt-4o-mini`. The pilot gave NO-GO, and
+we ran anyway. The run used 150+150 tasks with a $27 preregistered cap and `RECOVER_BUDGET_USD=22`. The audit passed
+after a setup fix: `setup.sh` no longer installs `recover` into `.venv`, so run `export PYTHONPATH="$PWD"` before
+commands. The original list is kept below for the record.
 
 | Decision | Options |
 |---|---|
@@ -152,7 +155,8 @@ Use `recover.heldout`, as section 13 of the guide explains. `experiments/run_pas
 - **Hedged-phrase labels:** each person fills in `experiments/hedge_labels_sheet.md` separately, without opening `recover/tasks/hard.py`.
 - **Replay data:** the raw data is only in Arya's Docker volume. Share a dump if anyone needs it (guide, section 9).
 - **API key:** rotate the course key, because it was pasted in a chat. `.env` is not in git.
-- **Budget:** about $2.40 of the $25 is left. The third pass needs a new key.
+- **Budget:** about $2.40 of the course key's $25 is left. The third pass ran on Sriya's key and cost $14.00.
+- **Replay data:** the third-pass replay data is only in Sriya's Docker volume.
 
 ## Known problems
 

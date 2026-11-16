@@ -1,0 +1,38 @@
+{
+ "date": "2026-11-16",
+ "report_sha256": "fdb712c68b838b7229f64fe08f41c448e0003779a37ab7e522e71916e684a2f8",
+ "fingerprint": {
+  "config": "e9ea4c0a6090",
+  "team": "f8d5ba050994",
+  "solo_team": "3ffc26696344",
+  "encoder_prompt": "edb667b1858c",
+  "files": {
+   "recover/config.py": "9832936ca901",
+   "recover/runtime/harness.py": "a66855ff244b",
+   "recover/runtime/mas.py": "9e47c6930f6a",
+   "recover/runtime/actions.py": "c4822f4e1a5a",
+   "recover/runtime/flight_team.json": "d791c2703adf",
+   "recover/runtime/solo_agent.json": "ac979ef70059",
+   "recover/tools/flights.py": "7b66e80014e6",
+   "recover/tasks/checker.py": "90b306584a9d",
+   "recover/tasks/generator.py": "20d3c789072b",
+   "recover/tasks/spec.py": "7e15aeb81766",
+   "recover/memory/encoder.py": "a1d211f4df5b",
+   "recover/memory/state.py": "fbc8e774820d",
+   "recover/memory/store.py": "0584a7b8a842",
+   "recover/eval/coordinators.py": "b6ef3aed5504",
+   "recover/eval/metrics.py": "663b711c9e3d",
+   "recover/learn/records.py": "ad37be15b638",
+   "recover/learn/policy.py": "7e4eb8510e49",
+   "recover/learn/models.py": "0cdb40f330be",
+   "recover/learn/train.py": "b50ed6faeaf0",
+   "recover/learn/acquire.py": "28be8a400096",
+   "recover/data/travelplanner.py": "f1ef8ebdaff1",
+   "recover/ledger.py": "be2eb066998e",
+   "recover/heldout.py": "c4449273e0f6",
+   "MetaAgent/baseclass/LLM.py": "76847de7d3a7",
+   "MetaAgent/baseclass/MultiAgent.py": "28bff53b62bf",
+   "MetaAgent/tools/code_executor.py": "deda6b8ad6a5"
+  }
+ }
+}
