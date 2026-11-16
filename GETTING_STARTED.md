@@ -407,7 +407,16 @@ $1.80) and suggests a cap of $34. The flight database downloads automatically on
 Each part uses its own database, so nothing mixes with the earlier passes or with each other. The pilot must not share
 the held-out database: `recover.heldout` reuses any train scenarios it finds there.
 
+Run everything from the repo root, and set the three exports below in **every** terminal used for the pilot and the
+held-out run. `PYTHONPATH` lets scripts find `recover`, which `setup.sh` no longer installs into `.venv` (agents' code
+runs with that interpreter and could otherwise import the hidden checker). `RECOVER_TABLE_DIR` keeps the agent-visible
+flight tables outside `data/`, away from the ledger. Keep the table folder the same for the whole run, because stored
+scenarios point to it. Both are audit requirements ("evaluator separated from agent-visible tools"). If your `.venv` was
+created before this change, run `.venv/bin/pip uninstall -y recover` once.
+
 ```bash
+export PYTHONPATH="$PWD"
+export RECOVER_TABLE_DIR="$HOME/recover_tables"
 docker exec recover-pg createdb -U recover recover_pilot       # once
 docker exec recover-pg createdb -U recover recover_heldout     # once
 PG=postgresql+psycopg://recover:recover@localhost:5433
