@@ -33,9 +33,9 @@
  "replicates": 2,
  "existing_team_replicates": 2,
  "pilot_rule": {"pairs": 4, "min_successes": 5, "rule": "existing team on the first 4 train pairs; < 5 successes -> constraint satisfaction replaces success as U"},
- "primary_metric": "PENDING: 'J' (1 - U + 0.25 * USD / c0) or 'success' (full-task success only). Stage-4 decision 3.",
- "primary_policy": "PENDING: 'deployed' (learner with fallbacks, what would run) or 'argmin' (the model acquisition optimises).",
- "primary_contrast": "PENDING: 'cost_random' (controls for cheap labels; stage-4 recommendation) or 'random' (pass-2 continuity).",
+ "primary_metric": "J",
+ "primary_policy": "argmin",
+ "primary_contrast": "random",
  "primary_hypothesis": "decision minus contrast, AUC of held-out primary loss over budget fractions < 1, is negative",
  "primary_test": "two-way bootstrap over final source tasks and acquisition seeds (4000 draws); supported iff the 95% interval lies entirely below 0; no other comparison is confirmatory",
  "acquisition_seeds": 20,
@@ -50,8 +50,9 @@
                "single_agent": {"n_tasks": 12, "team": "recover/runtime/solo_agent.json", "matched": "only histories where the solo plan equals the team plan"}},
  "exploratory": "everything except the primary test; all budgets, seeds and strategies are reported, none selected",
  "stopping": "ledger hard cap; a failed run is recorded and retried at most once; no new tasks are added after seeing results",
- "spending_cap_usd": "PENDING: authorized total for train + final + ablations (projection: `python -m recover.heldout plan`)",
- "coordinator_model": "PENDING: confirm gpt-4o-mini (matched to workers) or name a stronger model and add its price",
- "go_decision": "PENDING: the dev pilot has not run and the provisional verdict is NO-GO for learned acquisition; confirm running the confirmatory test anyway (expected null) or descope to the measurement study",
- "sample_size_justification": "PENDING: confirm from the capped pilot. Design note: pass-2's exposed final split (69 tasks, 20 seeds) gave a 95% half-width of about 0.004 J for decision - random; 150 final tasks scale that to about 0.0026, i.e. an 80% minimum detectable difference of about 0.004 J."
+ "spending_cap_usd": 27,
+ "spending_cap_note": "Set at or above the code projection ($26.26 at pass-2 unit costs), as the audit requires. The capped dev pilot (2026-11-16, $1.63 recorded) measured replays at $0.0018-0.0021 vs the projected $0.00484, putting 150+150 at about $12.42; database tasks have fewer flights per task than the pilot's query tasks (mean 6.3-6.8 vs 7.5). The binding hard stop is the ledger cap RECOVER_BUDGET_USD=22 (total ledger, including the pilot), which is min()'d with this value in every paid stage.",
+ "coordinator_model": "gpt-4o-mini",
+ "go_decision": "Run the confirmatory test anyway, as in pass 2. The capped dev pilot (experiments/pilot/pilot_headroom.json) returned NO-GO under the predeclared rule: cross-fit success headroom over the dependency rule +0.0023 [-0.0173, +0.0222] (rule: lower bound > 0.03); cross-fit J headroom +0.0291 [+0.0155, +0.0464] (rule: lower bound > 0.05). A null primary result is expected and will be reported as such.",
+ "sample_size_justification": "Keep 150 train + 150 final tasks (the original design; route lists unchanged). Pilot replay noise: replicates disagree on 1.8% of multi-rep cells (within-cell success variance 0.0067 vs between-cell 0.0504), so 2 replicates suffice; affordable at pilot-measured costs (about $12.42). Design note: pass-2's exposed final split (69 tasks, 20 seeds) gave a 95% half-width of about 0.004 J for decision - random; 150 final tasks scale that to about 0.0026, i.e. an 80% minimum detectable difference of about 0.004 J."
 }

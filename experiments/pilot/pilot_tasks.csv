@@ -1,0 +1,22 @@
+task_id,route,histories,initial_valid,changes,harmless,always_continue,always_retrieve_validate,always_revise_validate,always_existing_team,dependency_rule,full_history,living_spec,best_tested_success_cross_fit
+test-168,Jackson->Dallas,2,2,4,2,0.5,1.0,0.958,1.0,0.958,0.958,0.958,1.0
+test-177,Minneapolis->Houston,2,2,3,3,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-270,Cleveland->Orlando,2,2,2,2,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-304,Tucson->Dallas,2,2,4,1,0.25,1.0,0.875,0.75,0.875,1.0,0.875,1.0
+test-371,Nashville->Las Vegas,2,2,3,3,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-381,St. Louis->Detroit,2,2,2,2,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-514,Newark->Buffalo,2,2,4,3,0.75,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-567,Memphis->Charlotte,2,2,3,2,0.667,1.0,1.0,0.333,1.0,1.0,1.0,1.0
+test-698,Chicago->Cincinnati,2,2,4,1,0.25,1.0,1.0,1.0,1.0,0.75,0.5,1.0
+test-723,Boston->Newark,2,2,4,2,0.5,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-772,Harrisburg->Charlotte,2,2,4,1,0.25,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-853,Charlotte->Daytona Beach,2,2,4,1,0.25,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-882,Santa Ana->Dallas,2,2,3,2,0.667,1.0,1.0,0.333,1.0,1.0,1.0,1.0
+test-888,Boise->Salt Lake City,2,2,3,3,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+test-910,Bozeman->Salt Lake City,2,2,4,2,0.5,0.875,0.875,1.0,0.875,0.75,0.75,0.75
+test-942,St. Louis->Fort Myers,2,2,3,3,1.0,1.0,1.0,0.667,1.0,1.0,1.0,1.0
+test-946,New York->Nashville,2,2,4,2,0.5,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+validation-130,Los Angeles->Detroit,2,2,3,2,0.667,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+validation-167,Fort Lauderdale->Atlanta,2,2,4,1,0.25,0.75,0.75,0.75,0.75,0.75,0.75,0.75
+validation-178,Newark->Miami,2,2,4,2,0.5,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+validation-45,Charlotte->Pittsburgh,2,2,4,2,0.5,0.75,1.0,0.75,1.0,0.75,0.75,1.0
