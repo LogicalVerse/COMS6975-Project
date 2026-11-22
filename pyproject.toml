@@ -17,3 +17,4 @@ recover = ["runtime/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "MetaAgent/tests"]
+pythonpath = ["."]

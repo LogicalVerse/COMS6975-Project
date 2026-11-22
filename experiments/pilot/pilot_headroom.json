@@ -1,0 +1,408 @@
+{
+ "predeclared": {
+  "written": "2026-11-06, before any pilot outcome",
+  "scope": "train-split routes with is_dev(route) only; final-side and held-out routes are never loaded",
+  "decision_metric": "full-task success (hidden checker: every hard constraint), the proposal's default",
+  "secondary_metric": "J = 1 - U + 0.25 * USD / c0, c0 = median initial-run USD of the pilot checkpoints",
+  "strong_cheap_baseline": "better in-sample success of always_retrieve_validate and dependency_rule (ties: cheaper); choosing it in-sample favours the baseline, i.e. biases against GO",
+  "best_tested_action": "per change, highest rep-1 success among continue/retrieve/revise (ties: cheaper), scored on rep 2 (cross-fit); the in-sample version is reported as an optimistic bound",
+  "go_if_all": [
+   "cross-fit headroom (best tested - baseline) on success: 95% task-cluster lower bound > 0.03",
+   ">= 10% of correction-requiring changes: baseline action fails on every rep while another action succeeds on every rep"
+  ],
+  "go_if_J_primary": "only if the humans choose J as the primary endpoint (Stage 4 decision 3): 95% lower bound of J(cheap baseline) - J(best tested by J, cross-fit) > 0.05, where the J baseline is the lower-J of always_retrieve_validate and dependency_rule in-sample",
+  "pilot_rule": "unchanged (existing team < 5 successes -> constraint satisfaction), not applied retroactively"
+ },
+ "c0_usd": 0.001519275,
+ "counts": {
+  "histories": 42,
+  "initial_valid": 42,
+  "changes": 73,
+  "complete_changes": 73,
+  "incomplete_changes": [],
+  "harmless": 42,
+  "needs_correction": 31,
+  "tasks": 21
+ },
+ "systems": {
+  "always_continue": {
+   "success": 0.5753,
+   "usd": 0.0,
+   "J": 0.4247
+  },
+  "always_retrieve_validate": {
+   "success": 0.9658,
+   "usd": 0.002,
+   "J": 0.3583
+  },
+  "always_revise_validate": {
+   "success": 0.9703,
+   "usd": 0.0022,
+   "J": 0.3986
+  },
+  "always_existing_team": {
+   "success": 0.8904,
+   "usd": 0.0021,
+   "J": 0.4596
+  },
+  "full_history": {
+   "success": 0.9429,
+   "usd": 0.0012,
+   "J": 0.2564
+  },
+  "living_spec": {
+   "success": 0.9224,
+   "usd": 0.0013,
+   "J": 0.2889
+  },
+  "dependency_rule": {
+   "success": 0.9703,
+   "usd": 0.0011,
+   "J": 0.2042
+  },
+  "dependency_rule_retrieve": {
+   "success": 0.9658,
+   "usd": 0.0014,
+   "J": 0.2701
+  },
+  "best_tested_success_in_sample": {
+   "success": 0.9795,
+   "usd": 0.001,
+   "J": 0.1776
+  },
+  "best_tested_success_cross_fit": {
+   "success": 0.9726,
+   "usd": 0.0009,
+   "J": 0.1751
+  },
+  "best_tested_J_in_sample": {
+   "success": 0.9772,
+   "usd": 0.0009,
+   "J": 0.1775
+  },
+  "best_tested_J_cross_fit": {
+   "success": 0.9726,
+   "usd": 0.0009,
+   "J": 0.1751
+  }
+ },
+ "systems_by_group": {
+  "harmless": {
+   "always_continue": 1.0,
+   "always_retrieve_validate": 1.0,
+   "always_revise_validate": 1.0,
+   "always_existing_team": 0.9286,
+   "full_history": 1.0,
+   "living_spec": 1.0,
+   "dependency_rule": 1.0,
+   "dependency_rule_retrieve": 1.0,
+   "best_tested_success_in_sample": 1.0,
+   "best_tested_success_cross_fit": 1.0,
+   "best_tested_J_in_sample": 1.0,
+   "best_tested_J_cross_fit": 1.0
+  },
+  "needs_correction": {
+   "always_continue": 0.0,
+   "always_retrieve_validate": 0.9194,
+   "always_revise_validate": 0.9301,
+   "always_existing_team": 0.8387,
+   "full_history": 0.8656,
+   "living_spec": 0.8172,
+   "dependency_rule": 0.9301,
+   "dependency_rule_retrieve": 0.9194,
+   "best_tested_success_in_sample": 0.9516,
+   "best_tested_success_cross_fit": 0.9355,
+   "best_tested_J_in_sample": 0.9462,
+   "best_tested_J_cross_fit": 0.9355
+  }
+ },
+ "headroom": {
+  "baseline": "dependency_rule",
+  "success_cross_fit": {
+   "mean": 0.0023,
+   "lo": -0.0173,
+   "hi": 0.0222
+  },
+  "success_in_sample_optimistic": {
+   "mean": 0.0091,
+   "lo": 0.0,
+   "hi": 0.026
+  },
+  "baseline_J": "dependency_rule",
+  "J_cross_fit": {
+   "mean": 0.0291,
+   "lo": 0.0155,
+   "hi": 0.0464
+  },
+  "J_in_sample_optimistic": {
+   "mean": 0.0267,
+   "lo": 0.0169,
+   "hi": 0.0396
+  }
+ },
+ "action_need": {
+  "harmless|continue+retrieve_validate+revise_validate": 42,
+  "needs_correction|none": 2,
+  "needs_correction|retrieve_validate": 2,
+  "needs_correction|retrieve_validate+revise_validate": 26,
+  "needs_correction|revise_validate": 1
+ },
+ "baseline_beaten_on_correction": {
+  "n": 0,
+  "of": 31,
+  "examples": []
+ },
+ "full_information": {
+  "gold_memory": {
+   "retrieve_validate": 0.9589,
+   "revise_validate": 0.9726
+  },
+  "encoder_memory_same_changes_rep1": {
+   "retrieve_validate": 0.9589,
+   "revise_validate": 0.9452
+  },
+  "initial_plans_valid": "42/42"
+ },
+ "replay_noise": {
+  "all_multi_rep_cells": {
+   "cells": 219,
+   "reps_per_cell": {
+    "6": 48,
+    "2": 171
+   },
+   "disagreeing_cells": 0.0183,
+   "within_cell_success_var": 0.0067,
+   "between_cell_success_var": 0.0504,
+   "usd_cv_mean": 0.062
+  },
+  "extra_rep_subset": {
+   "cells": 48,
+   "reps_per_cell": {
+    "6": 48
+   },
+   "disagreeing_cells": 0.0417,
+   "within_cell_success_var": 0.0097,
+   "between_cell_success_var": 0.0056,
+   "usd_cv_mean": 0.092
+  }
+ },
+ "failures": {
+  "no_action:change_invalidated_plan": {
+   "n": 31,
+   "crosses_handoff": 0,
+   "examples": [
+    {
+     "change": "test-168-budget-flexible-c2-cancel",
+     "kind": "cancel",
+     "action": "continue",
+     "rep": 1,
+     "change_text": "Airline update: flight F3603181 has been cancelled.",
+     "plan_before": {
+      "Ines": "F3603181",
+      "Jonas": "F3603181"
+     },
+     "plan_after": {
+      "Ines": "F3603181",
+      "Jonas": "F3603181"
+     },
+     "path": [],
+     "output": ""
+    },
+    {
+     "change": "test-168-budget-strict-c1-fee",
+     "kind": "fee",
+     "action": "continue",
+     "rep": 1,
+     "change_text": "Airline update: flight F3802414 now carries a mandatory fee of $148 per passenger, so its total price is $235.",
+     "plan_before": {
+      "Ines": "F3802414",
+      "Jonas": "F3802414"
+     },
+     "plan_after": {
+      "Ines": "F3802414",
+      "Jonas": "F3802414"
+     },
+     "path": [],
+     "output": ""
+    }
+   ]
+  },
+  "did_not_finish:stalled": {
+   "n": 25,
+   "crosses_handoff": 10,
+   "examples": [
+    {
+     "change": "test-168-budget-flexible-c2-cancel",
+     "kind": "cancel",
+     "action": "revise_validate",
+     "rep": 1,
+     "change_text": "Airline update: flight F3603181 has been cancelled.",
+     "plan_before": {
+      "Ines": "F3603181",
+      "Jonas": "F3603181"
+     },
+     "plan_after": {},
+     "path": [
+      "1",
+      "2"
+     ],
+     "output": "Since Ines's latest arrival requirement cannot be satisfied by any of the available flights, I must report this.\n\n<STATE_TRANS>: 1"
+    },
+    {
+     "change": "test-304-deadline-strict-c1-delay",
+     "kind": "delay",
+     "action": "revise_validate",
+     "rep": 1,
+     "change_text": "Airline update: flight F3698740 is delayed and will now arrive at 16:25.",
+     "plan_before": {
+      "Ravi": "F3698740",
+      "Hana": "F3698740"
+     },
+     "plan_after": {},
+     "path": [
+      "1",
+      "2"
+     ],
+     "output": "Since the only flight available for Ravi (F3709757) does not meet his requirement of arriving by 16:00, and the other options available for Hana do not satisfy both travelers' hard requirements, I can"
+    }
+   ]
+  },
+  "did_not_finish:horizon": {
+   "n": 3,
+   "crosses_handoff": 3,
+   "examples": [
+    {
+     "change": "test-567-budget-flexible-c1-fee",
+     "kind": "fee",
+     "action": "existing_team",
+     "rep": 2,
+     "change_text": "Airline update: flight F3630613 now carries a mandatory fee of $216 per passenger, so its total price is $320.",
+     "plan_before": {
+      "Hana": "F3630613",
+      "Tom": "F3630613"
+     },
+     "plan_after": {},
+     "path": [
+      "1",
+      "2",
+      "3",
+      "2",
+      "3",
+      "2",
+      "3",
+      "2",
+      "3"
+     ],
+     "output": "PLAN: Hana = F3630613. Although the price of $320 exceeds her maximum budget of $220, it is the only flight that arrives in Charlotte by 07:37, which is before her latest arrival requirement of 11:00."
+    },
+    {
+     "change": "test-567-budget-flexible-c2-cancel",
+     "kind": "cancel",
+     "action": "existing_team",
+     "rep": 1,
+     "change_text": "Airline update: flight F3630613 has been cancelled.",
+     "plan_before": {
+      "Hana": "F3630613",
+      "Tom": "F3630613"
+     },
+     "plan_after": {},
+     "path": [
+      "1",
+      "2",
+      "3",
+      "2",
+      "3",
+      "2",
+      "3",
+      "2",
+      "3"
+     ],
+     "output": "Given the current flight options and the hard requirements of both travelers, I will propose the following plan:\n\nPLAN: Hana = F3690687. This is the only valid option for Hana, but it exceeds her budg"
+    }
+   ]
+  }
+ },
+ "errors": {},
+ "cost": {
+  "per_action": {
+   "retrieve_validate": {
+    "usd": 0.00184,
+    "tokens": 16587.95455,
+    "calls": 5.2438,
+    "tool_calls": 1.79752,
+    "tool_errors": 0.0,
+    "seconds": 10.77075,
+    "runs": 242
+   },
+   "revise_validate": {
+    "usd": 0.00206,
+    "tokens": 18077.91736,
+    "calls": 6.03306,
+    "tool_calls": 1.97934,
+    "tool_errors": 0.0,
+    "seconds": 13.79953,
+    "runs": 242
+   },
+   "existing_team": {
+    "usd": 0.00213,
+    "tokens": 18829.84247,
+    "calls": 6.58219,
+    "tool_calls": 2.13014,
+    "tool_errors": 0.0,
+    "seconds": 15.13078,
+    "runs": 146
+   }
+  },
+  "per_initial_run_usd": 0.00156,
+  "encoder_usd_per_history": 0.000293,
+  "coordinator_decision_usd": {
+   "full_history": 8.9e-05,
+   "living_spec": 7.2e-05
+  },
+  "coordinator_unparsed": {
+   "full_history": 0,
+   "living_spec": 0
+  },
+  "ledger": {
+   "spent_usd": 1.6818702000000034,
+   "cap_usd": 5.0557874,
+   "by_purpose": {
+    "live": {
+     "usd": 0.00084615,
+     "calls": 14,
+     "tokens": 3226
+    },
+    "encoder": {
+     "usd": 0.015041100000000002,
+     "calls": 101,
+     "tokens": 66113
+    },
+    "initial_run": {
+     "usd": 0.08297264999999998,
+     "calls": 321,
+     "tokens": 529136
+    },
+    "replay": {
+     "usd": 1.2545740500000027,
+     "calls": 3660,
+     "tokens": 11241644
+    },
+    "existing_team": {
+     "usd": 0.3105475500000001,
+     "calls": 961,
+     "tokens": 2749157
+    },
+    "coordinator": {
+     "usd": 0.017888699999999997,
+     "calls": 230,
+     "tokens": 86105
+    }
+   }
+  }
+ },
+ "verdict": {
+  "retrieve_validate_near_optimal_on_success": true,
+  "go_learned_acquisition": false,
+  "go_if_J_primary": false
+ }
+}

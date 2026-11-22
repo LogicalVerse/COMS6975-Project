@@ -5,10 +5,14 @@ COMS6975 (Agentic Capability and Reliability, Fall 2026) — Ayush Verma, Arya S
 **Research question:** at equal acquisition cost, can targeted (decision-aware) replay learn compact memory and
 recovery policies more efficiently than passive collection, random replay, or uncertainty sampling?
 
-**Status (2026-11-06):** the second pass is complete and its final analysis is sealed (2026-11-04). A post-seal
-review (below) found that its primary acquisition result is confounded. The code now includes a checkpoint-replay
-harness, corrected acquisition and a third-pass protocol, but the third pass has not run. Recorded spend: **$21.43**
-at the seal and $21.62 by 2026-11-06 after live-demo checks (about $1 of early setup tests was not recorded).
+**Status (2026-11-16):** the third pass is complete and sealed. It tested on 150 unseen tasks from the 3.8M-row flight
+database. **Its primary result is not supported:** decision-aware minus random was -0.0010 [-0.0108, +0.0088] in J.
+The pre-declared dependency rule beat every learned and LLM coordinator. See
+[Third pass: held-out test](#third-pass-held-out-test). The third pass cost $14.00 on a new key.
+
+**Earlier status (2026-11-06):** the second pass is complete and its final analysis is sealed (2026-11-04). A post-seal
+review (below) found that its primary acquisition result is confounded. Recorded spend: **$21.43** at the seal and
+$21.62 by 2026-11-06 after live-demo checks (about $1 of early setup tests was not recorded).
 
 ## Class-project summary after review (2026-11-06)
 
@@ -34,9 +38,8 @@ The paper draft (`report/report.tex`) is now framed as a **systems and measureme
 - **Records.** Defects, new work and withdrawn claims are in `experiments/protocol_changes.json`. The numbers come from
   `experiments/review/pass2_reanalysis.py`, and `requirements-lock.txt` is the environment that passed 106/106 tests in
   a fresh copy.
-- **Next decisive experiment.** The frozen third pass, `python -m recover.heldout` (projected about $26). It compares
-  corrected decision-aware acquisition against cost-weighted random on fresh held-out routes, and is blocked on the
-  decisions in `experiments/heldout/preregistration.json`.
+- **Next decisive experiment.** The frozen third pass, `python -m recover.heldout`. **Ran on 2026-11-16, primary not
+  supported;** see [Third pass: held-out test](#third-pass-held-out-test).
 
 The table below is the original sealed summary, kept unchanged for the record.
 
@@ -61,7 +64,8 @@ The table below is the original sealed summary, kept unchanged for the record.
 - [How it works](#how-it-works)
 - [What is trained and what is not](#what-is-trained-and-what-is-not)
 - [What we did](#what-we-did)
-- [Final results](#final-results)
+- [Third pass: held-out test](#third-pass-held-out-test)
+- [Final results](#final-results) (second pass)
 - [Live comparison](#live-comparison)
 - [First pass vs second pass](#first-pass-vs-second-pass)
 - [Assumptions](#assumptions)
@@ -281,6 +285,172 @@ before making changes. Results stay in `experiments/results_first_pass.*`.
 
 The final gates passed: valid plans 100%, retrieve finished 95.7%, revise 96.8%, encoder fields 97-100%, restored runs 100% valid.
 
+## Third pass: held-out test
+
+Sealed on 2026-11-16. **538 change points from 150 unseen tasks**, built from routes in the 3.8M-row TravelPlanner
+sandbox flight database that no TravelPlanner query uses. 20 acquisition seeds, 5 learner seeds, `gpt-4o-mini`,
+outcome = full-task success, lambda = 0.25. Run with `python -m recover.heldout` (section 13 of GETTING_STARTED.md).
+Full numbers are in [experiments/heldout/results/](experiments/heldout/results/): `report.json`, `claims.csv`,
+`systems.csv` and `acquisition_curves.csv`.
+
+### What changed from the second pass
+
+- **New data.** The tasks are 150 train routes and 150 final routes, split by route hash, one task per route. Train and
+  final share no routes, and neither shares any with passes 1-2 or the TravelPlanner queries.
+- **Corrected acquisition.** Every strategy spends the same dollars at each budget fraction. Cost-aware scorers use a
+  predicted cost, not the realized one. This removes the pass-2 confound, where decision-aware bought 2.8x random's
+  labels.
+- **Defects fixed before the run.** Agent-visible table paths no longer name the variant, and the LLM coordinators now
+  see the booked flights' rows. Agents' code can no longer import the evaluator. The last fix was made on 2026-11-16:
+  `setup.sh` no longer installs `recover` into `.venv`, and the flight tables live outside `data/`.
+- **Frozen first.** The readiness audit (`experiments/heldout/audit.json`) passed all 9 checks. The manifest then
+  froze commit `e956d8f` and the preregistration before any train or final run. `seal.json` records the single
+  analysis.
+
+**Pre-run decisions** were kept the same as pass 2 wherever possible:
+- the primary metric is J;
+- the primary policy is the model's argmin;
+- the primary contrast is random;
+- the coordinator is `gpt-4o-mini`.
+
+The task count and spending cap were set after a capped dev pilot (`experiments/pilot/`, $1.63). The pilot returned
+**NO-GO** under its predeclared rule: cross-fit J headroom over the dependency rule was +0.029 [+0.016, +0.046],
+against a required lower bound of 0.05. We ran the test anyway and declared beforehand that a null result was expected.
+
+### Primary result: not supported
+
+| Contrast (AUC of held-out J over budget fractions 5-75%) | Difference | 95% interval |
+|---|---|---|
+| **Decision-aware minus random, model argmin (primary)** | **-0.0010** | **[-0.0108, +0.0088]** |
+| Decision-aware minus cost-weighted random, argmin | -0.0091 | [-0.0204, +0.0013] |
+| Decision-aware minus uncertainty, argmin | -0.0132 | [-0.0223, -0.0048] |
+| Decision-aware minus passive, argmin | -0.0344 | [-0.0440, -0.0252] |
+| Decision-aware minus random, deployed policy | -0.0013 | [-0.0082, +0.0058] |
+| Decision-aware minus cost-weighted random, deployed | -0.0004 | [-0.0111, +0.0097] |
+| Decision-aware minus uncertainty, deployed | +0.0017 | [-0.0062, +0.0093] |
+| Decision-aware minus passive, deployed | -0.0084 | [-0.0149, -0.0018] |
+
+Intervals are two-way bootstraps over final tasks and acquisition seeds. Only the first row is confirmatory.
+
+**At equal acquisition cost, decision-aware selection is no better than random.** This matches the pilot's prediction
+and the pass-2 review, which found the sealed pass-2 gain confounded by label count and realized cost. How to read the rest:
+
+- **It beats passive collection,** and uncertainty sampling under argmin, but not random or cost-weighted random. These
+  rows are exploratory and uncorrected for multiplicity.
+- **All strategies are close.** Mean argmin J stays between 0.218 and 0.348 at every budget. Passive is the worst at
+  5-20% and the best at 50%.
+- **Label counts now differ for honest reasons.** At the 5% budget ($0.21), the strategies bought these label counts:
+  - decision-aware: 208
+  - random: 148
+  - passive: 194
+  - uncertainty: 468
+  - cost-weighted random: 488
+
+  The last two favour cheap zero-token labels, and the extra labels did not help them.
+- **Selection overhead is small:** $0.0077 of CPU in total for decision-aware, against a $3.09 spend at the 75% budget.
+
+![Outcome vs acquisition cost](experiments/heldout/figures/outcome_vs_acquisition_cost.png)
+
+### Systems on the final split
+
+| System | J | Success | Cost per change | Unnecessary interventions |
+|---|---|---|---|---|
+| Cross-fit oracle (reference) | 0.192 | 96.7% | $0.00097 | 0% |
+| **Dependency rule** | **0.212** | 96.7% | $0.00109 | 0.2% |
+| Learned compact | 0.266 | 94.6% | $0.00130 | 6% |
+| Living-spec LLM | 0.276 | 95.4% | $0.00141 | 14% |
+| Full-history LLM | 0.279 | 92.8% | $0.00127 | 12% |
+| Dependency rule (+retrieve) | 0.281 | 96.7% | $0.00152 | 0.2% |
+| Learned flat, same predicates as compact | 0.289 | 96.9% | $0.00158 | 15% |
+| Learned flat | 0.292 | 96.7% | $0.00159 | 7% |
+| Learned flat, top 4 | 0.305 | 92.4% | $0.00140 | 10% |
+| Always retrieve | 0.363 | 96.7% | $0.00202 | 54% |
+| Always revise | 0.387 | 96.7% | $0.00217 | 54% |
+| Existing team | 0.403 | 92.6% | $0.00202 | 54% |
+| Always continue | 0.461 | 53.9% | $0 | 0% |
+
+Learned rows are averaged over 5 training seeds. 54% of changes leave the plan valid, so any always-act system has
+54% unnecessary interventions.
+
+**The pre-declared dependency rule is the best deployable system.** It reaches the oracle's success at about the
+oracle's cost. Paired differences in J, lower is better for the first system:
+
+| Comparison | Difference | 95% interval |
+|---|---|---|
+| Dependency rule minus existing team | -0.192 | [-0.223, -0.163] |
+| Dependency rule minus always retrieve | -0.151 | [-0.162, -0.139] |
+| Dependency rule minus full-history LLM | -0.067 | [-0.081, -0.053] |
+| Dependency rule minus living spec | -0.064 | [-0.075, -0.052] |
+| Learned flat minus dependency rule | **+0.080** | [+0.066, +0.094] |
+| Learned flat minus oracle | +0.100 | [+0.086, +0.115] |
+| Best fixed action (always retrieve) minus oracle | +0.171 | [+0.158, +0.184] |
+| Compact minus flat on the same predicates | -0.023 | [-0.050, 0.000] |
+| Compact minus flat top 4 | -0.039 | [-0.056, -0.021] |
+
+- **Learning lost to the rule.** In pass 2 the learned flat controller matched a rule written after the seal. Here the
+  rule was declared in advance, and the learned controller is clearly worse (+0.080 J). The gap is all cost: success is
+  equal (0.000 [-0.012, +0.013]), but the controller spends about $0.0005 more per change. It makes more unnecessary
+  interventions (7% vs 0.2%) and its recoveries cost more. No acquisition strategy, at any budget, learned a policy
+  whose average J was below the rule's 0.212.
+- **The headroom is real but nobody captures it.** The oracle is 0.171 J better than the best fixed action, but most
+  of that is already captured by the rule. The rule is only 0.020 J from the oracle.
+- **The success gap with the LLM coordinators is real:** the rule leads the full-history LLM by +3.8 points
+  [+2.1, +5.6] and the existing team by +4.1 [+2.0, +6.4]. The cost gap holds as in pass 2.
+- **Compact controller:** it kept 4 predicates (`chg_delay`, `hits_plan`, `chg_fee`, `fee_over_limit`) and used 2.0
+  memory slots on average. It beat flat top-4 and tied flat on the same predicates. Unlike in pass 2, where the Mealy
+  controller lost to flat (0.261 vs 0.207), compact is not worse here.
+
+![Deployment cost vs loss](experiments/heldout/figures/deployment_cost_vs_loss.png)
+
+### Ablations, fidelity and integrity
+
+All exploratory: one replicate, on a subset of final tasks.
+
+| Ablation (success, variant minus full team/context) | n | Difference | 95% interval |
+|---|---|---|---|
+| Summarized context, retrieve | 69 | 0.000 | [-0.043, +0.042] |
+| Summarized context, revise | 69 | 0.000 | [0.000, 0.000] |
+| Role-scoped context, retrieve | 69 | -0.029 | [-0.071, 0.000] |
+| Role-scoped context, revise | 69 | -0.015 | [-0.046, 0.000] |
+| Single agent, retrieve | 28 | +0.036 | [0.000, +0.107] |
+| Single agent, revise | 28 | -0.071 | [-0.182, 0.000] |
+
+- **Ablations:** none is conclusive. Summarized context matched the full context at about 52-59% of the tokens. The
+  single agent produced a valid initial plan on 83% of 24 histories, against 100% for the team.
+- **Replay noise:** replicates disagree on success in 3.3-3.7% of cells, against 1.8% in the pilot. This is still
+  small next to the differences between systems.
+- **Failures:** across all recorded branches:
+  - 248 continued after a change that broke the plan;
+  - 149 stalled;
+  - 3 hit the 8-transition horizon.
+- **Integrity holds:** 0 wrong-user records, 0 identity violations, and 0 flagged calls among 12,275 scanned agent tool
+  calls. This confirms that agent code could not reach the evaluator. It is a pattern scan, not a sandbox proof.
+- **Not tested:** whether a recovered failure recurs later. Each checkpoint gets one change only.
+
+### Cost
+
+The recorded ledger total is **$14.00** for the whole third pass:
+
+| Stage | Cost |
+|---|---|
+| Pilot | $1.63 |
+| Train | $4.72 |
+| Final | $7.02 |
+| Ablations | $0.62 |
+
+Replays account for $10.07 of the total. The ledger cap was $22 and the preregistered cap $27. The code's projection
+from pass-2 unit costs was $26.26, but the run cost about half of that.
+
+### Limitations specific to the third pass
+
+- **Not a blind preregistration.** It was written after passes 1-2 and the pass-2 review were seen, and the pilot
+  predicted the null result.
+- **The primary contrast is random, kept the same as pass 2.** The review had recommended cost-weighted random, and
+  that contrast is also not significant (-0.0091 [-0.0204, +0.0013]).
+- **One replay bank,** one model family (`gpt-4o-mini`) and template-generated histories.
+- **Shared cities.** Train and final routes share cities, though not routes.
+- **Multiplicity.** Every row other than the primary contrast is exploratory and uncorrected.
+
 ## Final results
 
 Sealed on 2026-11-04. **251 change points from 69 unseen tasks**, 20 seeds, `gpt-4o-mini`, outcome = full-task success.
@@ -458,9 +628,8 @@ Learning and evaluation
 
 1. **Finish the final report.** `report/report.tex` was rewritten after the review as a measurement study.
    `report/report.pdf` is older and must be recompiled. Check it against the course format, and read the cited papers in full.
-2. **Next training round.** Ayush will run the third pass on new routes from the 3.8M-row database with
-   `recover.heldout`; see section 13 of GETTING_STARTED.md. It needs the PENDING decisions in
-   `experiments/heldout/preregistration.json`, a spending cap and a new key.
+2. **Third pass: done (2026-11-16).** It is sealed in `experiments/heldout/`. Add its results to `report/report.tex`.
+   Do not rerun the final split or edit `seal.json`.
 3. **Hedged-phrase labels.** Each teammate fills in `experiments/hedge_labels_sheet.md` independently. See `PLAN_hard_cases.md`.
 4. **Free-form evidence.** A sealed test on externally written messages (for example MemoryArena group travel).
 5. **Harder decisions.** Add cases where the right action is not computable from one predicate, such as ambiguity needing `clarify`.

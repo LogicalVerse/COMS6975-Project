@@ -13,7 +13,10 @@ echo "1/5 Python environment"
 [ -d .venv ] || "$PY" -m venv .venv
 .venv/bin/pip install -q --upgrade pip
 .venv/bin/pip install -q -r MetaAgent/requirements.txt
-.venv/bin/pip install -q -e MetaAgent -e .
+.venv/bin/pip install -q -e MetaAgent
+# recover is not installed into .venv: agents' code runs with this interpreter, and an installed recover would let it
+# import the hidden checker (third-pass audit, "evaluator separated"). Commands run from the repo root find it anyway.
+.venv/bin/pip uninstall -q -y recover >/dev/null 2>&1 || true
 
 echo "2/5 Settings"
 [ -f .env ] || { cp .env.example .env; echo "    Created .env. Add your OPENAI_API_KEY before any real run."; }

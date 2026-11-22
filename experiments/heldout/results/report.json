@@ -1,0 +1,810 @@
+{
+ "protocol": {
+  "manifest_commit": "e956d8f4ac23962e005bb82c52453d80d7de7626",
+  "preregistration_sha256": "1b7cad77d39a034c5c0c41bd406dac9ccdaa8819cfe30009245d18443dd44afd",
+  "outcome": "success",
+  "pilot_successes": 13,
+  "lambda": 0.25,
+  "c0_usd": 0.0015341999999999999,
+  "train_records": 2610,
+  "final_records": 2690
+ },
+ "primary": {
+  "hypothesis": "decision minus contrast, AUC of held-out primary loss over budget fractions < 1, is negative",
+  "comparison": "model_argmin:decision_minus_random",
+  "estimate": {
+   "mean": -0.001,
+   "lo": -0.0108,
+   "hi": 0.0088
+  },
+  "supported": false,
+  "all_differences": {
+   "deployed_policy:decision_minus_random": {
+    "mean": -0.0013,
+    "lo": -0.0082,
+    "hi": 0.0058
+   },
+   "deployed_policy:decision_minus_cost_random": {
+    "mean": -0.0004,
+    "lo": -0.0111,
+    "hi": 0.0097
+   },
+   "deployed_policy:decision_minus_passive": {
+    "mean": -0.0084,
+    "lo": -0.0149,
+    "hi": -0.0018
+   },
+   "deployed_policy:decision_minus_uncertainty": {
+    "mean": 0.0017,
+    "lo": -0.0062,
+    "hi": 0.0093
+   },
+   "model_argmin:decision_minus_random": {
+    "mean": -0.001,
+    "lo": -0.0108,
+    "hi": 0.0088
+   },
+   "model_argmin:decision_minus_cost_random": {
+    "mean": -0.0091,
+    "lo": -0.0204,
+    "hi": 0.0013
+   },
+   "model_argmin:decision_minus_passive": {
+    "mean": -0.0344,
+    "lo": -0.044,
+    "hi": -0.0252
+   },
+   "model_argmin:decision_minus_uncertainty": {
+    "mean": -0.0132,
+    "lo": -0.0223,
+    "hi": -0.0048
+   }
+  },
+  "auc": {
+   "random": {
+    "deployed": 0.298,
+    "argmin": 0.246
+   },
+   "cost_random": {
+    "deployed": 0.2972,
+    "argmin": 0.254
+   },
+   "passive": {
+    "deployed": 0.3051,
+    "argmin": 0.2793
+   },
+   "uncertainty": {
+    "deployed": 0.295,
+    "argmin": 0.2582
+   },
+   "decision": {
+    "deployed": 0.2968,
+    "argmin": 0.245
+   }
+  }
+ },
+ "acquisition_cost": {
+  "bank_construction_train_replay_usd": 4.0701,
+  "simulated_reveal_usd_at_max_budget": {
+   "random": 3.09183,
+   "cost_random": 3.09102,
+   "passive": 3.09183,
+   "uncertainty": 3.0918,
+   "decision": 3.09182
+  },
+  "selection_overhead_usd": {
+   "random": 0.0,
+   "cost_random": 0.0,
+   "passive": 0.0,
+   "uncertainty": 0.00011658838888888883,
+   "decision": 0.007730827979166644
+  }
+ },
+ "systems": {
+  "contexts": 538,
+  "tasks": 150,
+  "best_fixed": "always_retrieve_validate",
+  "table": {
+   "always_continue": {
+    "success": 0.5390334572490706,
+    "J": 0.46096654275092935,
+    "satisfaction": 0.7130908125331916,
+    "usd": 0.0,
+    "unnecessary": 0.0,
+    "changed_valid_plan": 0.0,
+    "memory_access": 0.0,
+    "actions": {
+     "continue": 538
+    }
+   },
+   "always_retrieve_validate": {
+    "success": 0.966542750929368,
+    "J": 0.3625670902312044,
+    "satisfaction": 0.966542750929368,
+    "usd": 0.0020196812732342006,
+    "unnecessary": 0.5390334572490706,
+    "changed_valid_plan": 0.0,
+    "memory_access": 1.0,
+    "actions": {
+     "retrieve_validate": 538
+    }
+   },
+   "always_revise_validate": {
+    "success": 0.966542750929368,
+    "J": 0.3873070616341467,
+    "satisfaction": 0.966542750929368,
+    "usd": 0.0021715055297397766,
+    "unnecessary": 0.5390334572490706,
+    "changed_valid_plan": 0.13382899628252787,
+    "memory_access": 1.0,
+    "actions": {
+     "revise_validate": 538
+    }
+   },
+   "existing_team": {
+    "success": 0.9256505576208178,
+    "J": 0.4032863445778263,
+    "satisfaction": 0.9256505576208178,
+    "usd": 0.0020186199814126392,
+    "unnecessary": 0.5390334572490706,
+    "changed_valid_plan": 0.10966542750929369,
+    "memory_access": 0.0,
+    "actions": {
+     "existing_team": 538
+    }
+   },
+   "dependency_rule": {
+    "success": 0.966542750929368,
+    "J": 0.21176654162420241,
+    "satisfaction": 0.966542750929368,
+    "usd": 0.0010942484665427508,
+    "unnecessary": 0.0018587360594795538,
+    "changed_valid_plan": 0.0,
+    "memory_access": 1.0,
+    "actions": {
+     "continue": 289,
+     "revise_validate": 249
+    }
+   },
+   "dependency_rule_retrieve": {
+    "success": 0.966542750929368,
+    "J": 0.28105311808971073,
+    "satisfaction": 0.966542750929368,
+    "usd": 0.0015194463289962823,
+    "unnecessary": 0.0018587360594795538,
+    "changed_valid_plan": 0.0,
+    "memory_access": 1.0,
+    "actions": {
+     "continue": 289,
+     "retrieve_validate": 249
+    }
+   },
+   "full_history": {
+    "success": 0.9284386617100372,
+    "J": 0.2787030745471648,
+    "satisfaction": 0.9657018941405558,
+    "usd": 0.001271187407063197,
+    "unnecessary": 0.12267657992565056,
+    "changed_valid_plan": 0.011152416356877323,
+    "memory_access": 0.5390334572490706,
+    "actions": {
+     "revise_validate": 186,
+     "continue": 248,
+     "retrieve_validate": 104
+    }
+   },
+   "living_spec": {
+    "success": 0.9535315985130112,
+    "J": 0.2757669285277095,
+    "satisfaction": 0.9691095769162684,
+    "usd": 0.0014071592007434944,
+    "unnecessary": 0.1449814126394052,
+    "changed_valid_plan": 0.0055762081784386614,
+    "memory_access": 0.587360594795539,
+    "actions": {
+     "continue": 222,
+     "retrieve_validate": 123,
+     "revise_validate": 193
+    }
+   },
+   "oracle_cross_fit": {
+    "success": 0.966542750929368,
+    "J": 0.1918571168437688,
+    "satisfaction": 0.9711895910780669,
+    "usd": 0.0009720683085501858,
+    "unnecessary": 0.0,
+    "changed_valid_plan": 0.0,
+    "memory_access": 0.4479553903345725,
+    "actions": {
+     "continue": 297,
+     "revise_validate": 224,
+     "retrieve_validate": 17
+    }
+   },
+   "learned_flat": {
+    "success": 0.966542750929368,
+    "J": 0.29209264367222854,
+    "satisfaction": 0.966542750929368,
+    "usd": 0.0015871936895910782,
+    "unnecessary": 0.07100371747211895,
+    "changed_valid_plan": 0.0,
+    "memory_access": 1.0,
+    "predicates_read": 16.0
+   },
+   "learned_flat_k": {
+    "success": 0.9237918215613382,
+    "J": 0.304603097699587,
+    "satisfaction": 0.9661533014692866,
+    "usd": 0.0014016139405204462,
+    "unnecessary": 0.10223048327137547,
+    "changed_valid_plan": 0.0,
+    "memory_access": 1.0,
+    "predicates_read": 4.0
+   },
+   "learned_flat_same": {
+    "success": 0.9693308550185874,
+    "J": 0.2885611814568362,
+    "satisfaction": 0.9693308550185874,
+    "usd": 0.001582631849442379,
+    "unnecessary": 0.14944237918215614,
+    "changed_valid_plan": 0.0,
+    "memory_access": 1.0,
+    "predicates_read": 3.4
+   },
+   "learned_compact": {
+    "success": 0.9459107806691451,
+    "J": 0.26552109578197036,
+    "satisfaction": 0.9719330855018589,
+    "usd": 0.0012975151394052041,
+    "unnecessary": 0.06245353159851301,
+    "changed_valid_plan": 0.0,
+    "memory_access": 1.0,
+    "predicates_read": 3.4
+   }
+  },
+  "feasible_share": 1.0,
+  "needs_correction_share": 0.46096654275092935,
+  "infrastructure_errors": {}
+ },
+ "paired": {
+  "flat_minus_dependency_rule": {
+   "J": {
+    "mean": 0.0803,
+    "lo": 0.0661,
+    "hi": 0.094
+   },
+   "success": {
+    "mean": 0.0,
+    "lo": -0.0117,
+    "hi": 0.0129
+   },
+   "usd": {
+    "mean": 0.0005,
+    "lo": 0.0004,
+    "hi": 0.0005
+   }
+  },
+  "dependency_rule_minus_always_retrieve_validate": {
+   "J": {
+    "mean": -0.1508,
+    "lo": -0.1624,
+    "hi": -0.1386
+   },
+   "success": {
+    "mean": 0.0,
+    "lo": -0.0129,
+    "hi": 0.0121
+   },
+   "usd": {
+    "mean": -0.0009,
+    "lo": -0.0009,
+    "hi": -0.0009
+   }
+  },
+  "dependency_rule_minus_full_history": {
+   "J": {
+    "mean": -0.0669,
+    "lo": -0.0811,
+    "hi": -0.0533
+   },
+   "success": {
+    "mean": 0.0381,
+    "lo": 0.0211,
+    "hi": 0.0559
+   },
+   "usd": {
+    "mean": -0.0002,
+    "lo": -0.0002,
+    "hi": -0.0001
+   }
+  },
+  "dependency_rule_minus_living_spec": {
+   "J": {
+    "mean": -0.064,
+    "lo": -0.075,
+    "hi": -0.052
+   },
+   "success": {
+    "mean": 0.013,
+    "lo": 0.0,
+    "hi": 0.0277
+   },
+   "usd": {
+    "mean": -0.0003,
+    "lo": -0.0004,
+    "hi": -0.0003
+   }
+  },
+  "dependency_rule_minus_existing_team": {
+   "J": {
+    "mean": -0.1915,
+    "lo": -0.2231,
+    "hi": -0.1626
+   },
+   "success": {
+    "mean": 0.0409,
+    "lo": 0.0203,
+    "hi": 0.0635
+   },
+   "usd": {
+    "mean": -0.0009,
+    "lo": -0.001,
+    "hi": -0.0008
+   }
+  },
+  "full_history_minus_always_retrieve_validate": {
+   "J": {
+    "mean": -0.0839,
+    "lo": -0.0986,
+    "hi": -0.0698
+   },
+   "success": {
+    "mean": -0.0381,
+    "lo": -0.0563,
+    "hi": -0.0194
+   },
+   "usd": {
+    "mean": -0.0007,
+    "lo": -0.0008,
+    "hi": -0.0007
+   }
+  },
+  "compact_minus_flat_same": {
+   "J": {
+    "mean": -0.023,
+    "lo": -0.0501,
+    "hi": 0.0
+   },
+   "success": {
+    "mean": -0.0234,
+    "lo": -0.0521,
+    "hi": 0.0
+   },
+   "usd": {
+    "mean": -0.0003,
+    "lo": -0.0006,
+    "hi": 0.0
+   }
+  },
+  "compact_minus_flat_k": {
+   "J": {
+    "mean": -0.0391,
+    "lo": -0.0563,
+    "hi": -0.0213
+   },
+   "success": {
+    "mean": 0.0221,
+    "lo": -0.0259,
+    "hi": 0.0735
+   },
+   "usd": {
+    "mean": -0.0001,
+    "lo": -0.0004,
+    "hi": 0.0002
+   }
+  },
+  "flat_minus_oracle_cross_fit": {
+   "J": {
+    "mean": 0.1002,
+    "lo": 0.086,
+    "hi": 0.1145
+   },
+   "success": {
+    "mean": 0.0,
+    "lo": -0.012,
+    "hi": 0.0123
+   },
+   "usd": {
+    "mean": 0.0006,
+    "lo": 0.0006,
+    "hi": 0.0007
+   }
+  },
+  "always_retrieve_validate_minus_oracle_cross_fit": {
+   "J": {
+    "mean": 0.1707,
+    "lo": 0.1579,
+    "hi": 0.184
+   },
+   "success": {
+    "mean": 0.0,
+    "lo": -0.0122,
+    "hi": 0.0129
+   },
+   "usd": {
+    "mean": 0.001,
+    "lo": 0.001,
+    "hi": 0.0011
+   }
+  }
+ },
+ "oracle_gap": {
+  "best_fixed_minus_oracle_J": {
+   "mean": 0.1707,
+   "lo": 0.1579,
+   "hi": 0.184
+  },
+  "learned_flat_minus_oracle_J": {
+   "mean": 0.1002,
+   "lo": 0.086,
+   "hi": 0.1145
+  }
+ },
+ "replay_variance": {
+  "retrieve_validate": {
+   "cells": 538,
+   "disagreeing": 0.03717472118959108,
+   "within_var": 0.01858736059479554,
+   "between_var": 0.023044181257859897
+  },
+  "revise_validate": {
+   "cells": 538,
+   "disagreeing": 0.03345724907063197,
+   "within_var": 0.016728624535315983,
+   "between_var": 0.02397354928759967
+  },
+  "existing_team": {
+   "cells": 538,
+   "disagreeing": 0.03717472118959108,
+   "within_var": 0.01858736059479554,
+   "between_var": 0.05952792249968905
+  }
+ },
+ "errors": {
+  "failure_categories": {
+   "no_action:change_invalidated_plan": 248,
+   "did_not_finish:stalled": 149,
+   "did_not_finish:horizon": 3
+  },
+  "examples": {
+   "no_action:change_invalidated_plan": [
+    {
+     "change": "db-034afbffa2-budget-strict-c1-fee",
+     "action": "continue",
+     "rep": 1,
+     "plan": {
+      "Maya": "F0158347",
+      "Kai": "F0158347"
+     },
+     "crosses_handoff": false
+    },
+    {
+     "change": "db-034afbffa2-budget-strict-c2-cancel",
+     "action": "continue",
+     "rep": 1,
+     "plan": {
+      "Maya": "F0158347",
+      "Kai": "F0158347"
+     },
+     "crosses_handoff": false
+    }
+   ],
+   "did_not_finish:stalled": [
+    {
+     "change": "db-083ff9a600-companion-must-c1-requirement",
+     "action": "retrieve_validate",
+     "rep": 1,
+     "plan": {},
+     "crosses_handoff": true
+    },
+    {
+     "change": "db-083ff9a600-companion-must-c2-cancel",
+     "action": "retrieve_validate",
+     "rep": 2,
+     "plan": {},
+     "crosses_handoff": false
+    }
+   ],
+   "did_not_finish:horizon": [
+    {
+     "change": "db-5594e968cc-deadline-flexible-c1-delay",
+     "action": "existing_team",
+     "rep": 1,
+     "plan": {},
+     "crosses_handoff": true
+    },
+    {
+     "change": "db-a6053e747c-deadline-flexible-c2-cancel",
+     "action": "existing_team",
+     "rep": 1,
+     "plan": {},
+     "crosses_handoff": true
+    }
+   ]
+  },
+  "wrong_user_requirement": 0,
+  "stale_state": {},
+  "identity_violations": 0,
+  "evaluator_access": {
+   "tool_calls_scanned": 12275,
+   "flagged": 0,
+   "examples": []
+  }
+ },
+ "memory": {
+  "encoder_records_per_history": 5.71,
+  "compact_predicates": [
+   "chg_delay",
+   "hits_plan",
+   "chg_fee",
+   "fee_over_limit"
+  ],
+  "compact_memory_slots_mean": 2.0,
+  "full_history_tokens_mean": 135.63940520446096,
+  "living_spec_doc_chars_mean": 369.5593220338983,
+  "tokens_per_branch_by_action": {
+   "continue": 0.0,
+   "retrieve_validate": 16716.706319702604,
+   "revise_validate": 17643.46933085502
+  }
+ },
+ "ablations": {
+  "summarized|retrieve_validate": {
+   "n": 69,
+   "success_main": 0.9855072463768116,
+   "success_variant": 0.9855072463768116,
+   "variant_minus_main": {
+    "mean": 0.0,
+    "lo": -0.0429,
+    "hi": 0.0423
+   },
+   "tokens_variant_vs_main": [
+    9687.27536231884,
+    16476.72463768116
+   ]
+  },
+  "role_scoped|revise_validate": {
+   "n": 69,
+   "success_main": 1.0,
+   "success_variant": 0.9855072463768116,
+   "variant_minus_main": {
+    "mean": -0.0145,
+    "lo": -0.0455,
+    "hi": 0.0
+   },
+   "tokens_variant_vs_main": [
+    16031.768115942028,
+    17827.985507246376
+   ]
+  },
+  "role_scoped|retrieve_validate": {
+   "n": 69,
+   "success_main": 0.9855072463768116,
+   "success_variant": 0.9565217391304348,
+   "variant_minus_main": {
+    "mean": -0.029,
+    "lo": -0.0714,
+    "hi": 0.0
+   },
+   "tokens_variant_vs_main": [
+    14948.927536231884,
+    16476.72463768116
+   ]
+  },
+  "summarized|revise_validate": {
+   "n": 69,
+   "success_main": 1.0,
+   "success_variant": 1.0,
+   "variant_minus_main": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "tokens_variant_vs_main": [
+    9202.072463768116,
+    17827.985507246376
+   ]
+  },
+  "solo|revise_validate": {
+   "n": 28,
+   "success_main": 1.0,
+   "success_variant": 0.9285714285714286,
+   "variant_minus_main": {
+    "mean": -0.0714,
+    "lo": -0.1818,
+    "hi": 0.0
+   },
+   "tokens_variant_vs_main": [
+    19228.785714285714,
+    16862.535714285714
+   ]
+  },
+  "solo|retrieve_validate": {
+   "n": 28,
+   "success_main": 0.9642857142857143,
+   "success_variant": 1.0,
+   "variant_minus_main": {
+    "mean": 0.0357,
+    "lo": 0.0,
+    "hi": 0.1071
+   },
+   "tokens_variant_vs_main": [
+    18391.60714285714,
+    16592.821428571428
+   ]
+  },
+  "single_agent_initial_valid": {
+   "solo": 0.8333333333333334,
+   "team_same_histories": 1.0,
+   "n": 24
+  }
+ },
+ "not_supported": {
+  "persistent_recurrence_after_recovery": "each checkpoint receives one change; no follow-up event tests whether a recovered failure recurs (sequential changes were cut in the spec)"
+ },
+ "claims": [
+  {
+   "claim": "Decision-aware acquisition reaches lower held-out loss than random at equal acquisition cost",
+   "type": "confirmatory (primary)",
+   "evidence": "AUC difference model_argmin:decision_minus_random, two-way bootstrap over final tasks and acquisition seeds",
+   "estimate": -0.001,
+   "ci95": "[-0.0108, 0.0088]",
+   "verdict": "not supported",
+   "limitation": "pool-based simulation over one paid replay bank; single model family; train/final routes share cities"
+  },
+  {
+   "claim": "Learned flat controller vs pre-declared dependency rule (J)",
+   "type": "secondary (exploratory)",
+   "evidence": "two-way bootstrap over final source tasks x learner training seeds",
+   "estimate": 0.0803,
+   "ci95": "[0.0661, 0.0940]",
+   "verdict": "second has lower loss",
+   "limitation": "one LLM replay bank; no multiplicity correction"
+  },
+  {
+   "claim": "Dependency rule vs always retrieve-and-validate (J)",
+   "type": "secondary (exploratory)",
+   "evidence": "task-cluster bootstrap over final source tasks (replicates averaged within a context)",
+   "estimate": -0.1508,
+   "ci95": "[-0.1624, -0.1386]",
+   "verdict": "first has lower loss",
+   "limitation": "one LLM replay bank; no multiplicity correction"
+  },
+  {
+   "claim": "Memory-grounded rule vs full-history LLM coordinator (J)",
+   "type": "secondary (exploratory)",
+   "evidence": "task-cluster bootstrap over final source tasks (replicates averaged within a context)",
+   "estimate": -0.0669,
+   "ci95": "[-0.0811, -0.0533]",
+   "verdict": "first has lower loss",
+   "limitation": "one LLM replay bank; no multiplicity correction"
+  },
+  {
+   "claim": "Memory-grounded rule vs living specification (J)",
+   "type": "secondary (exploratory)",
+   "evidence": "task-cluster bootstrap over final source tasks (replicates averaged within a context)",
+   "estimate": -0.064,
+   "ci95": "[-0.0750, -0.0520]",
+   "verdict": "first has lower loss",
+   "limitation": "one LLM replay bank; no multiplicity correction"
+  },
+  {
+   "claim": "Memory-grounded rule vs existing workflow (J)",
+   "type": "secondary (exploratory)",
+   "evidence": "task-cluster bootstrap over final source tasks (replicates averaged within a context)",
+   "estimate": -0.1915,
+   "ci95": "[-0.2231, -0.1626]",
+   "verdict": "first has lower loss",
+   "limitation": "one LLM replay bank; no multiplicity correction"
+  },
+  {
+   "claim": "Compact controller (FSM = feature selection + tree) vs flat on the same predicates (J)",
+   "type": "secondary (exploratory)",
+   "evidence": "two-way bootstrap over final source tasks x learner training seeds",
+   "estimate": -0.023,
+   "ci95": "[-0.0501, 0.0000]",
+   "verdict": "inconclusive (CI spans 0)",
+   "limitation": "one LLM replay bank; no multiplicity correction"
+  },
+  {
+   "claim": "Compact controller vs flat top-k with the same budget (J)",
+   "type": "secondary (exploratory)",
+   "evidence": "two-way bootstrap over final source tasks x learner training seeds",
+   "estimate": -0.0391,
+   "ci95": "[-0.0563, -0.0213]",
+   "verdict": "first has lower loss",
+   "limitation": "one LLM replay bank; no multiplicity correction"
+  },
+  {
+   "claim": "Action-selection headroom: best fixed action vs cross-fit oracle (J)",
+   "type": "secondary (exploratory)",
+   "evidence": "task-cluster bootstrap over final source tasks (replicates averaged within a context)",
+   "estimate": 0.1707,
+   "ci95": "[0.1579, 0.1840]",
+   "verdict": "second has lower loss",
+   "limitation": "one LLM replay bank; no multiplicity correction"
+  },
+  {
+   "claim": "Ablation summarized|retrieve_validate: success variant - full team/context",
+   "type": "targeted ablation (exploratory)",
+   "evidence": "n=69 paired branches",
+   "estimate": 0.0,
+   "ci95": "[-0.0429, 0.0423]",
+   "verdict": "inconclusive (CI spans 0)",
+   "limitation": "subset of final tasks, one replicate"
+  },
+  {
+   "claim": "Ablation role_scoped|revise_validate: success variant - full team/context",
+   "type": "targeted ablation (exploratory)",
+   "evidence": "n=69 paired branches",
+   "estimate": -0.0145,
+   "ci95": "[-0.0455, 0.0000]",
+   "verdict": "inconclusive (CI spans 0)",
+   "limitation": "subset of final tasks, one replicate"
+  },
+  {
+   "claim": "Ablation role_scoped|retrieve_validate: success variant - full team/context",
+   "type": "targeted ablation (exploratory)",
+   "evidence": "n=69 paired branches",
+   "estimate": -0.029,
+   "ci95": "[-0.0714, 0.0000]",
+   "verdict": "inconclusive (CI spans 0)",
+   "limitation": "subset of final tasks, one replicate"
+  },
+  {
+   "claim": "Ablation summarized|revise_validate: success variant - full team/context",
+   "type": "targeted ablation (exploratory)",
+   "evidence": "n=69 paired branches",
+   "estimate": 0.0,
+   "ci95": "[0.0000, 0.0000]",
+   "verdict": "inconclusive (CI spans 0)",
+   "limitation": "subset of final tasks, one replicate"
+  },
+  {
+   "claim": "Ablation solo|revise_validate: success variant - full team/context",
+   "type": "targeted ablation (exploratory)",
+   "evidence": "n=28 paired branches",
+   "estimate": -0.0714,
+   "ci95": "[-0.1818, 0.0000]",
+   "verdict": "inconclusive (CI spans 0)",
+   "limitation": "subset of final tasks, one replicate"
+  },
+  {
+   "claim": "Ablation solo|retrieve_validate: success variant - full team/context",
+   "type": "targeted ablation (exploratory)",
+   "evidence": "n=28 paired branches",
+   "estimate": 0.0357,
+   "ci95": "[0.0000, 0.1071]",
+   "verdict": "inconclusive (CI spans 0)",
+   "limitation": "subset of final tasks, one replicate"
+  },
+  {
+   "claim": "Harness isolation: no wrong-user records, no evaluator access by agents",
+   "type": "integrity",
+   "evidence": "event-log identity check; tool-call scan; offline tests",
+   "estimate": "0 identity violations, 0 flagged tool calls",
+   "ci95": "",
+   "verdict": "holds",
+   "limitation": "pattern scan, not a sandbox proof; agents run on the same machine"
+  },
+  {
+   "claim": "Persistent recurrence after recovery",
+   "type": "not supported",
+   "evidence": "-",
+   "estimate": "",
+   "ci95": "",
+   "verdict": "not tested",
+   "limitation": "each checkpoint receives one change; no follow-up event tests whether a recovered failure recurs (sequential changes were cut in the spec)"
+  }
+ ]
+}

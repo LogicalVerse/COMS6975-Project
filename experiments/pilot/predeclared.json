@@ -1,0 +1,14 @@
+{
+ "written": "2026-11-06, before any pilot outcome",
+ "scope": "train-split routes with is_dev(route) only; final-side and held-out routes are never loaded",
+ "decision_metric": "full-task success (hidden checker: every hard constraint), the proposal's default",
+ "secondary_metric": "J = 1 - U + 0.25 * USD / c0, c0 = median initial-run USD of the pilot checkpoints",
+ "strong_cheap_baseline": "better in-sample success of always_retrieve_validate and dependency_rule (ties: cheaper); choosing it in-sample favours the baseline, i.e. biases against GO",
+ "best_tested_action": "per change, highest rep-1 success among continue/retrieve/revise (ties: cheaper), scored on rep 2 (cross-fit); the in-sample version is reported as an optimistic bound",
+ "go_if_all": [
+  "cross-fit headroom (best tested - baseline) on success: 95% task-cluster lower bound > 0.03",
+  ">= 10% of correction-requiring changes: baseline action fails on every rep while another action succeeds on every rep"
+ ],
+ "go_if_J_primary": "only if the humans choose J as the primary endpoint (Stage 4 decision 3): 95% lower bound of J(cheap baseline) - J(best tested by J, cross-fit) > 0.05, where the J baseline is the lower-J of always_retrieve_validate and dependency_rule in-sample",
+ "pilot_rule": "unchanged (existing team < 5 successes -> constraint satisfaction), not applied retroactively"
+}

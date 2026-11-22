@@ -13,7 +13,7 @@ For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [
 | Memory in PostgreSQL, live prompt app | Working for two travelers; see known problems |
 | Second-pass evaluation | Finished and sealed (69 tasks, 251 change points). The split is now exposed, so it cannot be rerun as a test. |
 | Corrected acquisition method | Built by Ayush; run only on a scripted stand-in team, not on LLMs |
-| Third pass | **Not run.** Readiness audit says not ready; team decisions are pending. |
+| Third pass | **Done and sealed 2026-11-16** (150+150 tasks, $14.00). Primary not supported: -0.0010 [-0.0108, +0.0088]. The dependency rule beat every learned and LLM coordinator. See README, "Third pass: held-out test". |
 | Final report | Text rewritten in `report/report.tex`; `report/report.pdf` is out of date |
 | Offline tests | All pass (107 after the 2026-11-07 fixes), no API calls |
 
@@ -66,6 +66,29 @@ it receives the news and re-runs its normal workflow from Search.
 **Fresh free-form prompts** (48 changes from 14 tasks, written by us): our system had 93.8% success at $0.00076 per change, against 91.7%
 at $0.00232 for the existing team. Its lead over the full-history LLM was **not statistically clear**: -0.037 [-0.117, +0.059].
 
+**Third pass (sealed 2026-11-16),** 538 change points from 150 unseen tasks on new database routes. Lower J is better:
+
+| Measure | Existing team (baseline) | Dependency rule | Learned flat |
+|---|---|---|---|
+| Valid plan after the change | 92.6% | **96.7%** (+4.1 points [+2.0, +6.4]) | 96.7% |
+| Cost per change | $0.00202 | **$0.00109** (46% lower) | $0.00159 (21% lower) |
+| Loss J | 0.403 | **0.212** (-0.192 [-0.223, -0.163]) | 0.292 (28% lower) |
+
+Against the stronger baselines, the dependency rule's J minus theirs:
+
+| System | Success | J | Rule's J minus theirs [95%] |
+|---|---|---|---|
+| Cross-fit oracle (reference) | 96.7% | 0.192 | |
+| Full-history LLM coordinator | 92.8% | 0.279 | -0.067 [-0.081, -0.053] |
+| Living-spec LLM coordinator | 95.4% | 0.276 | -0.064 [-0.075, -0.052] |
+| Always retrieve and validate | 96.7% | 0.363 | -0.151 [-0.162, -0.139] |
+
+- **Memory beats the baseline again on unseen data,** but here the winner is the simple pre-declared rule, not the
+  learned controller. The learned flat controller is +0.080 [+0.066, +0.094] J worse than the rule.
+- **Cost is in USD per change here,** not planning runs as in pass 2, so the two tables' cost rows are not directly
+  comparable.
+- **The 28% figure is a point estimate.** The sealed analysis has no interval for learned flat vs the existing team.
+
 Useful figures: `experiments/figures/fig3_tradeoff.png`, `fig4_learned_vs_baselines.png`, `fig6_paired_decisions.png`,
 `fig11_live_comparison.png`, and `experiments/review/fig_labels.png`.
 
@@ -75,7 +98,8 @@ The comparison above is real, but present it with these limits, because they wil
 - **Do not credit the learning.** A five-predicate rule, written after the seal, matched the learned controller on all 251 points. The
   improvement comes from memory plus a selective decision.
 - **Do not claim decision-aware acquisition is proven.** It passed the pre-registered test (-0.0163 [-0.0200, -0.0124]), but it bought 202
-  labels against random's 73 at the 5% budget. Matched on labels, the -0.050 gain there falls to about -0.013. It also tied uncertainty sampling.
+  labels against random's 73 at the 5% budget. Matched on labels, the -0.050 gain there falls to about -0.013. It also tied uncertainty sampling. The third pass,
+  at equal cost, found no gain: -0.0010 [-0.0108, +0.0088].
 - **Success differences are small.** The strong result is cost. If cost barely matters (lambda below 0.023), always re-validating wins.
 - **The baseline was limited.** The existing team ran under recovery limits (8 transitions, one search), and 14 of its 16 failures were
   stalls. Its success is a lower bound. About 90% of its loss gap is cost in any case.
@@ -133,7 +157,10 @@ These are not done. The team can decide who takes each one.
    flight landed at 20:05, so "delayed to 19:30" moved it earlier.
 
 ### Decisions for the third pass
-`python -m recover.heldout audit` fails until the `PENDING` values in `experiments/heldout/preregistration.json` are filled in:
+**Done 2026-11-16.** All values were set as in pass 2: J, argmin, random, `gpt-4o-mini`. The pilot gave NO-GO, and
+we ran anyway. The run used 150+150 tasks with a $27 preregistered cap and `RECOVER_BUDGET_USD=22`. The audit passed
+after a setup fix: `setup.sh` no longer installs `recover` into `.venv`, so run `export PYTHONPATH="$PWD"` before
+commands. The original list is kept below for the record.
 
 | Decision | Options |
 |---|---|
@@ -152,7 +179,8 @@ Use `recover.heldout`, as section 13 of the guide explains. `experiments/run_pas
 - **Hedged-phrase labels:** each person fills in `experiments/hedge_labels_sheet.md` separately, without opening `recover/tasks/hard.py`.
 - **Replay data:** the raw data is only in Arya's Docker volume. Share a dump if anyone needs it (guide, section 9).
 - **API key:** rotate the course key, because it was pasted in a chat. `.env` is not in git.
-- **Budget:** about $2.40 of the $25 is left. The third pass needs a new key.
+- **Budget:** about $2.40 of the course key's $25 is left. The third pass ran on Sriya's key and cost $14.00.
+- **Replay data:** the third-pass replay data is only in Sriya's Docker volume.
 
 ## Known problems
 

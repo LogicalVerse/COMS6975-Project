@@ -1,25 +1,17 @@
 {
- "date": "2026-11-06",
- "ready": false,
+ "date": "2026-11-16",
+ "ready": true,
  "checks": [
   {
    "check": "preregistration complete (no PENDING decisions)",
-   "ok": false,
-   "detail": [
-    "primary_metric",
-    "primary_policy",
-    "primary_contrast",
-    "spending_cap_usd",
-    "coordinator_model",
-    "go_decision",
-    "sample_size_justification"
-   ],
+   "ok": true,
+   "detail": "complete",
    "owner": "human"
   },
   {
    "check": "code committed (science files clean)",
-   "ok": false,
-   "detail": "HEAD 657a6f47149c; 18 uncommitted science files",
+   "ok": true,
+   "detail": "HEAD e956d8f4ac23; clean",
    "owner": "human"
   },
   {
@@ -56,28 +48,28 @@
   },
   {
    "check": "model/provider configured",
-   "ok": false,
+   "ok": true,
    "detail": {
     "worker_model": "gpt-4o-mini",
     "coordinator_model": "gpt-4o-mini",
     "openai_base_url": "api.openai.com (default)",
-    "api_key_present": false
+    "api_key_present": true
    },
    "owner": "human"
   },
   {
    "check": "spending cap authorized and covers the projection",
-   "ok": false,
+   "ok": true,
    "detail": {
-    "cap": "PENDING: authorized total for train + final + ablations (projection: `python -m recover.heldout plan`)",
+    "cap": 27,
     "projected": 26.26
    },
    "owner": "human"
   },
   {
    "check": "pilot evidence for sample size and seeds",
-   "ok": false,
-   "detail": "experiments/pilot/pilot_headroom.json missing: the capped pilot has not run",
+   "ok": true,
+   "detail": "experiments/pilot/pilot_headroom.json present",
    "owner": "human"
   },
   {
@@ -101,7 +93,7 @@
    "owner": "auto"
   }
  ],
- "commit": "657a6f47149c96ec81a091b76b900a4e2228ddd2",
+ "commit": "e956d8f4ac23962e005bb82c52453d80d7de7626",
  "model_config": {
   "worker_model": "gpt-4o-mini",
   "coordinator_model": "gpt-4o-mini",
@@ -123,7 +115,7 @@
   },
   "openai_base_url": "api.openai.com (default)",
   "azure": false,
-  "api_key_present": false,
+  "api_key_present": true,
   "max_retries": "6",
   "note": "provider-side model snapshots are not pinned by the alias; record the response model id from the first paid call (ledger 'model' field) in the run log"
  },
