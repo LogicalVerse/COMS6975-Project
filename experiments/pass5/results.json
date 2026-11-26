@@ -1,0 +1,822 @@
+{
+ "c0_usd": 0.001594,
+ "lambda": 0.25,
+ "arms": {
+  "fixed": {
+   "requests": 210,
+   "summary": {
+    "requests": 210,
+    "initial_valid": 0.8238,
+    "satisfaction": 0.9073,
+    "overbooked": 0.0238,
+    "underbooked": 0.1476,
+    "scope_exact": 0.8286,
+    "setup_usd": 0.0023,
+    "schema_usd": 0.0,
+    "seconds": 95.1171,
+    "tokens": 12785.5905,
+    "end_to_end": 0.7738,
+    "changes": 293,
+    "recovery": {
+     "rule": {
+      "J": 0.228,
+      "success": 0.9317,
+      "usd": 0.001,
+      "decision_correct": 0.9283,
+      "intervention_correct": 0.9932
+     },
+     "always_retrieve": {
+      "J": 0.3998,
+      "success": 0.9471,
+      "usd": 0.0022
+     },
+     "always_revise": {
+      "J": 0.4924,
+      "success": 0.8908,
+      "usd": 0.0024
+     },
+     "always_continue": {
+      "J": 0.413,
+      "success": 0.587
+     },
+     "oracle": {
+      "J": 0.1928,
+      "success": 0.9556,
+      "usd": 0.0009
+     },
+     "broken_share": 0.413
+    }
+   },
+   "memory_accuracy": {
+    "records": 735,
+    "present": 1.0,
+    "strength": 0.986
+   },
+   "schema_accuracy": null,
+   "errors": {},
+   "agent_tool_calls": 2765,
+   "flagged": 0,
+   "ledger_usd": 3.6541,
+   "database": "recover_general_fixed"
+  },
+  "schema": {
+   "requests": 210,
+   "summary": {
+    "requests": 210,
+    "initial_valid": 0.9429,
+    "satisfaction": 0.9737,
+    "overbooked": 0.0095,
+    "underbooked": 0.0429,
+    "scope_exact": 0.9476,
+    "setup_usd": 0.002,
+    "schema_usd": 0.0001,
+    "seconds": 19.1771,
+    "tokens": 10794.2429,
+    "end_to_end": 0.8869,
+    "changes": 332,
+    "recovery": {
+     "rule": {
+      "J": 0.1949,
+      "success": 0.9322,
+      "usd": 0.0008,
+      "decision_correct": 0.9277,
+      "intervention_correct": 0.991
+     },
+     "always_retrieve": {
+      "J": 0.3325,
+      "success": 0.9593,
+      "usd": 0.0019
+     },
+     "always_revise": {
+      "J": 0.4067,
+      "success": 0.9096,
+      "usd": 0.002
+     },
+     "always_continue": {
+      "J": 0.4096,
+      "success": 0.5904
+     },
+     "oracle": {
+      "J": 0.1591,
+      "success": 0.9608,
+      "usd": 0.0008
+     },
+     "broken_share": 0.4096
+    }
+   },
+   "memory_accuracy": {
+    "records": 735,
+    "present": 1.0,
+    "strength": 0.976
+   },
+   "schema_accuracy": {
+    "components_exact": 0.981,
+    "parsed": 1.0
+   },
+   "errors": {},
+   "agent_tool_calls": 2940,
+   "flagged": 0,
+   "ledger_usd": 2.9888,
+   "database": "recover_general_schema_v2"
+  }
+ },
+ "by_type": {
+  "F": {
+   "fixed": {
+    "requests": 30,
+    "initial_valid": 0.8667,
+    "satisfaction": 0.9286,
+    "overbooked": 0.0333,
+    "underbooked": 0.1,
+    "scope_exact": 0.8667,
+    "setup_usd": 0.0023,
+    "schema_usd": 0.0,
+    "seconds": 21.7,
+    "tokens": 13453.8,
+    "end_to_end": 0.8167,
+    "changes": 45,
+    "recovery": {
+     "rule": {
+      "J": 0.2055,
+      "success": 0.9333,
+      "usd": 0.0009,
+      "decision_correct": 0.9333,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.3097,
+      "success": 1.0,
+      "usd": 0.002
+     },
+     "always_revise": {
+      "J": 0.4637,
+      "success": 0.8889,
+      "usd": 0.0022
+     },
+     "always_continue": {
+      "J": 0.3778,
+      "success": 0.6222
+     },
+     "oracle": {
+      "J": 0.1387,
+      "success": 1.0,
+      "usd": 0.0009
+     },
+     "broken_share": 0.3778
+    }
+   },
+   "schema": {
+    "requests": 30,
+    "initial_valid": 0.8667,
+    "satisfaction": 0.946,
+    "overbooked": 0.0667,
+    "underbooked": 0.0667,
+    "scope_exact": 0.8667,
+    "setup_usd": 0.0018,
+    "schema_usd": 0.0001,
+    "seconds": 16.6433,
+    "tokens": 10017.6667,
+    "end_to_end": 0.8583,
+    "changes": 43,
+    "recovery": {
+     "rule": {
+      "J": 0.1158,
+      "success": 0.9884,
+      "usd": 0.0007,
+      "decision_correct": 0.9767,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.2557,
+      "success": 1.0,
+      "usd": 0.0016
+     },
+     "always_revise": {
+      "J": 0.2835,
+      "success": 0.9884,
+      "usd": 0.0017
+     },
+     "always_continue": {
+      "J": 0.3953,
+      "success": 0.6047
+     },
+     "oracle": {
+      "J": 0.105,
+      "success": 1.0,
+      "usd": 0.0007
+     },
+     "broken_share": 0.3953
+    },
+    "schema_components_exact": 0.9333
+   }
+  },
+  "H": {
+   "fixed": {
+    "requests": 30,
+    "initial_valid": 0.7333,
+    "satisfaction": 0.8778,
+    "overbooked": 0.0333,
+    "underbooked": 0.2333,
+    "scope_exact": 0.7333,
+    "setup_usd": 0.002,
+    "schema_usd": 0.0,
+    "seconds": 189.93,
+    "tokens": 12361.5,
+    "end_to_end": 0.6667,
+    "changes": 27,
+    "recovery": {
+     "rule": {
+      "J": 0.2423,
+      "success": 0.8889,
+      "usd": 0.0008,
+      "decision_correct": 0.8519,
+      "intervention_correct": 0.963
+     },
+     "always_retrieve": {
+      "J": 0.4627,
+      "success": 0.8333,
+      "usd": 0.0019
+     },
+     "always_revise": {
+      "J": 0.524,
+      "success": 0.7778,
+      "usd": 0.0019
+     },
+     "always_continue": {
+      "J": 0.4074,
+      "success": 0.5926
+     },
+     "oracle": {
+      "J": 0.2302,
+      "success": 0.8889,
+      "usd": 0.0008
+     },
+     "broken_share": 0.4074
+    }
+   },
+   "schema": {
+    "requests": 30,
+    "initial_valid": 0.9,
+    "satisfaction": 0.95,
+    "overbooked": 0.0,
+    "underbooked": 0.1,
+    "scope_exact": 0.9,
+    "setup_usd": 0.0017,
+    "schema_usd": 0.0001,
+    "seconds": 16.2933,
+    "tokens": 9927.1333,
+    "end_to_end": 0.7083,
+    "changes": 35,
+    "recovery": {
+     "rule": {
+      "J": 0.4105,
+      "success": 0.7,
+      "usd": 0.0007,
+      "decision_correct": 0.6857,
+      "intervention_correct": 0.9714
+     },
+     "always_retrieve": {
+      "J": 0.4192,
+      "success": 0.8571,
+      "usd": 0.0018
+     },
+     "always_revise": {
+      "J": 0.63,
+      "success": 0.6143,
+      "usd": 0.0016
+     },
+     "always_continue": {
+      "J": 0.4571,
+      "success": 0.5429
+     },
+     "oracle": {
+      "J": 0.2276,
+      "success": 0.8857,
+      "usd": 0.0007
+     },
+     "broken_share": 0.4571
+    },
+    "schema_components_exact": 1.0
+   }
+  },
+  "D": {
+   "fixed": {
+    "requests": 30,
+    "initial_valid": 0.9,
+    "satisfaction": 0.95,
+    "overbooked": 0.0,
+    "underbooked": 0.1,
+    "scope_exact": 0.9,
+    "setup_usd": 0.0023,
+    "schema_usd": 0.0,
+    "seconds": 20.5833,
+    "tokens": 13489.2667,
+    "end_to_end": 0.8417,
+    "changes": 54,
+    "recovery": {
+     "rule": {
+      "J": 0.2397,
+      "success": 0.9352,
+      "usd": 0.0011,
+      "decision_correct": 0.9444,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.4128,
+      "success": 0.9259,
+      "usd": 0.0022
+     },
+     "always_revise": {
+      "J": 0.4145,
+      "success": 0.9352,
+      "usd": 0.0022
+     },
+     "always_continue": {
+      "J": 0.5,
+      "success": 0.5
+     },
+     "oracle": {
+      "J": 0.2283,
+      "success": 0.9259,
+      "usd": 0.001
+     },
+     "broken_share": 0.5
+    }
+   },
+   "schema": {
+    "requests": 30,
+    "initial_valid": 0.9,
+    "satisfaction": 0.95,
+    "overbooked": 0.0,
+    "underbooked": 0.1,
+    "scope_exact": 0.9,
+    "setup_usd": 0.0019,
+    "schema_usd": 0.0001,
+    "seconds": 17.91,
+    "tokens": 10835.8667,
+    "end_to_end": 0.8417,
+    "changes": 54,
+    "recovery": {
+     "rule": {
+      "J": 0.1901,
+      "success": 0.9352,
+      "usd": 0.0008,
+      "decision_correct": 0.9259,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.2919,
+      "success": 0.9907,
+      "usd": 0.0018
+     },
+     "always_revise": {
+      "J": 0.3548,
+      "success": 0.9352,
+      "usd": 0.0018
+     },
+     "always_continue": {
+      "J": 0.4444,
+      "success": 0.5556
+     },
+     "oracle": {
+      "J": 0.1612,
+      "success": 0.963,
+      "usd": 0.0008
+     },
+     "broken_share": 0.4444
+    },
+    "schema_components_exact": 0.9333
+   }
+  },
+  "FH": {
+   "fixed": {
+    "requests": 30,
+    "initial_valid": 0.9333,
+    "satisfaction": 0.972,
+    "overbooked": 0.0333,
+    "underbooked": 0.0333,
+    "scope_exact": 0.9333,
+    "setup_usd": 0.0021,
+    "schema_usd": 0.0,
+    "seconds": 21.0833,
+    "tokens": 11295.8,
+    "end_to_end": 0.875,
+    "changes": 44,
+    "recovery": {
+     "rule": {
+      "J": 0.2297,
+      "success": 0.9205,
+      "usd": 0.001,
+      "decision_correct": 0.9091,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.3957,
+      "success": 0.9659,
+      "usd": 0.0023
+     },
+     "always_revise": {
+      "J": 0.4603,
+      "success": 0.9205,
+      "usd": 0.0024
+     },
+     "always_continue": {
+      "J": 0.3864,
+      "success": 0.6136
+     },
+     "oracle": {
+      "J": 0.1644,
+      "success": 0.9773,
+      "usd": 0.0009
+     },
+     "broken_share": 0.3864
+    }
+   },
+   "schema": {
+    "requests": 30,
+    "initial_valid": 1.0,
+    "satisfaction": 1.0,
+    "overbooked": 0.0,
+    "underbooked": 0.0,
+    "scope_exact": 1.0,
+    "setup_usd": 0.0019,
+    "schema_usd": 0.0001,
+    "seconds": 20.25,
+    "tokens": 9989.0,
+    "end_to_end": 0.9833,
+    "changes": 49,
+    "recovery": {
+     "rule": {
+      "J": 0.1391,
+      "success": 0.9796,
+      "usd": 0.0008,
+      "decision_correct": 0.9592,
+      "intervention_correct": 0.9796
+     },
+     "always_retrieve": {
+      "J": 0.3128,
+      "success": 0.9796,
+      "usd": 0.0019
+     },
+     "always_revise": {
+      "J": 0.3363,
+      "success": 0.9796,
+      "usd": 0.002
+     },
+     "always_continue": {
+      "J": 0.3673,
+      "success": 0.6327
+     },
+     "oracle": {
+      "J": 0.1232,
+      "success": 0.9796,
+      "usd": 0.0007
+     },
+     "broken_share": 0.3673
+    },
+    "schema_components_exact": 1.0
+   }
+  },
+  "FD": {
+   "fixed": {
+    "requests": 30,
+    "initial_valid": 0.9667,
+    "satisfaction": 0.9963,
+    "overbooked": 0.0,
+    "underbooked": 0.0,
+    "scope_exact": 1.0,
+    "setup_usd": 0.0024,
+    "schema_usd": 0.0,
+    "seconds": 24.1067,
+    "tokens": 12574.6667,
+    "end_to_end": 0.9333,
+    "changes": 51,
+    "recovery": {
+     "rule": {
+      "J": 0.2856,
+      "success": 0.9608,
+      "usd": 0.0016,
+      "decision_correct": 0.9608,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.4741,
+      "success": 0.9706,
+      "usd": 0.0028
+     },
+     "always_revise": {
+      "J": 0.5133,
+      "success": 0.9216,
+      "usd": 0.0028
+     },
+     "always_continue": {
+      "J": 0.5686,
+      "success": 0.4314
+     },
+     "oracle": {
+      "J": 0.2759,
+      "success": 0.9608,
+      "usd": 0.0015
+     },
+     "broken_share": 0.5686
+    }
+   },
+   "schema": {
+    "requests": 30,
+    "initial_valid": 0.9667,
+    "satisfaction": 0.9963,
+    "overbooked": 0.0,
+    "underbooked": 0.0,
+    "scope_exact": 1.0,
+    "setup_usd": 0.0021,
+    "schema_usd": 0.0001,
+    "seconds": 21.9433,
+    "tokens": 10906.9,
+    "end_to_end": 0.925,
+    "changes": 51,
+    "recovery": {
+     "rule": {
+      "J": 0.2496,
+      "success": 0.951,
+      "usd": 0.0013,
+      "decision_correct": 0.9608,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.418,
+      "success": 0.951,
+      "usd": 0.0024
+     },
+     "always_revise": {
+      "J": 0.4834,
+      "success": 0.8824,
+      "usd": 0.0023
+     },
+     "always_continue": {
+      "J": 0.5686,
+      "success": 0.4314
+     },
+     "oracle": {
+      "J": 0.2404,
+      "success": 0.9412,
+      "usd": 0.0012
+     },
+     "broken_share": 0.5686
+    },
+    "schema_components_exact": 1.0
+   }
+  },
+  "HD": {
+   "fixed": {
+    "requests": 30,
+    "initial_valid": 0.4333,
+    "satisfaction": 0.6582,
+    "overbooked": 0.0667,
+    "underbooked": 0.5,
+    "scope_exact": 0.4333,
+    "setup_usd": 0.0021,
+    "schema_usd": 0.0,
+    "seconds": 191.3,
+    "tokens": 12338.0333,
+    "end_to_end": 0.3667,
+    "changes": 22,
+    "recovery": {
+     "rule": {
+      "J": 0.3317,
+      "success": 0.8182,
+      "usd": 0.001,
+      "decision_correct": 0.8182,
+      "intervention_correct": 0.9545
+     },
+     "always_retrieve": {
+      "J": 0.5117,
+      "success": 0.8182,
+      "usd": 0.0021
+     },
+     "always_revise": {
+      "J": 0.7637,
+      "success": 0.6136,
+      "usd": 0.0024
+     },
+     "always_continue": {
+      "J": 0.3636,
+      "success": 0.6364
+     },
+     "oracle": {
+      "J": 0.2281,
+      "success": 0.8636,
+      "usd": 0.0006
+     },
+     "broken_share": 0.3636
+    }
+   },
+   "schema": {
+    "requests": 30,
+    "initial_valid": 1.0,
+    "satisfaction": 1.0,
+    "overbooked": 0.0,
+    "underbooked": 0.0,
+    "scope_exact": 1.0,
+    "setup_usd": 0.002,
+    "schema_usd": 0.0001,
+    "seconds": 18.5,
+    "tokens": 10368.0333,
+    "end_to_end": 0.9333,
+    "changes": 48,
+    "recovery": {
+     "rule": {
+      "J": 0.2102,
+      "success": 0.9167,
+      "usd": 0.0008,
+      "decision_correct": 0.9167,
+      "intervention_correct": 0.9792
+     },
+     "always_retrieve": {
+      "J": 0.3595,
+      "success": 0.9271,
+      "usd": 0.0018
+     },
+     "always_revise": {
+      "J": 0.4027,
+      "success": 0.9167,
+      "usd": 0.002
+     },
+     "always_continue": {
+      "J": 0.3958,
+      "success": 0.6042
+     },
+     "oracle": {
+      "J": 0.1598,
+      "success": 0.9583,
+      "usd": 0.0008
+     },
+     "broken_share": 0.3958
+    },
+    "schema_components_exact": 1.0
+   }
+  },
+  "FHD": {
+   "fixed": {
+    "requests": 30,
+    "initial_valid": 0.9333,
+    "satisfaction": 0.9686,
+    "overbooked": 0.0,
+    "underbooked": 0.0667,
+    "scope_exact": 0.9333,
+    "setup_usd": 0.0026,
+    "schema_usd": 0.0,
+    "seconds": 197.1167,
+    "tokens": 13986.0667,
+    "end_to_end": 0.9167,
+    "changes": 50,
+    "recovery": {
+     "rule": {
+      "J": 0.1223,
+      "success": 0.98,
+      "usd": 0.0007,
+      "decision_correct": 0.98,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.3112,
+      "success": 1.0,
+      "usd": 0.002
+     },
+     "always_revise": {
+      "J": 0.4728,
+      "success": 0.97,
+      "usd": 0.0028
+     },
+     "always_continue": {
+      "J": 0.24,
+      "success": 0.76
+     },
+     "oracle": {
+      "J": 0.1078,
+      "success": 1.0,
+      "usd": 0.0007
+     },
+     "broken_share": 0.24
+    }
+   },
+   "schema": {
+    "requests": 30,
+    "initial_valid": 0.9667,
+    "satisfaction": 0.9733,
+    "overbooked": 0.0,
+    "underbooked": 0.0333,
+    "scope_exact": 0.9667,
+    "setup_usd": 0.0024,
+    "schema_usd": 0.0001,
+    "seconds": 22.7,
+    "tokens": 13515.1,
+    "end_to_end": 0.9583,
+    "changes": 52,
+    "recovery": {
+     "rule": {
+      "J": 0.1051,
+      "success": 0.9904,
+      "usd": 0.0006,
+      "decision_correct": 1.0,
+      "intervention_correct": 1.0
+     },
+     "always_retrieve": {
+      "J": 0.2898,
+      "success": 0.9808,
+      "usd": 0.0017
+     },
+     "always_revise": {
+      "J": 0.4069,
+      "success": 0.9712,
+      "usd": 0.0024
+     },
+     "always_continue": {
+      "J": 0.25,
+      "success": 0.75
+     },
+     "oracle": {
+      "J": 0.1089,
+      "success": 0.9808,
+      "usd": 0.0006
+     },
+     "broken_share": 0.25
+    },
+    "schema_components_exact": 1.0
+   }
+  }
+ },
+ "paired": {
+  "schema - fixed: valid": {
+   "mean": 0.119,
+   "lo": 0.0667,
+   "hi": 0.1762,
+   "n": 210
+  },
+  "schema - fixed: overbooked": {
+   "mean": -0.0143,
+   "lo": -0.0381,
+   "hi": 0.0095,
+   "n": 210
+  },
+  "schema - fixed: underbooked": {
+   "mean": -0.1048,
+   "lo": -0.1571,
+   "hi": -0.0571,
+   "n": 210
+  },
+  "schema - fixed: scope_exact": {
+   "mean": 0.119,
+   "lo": 0.0667,
+   "hi": 0.1762,
+   "n": 210
+  },
+  "schema - fixed: end_to_end": {
+   "mean": 0.1131,
+   "lo": 0.0619,
+   "hi": 0.1714,
+   "n": 210
+  },
+  "schema - fixed: setup_usd": {
+   "mean": -0.0003,
+   "lo": -0.0004,
+   "hi": -0.0001,
+   "n": 210
+  },
+  "schema - fixed: seconds": {
+   "mean": -75.94,
+   "lo": -173.6058,
+   "hi": -2.0574,
+   "n": 210
+  },
+  "schema - fixed: recovery J (rule coordinator)": {
+   "mean": -0.0296,
+   "lo": -0.0585,
+   "hi": -0.0037,
+   "n": 154
+  },
+  "schema - fixed: recovery success (rule coordinator)": {
+   "mean": -0.0016,
+   "lo": -0.026,
+   "hi": 0.026,
+   "n": 154
+  },
+  "schema - fixed: recovery usd (rule coordinator)": {
+   "mean": -0.0002,
+   "lo": -0.0003,
+   "hi": -0.0001,
+   "n": 154
+  },
+  "schema - fixed: recovery decision_correct (rule coordinator)": {
+   "mean": 0.0,
+   "lo": -0.026,
+   "hi": 0.0292,
+   "n": 154
+  },
+  "schema - fixed: recovery intervention_correct (rule coordinator)": {
+   "mean": -0.0032,
+   "lo": -0.0097,
+   "hi": 0.0,
+   "n": 154
+  }
+ }
+}

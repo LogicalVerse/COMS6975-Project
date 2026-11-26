@@ -1,0 +1,14 @@
+{"t": 15, "done": 1, "of": 14, "spent": 0.2072, "scenario": "tr-02c333fa00-F", "valid": false}
+{"t": 45, "done": 2, "of": 14, "spent": 0.2335, "scenario": "tr-0878dcf715-FD", "valid": false}
+{"t": 97, "done": 3, "of": 14, "spent": 0.2849, "scenario": "tr-04ff8038db-FH", "valid": true, "changes": 2}
+{"t": 103, "done": 4, "of": 14, "spent": 0.2911, "scenario": "tr-005c956cb8-F", "valid": true, "changes": 2}
+{"t": 113, "done": 5, "of": 14, "spent": 0.3, "scenario": "tr-09c3288afe-H", "valid": true, "changes": 0}
+{"t": 128, "done": 6, "of": 14, "spent": 0.3154, "scenario": "tr-0c52f162e1-F", "valid": false}
+{"t": 129, "done": 7, "of": 14, "spent": 0.3164, "scenario": "tr-0817148756-FHD", "valid": true, "changes": 2}
+{"t": 129, "done": 8, "of": 14, "spent": 0.3164, "scenario": "tr-05456965f1-FH", "valid": true, "changes": 2}
+{"t": 135, "done": 9, "of": 14, "spent": 0.3207, "scenario": "tr-082ff1f34e-D", "valid": true, "changes": 2}
+{"t": 146, "done": 10, "of": 14, "spent": 0.3288, "scenario": "tr-08af12a7c0-HD", "valid": true, "changes": 2}
+{"t": 164, "done": 11, "of": 14, "spent": 0.3401, "scenario": "tr-028be4da8e-FHD", "valid": true, "changes": 2}
+{"t": 204, "done": 12, "of": 14, "spent": 0.3581, "scenario": "tr-0ddead4aa4-H", "valid": true, "changes": 2}
+{"t": 235, "done": 13, "of": 14, "spent": 0.3676, "scenario": "tr-0b225f3b6a-D", "valid": true, "changes": 2}
+{"t": 263, "done": 14, "of": 14, "spent": 0.3716, "scenario": "tr-0dc064cd05-FH", "valid": true, "changes": 2}

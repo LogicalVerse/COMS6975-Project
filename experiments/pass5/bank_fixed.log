@@ -1,0 +1,210 @@
+{"t": 40, "done": 1, "of": 210, "spent": 0.4851, "scenario": "tr-05456965f1-FH", "valid": false}
+{"t": 55, "done": 2, "of": 210, "spent": 0.5004, "scenario": "tr-08af12a7c0-HD", "valid": false}
+{"t": 57, "done": 3, "of": 210, "spent": 0.5026, "scenario": "tr-082ff1f34e-D", "valid": false}
+{"t": 72, "done": 4, "of": 210, "spent": 0.5191, "scenario": "tr-09c3288afe-H", "valid": true, "changes": 0}
+{"t": 108, "done": 5, "of": 210, "spent": 0.5607, "scenario": "tr-04ff8038db-FH", "valid": true, "changes": 2}
+{"t": 132, "done": 6, "of": 210, "spent": 0.5867, "scenario": "tr-0817148756-FHD", "valid": true, "changes": 2}
+{"t": 138, "done": 7, "of": 210, "spent": 0.5938, "scenario": "tr-005c956cb8-F", "valid": true, "changes": 2}
+{"t": 156, "done": 8, "of": 210, "spent": 0.6125, "scenario": "tr-0878dcf715-FD", "valid": true, "changes": 2}
+{"t": 176, "done": 9, "of": 210, "spent": 0.6336, "scenario": "tr-0c52f162e1-F", "valid": true, "changes": 2}
+{"t": 178, "done": 10, "of": 210, "spent": 0.6364, "scenario": "tr-02c333fa00-F", "valid": true, "changes": 2}
+{"t": 186, "done": 11, "of": 210, "spent": 0.6457, "scenario": "tr-028be4da8e-FHD", "valid": true, "changes": 2}
+{"t": 235, "done": 12, "of": 210, "spent": 0.704, "scenario": "tr-0ddead4aa4-H", "valid": true, "changes": 2}
+{"t": 267, "done": 13, "of": 210, "spent": 0.7398, "scenario": "tr-0dc064cd05-FH", "valid": true, "changes": 2}
+{"t": 274, "done": 14, "of": 210, "spent": 0.7482, "scenario": "tr-102d3c4a1d-FD", "valid": true, "changes": 1}
+{"t": 285, "done": 15, "of": 210, "spent": 0.7616, "scenario": "tr-0b225f3b6a-D", "valid": true, "changes": 2}
+{"t": 288, "done": 16, "of": 210, "spent": 0.764, "scenario": "tr-0ec93db64f-HD", "valid": true, "changes": 2}
+{"t": 305, "done": 17, "of": 210, "spent": 0.7848, "scenario": "tr-12ff37a00b-F", "valid": true, "changes": 2}
+{"t": 314, "done": 18, "of": 210, "spent": 0.7943, "scenario": "tr-13cbef7412-F", "valid": true, "changes": 2}
+{"t": 322, "done": 19, "of": 210, "spent": 0.8035, "scenario": "tr-197a192962-H", "valid": true, "changes": 1}
+{"t": 351, "done": 20, "of": 210, "spent": 0.837, "scenario": "tr-11f1815ca3-FHD", "valid": true, "changes": 2}
+{"t": 352, "done": 21, "of": 210, "spent": 0.8392, "scenario": "tr-14d9e2b410-H", "valid": true, "changes": 2}
+{"t": 386, "done": 22, "of": 210, "spent": 0.8794, "scenario": "tr-17adc365c8-D", "valid": true, "changes": 2}
+{"t": 398, "done": 23, "of": 210, "spent": 0.8944, "scenario": "tr-1f7508e81c-HD", "valid": false}
+{"t": 399, "done": 24, "of": 210, "spent": 0.8966, "scenario": "tr-1b3fa6600d-HD", "valid": true, "changes": 2}
+{"t": 412, "done": 25, "of": 210, "spent": 0.9095, "scenario": "tr-1acc949ad8-FHD", "valid": true, "changes": 2}
+{"t": 414, "done": 26, "of": 210, "spent": 0.9122, "scenario": "tr-1ca09c9912-D", "valid": true, "changes": 2}
+{"t": 415, "done": 27, "of": 210, "spent": 0.9131, "scenario": "tr-1ea3b586fb-F", "valid": false}
+{"t": 420, "done": 28, "of": 210, "spent": 0.9185, "scenario": "tr-1d63bf0c6e-FH", "valid": true, "changes": 2}
+{"t": 456, "done": 29, "of": 210, "spent": 0.9651, "scenario": "tr-1dbd8512cb-FH", "valid": true, "changes": 2}
+{"t": 482, "done": 30, "of": 210, "spent": 0.9936, "scenario": "tr-1dc2b17294-FHD", "valid": true, "changes": 2}
+{"t": 525, "done": 31, "of": 210, "spent": 1.0462, "scenario": "tr-28f922ae5c-HD", "valid": true, "changes": 2}
+{"t": 541, "done": 32, "of": 210, "spent": 1.0645, "scenario": "tr-2839a3a407-D", "valid": true, "changes": 2}
+{"t": 545, "done": 33, "of": 210, "spent": 1.069, "scenario": "tr-2e63ac80f6-H", "valid": false}
+{"t": 550, "done": 34, "of": 210, "spent": 1.0732, "scenario": "tr-254614b9e0-F", "valid": true, "changes": 2}
+{"t": 560, "done": 35, "of": 210, "spent": 1.0807, "scenario": "tr-2f7120ed70-H", "valid": false}
+{"t": 564, "done": 36, "of": 210, "spent": 1.0832, "scenario": "tr-1f75e425b7-FHD", "valid": true, "changes": 2}
+{"t": 610, "done": 37, "of": 210, "spent": 1.1321, "scenario": "tr-26570ea68c-FD", "valid": true, "changes": 2}
+{"t": 626, "done": 38, "of": 210, "spent": 1.1491, "scenario": "tr-2c2d81588b-FD", "valid": true, "changes": 2}
+{"t": 626, "done": 39, "of": 210, "spent": 1.1491, "scenario": "tr-2e422dd7c4-H", "valid": true, "changes": 2}
+{"t": 629, "done": 40, "of": 210, "spent": 1.1524, "scenario": "tr-33b65a4fda-F", "valid": true, "changes": 1}
+{"t": 645, "done": 41, "of": 210, "spent": 1.1692, "scenario": "tr-398631d679-FH", "valid": true, "changes": 0}
+{"t": 646, "done": 42, "of": 210, "spent": 1.171, "scenario": "tr-2ab17b9bad-FD", "valid": true, "changes": 2}
+{"t": 657, "done": 43, "of": 210, "spent": 1.1831, "scenario": "tr-3a7eff3b88-F", "valid": false}
+{"t": 660, "done": 44, "of": 210, "spent": 1.1864, "scenario": "tr-3b2a282c43-D", "valid": false}
+{"t": 709, "done": 45, "of": 210, "spent": 1.2506, "scenario": "tr-3d56686346-H", "valid": true, "changes": 1}
+{"t": 712, "done": 46, "of": 210, "spent": 1.2533, "scenario": "tr-3d577b8988-H", "valid": true, "changes": 1}
+{"t": 726, "done": 47, "of": 210, "spent": 1.2685, "scenario": "tr-311f9ad977-FHD", "valid": true, "changes": 2}
+{"t": 737, "done": 48, "of": 210, "spent": 1.2812, "scenario": "tr-3563d7f00b-D", "valid": true, "changes": 2}
+{"t": 739, "done": 49, "of": 210, "spent": 1.2844, "scenario": "tr-3dfc7db475-HD", "valid": false}
+{"t": 739, "done": 50, "of": 210, "spent": 1.2848, "scenario": "tr-33fd5378ef-FH", "valid": true, "changes": 2}
+{"t": 741, "done": 51, "of": 210, "spent": 1.2868, "scenario": "tr-3d02cc2d25-F", "valid": true, "changes": 2}
+{"t": 756, "done": 52, "of": 210, "spent": 1.3026, "scenario": "tr-2ed84e1001-FD", "valid": true, "changes": 2}
+{"t": 760, "done": 53, "of": 210, "spent": 1.3067, "scenario": "tr-48c3a5119a-HD", "valid": false}
+{"t": 770, "done": 54, "of": 210, "spent": 1.3192, "scenario": "tr-4ddb2bcd10-HD", "valid": false}
+{"t": 774, "done": 55, "of": 210, "spent": 1.3259, "scenario": "tr-34de42efa5-FD", "valid": true, "changes": 2}
+{"t": 827, "done": 56, "of": 210, "spent": 1.3923, "scenario": "tr-4341ed76c1-HD", "valid": true, "changes": 2}
+{"t": 838, "done": 57, "of": 210, "spent": 1.4062, "scenario": "tr-46d3a3281e-D", "valid": true, "changes": 2}
+{"t": 842, "done": 58, "of": 210, "spent": 1.4104, "scenario": "tr-4843c1d82f-D", "valid": true, "changes": 2}
+{"t": 867, "done": 59, "of": 210, "spent": 1.4421, "scenario": "tr-522c9f729a-D", "valid": true, "changes": 2}
+{"t": 868, "done": 60, "of": 210, "spent": 1.4438, "scenario": "tr-43f3abd2ec-H", "valid": true, "changes": 2}
+{"t": 883, "done": 61, "of": 210, "spent": 1.4602, "scenario": "tr-49630843b0-FHD", "valid": true, "changes": 2}
+{"t": 896, "done": 62, "of": 210, "spent": 1.4747, "scenario": "tr-3ed65167d0-FH", "valid": true, "changes": 2}
+{"t": 910, "done": 63, "of": 210, "spent": 1.4924, "scenario": "tr-5c756d769b-H", "valid": false}
+{"t": 924, "done": 64, "of": 210, "spent": 1.5128, "scenario": "tr-57faf95445-FH", "valid": true, "changes": 1}
+{"t": 927, "done": 65, "of": 210, "spent": 1.5159, "scenario": "tr-4f98bf7f9f-F", "valid": true, "changes": 2}
+{"t": 932, "done": 66, "of": 210, "spent": 1.5206, "scenario": "tr-53567d45c4-D", "valid": true, "changes": 2}
+{"t": 936, "done": 67, "of": 210, "spent": 1.5261, "scenario": "tr-5e1fdc8b37-HD", "valid": false}
+{"t": 942, "done": 68, "of": 210, "spent": 1.5328, "scenario": "tr-52cb0293ba-FD", "valid": true, "changes": 2}
+{"t": 961, "done": 69, "of": 210, "spent": 1.5526, "scenario": "tr-5aad75d6a2-HD", "valid": true, "changes": 1}
+{"t": 971, "done": 70, "of": 210, "spent": 1.5664, "scenario": "tr-567b380ac1-FHD", "valid": true, "changes": 2}
+{"t": 988, "done": 71, "of": 210, "spent": 1.5865, "scenario": "tr-68ff5196f7-H", "valid": true, "changes": 0}
+{"t": 993, "done": 72, "of": 210, "spent": 1.5904, "scenario": "tr-608a0d6ee6-D", "valid": false}
+{"t": 1013, "done": 73, "of": 210, "spent": 1.6109, "scenario": "tr-681093d145-F", "valid": false}
+{"t": 1029, "done": 74, "of": 210, "spent": 1.6299, "scenario": "tr-578decdd87-D", "valid": true, "changes": 2}
+{"t": 1040, "done": 75, "of": 210, "spent": 1.6421, "scenario": "tr-5ebb6c43bb-D", "valid": true, "changes": 2}
+{"t": 1057, "done": 76, "of": 210, "spent": 1.6624, "scenario": "tr-69154657ec-FHD", "valid": true, "changes": 1}
+{"t": 1070, "done": 77, "of": 210, "spent": 1.6763, "scenario": "tr-5dcdd51667-F", "valid": true, "changes": 2}
+{"t": 1078, "done": 78, "of": 210, "spent": 1.6856, "scenario": "tr-60cb3799c9-FH", "valid": true, "changes": 2}
+{"t": 1085, "done": 79, "of": 210, "spent": 1.6938, "scenario": "tr-6e05012a5e-H", "valid": true, "changes": 0}
+{"t": 1090, "done": 80, "of": 210, "spent": 1.6998, "scenario": "tr-6b96b319ec-FH", "valid": true, "changes": 1}
+{"t": 1093, "done": 81, "of": 210, "spent": 1.7015, "scenario": "tr-6e28e33e64-H", "valid": true, "changes": 0}
+{"t": 1096, "done": 82, "of": 210, "spent": 1.7057, "scenario": "tr-62c2cb5105-F", "valid": true, "changes": 2}
+{"t": 1124, "done": 83, "of": 210, "spent": 1.7339, "scenario": "tr-6a1dad7ce3-FHD", "valid": true, "changes": 2}
+{"t": 1134, "done": 84, "of": 210, "spent": 1.746, "scenario": "tr-6dcf429e22-FHD", "valid": true, "changes": 1}
+{"t": 1137, "done": 85, "of": 210, "spent": 1.7493, "scenario": "tr-6ac3e916ee-F", "valid": true, "changes": 2}
+{"t": 1143, "done": 86, "of": 210, "spent": 1.7569, "scenario": "tr-746c034b52-H", "valid": false}
+{"t": 1153, "done": 87, "of": 210, "spent": 1.7661, "scenario": "tr-7d65ae40df-H", "valid": false}
+{"t": 1169, "done": 88, "of": 210, "spent": 1.7848, "scenario": "tr-7e606983d3-HD", "valid": false}
+{"t": 1190, "done": 89, "of": 210, "spent": 1.8091, "scenario": "tr-6cc685c3d6-HD", "valid": true, "changes": 2}
+{"t": 1248, "done": 90, "of": 210, "spent": 1.8811, "scenario": "tr-785c28c605-H", "valid": true, "changes": 2}
+{"t": 1261, "done": 91, "of": 210, "spent": 1.8955, "scenario": "tr-704d622b01-FD", "valid": true, "changes": 2}
+{"t": 1266, "done": 92, "of": 210, "spent": 1.9009, "scenario": "tr-72af9385ba-FHD", "valid": true, "changes": 2}
+{"t": 1289, "done": 93, "of": 210, "spent": 1.9317, "scenario": "tr-81b5ee883d-D", "valid": true, "changes": 2}
+{"t": 1292, "done": 94, "of": 210, "spent": 1.9344, "scenario": "tr-7854a20450-D", "valid": true, "changes": 2}
+{"t": 1298, "done": 95, "of": 210, "spent": 1.9402, "scenario": "tr-71dce316e7-FH", "valid": true, "changes": 2}
+{"t": 1304, "done": 96, "of": 210, "spent": 1.948, "scenario": "tr-85b9661a8e-HD", "valid": false}
+{"t": 1318, "done": 97, "of": 210, "spent": 1.9622, "scenario": "tr-85cf782884-FH", "valid": false}
+{"t": 1324, "done": 98, "of": 210, "spent": 1.968, "scenario": "tr-857f835fa9-FH", "valid": true, "changes": 1}
+{"t": 1337, "done": 99, "of": 210, "spent": 1.9846, "scenario": "tr-7bce219e02-FD", "valid": true, "changes": 2}
+{"t": 1375, "done": 100, "of": 210, "spent": 2.0297, "scenario": "tr-8400457a2a-FD", "valid": true, "changes": 2}
+{"t": 1377, "done": 101, "of": 210, "spent": 2.0325, "scenario": "tr-7fd37ef48b-FH", "valid": true, "changes": 2}
+{"t": 1387, "done": 102, "of": 210, "spent": 2.0442, "scenario": "tr-8821934166-FH", "valid": true, "changes": 1}
+{"t": 1411, "done": 103, "of": 210, "spent": 2.0712, "scenario": "tr-8dcb6c3363-F", "valid": false}
+{"t": 1418, "done": 104, "of": 210, "spent": 2.0777, "scenario": "tr-891427833a-H", "valid": true, "changes": 2}
+{"t": 1427, "done": 105, "of": 210, "spent": 2.0901, "scenario": "tr-852c244af2-HD", "valid": true, "changes": 2}
+{"t": 1432, "done": 106, "of": 210, "spent": 2.0962, "scenario": "tr-915523a184-HD", "valid": false}
+{"t": 1453, "done": 107, "of": 210, "spent": 2.1211, "scenario": "tr-898d17c35d-FHD", "valid": true, "changes": 2}
+{"t": 1468, "done": 108, "of": 210, "spent": 2.1382, "scenario": "tr-8a69a3aef8-FH", "valid": true, "changes": 2}
+{"t": 1470, "done": 109, "of": 210, "spent": 2.1426, "scenario": "tr-8910db9642-FD", "valid": true, "changes": 2}
+{"t": 1497, "done": 110, "of": 210, "spent": 2.1696, "scenario": "tr-8fcae928e8-FH", "valid": true, "changes": 1}
+{"t": 1505, "done": 111, "of": 210, "spent": 2.1808, "scenario": "tr-8ad843de46-D", "valid": true, "changes": 2}
+{"t": 1544, "done": 112, "of": 210, "spent": 2.2278, "scenario": "tr-8bbbb95f41-FHD", "valid": true, "changes": 2}
+{"t": 1552, "done": 113, "of": 210, "spent": 2.2352, "scenario": "tr-94a077e93a-FD", "valid": true, "changes": 2}
+{"t": 1553, "done": 114, "of": 210, "spent": 2.2381, "scenario": "tr-941999e785-F", "valid": true, "changes": 2}
+{"t": 1557, "done": 115, "of": 210, "spent": 2.2421, "scenario": "tr-97d70ddc47-FH", "valid": true, "changes": 1}
+{"t": 1570, "done": 116, "of": 210, "spent": 2.2551, "scenario": "tr-9f3eaabfec-F", "valid": true, "changes": 0}
+{"t": 1597, "done": 117, "of": 210, "spent": 2.2871, "scenario": "tr-9a74f387de-FHD", "valid": true, "changes": 2}
+{"t": 1636, "done": 118, "of": 210, "spent": 2.3349, "scenario": "tr-9c116c3aa1-F", "valid": true, "changes": 2}
+{"t": 1638, "done": 119, "of": 210, "spent": 2.3381, "scenario": "tr-9be1b5c9ed-F", "valid": true, "changes": 2}
+{"t": 1645, "done": 120, "of": 210, "spent": 2.3452, "scenario": "tr-a3fabcf3e5-FHD", "valid": false}
+{"t": 1675, "done": 121, "of": 210, "spent": 2.3803, "scenario": "tr-a1fdee0832-FH", "valid": true, "changes": 2}
+{"t": 1693, "done": 122, "of": 210, "spent": 2.4013, "scenario": "tr-9cd65fc7a5-FD", "valid": true, "changes": 2}
+{"t": 1701, "done": 123, "of": 210, "spent": 2.4106, "scenario": "tr-97a78c903f-FD", "valid": true, "changes": 2}
+{"t": 1722, "done": 124, "of": 210, "spent": 2.436, "scenario": "tr-a0e64b18fb-FD", "valid": true, "changes": 2}
+{"t": 1752, "done": 125, "of": 210, "spent": 2.4723, "scenario": "tr-a5396cb5bb-F", "valid": true, "changes": 2}
+{"t": 1754, "done": 126, "of": 210, "spent": 2.4748, "scenario": "tr-a2447365cd-FHD", "valid": true, "changes": 2}
+{"t": 1765, "done": 127, "of": 210, "spent": 2.4871, "scenario": "tr-a53e247cd9-FHD", "valid": true, "changes": 2}
+{"t": 1769, "done": 128, "of": 210, "spent": 2.4919, "scenario": "tr-b1450b0dfa-FH", "valid": true, "changes": 1}
+{"t": 1810, "done": 129, "of": 210, "spent": 2.5366, "scenario": "tr-a95cc897a5-FHD", "valid": true, "changes": 2}
+{"t": 1810, "done": 130, "of": 210, "spent": 2.5386, "scenario": "tr-a9580ff483-FD", "valid": true, "changes": 2}
+{"t": 1812, "done": 131, "of": 210, "spent": 2.5395, "scenario": "tr-b37a429723-FH", "valid": true, "changes": 1}
+{"t": 1829, "done": 132, "of": 210, "spent": 2.5566, "scenario": "tr-b392a8be27-FHD", "valid": true, "changes": 1}
+{"t": 1831, "done": 133, "of": 210, "spent": 2.5598, "scenario": "tr-bd409883f6-HD", "valid": false}
+{"t": 1836, "done": 134, "of": 210, "spent": 2.5649, "scenario": "tr-afd51947ba-FH", "valid": true, "changes": 2}
+{"t": 1842, "done": 135, "of": 210, "spent": 2.5713, "scenario": "tr-bb7d16fb71-FHD", "valid": false}
+{"t": 1851, "done": 136, "of": 210, "spent": 2.5798, "scenario": "tr-b55732f733-FH", "valid": true, "changes": 1}
+{"t": 1879, "done": 137, "of": 210, "spent": 2.6108, "scenario": "tr-bda4b1eb94-H", "valid": true, "changes": 1}
+{"t": 1880, "done": 138, "of": 210, "spent": 2.6128, "scenario": "tr-b47e9aafcd-FD", "valid": true, "changes": 2}
+{"t": 1919, "done": 139, "of": 210, "spent": 2.6513, "scenario": "tr-bec1b6d07d-F", "valid": true, "changes": 1}
+{"t": 1930, "done": 140, "of": 210, "spent": 2.6636, "scenario": "tr-b926eed466-H", "valid": true, "changes": 2}
+{"t": 1955, "done": 141, "of": 210, "spent": 2.6931, "scenario": "tr-bf8959a230-FHD", "valid": true, "changes": 1}
+{"t": 1961, "done": 142, "of": 210, "spent": 2.6997, "scenario": "tr-bdf65a9948-FD", "valid": true, "changes": 1}
+{"t": 1970, "done": 143, "of": 210, "spent": 2.7077, "scenario": "tr-be9f259e88-D", "valid": true, "changes": 2}
+{"t": 1971, "done": 144, "of": 210, "spent": 2.7087, "scenario": "tr-c29ce42be8-HD", "valid": false}
+{"t": 1978, "done": 145, "of": 210, "spent": 2.7155, "scenario": "tr-b7734d40e0-FD", "valid": true, "changes": 2}
+{"t": 1982, "done": 146, "of": 210, "spent": 2.72, "scenario": "tr-c50b38e35c-HD", "valid": false}
+{"t": 1995, "done": 147, "of": 210, "spent": 2.7338, "scenario": "tr-bdf66645fc-FH", "valid": true, "changes": 2}
+{"t": 2019, "done": 148, "of": 210, "spent": 2.7624, "scenario": "tr-c0267158a3-D", "valid": true, "changes": 2}
+{"t": 2033, "done": 149, "of": 210, "spent": 2.7802, "scenario": "tr-cad633c6d0-H", "valid": true, "changes": 0}
+{"t": 2052, "done": 150, "of": 210, "spent": 2.8008, "scenario": "tr-c02a41e501-D", "valid": true, "changes": 2}
+{"t": 2057, "done": 151, "of": 210, "spent": 2.8048, "scenario": "tr-c8545e5dfd-HD", "valid": true, "changes": 1}
+{"t": 2088, "done": 152, "of": 210, "spent": 2.8383, "scenario": "tr-c125c5f605-FHD", "valid": true, "changes": 2}
+{"t": 2090, "done": 153, "of": 210, "spent": 2.8401, "scenario": "tr-cc95ab9a4d-FHD", "valid": true, "changes": 0}
+{"t": 2093, "done": 154, "of": 210, "spent": 2.844, "scenario": "tr-c39982b1fb-D", "valid": true, "changes": 2}
+{"t": 2098, "done": 155, "of": 210, "spent": 2.8486, "scenario": "tr-c60317e7dd-D", "valid": true, "changes": 2}
+{"t": 2124, "done": 156, "of": 210, "spent": 2.8783, "scenario": "tr-c61df3f3b4-HD", "valid": true, "changes": 2}
+{"t": 2150, "done": 157, "of": 210, "spent": 2.9032, "scenario": "tr-c971172459-D", "valid": true, "changes": 2}
+{"t": 2163, "done": 158, "of": 210, "spent": 2.9177, "scenario": "tr-cc803c798a-FH", "valid": true, "changes": 2}
+{"t": 2188, "done": 159, "of": 210, "spent": 2.9436, "scenario": "tr-cc641f2e4a-FD", "valid": true, "changes": 2}
+{"t": 2198, "done": 160, "of": 210, "spent": 2.9543, "scenario": "tr-cf4740b179-F", "valid": true, "changes": 2}
+{"t": 2230, "done": 161, "of": 210, "spent": 2.9904, "scenario": "tr-cef67440ee-FHD", "valid": true, "changes": 2}
+{"t": 2236, "done": 162, "of": 210, "spent": 2.9973, "scenario": "tr-cfc31ce7fe-FH", "valid": true, "changes": 2}
+{"t": 2267, "done": 163, "of": 210, "spent": 3.0307, "scenario": "tr-d05cdc9e1d-H", "valid": true, "changes": 2}
+{"t": 2273, "done": 164, "of": 210, "spent": 3.0379, "scenario": "tr-d1082a3d09-H", "valid": true, "changes": 2}
+{"t": 2286, "done": 165, "of": 210, "spent": 3.0507, "scenario": "tr-d17273b78d-F", "valid": true, "changes": 2}
+{"t": 2293, "done": 166, "of": 210, "spent": 3.057, "scenario": "tr-ced52bf98a-D", "valid": true, "changes": 2}
+{"t": 7453, "done": 167, "of": 210, "spent": 3.0833, "scenario": "tr-d1d6ea849d-HD", "valid": false}
+{"t": 7483, "done": 168, "of": 210, "spent": 3.1195, "scenario": "tr-dd456cb365-H", "valid": false}
+{"t": 7488, "done": 169, "of": 210, "spent": 3.1262, "scenario": "tr-d192cd50b8-FD", "valid": true, "changes": 2}
+{"t": 7495, "done": 170, "of": 210, "spent": 3.1316, "scenario": "tr-d29c84d034-D", "valid": true, "changes": 2}
+{"t": 7520, "done": 171, "of": 210, "spent": 3.1602, "scenario": "tr-e1462bf527-FD", "valid": false}
+{"t": 7530, "done": 172, "of": 210, "spent": 3.1731, "scenario": "tr-e3525485e2-HD", "valid": false}
+{"t": 7532, "done": 173, "of": 210, "spent": 3.1745, "scenario": "tr-d132b838f1-FD", "valid": true, "changes": 2}
+{"t": 7545, "done": 174, "of": 210, "spent": 3.1877, "scenario": "tr-e39e42ebd8-HD", "valid": false}
+{"t": 7548, "done": 175, "of": 210, "spent": 3.1931, "scenario": "tr-df98e72c0c-D", "valid": true, "changes": 2}
+{"t": 7549, "done": 176, "of": 210, "spent": 3.194, "scenario": "tr-d57937cbd8-FHD", "valid": true, "changes": 2}
+{"t": 7562, "done": 177, "of": 210, "spent": 3.2083, "scenario": "tr-e11c16a300-FD", "valid": true, "changes": 1}
+{"t": 7563, "done": 178, "of": 210, "spent": 3.2097, "scenario": "tr-d36cee66b8-FHD", "valid": true, "changes": 2}
+{"t": 7564, "done": 179, "of": 210, "spent": 3.2105, "scenario": "tr-e7b0a1226a-HD", "valid": false}
+{"t": 7570, "done": 180, "of": 210, "spent": 3.2154, "scenario": "tr-d535be1e2d-D", "valid": true, "changes": 2}
+{"t": 7621, "done": 181, "of": 210, "spent": 3.2766, "scenario": "tr-e3b25fed89-H", "valid": true, "changes": 2}
+{"t": 7623, "done": 182, "of": 210, "spent": 3.2785, "scenario": "tr-ed2df7b62c-F", "valid": true, "changes": 1}
+{"t": 7631, "done": 183, "of": 210, "spent": 3.2871, "scenario": "tr-e118a8c2df-H", "valid": true, "changes": 2}
+{"t": 7640, "done": 184, "of": 210, "spent": 3.2968, "scenario": "tr-ef1465ff31-F", "valid": true, "changes": 0}
+{"t": 7643, "done": 185, "of": 210, "spent": 3.2998, "scenario": "tr-ee91803112-FD", "valid": true, "changes": 0}
+{"t": 7660, "done": 186, "of": 210, "spent": 3.3184, "scenario": "tr-e3e27d2129-FH", "valid": true, "changes": 2}
+{"t": 7669, "done": 187, "of": 210, "spent": 3.3279, "scenario": "tr-edabd0b6f1-F", "valid": true, "changes": 2}
+{"t": 7672, "done": 188, "of": 210, "spent": 3.3302, "scenario": "tr-f1daaa075c-HD", "valid": false}
+{"t": 7702, "done": 189, "of": 210, "spent": 3.3626, "scenario": "tr-e3c4384709-F", "valid": true, "changes": 2}
+{"t": 7712, "done": 190, "of": 210, "spent": 3.3742, "scenario": "tr-e86a04715f-D", "valid": true, "changes": 2}
+{"t": 7743, "done": 191, "of": 210, "spent": 3.408, "scenario": "tr-f4c1626d4a-H", "valid": false}
+{"t": 7754, "done": 192, "of": 210, "spent": 3.4211, "scenario": "tr-ed2d581dd8-HD", "valid": true, "changes": 2}
+{"t": 7761, "done": 193, "of": 210, "spent": 3.4293, "scenario": "tr-f3fb6ef927-FH", "valid": true, "changes": 1}
+{"t": 7777, "done": 194, "of": 210, "spent": 3.4475, "scenario": "tr-f99282d538-HD", "valid": true, "changes": 0}
+{"t": 7777, "done": 195, "of": 210, "spent": 3.4486, "scenario": "tr-f43588fc81-FD", "valid": true, "changes": 1}
+{"t": 7786, "done": 196, "of": 210, "spent": 3.458, "scenario": "tr-f2ebb623e9-D", "valid": true, "changes": 2}
+{"t": 7793, "done": 197, "of": 210, "spent": 3.466, "scenario": "tr-fdc32031ee-H", "valid": true, "changes": 0}
+{"t": 7800, "done": 198, "of": 210, "spent": 3.4726, "scenario": "tr-eff27127db-F", "valid": true, "changes": 2}
+{"t": 7834, "done": 199, "of": 210, "spent": 3.5108, "scenario": "tr-f180b03b4d-FD", "valid": true, "changes": 2}
+{"t": 7842, "done": 200, "of": 210, "spent": 3.5197, "scenario": "tr-ef8e5a93e3-FD", "valid": true, "changes": 2}
+{"t": 7861, "done": 201, "of": 210, "spent": 3.5439, "scenario": "tr-ff3df3638d-H", "valid": false}
+{"t": 7892, "done": 202, "of": 210, "spent": 3.5797, "scenario": "tr-f90974e7a4-FH", "valid": true, "changes": 2}
+{"t": 7914, "done": 203, "of": 210, "spent": 3.6046, "scenario": "tr-f99175d3a2-FHD", "valid": true, "changes": 2}
+{"t": 7942, "done": 204, "of": 210, "spent": 3.636, "scenario": "tr-ffeb6662c6-H", "valid": true, "changes": 1}
+{"t": 7944, "done": 205, "of": 210, "spent": 3.6395, "scenario": "tr-fe5783bdd9-F", "valid": true, "changes": 2}
+{"t": 7945, "done": 206, "of": 210, "spent": 3.6403, "scenario": "tr-fe54293c70-HD", "valid": true, "changes": 2}
+{"t": 7950, "done": 207, "of": 210, "spent": 3.6439, "scenario": "tr-fdf7a6691d-HD", "valid": true, "changes": 2}
+{"t": 7957, "done": 208, "of": 210, "spent": 3.6467, "scenario": "tr-febe68b805-D", "valid": true, "changes": 2}
+{"t": 7973, "done": 209, "of": 210, "spent": 3.6515, "scenario": "tr-ff422cb84b-FD", "valid": true, "changes": 1}
+{"t": 7988, "done": 210, "of": 210, "spent": 3.6541, "scenario": "tr-fb21f6a8d2-FHD", "valid": true, "changes": 2}

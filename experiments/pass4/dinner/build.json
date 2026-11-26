@@ -1,0 +1,15 @@
+{
+ "domain": "dinner",
+ "n_train": 60,
+ "n_final": 60,
+ "train": {
+  "tasks": 60,
+  "scenarios": 120,
+  "pairs": 60
+ },
+ "final": {
+  "tasks": 60,
+  "scenarios": 118,
+  "pairs": 59
+ }
+}
