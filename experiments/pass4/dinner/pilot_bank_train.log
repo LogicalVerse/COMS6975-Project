@@ -1,0 +1,6 @@
+{"t": 53, "done": 1, "of": 6, "spent": 0.0373, "scenario": "dn-048a9de3f7-cuisine-firm", "valid": false}
+{"t": 165, "done": 2, "of": 6, "spent": 0.1176, "scenario": "dn-05d9dc7e2a-rating-firm", "valid": true, "changes": 3}
+{"t": 201, "done": 3, "of": 6, "spent": 0.1347, "scenario": "dn-05d9dc7e2a-rating-flexible", "valid": true, "changes": 3}
+{"t": 221, "done": 4, "of": 6, "spent": 0.1433, "scenario": "dn-01d1a96f9c-budget-flexible", "valid": true, "changes": 3}
+{"t": 237, "done": 5, "of": 6, "spent": 0.15, "scenario": "dn-048a9de3f7-cuisine-flexible", "valid": true, "changes": 3}
+{"t": 293, "done": 6, "of": 6, "spent": 0.1582, "scenario": "dn-01d1a96f9c-budget-firm", "valid": true, "changes": 3}

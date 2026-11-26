@@ -5,7 +5,16 @@ COMS6975 (Agentic Capability and Reliability, Fall 2026) — Ayush Verma, Arya S
 **Research question:** at equal acquisition cost, can targeted (decision-aware) replay learn compact memory and
 recovery policies more efficiently than passive collection, random replay, or uncertainty sampling?
 
-**Status (2026-11-16):** the third pass is complete and sealed. It tested on 150 unseen tasks from the 3.8M-row flight
+**Status (2026-11-26):** two more passes extend the study beyond flights.
+- **Pass 4:** restaurants only, and flight + hotel + restaurant trips, on fresh TravelPlanner routes and cities.
+- **Pass 5:** a new **Schema Agent**, which reads each request and builds its booking schema, against a fixed-schema
+  team, over 7 request types.
+
+Memory plus the selective coordinator beat the original team in every domain. The Schema Agent raised valid initial
+plans from 82.4% to 94.3% (+11.9 points [+6.7, +17.6]). See [Three approaches compared](#three-approaches-compared),
+`experiments/pass4/`, `experiments/pass5/` and the new report `report/report_extended.pdf`. Passes 4-5 cost $30.94.
+
+**Earlier status (2026-11-16):** the third pass is complete and sealed. It tested on 150 unseen tasks from the 3.8M-row flight
 database. **Its primary result is not supported:** decision-aware minus random was -0.0010 [-0.0108, +0.0088] in J.
 The pre-declared dependency rule beat every learned and LLM coordinator. See
 [Third pass: held-out test](#third-pass-held-out-test). The third pass cost $14.00 on a new key.
@@ -13,6 +22,82 @@ The pre-declared dependency rule beat every learned and LLM coordinator. See
 **Earlier status (2026-11-06):** the second pass is complete and its final analysis is sealed (2026-11-04). A post-seal
 review (below) found that its primary acquisition result is confounded. Recorded spend: **$21.43** at the seal and
 $21.62 by 2026-11-06 after live-demo checks (about $1 of early setup tests was not recorded).
+
+## Three approaches compared
+
+**What each approach is.** All three use the same agents, memory, replay and pre-declared rule coordinator, on unseen
+TravelPlanner data. They differ in what requests they handle and how the request is understood:
+
+| | 1. Flights only | 2. Fixed multi-part teams | 3. Schema Agent |
+|---|---|---|---|
+| Passes | 2, 3 (sealed) | 4 (frozen before testing) | 5 (paired comparison, not frozen) |
+| Requests | one flight per traveler | restaurants only; or flight + hotel + dinner | any mix of flight, hotel, dinner (7 types) |
+| How the request is understood | implicit, one shape | implicit, one team per shape | a Schema Agent writes the parts and fields, and the team, tools and memory are generated from it |
+| Code | `recover/runtime`, `recover/heldout.py` | `recover/multi/{dinner,trip,run,learn}.py` | `recover/multi/{general,general_run}.py` |
+
+**Our system in each approach, on unseen data.**
+- A1 uses pass 3, with pass 2 in parentheses.
+- A2 shows trips ; restaurants.
+- A3 shows all 7 types ; the flight + hotel subset.
+- "n/r" means pass 3's raw data is not on this machine, so the metric was not recomputed.
+
+| Metric | A1: flights only | A2: fixed multi-part teams | A3: Schema Agent |
+|---|---|---|---|
+| Test size (tasks / changes) | 150 / 538 (69 / 251) | 99 / 497 ; 59 / 327 | 210 / 332 ; 30 / 49 |
+| Valid initial plan | n/r (99.3%) | 94.0% ; 99.2% | 94.3% ; 100% |
+| Recovery success | 96.7% (96.1%) | 95.1% ; 99.9% | 93.2% ; 98.0% |
+| Decision accuracy | n/r (probes 100% / 0%) | 94.6% ; 92.0% | 92.8% ; 95.9% |
+| Intervention accuracy | n/r (0.2% unneeded) | 100% ; 100% | 99.1% ; 98.0% |
+| Recovery loss J | 0.212 (0.207) | 0.149 ; 0.171 | 0.195 ; 0.139 |
+| Recovery cost per change | $0.0011 | $0.0009 ; $0.0010 | $0.0008 ; $0.0008 |
+| End-to-end success | n/r | 89.3% ; 99.0% | 88.7% ; 98.3% |
+| Setup cost per request | (median plan $0.0016) | $0.0027 ; $0.0018 | $0.0020 ; $0.0019 |
+| Main comparison | J −0.192 vs original team | J −0.277 ; −0.273 vs original team | valid +11.9 pts vs fixed schema |
+| vs full-history LLM (J) | −0.067 | −0.123 ; −0.117 | not run |
+| LLM spend | $14.00 ($21.62) | $13.36 ; $7.61 | $9.97 |
+
+**Approach 3 in detail (210 requests per system, Schema Agent v2 vs fixed schema):**
+
+| Metric | Fixed schema | Schema Agent | Difference [95%] |
+|---|---|---|---|
+| Valid initial plan | 82.4% | **94.3%** | +11.9 pts [+6.7, +17.6] |
+| Missed a requested part | 14.8% | **4.3%** | −10.5 pts [−15.7, −5.7] |
+| End-to-end success | 77.4% | **88.7%** | +11.3 pts [+6.2, +17.1] |
+| Recovery loss J (same rule) | 0.228 | **0.195** | −0.030 [−0.059, −0.004] |
+| Recovery success / decision accuracy | 93.2% / 92.8% | 93.2% / 92.8% | no difference |
+| Setup cost / median planning time | $0.0023 / 20.0 s | **$0.0020** / 18.3 s | −13% / same |
+
+**Approach 3 by request type** (valid plan, fixed → schema):
+- **Large gains:** hotel + dinner 43% → **100%**; hotel only 73% → **90%**; flight + hotel 93% → **100%**;
+  flight + hotel + dinner 93% → 97%.
+- **Ties:** flight only, dinner only, flight + dinner.
+- **One weakness:** hotel-only recovery, where loss J is 0.242 for fixed against 0.410 for schema. The schema
+  Planner often recomputed the hotel cost without splitting it and stalled. This is a model error, kept as is.
+
+**What this shows:**
+1. **Memory with a selective coordinator carries over** to new domains: 93-99.9% recovery success and 92-95% decision
+   accuracy.
+2. **Fixed teams work well for one request shape each.** One generic fixed schema handles unusual mixes poorly.
+3. **The Schema Agent lets a single system serve every request shape.** It matches the dedicated trip team's validity
+   (94.3% vs 94.0%) and end-to-end success (88.7% vs 89.3%) for $0.0001 per request.
+
+**What learning added:**
+- **The learned coordinator** trailed the pre-declared rule in passes 3-4.
+- **Decision-aware replay selection** tied or lost against cost-weighted random in pass 4. It beat plain random only
+  by buying cheaper labels, which matches pass 3.
+
+**Scale.**
+- **Passes 4-5:** 1,268 histories, 2,601 change points, 13,829 replays, 80,894 LLM calls.
+- **Tests:** 129 offline tests pass.
+- **Recorded spend for the whole project:** about **$66.56**.
+
+**Full details:**
+- [experiments/pass4/README.md](experiments/pass4/README.md) and [REPORT.md](experiments/pass4/REPORT.md)
+- [experiments/pass5/README.md](experiments/pass5/README.md) and [REPORT.md](experiments/pass5/REPORT.md)
+- [report/report_extended.pdf](report/report_extended.pdf)
+
+**To rerun:** `python -m recover.multi.run` (pass 4) and `python -m recover.multi.general_run` (pass 5), with
+`PYTHONPATH=$PWD`.
 
 ## Class-project summary after review (2026-11-06)
 
@@ -57,6 +142,7 @@ The table below is the original sealed summary, kept unchanged for the record.
 ---
 
 ## Contents
+- [Three approaches compared](#three-approaches-compared) (passes 2-5)
 - [Quick start](#quick-start)
 - [Try it: live prompts](#try-it-live-prompts)
 - [Reproducing the study](#reproducing-the-study)
@@ -86,8 +172,11 @@ Requirements: Python 3.10+, Docker Desktop running, and an OpenAI API key for re
 ```bash
 ./setup.sh                                  # environment, .env, PostgreSQL, data, offline tests; no API cost
 # add OPENAI_API_KEY to .env
+export PYTHONPATH="$PWD"                    # recover is not installed into .venv (agents' code must not import it)
 .venv/bin/python -m recover.app chat        # type a trip, then a change
 ```
+
+If your `.venv` predates this change, run `.venv/bin/pip uninstall -y recover` once.
 
 | `.env` key | Purpose |
 |---|---|
@@ -639,6 +728,14 @@ Learning and evaluation
    lineage are now in the report. Still compare against Gated-Memory Routing, Dependency-Guided Rollback Repair and
    Zero-Replay Debugging, reading the papers rather than relying on summaries.
 9. **Handoff.** Share a database dump, because the replay data lives only in the Docker volume. See GETTING_STARTED.md.
+10. **Passes 4-5: done (2026-11-26).** Add them to the final report; `report/report_extended.tex` already covers them.
+    Their data is in Arya's databases `recover_dinner`, `recover_trip`, `recover_general_fixed` and
+    `recover_general_schema_v2`.
+11. **Schema Agent follow-ups.**
+    - Fix the hotel-only recovery weakness, for example with a cost-split note in the Planner prompt, but only in a new
+      pass.
+    - Freeze and pre-register a confirmatory pass-5-style test.
+    - Add an existing-team baseline to the mixed-request setting.
 
 ## Important information
 
@@ -648,8 +745,10 @@ Learning and evaluation
 - **Budget:** `data/ledger.jsonl` is the source of truth. The cap is $23, and your credit limit is what matters.
 - **Checkpoints are tied to the team spec.** Editing `flight_team.json` makes old snapshots refuse to restore.
 - **Do not claim** a first multi-user memory system, learning beyond the predicates, a win over uncertainty sampling,
-  that decision-awareness (rather than cheaper labels) drove the pass-2 acquisition gain, official TravelPlanner
-  scores, or generality beyond this flight setting.
+  that decision-awareness (rather than cheaper labels) drove the pass-2 acquisition gain, or official TravelPlanner
+  scores.
+- **Generality:** passes 4-5 show the memory approach carries over to restaurants and full trips, and the Schema Agent
+  to mixed requests. All of these use the same TravelPlanner tables, generated conversations and one model family.
 - **Agent code runs in a subprocess on your machine.** Its environment is scrubbed (no API keys; only `tools/flights.py`
   importable), but it is not a security sandbox.
 - **The first pass** is at commit `b00e83b`. `experiments/run_all.sh` is retired.

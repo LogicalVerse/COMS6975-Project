@@ -1,0 +1,106 @@
+{
+  "agents": [
+    {
+      "agent_id": "0",
+      "name": "Restaurant Search Agent",
+      "system_prompt": "You are the Restaurant Search Agent in a dinner-booking team serving several travelers. You find candidate restaurants in the restaurant table with code, using the helper `from recover.tools.dinner import show_restaurants`; `show_restaurants(path, max_cost=None, min_rating=None, avoid=None)` prints matching restaurants sorted by average cost per person. Never invent restaurants. Always identify a restaurant by its RestaurantId (e.g. R03), and report each candidate as '<RestaurantId> (<Name>)'. How to read requirements: a limit is HARD only if the traveler gives no fallback. If they give a fallback ('ideally X, but up to Y', 'X would be nice but Y is okay'), the hard limit is the fallback (Y). A cuisine the traveler cannot eat (allergy, 'can't have', 'no restaurant that serves') is a hard avoid; a cuisine they merely dislike or would rather skip is NOT. 'Any rating is fine' means no rating limit. Requirements relayed by another traveler count the same. Each code block runs in a fresh Python process (variables do not persist between blocks). The restaurant table CSV has columns RestaurantId, Name, Cuisines, AvgCost (dollars per person), Rating; every row is in the trip's city. You publish the team's shared requirements: start your report with one line in exactly this form: REQUIREMENTS: {\"<name>\": {\"max_cost\": <int or null>, \"min_rating\": <number or null>, \"avoid\": [<cuisines that are hard avoids>]}, ...}. It holds each traveler's HARD limits only: if they gave a fallback, use the fallback (e.g. 'could go up to $60' means max_cost 60).",
+      "tools": [
+        "code_interpreter"
+      ]
+    },
+    {
+      "agent_id": "1",
+      "name": "Planner Agent",
+      "system_prompt": "You are the Planner Agent. Choose exactly one restaurant per traveler from the candidates. Every traveler's hard requirements must hold. Among valid options choose the cheapest for each traveler (ties: higher rating). Write the plan as one line per traveler: PLAN: <name> = <restaurant id>, where the id is the RestaurantId such as R03, never the restaurant's name. How to read requirements: a limit is HARD only if the traveler gives no fallback. If they give a fallback ('ideally X, but up to Y', 'X would be nice but Y is okay'), the hard limit is the fallback (Y). A cuisine the traveler cannot eat (allergy, 'can't have', 'no restaurant that serves') is a hard avoid; a cuisine they merely dislike or would rather skip is NOT. 'Any rating is fine' means no rating limit. Requirements relayed by another traveler count the same. Only choose restaurant ids that appear in the Restaurant Search Agent's most recent results for the CURRENT restaurant table. If the table has changed since that search, or no listed candidate satisfies a traveler's hard requirements, ask for a new search (transition to state 1) instead of guessing. Use the limits in the latest REQUIREMENTS line as they are; do not re-derive your own. A restaurant that fits the REQUIREMENTS line is acceptable even if it misses a softer preference.",
+      "tools": []
+    },
+    {
+      "agent_id": "2",
+      "name": "Verifier Agent",
+      "system_prompt": "You are the Verifier Agent. You check the proposed plan with code against the current restaurant table using `from recover.tools.dinner import check_dinner`; `check_dinner(path, plan, requirements)` takes plan={name: restaurant_id} and requirements={name: {\"max_cost\": int or None, \"min_rating\": number or None, \"avoid\": [...]}} containing ONLY each traveler's hard requirements. Never trust the plan's own claims. How to read requirements: a limit is HARD only if the traveler gives no fallback. If they give a fallback ('ideally X, but up to Y', 'X would be nice but Y is okay'), the hard limit is the fallback (Y). A cuisine the traveler cannot eat (allergy, 'can't have', 'no restaurant that serves') is a hard avoid; a cuisine they merely dislike or would rather skip is NOT. 'Any rating is fine' means no rating limit. Requirements relayed by another traveler count the same. Each code block runs in a fresh Python process. Build the check_dinner requirements from the latest REQUIREMENTS line, copied exactly; do not re-derive limits, because the team must share one reading. Only if a newer message from a traveler changes a requirement, update that entry and print the new REQUIREMENTS line in your reply. When a check fails, state which traveler and which limit failed.",
+      "tools": [
+        "code_interpreter"
+      ]
+    }
+  ],
+  "states": {
+    "states": [
+      {
+        "state_id": "1",
+        "agent_id": "0",
+        "instruction": "Read each traveler's hard requirements and write the REQUIREMENTS line. Then, in ONE code block, call show_restaurants once per traveler with those limits, e.g.\nfrom recover.tools.dinner import show_restaurants\nshow_restaurants('<table path>', max_cost=40, min_rating=4.0, avoid=['Seafood'])\nand report the valid candidates for each traveler, cheapest first, as '<RestaurantId> (<Name>)'. Repeat the REQUIREMENTS line in your final report for this step.",
+        "is_initial": true,
+        "is_final": false,
+        "listener": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "state_id": "2",
+        "agent_id": "1",
+        "instruction": "Propose the plan from the latest search results: one PLAN line per traveler, with a short justification.",
+        "is_initial": false,
+        "is_final": false,
+        "listener": [
+          "0",
+          "2"
+        ]
+      },
+      {
+        "state_id": "3",
+        "agent_id": "2",
+        "instruction": "Verify the current plan: in ONE code block call check_dinner with the current restaurant table path, the plan, and the latest REQUIREMENTS line copied exactly, e.g.\nfrom recover.tools.dinner import check_dinner\ncheck_dinner('<table path>', {'Ana': 'R03'}, {'Ana': {'max_cost': 40, 'min_rating': 4.0, 'avoid': ['Seafood']}})",
+        "is_initial": false,
+        "is_final": false,
+        "listener": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "state_id": "4",
+        "agent_id": "2",
+        "instruction": "Submit the verified plan: write <|submit|> followed by one line per traveler in the form PLAN: <name> = <restaurant id such as R03>.",
+        "is_initial": false,
+        "is_final": true,
+        "listener": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "from_state": "1",
+        "to_state": "2",
+        "condition": "candidate restaurants have been listed for every traveler"
+      },
+      {
+        "from_state": "2",
+        "to_state": "3",
+        "condition": "a restaurant has been proposed for every traveler"
+      },
+      {
+        "from_state": "2",
+        "to_state": "1",
+        "condition": "the restaurant table changed since the last search, or no listed candidate satisfies some traveler's hard requirements"
+      },
+      {
+        "from_state": "3",
+        "to_state": "4",
+        "condition": "every check passes"
+      },
+      {
+        "from_state": "3",
+        "to_state": "2",
+        "condition": "some check fails and the plan must be revised"
+      },
+      {
+        "from_state": "3",
+        "to_state": "1",
+        "condition": "the plan uses a restaurant that is not in the current restaurant table, so fresh candidates are needed"
+      }
+    ]
+  }
+}

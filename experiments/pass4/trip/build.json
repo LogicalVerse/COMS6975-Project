@@ -1,0 +1,15 @@
+{
+ "domain": "trip",
+ "n_train": 100,
+ "n_final": 100,
+ "train": {
+  "tasks": 100,
+  "scenarios": 200,
+  "pairs": 100
+ },
+ "final": {
+  "tasks": 100,
+  "scenarios": 200,
+  "pairs": 100
+ }
+}

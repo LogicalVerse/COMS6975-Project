@@ -1,9 +1,9 @@
 # Project handoff
 
-For Ayush, Sriya and Arya. State of `main` at commit `41979dd`, checked on 2026-11-06 (status of items 2-3 and two known problems updated 2026-11-07). The team decides
+For Ayush, Sriya and Arya. State of `main` at commit `41979dd`, checked on 2026-11-06 (status of items 2-3 and two known problems updated 2026-11-07; passes 4-5 and the three-approach comparison added 2026-11-26, on `main` at `b158651` plus uncommitted work). The team decides
 what to do with it and with the open items below.
 
-For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [README.md](README.md) and `report/report.tex`.
+For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [README.md](README.md), `report/report.tex` and, for passes 4-5, `report/report_extended.pdf`.
 
 ## Where things stand
 
@@ -14,8 +14,45 @@ For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [
 | Second-pass evaluation | Finished and sealed (69 tasks, 251 change points). The split is now exposed, so it cannot be rerun as a test. |
 | Corrected acquisition method | Built by Ayush; run only on a scripted stand-in team, not on LLMs |
 | Third pass | **Done and sealed 2026-11-16** (150+150 tasks, $14.00). Primary not supported: -0.0010 [-0.0108, +0.0088]. The dependency rule beat every learned and LLM coordinator. See README, "Third pass: held-out test". |
+| Pass 4: restaurants; flight + hotel + restaurant | **Done 2026-11-25** (60+60 and 100+100 tasks, $20.97). The rule on memory beat the original team in both domains (J -0.273 and -0.277). See `experiments/pass4/`. |
+| Pass 5: Schema Agent vs fixed schema | **Done 2026-11-26** (210 requests × 2 systems, 7 request types, $9.97). The Schema Agent raised valid initial plans from 82.4% to 94.3% (+11.9 points [+6.7, +17.6]). See `experiments/pass5/`. |
+| Extended report | `report/report_extended.tex` and `.pdf`, 4 pages: the three approaches compared |
 | Final report | Text rewritten in `report/report.tex`; `report/report.pdf` is out of date |
-| Offline tests | All pass (107 after the 2026-11-07 fixes), no API calls |
+| Offline tests | All pass: **129** (22 new for passes 4-5), no API calls. Run with `PYTHONPATH=$PWD`, because `recover` is no longer installed into `.venv`. |
+
+## Three approaches compared (added 2026-11-26)
+
+| | 1. Flights only (passes 2-3) | 2. Fixed multi-part teams (pass 4) | 3. Schema Agent (pass 5) |
+|---|---|---|---|
+| Requests | flights | restaurants only; or flight + hotel + dinner | any mix of the three (7 types) |
+| Valid initial plan | 99.3% (pass 2) | 99.2% ; 94.0% | **94.3%** (fixed schema 82.4%) |
+| Recovery success (rule) | 96.7% | 99.9% ; 95.1% | 93.2% |
+| Decision accuracy (rule) | (probes 100% / 0%) | 92.0% ; 94.6% | 92.8% |
+| Recovery loss J (rule) | 0.212 | 0.171 ; 0.149 | 0.195 (fixed schema 0.228) |
+| End-to-end success | not recomputed | 99.0% ; 89.3% | **88.7%** (fixed schema 77.4%) |
+| Gain over the baseline | J -0.192 vs original team | J -0.273 ; -0.277 vs original team | +11.9 pts valid, +11.3 pts end-to-end vs fixed schema |
+
+In pass 4, the first number is restaurants and the second is trips.
+
+**On flight + hotel requests (pass 5),** the Schema Agent gets 100% valid plans against 93.3% for the fixed schema,
+98.3% end-to-end against 87.5%, and recovery loss J 0.139 against 0.230.
+
+**What to say in class:**
+- "Memory plus a selective coordinator beats the original team in every domain we tried."
+- "A Schema Agent that reads each request first lets one system handle any request mix, with 12 points more valid
+  plans."
+
+**What not to say:**
+- That the learned coordinator or smart replay selection is why it works. The rule matches or beats the learned
+  coordinator.
+- That decision-aware selection is better: against a cost-weighted random control it ties or loses.
+
+**Where to find everything.** Full tables are in `experiments/pass4/REPORT.md`, `experiments/pass5/REPORT.md` and
+`report/report_extended.pdf`. Deviations are listed in each pass's README:
+- the dinner tool bug and its rerun;
+- the ledger thread race (duplicate rows, not extra spend);
+- the pilot artifacts fixed for both systems;
+- the schema-system tool crash and its full rerun.
 
 ## Midterm plan: show half the project
 
@@ -174,12 +211,21 @@ commands. The original list is kept below for the record.
 
 Use `recover.heldout`, as section 13 of the guide explains. `experiments/run_pass3.sh` is kept only as a record.
 
+### Passes 4-5 follow-ups (2026-11-26)
+- **Add to the final report.** `report/report_extended.tex` has the text and tables.
+- **Hotel-only recovery weakness of the Schema Agent.** If it is fixed (for example with a cost-split note), test it in
+  a new pass. Do not rescore pass 5.
+- **A frozen, pre-registered version of pass 5,** plus an existing-team baseline for mixed requests.
+- **Data location.** The data is in Arya's Docker volume: databases `recover_dinner`, `recover_trip`,
+  `recover_general_fixed` and `recover_general_schema_v2`. Ledgers are in `data/pass4/` and `data/pass5/`.
+- **Deck generator.** It is `presentation/build_deck.js` (pptxgenjs); the deck itself is `presentation/mid_review.pptx`.
+
 ### Other
 - **Slack feedback on the proposal:** 8.5/10, "see the response on Slack". Not reviewed yet.
 - **Hedged-phrase labels:** each person fills in `experiments/hedge_labels_sheet.md` separately, without opening `recover/tasks/hard.py`.
 - **Replay data:** the raw data is only in Arya's Docker volume. Share a dump if anyone needs it (guide, section 9).
 - **API key:** rotate the course key, because it was pasted in a chat. `.env` is not in git.
-- **Budget:** about $2.40 of the course key's $25 is left. The third pass ran on Sriya's key and cost $14.00.
+- **Budget:** about $2.40 of the course key's $25 is left. The third pass ran on Sriya's key and cost $14.00. Passes 4-5 ran on a new key and cost $30.94 (pass 4 $20.97, pass 5 $9.97). Recorded project total: about $66.56.
 - **Replay data:** the third-pass replay data is only in Sriya's Docker volume.
 
 ## Known problems
