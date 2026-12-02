@@ -99,6 +99,86 @@ TravelPlanner data. They differ in what requests they handle and how the request
 **To rerun:** `python -m recover.multi.run` (pass 4) and `python -m recover.multi.general_run` (pass 5), with
 `PYTHONPATH=$PWD`.
 
+## Every test we ran
+
+Every experiment and check in the project, grouped by the three approaches above, plus the offline code tests.
+- **Sealed:** the test split was scored once, after the code was frozen.
+- **Intervals:** 95% bootstrap intervals.
+- **J:** recovery loss, failure plus a cost penalty. Lower is better.
+
+### 1. Flights only (passes 1-3)
+
+One flight per traveler, two travelers, on TravelPlanner flight data.
+
+| Test | Size | What it checked | Result | Where |
+|---|---|---|---|---|
+| **First pass** (2026-10-24) | 80 train + 80 held-out tasks, 5 seeds | Does decision-aware replay selection beat random? Does the learned coordinator beat the baselines? | Primary only partly supported. Learned flat J 0.316 tied the full-history LLM (0.321). The held-out tasks were seen before changes were made, so they are burned. | `experiments/results_first_pass.*` |
+| First-pass ablations | 17-41 cases each | Summarized context, role-scoped context, a single agent, and `gpt-4o` in place of `gpt-4o-mini` | Summarized context lost 12 points of success on retrieve [−19, −5]. The single agent made a valid first plan on 83% of 24 histories, against 100% for the team. `gpt-4o` cost about 14x more. Not rerun. | `experiments/figures/fig10_ablations.png` |
+| **Second pass, sealed** (2026-11-04) | 69 unseen tasks, 251 change points, 20 seeds | The same questions, with a written plan, a fixed encoder and two-way intervals | Primary supported: −0.0163 [−0.0200, −0.0124], later found confounded (see the next row). Learned flat J 0.207 against 0.453 for the existing team, at 57% lower recovery cost. | [Final results](#final-results) |
+| Live app on free-form prompts (2026-11-04) | 30 prompts written by us, 48 change points | Does the full pipeline work on wording unlike our templates? | 29/30 prompts understood, 27/30 valid first plans, 48/48 updates read. J 0.177 against 0.434 for the existing team. The lead over the full-history LLM is not clear: −0.037 [−0.117, +0.059]. | [Live comparison](#live-comparison) |
+| Post-seal review (2026-11-06) | Reanalysis of pass 2, no new LLM runs | Does the sealed acquisition gain hold up? | Confounded: decision-aware bought 2.8x random's labels, and uncertainty sampling captured 84% of the gain. A five-predicate rule matched the learned controller on all 251 change points. | [Summary after review](#class-project-summary-after-review-2026-11-06) |
+| Corrected acquisition on a stand-in team (Ayush) | Scripted team in place of every LLM role, 10 seeds, no API calls | Does the equal-cost acquisition method run end to end, with its controls? | It runs. These are development curves, not evidence about LLM agents. | `experiments/acquisition/standin_dev_results.json` |
+| Hard-cases headroom check | 480 simulated cases, no API calls | On paper, can learning beat a hand-written rule on harder cases (hedged wording, changed requirements, three-traveler links, no valid plan left), with `clarify` and `escalate` actions? | No: learned J 0.186 against 0.160 for the hand rule. The outcomes are simulated, so this is not evidence, and no real run followed. | `experiments/hard_cases_headroom.json`, `experiments/PLAN_hard_cases.md` |
+| Midterm reruns (Sriya, 2026-11-10) | Live app and harness, a few trips | Firm vs flexible deadline, one trip end to end through the harness, caching, refusals, cancellations, must-fly-together, three travelers | The firm trip rebooks and the flexible trip continues at $0. All six extra live-app behaviours were as documented. Three travelers worked on the retest, so it now stands at 1 success and 1 failure. | `midterm.md` |
+| Third-pass capped pilot | $1.63 | Is there enough headroom for learning to beat the rule? | NO-GO: +0.029 [+0.016, +0.046] against a required lower bound of 0.05. The team ran the third pass anyway. | `experiments/pilot/` |
+| **Third pass, sealed** (2026-11-16) | 150 + 150 unseen tasks on new database routes, 538 change points | Decision-aware vs random at equal acquisition cost | Primary not supported: −0.0010 [−0.0108, +0.0088]. The pre-declared dependency rule was the best deployable system: J 0.212 against 0.403 for the existing team (−0.192 [−0.223, −0.163]). Learned flat was +0.080 J worse than the rule. | [Third pass](#third-pass-held-out-test), `experiments/heldout/results/` |
+| Third-pass ablations | 28-69 cases each | Summarized context, role-scoped context, a single agent | None conclusive. Summarized context matched the full context at 52-59% of the tokens. | [Ablations](#ablations-fidelity-and-integrity) |
+
+### 2. Flights plus other parts (pass 4)
+
+The same agents, memory, replay and protocol, in two new domains: restaurants only, and flight + hotel + restaurant
+trips. Each domain was frozen before its test split was run. Spend: $20.97.
+
+| Test | Size | What it checked | Result | Where |
+|---|---|---|---|---|
+| Capped pilot | 6 train histories per domain, $0.35 | Does the setup work before paying for training? | Found 3 problems, all fixed before training: changes that left no valid plan, encoder slips and ambiguous relayed messages. The pilot data was discarded. | `data/pass4/pilot_*.out` |
+| **Restaurants only (dinner)** | 60 train + 60 test cities; scored on 59 test tasks, 327 changes | Does memory with the rule coordinator carry over to restaurants? | Rule on memory: 99.9% success, J 0.171 against 0.428 for the existing team (−0.273 [−0.330, −0.222]). Learned coordinator J 0.205. Full-history LLM decision accuracy 39.1%. | `experiments/pass4/REPORT.md` |
+| **Flight + hotel + restaurant (trip)** | 100 train + 100 test routes; scored on 99 test tasks, 497 changes | The same, when one part's change can break a limit on the whole trip | Rule on memory: 95.1% success, J 0.149 against 0.419 for the existing team (−0.277 [−0.309, −0.245]). Learned coordinator J 0.218; it got 0-20% of cancellations right. | `experiments/pass4/REPORT.md` |
+| Replay-selection simulation (exploratory) | Train banks, 10 seeds, CPU only | Decision-aware selection against random, cost-weighted random and uncertainty sampling at equal spend | It beat random only by buying cheap labels. Against cost-weighted random it tied for dinner (−0.002 [−0.007, +0.004]) and lost for trips (+0.015 [+0.011, +0.019]). | `experiments/pass4/REPORT.md` |
+
+Incidents during pass 4 are recorded in [experiments/pass4/README.md](experiments/pass4/README.md):
+- **Dinner tool bug:** dinner training was rerun, and the aborted run cost about $1.07.
+- **Duplicate ledger rows:** these were duplicate records, not extra API calls.
+
+### 3. Schema Agent (pass 5)
+
+**What the Schema Agent is.** It reads each request before planning and writes the booking schema:
+- which parts are wanted (flight, hotel, dinner);
+- each traveler's requirement fields;
+- the number of nights.
+
+The team's prompts, tools and memory are then generated from that schema. It is one `gpt-4o-mini` call in JSON mode
+with a fixed prompt. It is not trained or fine-tuned (see
+[What is trained and what is not](#what-is-trained-and-what-is-not)).
+
+Pass 5 was **not frozen or pre-registered,** so treat it as a paired comparison, not a sealed test. Spend: $9.97.
+
+| Test | Size | What it checked | Result | Where |
+|---|---|---|---|---|
+| Pilots, both systems | 14 requests per round, 3 rounds | Do the harness and prompts treat both systems fairly? | Found 3 harness and prompt bugs, fixed for both systems before the full run. The fixed team copied an example parts list, the tools accepted only exact part names, and the plan parser read only one traveler. | `experiments/pass5/pilot_*.log` |
+| Schema v1 run (superseded) | 210 requests | First full run of the Schema Agent system | `check_booking` crashed on a table the request did not need, which caused all 6 v1 flight + dinner failures. All 210 requests were rerun after the fix. | `experiments/pass5/REPORT_v1_tool_crash.md` |
+| **Fixed schema vs Schema Agent v2** | 210 requests per system (7 request types × 30) on unseen routes; 293 and 332 change points | Does reading the request first give more valid plans, for any mix of flight, hotel and dinner? | Valid first plans 82.4% → **94.3%** (+11.9 points [+6.7, +17.6]). End-to-end success 77.4% → 88.7% (+11.3 [+6.2, +17.1]). Missed parts 14.8% → 4.3%. Recovery J 0.228 → 0.195 (−0.030 [−0.059, −0.004]). The Schema Agent named exactly the right parts 98.1% of the time. | `experiments/pass5/REPORT.md` |
+| By request type | 30 requests per type | Where the gain comes from | Large gains for hotel + dinner (43% → 100% valid), hotel only (73% → 90%) and flight + hotel (93% → 100%). Ties for flight only, dinner only and flight + dinner. One weakness: hotel-only recovery J 0.410 against 0.242. | `experiments/pass5/REPORT.md` |
+
+### Offline code tests
+
+**129 tests pass**, with no API calls, in about 2 minutes (rechecked 2026-12-01):
+
+```bash
+export PYTHONPATH="$PWD"
+.venv/bin/python -m pytest -q
+```
+
+| Area | Files | Tests |
+|---|---|---|
+| Passes 4-5: multi-part domains and the Schema Agent | `test_multi.py`, `test_general.py` | 22 |
+| Replay acquisition | `test_acquire.py` | 36 |
+| Learning and controllers | `test_learning.py`, `test_learning_pipeline.py` | 20 |
+| Harness, runtime and end-to-end pipeline | `test_harness.py`, `test_runtime.py`, `test_pipeline_e2e.py` | 14 |
+| Protocol, held-out split and pilot | `test_protocol.py`, `test_heldout.py`, `test_pilot.py` | 14 |
+| Live app, tasks and MCP | `test_app.py`, `test_tasks.py`, `test_mcp.py` | 12 |
+| MetaAgent | `MetaAgent/tests/` | 11 |
+
 ## Class-project summary after review (2026-11-06)
 
 A skeptical post-seal review (exploratory; nothing sealed was rerun or rescored) changes how the results should be read.
@@ -143,6 +223,7 @@ The table below is the original sealed summary, kept unchanged for the record.
 
 ## Contents
 - [Three approaches compared](#three-approaches-compared) (passes 2-5)
+- [Every test we ran](#every-test-we-ran) (passes 1-5 and the offline tests)
 - [Quick start](#quick-start)
 - [Try it: live prompts](#try-it-live-prompts)
 - [Reproducing the study](#reproducing-the-study)
