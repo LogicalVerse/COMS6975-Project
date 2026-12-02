@@ -1,6 +1,7 @@
 # Project handoff
 
-For Ayush, Sriya and Arya. State of `main` at commit `41979dd`, checked on 2026-11-06 (status of items 2-3 and two known problems updated 2026-11-07; passes 4-5 and the three-approach comparison added 2026-11-26, on `main` at `b158651` plus uncommitted work). The team decides
+For Ayush, Sriya and Arya. State of `main` at commit `41979dd`, checked on 2026-11-06 (status of items 2-3 and two known problems updated 2026-11-07; passes 4-5 and the three-approach comparison added 2026-11-26, on `main` at `b158651` plus uncommitted work; the list
+of every test run added 2026-12-01, on `main` at `d9d447a`). The team decides
 what to do with it and with the open items below.
 
 For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [README.md](README.md), `report/report.tex` and, for passes 4-5, `report/report_extended.pdf`.
@@ -18,7 +19,7 @@ For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [
 | Pass 5: Schema Agent vs fixed schema | **Done 2026-11-26** (210 requests × 2 systems, 7 request types, $9.97). The Schema Agent raised valid initial plans from 82.4% to 94.3% (+11.9 points [+6.7, +17.6]). See `experiments/pass5/`. |
 | Extended report | `report/report_extended.tex` and `.pdf`, 4 pages: the three approaches compared |
 | Final report | Text rewritten in `report/report.tex`; `report/report.pdf` is out of date |
-| Offline tests | All pass: **129** (22 new for passes 4-5), no API calls. Run with `PYTHONPATH=$PWD`, because `recover` is no longer installed into `.venv`. |
+| Offline tests | All pass: **129** (118 in `tests/`, 11 in `MetaAgent/tests/`; 22 new for passes 4-5), no API calls, rechecked 2026-12-01. Run with `PYTHONPATH=$PWD`, because `recover` is no longer installed into `.venv`. |
 
 ## Three approaches compared (added 2026-11-26)
 
@@ -53,6 +54,49 @@ In pass 4, the first number is restaurants and the second is trips.
 - the ledger thread race (duplicate rows, not extra spend);
 - the pilot artifacts fixed for both systems;
 - the schema-system tool crash and its full rerun.
+
+## Every test we ran (added 2026-12-01)
+
+Short version. Sizes, intervals and file locations are in the README section
+[Every test we ran](README.md#every-test-we-ran). Lower J is better.
+
+**1. Flights only (passes 1-3)**
+
+| Test | Size | Result |
+|---|---|---|
+| First pass (2026-10-24) | 80 + 80 tasks | Primary partly supported; learned and full-history LLM tied. Held-out tasks burned. |
+| First-pass ablations | 17-41 cases each | Summarized context lost 12 points on retrieve; single agent 83% valid first plans vs 100%; `gpt-4o` about 14x the cost. |
+| Second pass, sealed (2026-11-04) | 69 tasks, 251 changes | Primary supported, later found confounded. J 0.207 vs 0.453 for the existing team. |
+| Live app, free-form prompts | 30 prompts, 48 changes | 29/30 understood, 48/48 updates read. J 0.177 vs 0.434; lead over the full-history LLM not clear. |
+| Post-seal review (2026-11-06) | Reanalysis only | Acquisition gain confounded; a five-predicate rule matched the learned controller on all 251 changes. |
+| Stand-in acquisition (Ayush) | Scripted team, no API | The corrected method runs; not evidence about LLMs. |
+| Hard-cases headroom | 480 simulated cases | On paper, learning did not beat the rule (0.186 vs 0.160). No real run followed. |
+| Midterm reruns (Sriya, 2026-11-10) | Live app and harness | Firm trip rebooks, flexible continues; three travelers now 1 success, 1 failure. |
+| Third-pass pilot | $1.63 | NO-GO (headroom +0.029, needed 0.05). Ran anyway. |
+| Third pass, sealed (2026-11-16) | 150 + 150 tasks, 538 changes | Primary not supported (−0.0010 [−0.0108, +0.0088]). Rule J 0.212 vs 0.403; learned +0.080 worse than the rule. |
+| Third-pass ablations | 28-69 cases each | None conclusive. |
+
+**2. Flights plus other parts (pass 4, $20.97)**
+
+| Test | Size | Result |
+|---|---|---|
+| Pilot | 6 histories per domain | 3 problems found and fixed before training. |
+| Restaurants only | 59 test tasks, 327 changes | Rule J 0.171 vs 0.428 (−0.273 [−0.330, −0.222]), 99.9% success. |
+| Flight + hotel + restaurant | 99 test tasks, 497 changes | Rule J 0.149 vs 0.419 (−0.277 [−0.309, −0.245]), 95.1% success. |
+| Replay-selection simulation | CPU only | Tied (dinner) or lost (trip) against cost-weighted random. |
+
+**3. Schema Agent (pass 5, $9.97, not frozen)**
+
+The Schema Agent reads each request and writes the booking schema (parts, fields, nights) that the team, tools and
+memory are built from. It is one prompted `gpt-4o-mini` call, not a trained model.
+
+| Test | Size | Result |
+|---|---|---|
+| Pilots | 3 rounds of 14 requests | 3 harness and prompt bugs fixed for both systems. |
+| Schema v1 run | 210 requests | Superseded by a tool crash; all 210 rerun. |
+| Fixed schema vs Schema Agent v2 | 210 requests per system, 7 types | Valid plans 82.4% → 94.3% (+11.9 [+6.7, +17.6]); end-to-end 77.4% → 88.7%; recovery J 0.228 → 0.195. Weakness: hotel-only recovery. |
+
+**Offline tests:** 129 pass, no API calls (`PYTHONPATH=$PWD .venv/bin/python -m pytest -q`).
 
 ## Midterm plan: show half the project
 
@@ -232,7 +276,7 @@ Use `recover.heldout`, as section 13 of the guide explains. `experiments/run_pas
 
 | Problem | Effect | Seen |
 |---|---|---|
-| **Three travelers failed** | A cancellation did not finish. It warned, but still showed the cancelled flight as the plan. | 1 of 1 tries; three travelers are essentially untested |
+| **Three travelers failed** | A cancellation did not finish. It warned, but still showed the cancelled flight as the plan. | 1 of 2 tries (the 2026-11-10 retest in `midterm.md`, section 14f, worked); three travelers are essentially untested |
 | **Plans are valid, not cheapest** | $1,061 when $732 was possible, and $505 vs $332. Agents are told to pick the cheapest, but nothing scores it. | 3 of the trips checked |
 | **"Timing doesn't matter" misread as `00:00`** | Made a good plan look invalid. **Fixed 2026-11-07:** the live app drops a `00:00` arrival limit (`repair_records`); the study encoder is unchanged. | About 1 in 30 trips |
 | **Reanalysis rewrote a tracked file** | **Fixed 2026-11-07:** `fig_labels.pdf` is now written without a timestamp, so reruns leave git clean. | Was every run |
