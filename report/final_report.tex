@@ -1,0 +1,677 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.9in,columnsep=0.25in]{geometry}
+\usepackage{times,graphicx,booktabs,amsmath,amssymb,xcolor,hyperref,microtype,enumitem,array,tabularx,longtable,multirow}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\setlist{nosep,leftmargin=*}
+\definecolor{navy}{HTML}{1B2A41}\definecolor{tanc}{HTML}{CDA67E}\definecolor{brownc}{HTML}{9A6240}\definecolor{bluec}{HTML}{2E6A93}
+\newcommand{\ci}[2]{\mbox{\,[$#1$,\,$#2$]}}
+\newcommand{\ours}{\textbf{Ours}}
+\newcommand{\dci}[3]{\begin{tabular}[t]{@{}c@{}}$#1$\\[-1pt]{\scriptsize[$#2$,\,$#3$]}\end{tabular}}
+\tikzset{
+  bx/.style={draw=navy,rounded corners=2pt,align=center,inner sep=2.5pt,line width=.55pt,fill=white,font=\sffamily\scriptsize},
+  llm/.style={bx,fill=tanc!35}, code/.style={bx,fill=bluec!10}, db/.style={bx,fill=brownc!16},
+  key/.style={bx,fill=brownc!42,line width=.9pt}, hid/.style={bx,fill=black!6,dashed},
+  ar/.style={-{Stealth[length=1.9mm]},line width=.6pt,draw=navy},
+  lb/.style={font=\sffamily\tiny,text=black!80,align=center}}
+
+\title{\Large\bf Learning What to Remember and When to Intervene in Multi-Agent Systems:\\[2pt]\large Memory-Grounded Recovery for Travel-Planning Agent Teams, from Flights to Any Request}
+\author{Ayush Verma (av3334) \quad Arya Shidore (as7870) \quad Sriya Rallabandi (sr4326)\\COMS 6975, Agentic Capability and Reliability, Fall 2026 --- Final Report}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a booking changes mid-task, a multi-agent team must choose between keeping its plan, re-checking it, or planning again. The right choice depends on what the users said earlier, sometimes in another session or through another traveler. We give a fixed MetaAgent team (Search, Planner, Verifier on \texttt{gpt-4o-mini}) a typed memory of user requirements in PostgreSQL. A coordinator chooses the first recovery action from yes/no facts computed over that memory. A checkpoint-replay harness runs every first action from the same saved state and scores it with a hidden checker, so every system is compared on identical change points. We evaluate in three parts on unseen data from the TravelPlanner sandbox: (1)~flights only, in two sealed tests; (2)~restaurants only, and flight + hotel + restaurant trips; (3)~a \emph{Schema Agent} that reads any request and generates the booking schema the team works from. Against the original MetaAgent team, our system lowers recovery loss by 0.19--0.28 in every part. Examples are 0.212 vs.\ 0.403 on 538 sealed flight changes, and 0.149 vs.\ 0.419 on 497 trip changes. It raises task success by 2.5--7.1 points at 46--71\% lower recovery cost. It also beats an LLM coordinator that reads the full history in every part where both were run, with 92--95\% vs.\ 36--39\% decision accuracy on multi-part trips. The Schema Agent raises valid initial plans from 82.4\% to 94.3\% (+11.9 points \ci{+6.7}{+17.6}) over 210 requests of seven types. Our learning hypothesis was not supported. At equal cost, decision-aware replay selection did not beat random selection, and a pre-declared rule over memory matched or beat the learned controller. The gains come from structured memory and a simple decision over it.
+\end{abstract}
+
+\section{Introduction}
+Two travelers share a flight. Ana must land by 09:00; Ben would only prefer to. If the airline delays the flight to 09:25, only Ana's plan is broken, and the team can know that only if it remembers that her deadline was firm. A team that receives the change can keep the plan, re-check it against what the users asked for, or search and plan again. Keeping a broken plan fails the user. Re-planning after every change wastes money and can introduce new errors. The right response depends on what was said, possibly sessions ago, possibly relayed by the other traveler.
+
+We ask \emph{what a multi-agent team should remember, and when it should intervene}. Our system keeps a typed memory of each user's requirements and whether each is firm or flexible. At a change it computes a small set of yes/no facts from that memory, and a coordinator chooses the first recovery action. To know which action was actually best we built a checkpoint-replay harness. It saves the team after a valid plan, applies a change, and runs \emph{every} first action from that same state, scoring each with a checker the agents cannot see. Our original hypothesis was about learning. We expected that choosing which replays to pay for (decision-aware acquisition) would learn a good coordinator more cheaply than passive, random or uncertainty-based collection.
+
+The work has three parts, each extending the request space:
+\begin{enumerate}
+\item \textbf{Flights only} (passes 1--3): one flight per traveler; two sealed tests on 251 and 538 unseen change points.
+\item \textbf{Flights plus hotels and restaurants} (pass 4): restaurants alone, and full trips where a change to one part can break a limit on the whole trip.
+\item \textbf{A Schema Agent} (pass 5): requests for any mix of flight, hotel and dinner. One LLM call reads the request and writes the schema from which the team's prompts, tools and memory are generated.
+\end{enumerate}
+In every part the main benchmark is the \textbf{original MetaAgent team}, which has no memory and re-runs its workflow on every change. We also compare against an \textbf{LLM coordinator that reads the full history}, fixed always-act policies, and a cross-fit oracle, all on identical change points (\S\ref{sec:eval}). TravelPlanner \cite{xie2024} supplies the data. Our numbers are not TravelPlanner leaderboard scores, because TravelPlanner does not test recovery after changes.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A checkpoint-replay harness} that resumes a fixed team from a verified saved state, applies one change in an isolated branch, and scores every first action with a hidden checker. It is covered by 129 offline tests.
+\item \textbf{Memory-grounded recovery that beats every deployable benchmark in all three parts}, on unseen data (Figure~\ref{fig:bench}). It matches or exceeds their success at about half their recovery cost, and its advantage over the full-history LLM grows as requests get more complex.
+\item \textbf{A Schema Agent} that lets one system serve all seven request shapes. On full-trip requests it beats the team hand-built for them, and overall it beats a generic fixed-schema team by 11.9 points of valid plans.
+\item \textbf{A careful negative result on learning.} Under a pre-registered, cost-corrected test, decision-aware acquisition was no better than random, and the learned controller reproduced a rule.
+\end{enumerate}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figs/fig_benchmarks.pdf}
+\caption{Recovery loss $J$ (lower is better) on every test with an original-team baseline: the two sealed flight tests, and the restaurant and full-trip test splits. Bars marked as ours are memory plus the coordinator; the dash marks the cross-fit oracle, which is not deployable.}\label{fig:bench}
+\end{figure}
+
+\section{Related Work}
+MetaAgent \cite{zhang2025} builds finite-state multi-agent systems and supplies our team. Our Schema Agent shares its idea of generating a team from a specification, but does so per request at run time. TravelPlanner \cite{xie2024} supplies queries and the sandbox flight, accommodation and restaurant tables.
+
+\textbf{Closest work.} Jiang et al.\ \cite{jiang2026} learn when a human consultation is worth its cost to an LLM agent. They estimate its value offline by Monte Carlo rollouts and distill it into a cheap predictor. Our learned controller follows the same recipe, applied to the first recovery action after a change. Our acquisition question was which rollouts to buy.
+
+\textbf{Value of information.} Decision-aware acquisition trades the expected value of a label against its cost \cite{kapoor2007}, and its one-step lookahead is a knowledge-gradient policy \cite{frazier2008}. The value of a single measurement can be zero until several are taken \cite{frazier2010}, which we observed with tree models.
+
+\textbf{Memory and repair.} Gated-memory routing \cite{rajib2026} learns write, retrieve and halt decisions. Dependency-guided rollback \cite{wang2026} repairs faulty memories, and StateGuard \cite{liao2026} manages validity-aware state for data agents. DoVer \cite{ma2025} and zero-replay debugging \cite{cha2026} debug multi-agent traces, and counterfactual rollout replay \cite{li2026} uses forkable environments as process rewards. We keep the workers fixed and decide only the first action. Our compact controller borrows the shared-action penalty of approximate state abstraction \cite{abel2016}.
+
+\begin{figure*}[t]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\tikzset{w/.style={text width=2.45cm,minimum height=1.15cm}}
+\node[bx,w]   (conv) at (0,0)     {\textbf{Users' sessions}\\Traveler A and B messages, some relayed by the other};
+\node[llm,w]  (sch)  at (3.1,0)   {\textbf{Schema Agent} (Part 3)\\parts, fields, nights\\one JSON call};
+\node[llm,w]  (enc)  at (6.2,0)   {\textbf{Event encoder}\\LLM in JSON mode, then normalization rules};
+\node[db,w]   (mem)  at (9.3,0)   {\textbf{Typed memory} (PostgreSQL)\\who, kind, value, firm?, limit, source ids};
+\node[code,w] (fact) at (12.4,0)  {\textbf{Yes/no facts}\\22 flights, 23 dinner, 29 trips and any mix};
+\node[bx,w]   (chg)  at (15.5,0)  {\textbf{Change event}\\cancel, delay, price, rating, hotel rule};
+\node[code,w] (tool) at (0,-2.55) {\textbf{Tools sandbox}\\show\_options, check\_booking over TravelPlanner tables};
+\node[llm,text width=3.55cm,minimum height=1.15cm] (team) at (4.25,-2.55) {\textbf{MetaAgent team} (gpt-4o-mini)\\Search $\rightarrow$ Planner $\rightarrow$ Verifier\\checkpointed after a valid plan};
+\node[hid,w]  (chk)  at (8.55,-2.55) {\textbf{Hidden checker}\\and oracle solver; agents cannot import it};
+\node[db,w]   (bank) at (12.0,-2.55) {\textbf{Replay bank}\\$J$ for every change and first action};
+\node[key,w]  (crd)  at (15.5,-2.55) {\textbf{Coordinator}\\pre-declared rule or learned trees};
+\draw[ar] (conv)--(sch); \draw[ar] (sch)--(enc); \draw[ar] (enc)--(mem); \draw[ar] (mem)--(fact);
+\draw[ar] (chg)--(fact);
+\draw[ar] (fact.south east)--(crd.north west);
+\draw[ar] (chg)--(crd);
+\draw[ar,{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}] (tool)--(team);
+\draw[ar] (sch.south)--node[lb,right,pos=.45]{builds prompts,\\tools, memory kinds}(sch.south|-team.north);
+\draw[ar] (conv.south east)--node[lb,left,pos=.6]{request}(team.north west);
+\draw[ar,dashed] (mem.south)--node[lb,fill=white,inner sep=1pt,pos=.5]{hard limits +\\source statements}(team.north east);
+\draw[ar] (team)--node[lb,above]{plan}(chk);
+\draw[ar] (chk)--node[lb,above]{scores}(bank);
+\draw[ar,dashed] (bank)--node[lb,below=1pt]{trains,\\evaluates}(crd);
+\draw[ar] (crd.south)--++(0,-0.5)-|node[lb,below,pos=.25]{first action: continue \;/\; retrieve + validate \;/\; revise + validate}(team.south);
+\end{tikzpicture}}
+\caption{System architecture. Tan boxes are LLM calls, blue boxes are code, light brown boxes are stored data. The dark brown box is the decision we study, and the dashed box is hidden from the agents. Yes/no facts are computed from memory, the booked plan and the change. The Schema Agent exists only in Part~3; in Parts~1--2 the team's schema is fixed per domain.}\label{fig:arch}
+\end{figure*}
+
+\section{System}\label{sec:system}
+\textbf{Team and tools.} A fixed three-agent MetaAgent finite-state machine (Search, Planner, Verifier) runs \texttt{gpt-4o-mini} at temperature 0.2. Agents write code that calls two tools in a sandbox: one lists options under given limits, and one checks a proposed booking. We run the state machine as an explicit loop, so every agent's messages, the next state and the transition count can be saved and restored into a fresh team (Figure~\ref{fig:arch}).
+
+\textbf{Memory.} An LLM encoder (temperature 0, JSON mode) turns each session's messages into typed records: subject, speaker, kind, value, strength (firm or flexible), fallback limit and the ids of the source messages. Deterministic normalization rules repair common slips, such as a flexible limit swapped with the preferred value. Records live in PostgreSQL keyed by project, user and session. At a change, yes/no facts are computed from the records, the booked plan, the pre-change table and the structured change notice. There are 22 facts for flights, 23 for restaurants and 29 for trips and mixed requests. Examples are ``the change hits a booked item'' and ``the new delay passes a limit memory marks as firm''.
+
+\textbf{Actions.} The coordinator picks only the first action. \texttt{continue} keeps the plan with no LLM call. \texttt{retrieve\_validate} hands every agent the hard limits from memory and the original statements, then re-enters at the Verifier. \texttt{revise\_validate} does the same but re-enters at Search. The fixed team then runs for at most $H=8$ transitions, and a repeat search is refused.
+
+\textbf{Coordinators.} The \emph{dependency rule} was declared before any test outcome. It revises when the change hits a booked item \emph{and} either cancels it, passes a firm limit in memory, or meets a gap in memory; otherwise it continues. The \emph{learned controller} is a bootstrap ensemble of ten regression trees. It predicts $J$ from the facts and the action and takes the argmin. A \emph{compact} variant keeps at most four facts. No LLM is trained or fine-tuned.
+
+\textbf{Schema Agent (Part 3).} One JSON-mode call reads the conversation and returns \texttt{\{components, fields per traveler, nights\}}. From that schema we generate the team's prompts, lock its tools to the requested parts, fix its requirements line, and tell the encoder which kinds of requirement to extract (\S\ref{sec:p3}).
+
+\section{Evaluation Method}\label{sec:eval}
+\begin{figure}[t]\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}
+\tikzset{wide/.style={text width=7.7cm,minimum height=.62cm}}
+\node[db,wide]  (ck)  at (0,0)     {\textbf{Saved checkpoint} after a valid initial plan: messages, FSM state, memory version, table hashes};
+\node[bx,wide]  (ch)  at (0,-1.0)  {\textbf{Apply one change} in an isolated branch: a probe of the pair's distinguishing fact, a cancellation, a harmless update, or a random price rise or delay};
+\node[code,text width=2.3cm,minimum height=.95cm] (c) at (-2.75,-2.3) {\textbf{continue}\\no LLM call\\run once};
+\node[llm,text width=2.3cm,minimum height=.95cm]  (r) at (0,-2.3)     {\textbf{retrieve + validate}\\memory limits, re-check\\run twice};
+\node[llm,text width=2.3cm,minimum height=.95cm]  (v) at (2.75,-2.3)  {\textbf{revise + validate}\\limits, search, re-plan\\run twice};
+\node[bx,wide]  (run) at (0,-3.5)  {The fixed team continues for at most $H=8$ transitions; a repeat search is refused};
+\node[hid,wide] (chk) at (0,-4.4)  {\textbf{Hidden checker}: success $U$, cost $C$ $\Rightarrow$ $J = 1-U+0.25\,C/c_0$};
+\node[db,wide]  (bk)  at (0,-5.45) {\textbf{Replay bank.} Any controller is scored by the outcome of the action it picks. The oracle picks on replicate~1 and is scored on replicate~2. Acquisition strategies buy labels from the bank.};
+\draw[ar] (ck)--(ch); \foreach \n in {c,r,v}{\draw[ar] (ch.south-|\n)--(\n); \draw[ar] (\n)--(run.north-|\n);}
+\draw[ar] (run)--(chk); \draw[ar] (chk)--(bk);
+\end{tikzpicture}}
+\caption{Counterfactual replay. Every first action runs from the same saved state, so every system is compared on identical change points.}\label{fig:replay}
+\end{figure}
+
+\textbf{Loss and metrics.} For change point $c$ and first action $a$, $J(c,a)=1-U+\lambda C/c_0$. Here $U$ is full-task success under the hidden checker, $C$ is the recovery cost in USD from exact token counts, $c_0$ is the median initial planning cost, and $\lambda=0.25$ was fixed before any pilot. Lower $J$ is better, and we always report success and cost separately as well. \emph{Decision accuracy} is the share of changes where a system's action has the lowest mean $J$. \emph{Intervention accuracy} is the share where it acts exactly when the change broke the plan. \emph{End-to-end success} is a valid initial plan followed by a successful recovery. Intervals are 95\% paired bootstraps over test tasks (and acquisition seeds where relevant).
+
+\textbf{Benchmarks.} Table~\ref{tab:bench} lists the data and the comparison systems in each part. The \textbf{original MetaAgent team} has no memory; on a change it receives only the change notice and re-runs from Search under the same limits. The \textbf{full-history LLM coordinator} (\texttt{gpt-4o-mini}) reads every message plus the plan and the change and picks the action. In pass 3 it also sees the booked rows. The \textbf{living-spec coordinator} reads a running requirements summary instead (Part~1 only). \textbf{Always continue, always retrieve} and \textbf{always revise} are fixed policies. The \textbf{cross-fit oracle} is a reference, not a deployable system. In Part~3 the benchmark is a \textbf{fixed-schema team with the same coordinator}, so the comparison isolates request understanding.
+
+\begin{table*}[t]\centering\footnotesize\renewcommand{\arraystretch}{1.08}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}L{3.3cm}L{2.5cm}L{2.4cm}>{\raggedright\arraybackslash}X L{2.2cm}@{}}\toprule
+Part & Data (TravelPlanner sandbox) & Unseen test set & Our system & Benchmarks (same change points) & Protocol\\\midrule
+1. Flights only (passes 1--3) & Query flight options (passes 1--2); 3.8M-row flight database, routes no query uses (pass 3) & P2: 69 tasks, 251 changes. P3: 150 tasks, 538 changes & Memory + learned trees (P2); memory + pre-declared rule (P3) & Original MetaAgent team; full-history LLM; living-spec LLM; always continue / retrieve / revise; oracle. Acquisition: passive, random, uncertainty, cost-weighted random (P3) & P2 sealed; P3 pre-registered, audited, frozen, sealed\\
+2. Restaurants; flight + hotel + restaurant (pass 4) & Restaurants (9,551), accommodations (5,047), flight database; 582 earlier routes excluded & Dinner: 59 tasks, 327 changes. Trip: 99 tasks, 497 changes & Memory + pre-declared rule (learned trees also scored) & Original team; full-history LLM; always continue / retrieve / revise; oracle. Acquisition as in P3 & Frozen per domain before its test run\\
+3. Schema Agent (pass 5) & All three tables; 210 requests on unused routes, 7 types $\times$ 30 & 210 requests per system; 293 / 332 changes & Schema Agent + the same rule & Fixed-schema generic team with the same rule (``coordinator only''); always retrieve / revise and oracle within each system & Paired, same requests; not frozen\\\bottomrule
+\end{tabularx}
+\caption{What we compared against in each part. Every benchmark is scored on the same replayed change points as our system.}\label{tab:bench}
+\end{table*}
+
+\textbf{Safeguards.} The hidden checker and oracle sit outside what agents can import: agents' code runs with only the tool modules and no credentials, and an integrity scan flagged 0 of 12,275 tool calls in pass 3, 0 of 14,813 in pass 4 and 0 of 5,705 in pass 5. Splits are grouped by route or city, with one task per route. Pass-1 held-out tasks were seen and are treated as burned. Passes 2 and 3 were scored once after a code freeze; pass 3 also had a pre-registration, a 9-check readiness audit and a capped pilot. Pass 4 hashed its code, rule and learner per domain before any test outcome. Every LLM call is written to a ledger with a hard spending cap.
+
+\textbf{Histories.} Each task becomes a pair of two-traveler, two-session histories that differ in one statement, such as a firm vs.\ flexible deadline. The same change should then be handled differently in the two histories. Messages are generated from templates and sometimes relayed by the other traveler. Every flight, hotel and restaurant row is real TravelPlanner data. Changes that leave no valid plan are dropped.
+
+\section{Part 1: Flights Only}\label{sec:p1}
+\textbf{Setup.} Each task asks for one flight per traveler on a TravelPlanner route. Pass~1 (80 + 80 tasks) was exploratory and its held-out tasks are burned. Pass~2 fixed the encoder (JSON mode, id repair; about 145 of 320 histories had silently lost a session) and passed training gates of 95\% recovery completion. It was then sealed on 69 unseen tasks. A post-seal review found its acquisition result confounded (below). Pass~3 therefore corrected the method and ran a pre-registered test on 150 + 150 database routes that no earlier pass or TravelPlanner query uses.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+& \multicolumn{2}{c}{Pass 2 (251)} & \multicolumn{2}{c}{Pass 3 (538)}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+System & $J$ & Success & $J$ & Success\\\midrule
+Oracle (reference) & 0.176 & 96.4\% & 0.192 & 96.7\%\\
+\ours: memory + coordinator & \textbf{0.207} & 96.1\% & \textbf{0.212} & 96.7\%\\
+\quad learned trees (P3) & --- & --- & 0.292 & 96.7\%\\
+Full-history LLM & 0.286 & 93.6\% & 0.279 & 92.8\%\\
+Living-spec LLM & 0.289 & 94.4\% & 0.276 & 95.4\%\\
+Always retrieve & 0.326 & 97.2\% & 0.363 & 96.7\%\\
+Always revise & 0.382 & 96.0\% & 0.387 & 96.7\%\\
+Always continue & 0.418 & 58.2\% & 0.461 & 53.9\%\\
+Original MetaAgent team & 0.453 & 93.6\% & 0.403 & 92.6\%\\\bottomrule
+\end{tabular}
+\caption{Sealed flight tests. In pass 2 ours is the learned controller, which matched a five-fact rule on all 251 points. In pass 3 it is the pre-declared rule. Recovery cost per change in pass 3: ours \$0.00109, original team \$0.00202, full-history \$0.00127.}\label{tab:p1}
+\end{table}
+
+\textbf{Results against each benchmark} (Table~\ref{tab:p1}).
+\emph{Original team:} our system lowers $J$ by $-0.246$\ci{-0.305}{-0.191} in pass 2 and $-0.192$\ci{-0.223}{-0.163} in pass 3. Success rises by 4.1 points \ci{+2.0}{+6.4} in pass 3. The original team re-plans on every change: in pass 3, 54\% of its interventions were on still-valid plans, against 0.2\% for ours. Its recovery cost 1.56 median planning runs per change in pass 2, against 0.67 for ours, 57\% lower. With only the change notice, its re-plans also sometimes dropped a requirement.
+\emph{Full-history LLM:} $-0.079$\ci{-0.096}{-0.061} (pass 2) and $-0.067$\ci{-0.081}{-0.053} (pass 3), with 3.8 points \ci{+2.1}{+5.6} more success in pass 3. Reading everything is not the same as using the right fact. On probes of each pair's distinguishing fact, it intervened on 78\% of broken plans and 34\% of still-valid ones, against 100\% and 0\% for ours (Figure~\ref{fig:paired}).
+\emph{Always retrieve} had the top success in pass 2 (97.2\%) but nearly double our cost. Selective intervention wins whenever one failure is worth fewer than about 44 median planning runs ($\lambda>0.023$).
+\emph{Oracle:} ours is within 0.020 $J$ of it in pass 3, while the best fixed action is 0.171 behind it.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.78\columnwidth]{../experiments/figures/fig6_paired_decisions.pdf}
+\caption{Pass 2 probes: share of changes receiving an intervention, by whether the plan was still valid. Memory lets the same event get a different response.}\label{fig:paired}
+\end{figure}
+
+\textbf{The learning question.} As pre-registered in pass 2, decision-aware acquisition beat random by $-0.0163$\ci{-0.0200}{-0.0124} in $J$, concentrated at small budgets. The post-seal review showed this was confounded. Decision-aware bought 2.8$\times$ random's labels at the 5\% budget, because zero-cost ``continue'' labels were cheap. Uncertainty sampling, which divides by the same cost, captured 84\% of the gain, and both scorers used each label's realized cost before it was revealed. Pass 3 fixed all three issues: equal dollars per budget, predicted costs, and a cost-weighted random control. A capped pilot (\$1.63) predicted no headroom (NO-GO). We ran the test anyway, having declared that a null result was expected. The primary contrast was $-0.0010$\ci{-0.0108}{+0.0088}; against cost-weighted random it was $-0.0091$\ci{-0.0204}{+0.0013}. The learned trees were $+0.080$ worse than the rule, all through cost: they intervened unnecessarily 7\% of the time against 0.2\%. In pass 2 the learned controller did rediscover the rule from replay outcomes alone, which is what justified pre-declaring it.
+
+\textbf{Other tests.} On 30 free-form prompts written by us on unused routes (48 changes), the live app understood 29, made 27 valid first plans and read all 48 updates. Its $J$ was 0.177 vs.\ 0.434 for the original team; its lead over the full-history LLM ($-0.037$\ci{-0.117}{+0.059}) is not significant. A simulated hard-case study (480 cases) found no headroom for learning (learned 0.186 vs.\ rule 0.160), so no paid run followed. Ablations: summarized worker context matched full context at 52--59\% of the tokens in pass 3. A single agent made valid first plans on 83\% of histories, against 100\% for the team. In pass 1, \texttt{gpt-4o} raised retrieve success by 18 points \ci{0}{+37} on only 17 cases, at more than ten times the cost.
+
+\section{Part 2: Flights, Hotels and Restaurants}\label{sec:p2}
+\textbf{Setup.} We kept the agents, memory, replay, rule form and protocol, and added two domains. \emph{Restaurants}: one restaurant per traveler in one city, with A's budget per person, minimum rating and a cuisine to avoid (an allergy or only a dislike); 60 + 60 cities. \emph{Trips}: a flight each, a shared hotel for two nights and a group dinner, on 100 + 100 routes that exclude all 582 routes used before. Here A has an arrival deadline, a \emph{total} trip budget, a cuisine to avoid, and sometimes a dog. Each requirement is firm or flexible. Changes include cancellations, delays, fees, hotel price rises, pet-rule changes, restaurant closures, price rises and rating drops. In trips, a change to one part can break a limit on the whole trip: a hotel price rise can push A over the total budget. A capped pilot (\$0.35) found three problems, all fixed before training and then discarded: infeasible changes, encoder slips and ambiguous relayed text. The learner's settings were fixed in advance, and each domain was frozen before its test run.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+& \multicolumn{3}{c}{Restaurants (327)} & \multicolumn{3}{c}{Full trips (497)}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
+System & Dec. & Succ. & $J$ & Dec. & Succ. & $J$\\\midrule
+Oracle (reference) & 96.0 & 99.7 & 0.165 & 98.6 & 97.2 & 0.129\\
+\ours: memory + rule & \textbf{92.0} & \textbf{99.9} & \textbf{0.171} & \textbf{94.6} & 95.1 & \textbf{0.149}\\
+Learned trees & 88.7 & 94.3 & 0.205 & 82.9 & 84.5 & 0.218\\
+Full-history LLM & 39.1 & 98.8 & 0.279 & 36.2 & 93.9 & 0.269\\
+Always retrieve & 8.0 & 98.8 & 0.314 & 4.8 & 97.4 & 0.279\\
+Always revise & 40.1 & 99.9 & 0.360 & 25.8 & 88.4 & 0.445\\
+Always continue & 52.0 & 52.0 & 0.480 & 69.4 & 68.8 & 0.312\\
+Original team & n/a & 93.9 & 0.428 & n/a & 91.8 & 0.419\\\bottomrule
+\end{tabular}
+\caption{Pass 4 test splits. Dec.\ = decision accuracy (\%), Succ.\ = task success (\%). Ours acts exactly when the plan broke in 100\% of changes in both domains.}\label{tab:p2}
+\end{table}
+
+\textbf{Results against each benchmark} (Table~\ref{tab:p2}, Figure~\ref{fig:p2acc}).
+\emph{Original team:} $-0.273$\ci{-0.330}{-0.222} for restaurants and $-0.277$\ci{-0.309}{-0.245} for trips. Success is 7.1 \ci{+3.3}{+11.6} and 4.0 \ci{+1.1}{+6.8} points higher. Recovery cost per change is \$0.0010 vs.\ \$0.0022 and \$0.0009 vs.\ \$0.0031.
+\emph{Full-history LLM:} $-0.117$\ci{-0.151}{-0.093} and $-0.123$\ci{-0.144}{-0.104}. Its decision accuracy fell to 39\% and 36\%: with more parts and more requirements, picking out the one fact that matters from the full conversation got harder. Our facts already isolate it, so our decision accuracy stayed at 92--95\% and our intervention accuracy at 100\%.
+\emph{Always retrieve} keeps success high, but it acts on every change (52\% and 69\% were harmless), so it costs about twice as much.
+\emph{Oracle:} ours is 0.006 and 0.018 $J$ behind it.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figs/fig_pass4_accuracy.pdf}
+\caption{Pass 4: decision accuracy (number shown) and intervention accuracy per system.}\label{fig:p2acc}
+\end{figure}
+
+\textbf{Where learning fell short.} The learned trees were close to the rule on frequent change types, but weak on rare ones. They were right on cuisine changes about half the time (53\% and 48\%), on trip flight cancellations 0\% of the time (13 cases) and on hotel cancellations 20\% (20 cases). The rule got these 82--100\% right. The trees also used distractor facts, a sign of too little data per change type. In the acquisition simulation (Figure~\ref{fig:p2acq}), decision-aware selection beat random ($-0.015$, $-0.013$) and uncertainty sampling. Against cost-weighted random, which also buys many cheap labels, it tied for restaurants ($-0.002$\ci{-0.007}{+0.004}) and lost for trips ($+0.015$\ci{+0.011}{+0.019}), confirming pass 3.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figs/fig_pass4_acquisition.pdf}
+\caption{Pass 4 acquisition at equal spend: held-out $J$ of the learned controller against budget, 10 seeds.}\label{fig:p2acq}
+\end{figure}
+
+\section{Part 3: A Schema Agent for Any Request}\label{sec:p3}
+\textbf{Motivation.} Part 2 needs one hand-built team per request shape. Real requests mix parts freely: ``we're driving there, just need somewhere to sleep and a dinner''. The question is whether reading the request first, and generating the team from it, beats one generic team that must work out the request while planning.
+
+\begin{figure}[t]\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}
+\tikzset{s/.style={text width=2.2cm,minimum height=1.0cm}}
+\node[font=\sffamily\scriptsize\bfseries,anchor=west] at (-1.15,0.95) {Coordinator only (fixed schema)};
+\node[bx,s]   (q1) at (0,0)   {Request\\(any mix of parts)};
+\node[llm,text width=5.0cm,minimum height=1.0cm] (g) at (4.35,0) {\textbf{Generic team}: prompts and tools cover all three parts and all fields; Search must write a \texttt{COMPONENTS:} line while planning};
+\node[font=\sffamily\scriptsize\bfseries,anchor=west] at (-1.15,-1.05) {Schema Agent + coordinator (ours)};
+\node[bx,s]   (q2) at (0,-2.0)  {Request\\(same 210)};
+\node[llm,s]  (sa) at (2.7,-2.0) {\textbf{Schema Agent}\\\{components, fields, nights\}};
+\node[code,s] (bt) at (5.4,-2.0) {\textbf{build\_team}: prompts, tools locked to parts, encoder told kinds};
+\node[llm,s]  (st) at (8.1,-2.0) {\textbf{Specialized team}\\Search, Planner, Verifier};
+\node[key,text width=9.6cm,minimum height=.6cm] (same) at (3.55,-3.35) {Same in both: typed memory, pre-declared rule coordinator, replay, hidden checker (also counts over- and under-booking)};
+\draw[ar] (q1)--(g); \draw[ar] (q2)--(sa); \draw[ar] (sa)--(bt); \draw[ar] (bt)--(st);
+\draw[ar] (g.east)--++(0.25,0)|-(same.east);
+\draw[ar] (st.south)--(st.south|-same.north);
+\end{tikzpicture}}
+\caption{The two systems in Part 3 differ only in how the request is understood.}\label{fig:schema}
+\end{figure}
+
+\textbf{Setup.} We used 210 requests, 30 of each of seven types: flight, hotel, dinner, flight + hotel, flight + dinner, hotel + dinner, and all three. Each is on a different unused database route, and both systems received the same requests. Wording varies and sometimes leaves unneeded parts implicit. The checker passes a plan only if every requested part is booked and valid, every hard limit holds and nothing unrequested is booked. Three rounds of pilots (14 requests each) found three harness artifacts, fixed for \emph{both} systems before the full run. The fixed team had copied an example parts list; the tools accepted only exact part names; and the plan parser read only one traveler per line. In the first full run of the Schema Agent system, a tool crashed on a table the request did not need. After the fix we reran all 210 requests, not just the failures. Pass 5 was not frozen or pre-registered, so we treat it as a paired comparison.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccc@{}}\toprule
+Metric & Fixed & \ours & Difference \\\midrule
+Valid initial plan & 82.4\% & \textbf{94.3\%} & $+11.9$\ci{+6.7}{+17.6}\\
+Missed a requested part & 14.8\% & \textbf{4.3\%} & $-10.5$\ci{-15.7}{-5.7}\\
+Booked unrequested part & 2.4\% & 0.9\% & $-1.4$\ci{-3.8}{+0.9}\\
+Constraint satisfaction & 90.7\% & 97.4\% & \\
+End-to-end success & 77.4\% & \textbf{88.7\%} & $+11.3$\ci{+6.2}{+17.1}\\
+Recovery $J$ (same rule) & 0.228 & \textbf{0.195} & $-0.030$\ci{-0.059}{-0.004}\\
+Recovery success & 93.2\% & 93.2\% & $-0.2$\ci{-2.6}{+2.6}\\
+Decision accuracy & 92.8\% & 92.8\% & $0.0$\ci{-2.6}{+2.9}\\
+Setup cost per request & \$0.0023 & \$0.0020 & $-13\%$\\
+Median planning time & 20.0\,s & 18.3\,s & \\\bottomrule
+\end{tabular}
+\caption{Pass 5, 210 requests per system. Differences are in points except $J$ and cost. The Schema Agent named exactly the right parts in 98.1\% of requests and costs \$0.0001 per request.}\label{tab:p3}
+\end{table}
+
+\textbf{Results against the benchmark} (Table~\ref{tab:p3}, Figure~\ref{fig:types}). Reading the request first raised valid initial plans by 11.9 points and end-to-end success by 11.3. The gain comes from scope. The generic team missed a requested part in 14.8\% of requests, most often when a hotel was wanted without a flight (50\% of hotel + dinner and 23\% of hotel-only requests). Hotel + dinner went from 43\% to 100\% valid, and hotel only from 73\% to 90\%. The Schema Agent was also cheaper. A team that sees only the requested parts spends fewer tokens (10,794 vs.\ 12,786 per request), and avoids long stalls (mean planning time 19.2\,s vs.\ 95.1\,s). Recovery $J$ is lower because changes are handled by a team whose tools are locked to the right parts. Recovery success and decision accuracy are unchanged, as expected with the same coordinator. Flight only, dinner only and flight + dinner tie. One weakness is hotel-only recovery ($J$ 0.410 vs.\ 0.242). The specialized Planner often recomputed the hotel cost without splitting it between travelers and stalled. This is a model error, and we left it as is.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figs/fig_pass5_types.pdf}
+\caption{Pass 5: valid initial plans by request type (30 requests each).}\label{fig:types}
+\end{figure}
+
+\section{Comparing with the Benchmarks and Across the Three Parts}\label{sec:compare}
+We make two comparisons. First, each part against its benchmarks on identical change points (Table~\ref{tab:score}). Second, the three approaches against each other, side by side (Table~\ref{tab:three}) and on the request shapes that more than one approach serves (Table~\ref{tab:shapes}).
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{@{}L{2.0cm}L{3.0cm}ccccc@{}}\toprule
+& & \multicolumn{2}{c}{Part 1: flights} & \multicolumn{2}{c}{Part 2} & Part 3\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+Benchmark & Why it loses to ours & P2 (251) & P3 (538) & Restaurants (327) & Trips (497) & Any request (332)\\\midrule
+Original team & No memory: re-plans after every change, paying on harmless ones & \dci{-0.246}{-0.305}{-0.191} & \dci{-0.192}{-0.223}{-0.163} & \dci{-0.273}{-0.330}{-0.222} & \dci{-0.277}{-0.309}{-0.245} & not run\\
+\quad $\Delta$ success (pts) & & $+2.5$ & \dci{+4.1}{+2.0}{+6.4} & \dci{+7.1}{+3.3}{+11.6} & \dci{+4.0}{+1.1}{+6.8} & \\
+Full-history LLM & Has every message but often misses the deciding fact & \dci{-0.079}{-0.096}{-0.061} & \dci{-0.067}{-0.081}{-0.053} & \dci{-0.117}{-0.151}{-0.093} & \dci{-0.123}{-0.144}{-0.104} & not run\\
+Living-spec LLM & Reads a running summary; same problem & \dci{-0.082}{-0.100}{-0.064} & \dci{-0.064}{-0.075}{-0.052} & --- & --- & ---\\
+Always retrieve & Re-checks every change: safe, about $2\times$ the cost & $-0.119$ & \dci{-0.151}{-0.162}{-0.139} & \dci{-0.150}{-0.182}{-0.128} & \dci{-0.131}{-0.147}{-0.114} & $-0.138$\\
+Always continue & Free, but leaves broken plans broken & $-0.211$ & $-0.249$ & $-0.309$ & $-0.163$ & $-0.215$\\
+Fixed-schema team & Infers the wanted parts while planning; misses parts & --- & --- & --- & --- & \begin{tabular}[t]{@{}c@{}}valid $+11.9$ pts\\[-1pt]{\scriptsize[$+6.7$,\,$+17.6$]}\\$J$ $-0.030$\\[-1pt]{\scriptsize[$-0.059$,\,$-0.004$]}\end{tabular}\\
+Oracle & Reference only, not deployable & $+0.031$ & $+0.020$ & \dci{+0.006}{+0.002}{+0.009} & \dci{+0.018}{+0.006}{+0.030} & $+0.036$\\\bottomrule
+\end{tabular}
+\caption{Our system minus each benchmark, in every part. Entries are $\Delta J$ (negative favours ours) unless marked; the oracle row is ours minus the oracle. Intervals are paired bootstraps over test tasks; entries without an interval are differences of reported means. In Part 3 ours is the Schema Agent system and the always-act and oracle rows are within that system.}\label{tab:score}
+\end{table*}
+
+\textbf{Against the benchmarks.} Ours beats every deployable benchmark in every part where it was run, and the reasons are the same each time (Table~\ref{tab:score}). The original team has nothing to tell a harmless change from a harmful one, so it re-plans after every change. The full-history LLM has the information but not in a usable form. Always-act policies ignore the information altogether. Ours computes ``does this change hit a booked part, and does it pass a limit the user marked firm?'' directly from memory. That is why it acts exactly when needed (100\% intervention accuracy in Part 2) and stays within 0.006--0.036 $J$ of the oracle.
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}\toprule
+Metric (our system) & 1. Flights only & 2. Restaurants ; full trips & 3. Schema Agent: all 7 types ; flight + hotel only\\\midrule
+Unseen test (tasks / changes) & 150 / 538 (P3) \quad 69 / 251 (P2) & 59 / 327 ; 99 / 497 & 210 / 332 ; 30 / 49\\
+Valid initial plan & 99.3\% (P2) & 99.2\% ; 94.0\% & 94.3\% ; 100\%\\
+Recovery success & 96.7\% (P3) \quad 96.1\% (P2) & 99.9\% ; 95.1\% & 93.2\% ; 98.0\%\\
+Decision accuracy & probes 100\% / 0\% (P2) & 92.0\% ; 94.6\% & 92.8\% ; 95.9\%\\
+Unneeded interventions & 0.2\% (P3) & 0\% ; 0\% & 0.9\% ; 2.0\%\\
+Recovery loss $J$ & 0.212 (P3) \quad 0.207 (P2) & 0.171 ; 0.149 & 0.195 ; 0.139\\
+Recovery cost per change & \$0.0011 & \$0.0010 ; \$0.0009 & \$0.0008 ; \$0.0008\\
+End-to-end success & 95.4\% (P2) & 99.0\% ; 89.3\% & 88.7\% ; 98.3\%\\
+Request shapes served by one system & 1 & 1 per team (2 teams) & 7\\
+LLM spend & \$35.62 (passes 1--3) & \$7.61 ; \$13.36 & \$9.97\\\bottomrule
+\end{tabular}
+\caption{The three approaches side by side. ``Unneeded interventions'' is the share of changes on which the system acted although the plan was still valid. In Part 3 it is one minus intervention accuracy, so it also counts the rare broken plan left alone. End-to-end success is valid initial plan $\times$ recovery success. Pass 3's raw per-change data is not on this machine, so its valid-plan and end-to-end figures are not recomputed.}\label{tab:three}
+\end{table*}
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}\toprule
+Shape & System & Valid & Rec.\ succ. & Rec.\ $J$ & E2E\\\midrule
+\multirow{3}{*}{Flight} & 1: flight team (P2) & \textbf{99.3} & 96.1 & 0.207 & \textbf{95.4}\\
+& 3: Schema Agent & 86.7 & \textbf{98.8} & \textbf{0.116} & 85.8\\
+& Fixed schema & 86.7 & 93.3 & 0.205 & 81.7\\\midrule
+\multirow{3}{*}{Dinner} & 2: dinner team & \textbf{99.2} & \textbf{99.9} & \textbf{0.171} & \textbf{99.0}\\
+& 3: Schema Agent & 90.0 & 93.5 & 0.190 & 84.2\\
+& Fixed schema & 90.0 & 93.5 & 0.240 & 84.2\\\midrule
+\multirow{3}{*}{F + H + D} & 2: trip team & 94.0 & 95.1 & 0.149 & 89.3\\
+& 3: Schema Agent & \textbf{96.7} & \textbf{99.0} & \textbf{0.105} & \textbf{95.8}\\
+& Fixed schema & 93.3 & 98.0 & 0.122 & 91.7\\\midrule
+\multirow{2}{*}{\shortstack[l]{H, F+H,\\F+D, H+D}} & 3: Schema Agent & \textbf{96.7} & --- & --- & \textbf{88.7}\\
+& Fixed schema & 76.7 & --- & --- & 71.1\\\bottomrule
+\end{tabular}
+\caption{The approaches on the same request shapes (\%; ``Rec.'' = recovery, E2E = end-to-end). Approaches 1--2 have no team for the last four shapes; that row averages the four. Tasks differ between passes, so rows from different passes are descriptive.}\label{tab:shapes}
+\end{table}
+
+\textbf{The three approaches against each other.} Each approach is strongest where it was designed to be (Table~\ref{tab:shapes}).
+\emph{Approach 1, a dedicated flight team,} gave the most valid flight plans (99.3\%) under the strictest protocol: sealed, pre-registered tests and probes of the remembered fact.
+\emph{Approach 2, dedicated multi-part teams,} carried the result to new domains and to limits that span parts. The restaurant team has the best numbers in the study (99.2\% valid, 99.9\% recovery, 99.0\% end-to-end). As requests grew, the full-history LLM fell to 36--39\% decision accuracy and our margin over it widened from $-0.067$ to about $-0.12$ in $J$.
+\emph{Approach 3, the Schema Agent,} serves all seven shapes with one system. On full trips, the one shape that Approaches 2 and 3 both serve, it beats the dedicated trip team on all four measures (96.7\% vs.\ 94.0\% valid, 95.8\% vs.\ 89.3\% end-to-end). On the four shapes that no dedicated team covers it beats the fixed-schema benchmark by 20 points of valid plans. On single-part flight and dinner requests, both pass-5 systems write fewer valid first plans than the dedicated teams (87--90\% vs.\ 99\%). Because the Schema Agent and the fixed-schema team tie there, the gap is not caused by the Schema Agent. It reflects the differing pass-5 requests, requirement sets and generic tools, which we did not isolate. A dedicated team is therefore still the best choice when every request has one known shape; the Schema Agent is the best choice when shapes vary.
+
+\textbf{What stayed constant.} In every part, the same three pieces did the work: typed memory with a firm/flexible flag, yes/no facts over it, and a pre-declared rule. Learning on top of it did not add value in our setting.
+
+\section{Key Decisions}\label{sec:decisions}
+Appendix~\ref{app:decisions} lists all 35 decisions with reasons and evidence. The most consequential were these. We kept the workers fixed and decided only the first action, replayed every action twice from one checkpoint, and fixed $J$ ($\lambda=0.25$) before any pilot. We stored typed records rather than summaries, kept the checker hidden from agents, and sealed, pre-registered and froze our tests, reporting pass 3's null result. We adopted the pre-declared rule once learning matched and then lost to it, and used the same coordinator in both arms of Part 3. Every harness fix was applied to all systems.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Synthetic scope.} Template-generated histories with two travelers and simulated sessions (only the live app used free-form wording); one model family (\texttt{gpt-4o-mini}); three actions, with clarify and escalate not built and changes filtered to keep a valid plan.
+\item \textbf{Facts carry the knowledge.} A rule over our hand-designed facts matches or beats learning, so we show no learning beyond those facts.
+\item \textbf{Protocol strength varies.} Passes 2--3 are sealed and pass 4 frozen; pass 5 is paired but not pre-registered, and pass 3's pre-registration followed passes 1--2. Cross-part comparisons are descriptive, and exploratory intervals are not corrected for multiplicity.
+\item \textbf{Not measured:} whether a recovered failure recurs later (one change per checkpoint), real multi-user identity, and concurrency.
+\end{itemize}
+
+\section{Conclusion}
+Across flights, restaurants, full trips and any mix of the three, a multi-agent team recovered from changes better when it remembered \emph{what each user required and how firmly}, and decided from that memory when to intervene. Against the original MetaAgent team this cut recovery loss by 0.19--0.28 at about half the cost. Against a full-history LLM coordinator it raised decision accuracy from under 40\% to over 90\% as requests grew more complex. A Schema Agent let one system serve every request shape, with 11.9 more points of valid plans than a fixed schema. A dedicated team remains best when every request has one known shape. The learning hypothesis did not survive a corrected, pre-registered test: at equal cost, decision-aware acquisition was no better than random, and a pre-declared rule was the best deployable coordinator. For practitioners, the lesson is to invest in accurate structured memory and a simple, inspectable decision over it before learning a policy.
+
+{\footnotesize
+\begin{thebibliography}{13}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{abel2016} D. Abel, D. Hershkowitz, M. Littman. Near optimal behavior via approximate state abstraction. ICML 2016.
+\bibitem{cha2026} H. Cha, D. Weon, D. H. Kang. Knowledge-based zero-replay debugging of multi-agent LLM traces. arXiv:2606.14805, 2026.
+\bibitem{frazier2008} P. I. Frazier, W. B. Powell, S. Dayanik. A knowledge-gradient policy for sequential information collection. SIAM J. Control Optim. 47(5):2410--2439, 2008.
+\bibitem{frazier2010} P. I. Frazier, W. B. Powell. Paradoxes in learning and the marginal value of information. Decision Analysis 7(4):378--403, 2010.
+\bibitem{jiang2026} S. Jiang, K. Pahwa, Y. Zhang, Y. Zhang, W. Xia, S. Soatto. Learning when human decisions matter: executor-relative consultation value for LLM agents. arXiv:2611.05814, 2026.
+\bibitem{kapoor2007} A. Kapoor, E. Horvitz, S. Basu. Selective supervision: guiding supervised learning with decision-theoretic active learning. IJCAI 2007.
+\bibitem{li2026} Y. Li, H. Wang, X. Chen, Y. Cao, X. Tang. Counterfactual rollout replay: forkable environments as free process rewards for software engineering agents. arXiv:2609.33875, 2026.
+\bibitem{liao2026} W. Liao, Z. Wang, J. Zhang, J. Jin, Y. Xu, Z. Dou. StateGuard: analytical-state management with validity-aware intervention for long-horizon data agents. arXiv:2609.34134, 2026.
+\bibitem{ma2025} M. Ma, J. Zhang, F. Yang, Y. Kang, Q. Lin, S. Rajmohan, D. Zhang. DoVer: intervention-driven auto debugging for LLM multi-agent systems. arXiv:2512.06749, 2025.
+\bibitem{rajib2026} R. H. Rajib, M. Zheng, Q. Lou. Learning what to retain: gated-memory routing for efficient collaboration in multi-agent LLM systems. arXiv:2609.00237, 2026.
+\bibitem{wang2026} Y. Wang, C. Yu, J. Zhang, Y. Duan, M. Zheng, Z. Wu, K. Shi, T. Cai. From faulty memories to corrected actions: dependency-guided rollback repair for memory-augmented agents. arXiv:2608.10502, 2026.
+\bibitem{xie2024} J. Xie, K. Zhang, J. Chen, T. Zhu, R. Lou, Y. Tian, Y. Xiao, Y. Su. TravelPlanner: a benchmark for real-world planning with language agents. ICML 2024.
+\bibitem{zhang2025} Y. Zhang, X. Liu, C. Xiao. MetaAgent: automatically constructing multi-agent systems based on finite state machines. ICML 2025.
+\end{thebibliography}}
+
+%% ---------------------------------------------------------------- APPENDICES (beyond the 8-page limit)
+\clearpage
+\onecolumn
+\appendix
+\section*{Appendices (beyond the 8-page limit)}
+
+\section{Division of Labor and Contributions}\label{app:contrib}
+\textbf{Sources.} We used five sources: the commit history (20 commits), pull requests \#1--\#8 on GitHub, and \texttt{HANDOFF.md}, which records which API key paid for each pass and whose database holds its data. We also used \texttt{midterm.md} and the attributions in \texttt{README.md}. Work that leaves no trace in the repository is not itemized here: the proposal, design meetings, the initial presentation and reviews of each other's work.
+
+\begin{center}\small
+\begin{tabular}{@{}p{5.2cm}p{3.3cm}p{3.6cm}p{3.4cm}@{}}\toprule
+Area & Ayush Verma & Arya Shidore & Sriya Rallabandi\\\midrule
+MetaAgent setup, \texttt{recover} package, pass 1 (24--25 Oct) & & built and ran & \\
+Pass 2 sealed test, live app, figures, setup guide (4 Nov) & & built and ran & \\
+First report draft, pass-3 data setup, hard-case study (5 Nov) & & built & \\
+Harness hardening, corrected acquisition, post-seal review (6 Nov) & built & & \\
+Pass-3 protocol: held-out code, audit, preregistration draft & designed and built & & completed the preregistration\\
+Midterm reruns and recomputation of pass-2 numbers (10 Nov) & & & ran and wrote up\\
+Pass 3: pilot, freeze, train and final banks, sealed analysis (15--16 Nov) & & & ran (Sriya's key, \$14.00)\\
+Part 2 (pass 4) and Part 3 (pass 5) (26 Nov) & & built and ran (new key, \$30.94) & \\
+Reports and presentations & \texttt{report.tex} rewrite & first draft, extended and final reports, mid-review deck & \texttt{midterm.md}, pass-3 results write-up\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Commit record.} Line counts include data, figures and, for \texttt{e05ab5f}, the vendored MetaAgent source, so they are not a measure of effort.
+\begin{center}\footnotesize
+\begin{tabular}{@{}lllp{7.2cm}r@{}}\toprule
+Commit & Date & Author & What it added & Files / lines\\\midrule
+\texttt{b258944} & 12 Oct & Ayush Verma & Initial commit (repository created) & 1 / +1\\
+\texttt{e05ab5f} & 24 Oct & Arya Shidore & MetaAgent set up for the project (PR \#1) & 81 / +15,568\\
+\texttt{b00e83b} & 25 Oct & Arya Shidore & \texttt{recover} package and pass 1 (PR \#2) & 45 / +7,383\\
+\texttt{cc2f6c2}, \texttt{ea79099}, \texttt{b59f7df} & 25 Oct & Arya Shidore & README clean-up & 3 / $-$15\\
+\texttt{7898511} & 4 Nov & Arya Shidore & Pass 2, live prompt app, figures, setup guide (PR \#3) & 76 / +18,249\\
+\texttt{1ea112a} & 5 Nov & Arya Shidore & Report draft, database-route setup, hard cases, handoff (PR \#4) & 15 / +839\\
+\texttt{21488c7} & 6 Nov & Ayush Verma & Checkpoint-replay harness, learning and acquisition pipeline, held-out protocol, review & 40 / +6,463\\
+\texttt{41979dd} & 6 Nov & Ayush Verma & README and GETTING\_STARTED for the harness, review and pass-3 protocol & 2 / +105\\
+\texttt{9bec40d} & 6 Nov & Arya Shidore & \texttt{HANDOFF.md} & 1 / +167\\
+\texttt{847329f} & 7 Nov & shared account & Fix open items from HANDOFF (app, report, reanalysis script, tests) & 8 / +23\\
+\texttt{539ef04} & 10 Nov & Sriya Rallabandi & \texttt{midterm.md}: reruns, harness runs, findings (PR \#5) & 1 / +815\\
+\texttt{3d18125} & 15 Nov & Sriya Rallabandi & Evaluator separation for the pass-3 audit & 3 / +14\\
+\texttt{e956d8f} & 16 Nov & Sriya Rallabandi & Pass-3 capped pilot and completed preregistration & 5 / +526\\
+\texttt{c6431ea} & 16 Nov & Sriya Rallabandi & Pass-3 freeze manifest & 2 / +97\\
+\texttt{7519710}, \texttt{0ee0251} & 16 Nov & Sriya Rallabandi & Pass-3 sealed analysis, figures, README/HANDOFF results (PR \#6) & 10 / +1,693\\
+\texttt{f7849f3} & 26 Nov & Arya Shidore & Passes 4--5: restaurants, full trips, Schema Agent (PR \#7) & 52 / +10,149\\
+\texttt{947ed44} & 1 Dec & Arya Shidore & Inventory of every test run in README and HANDOFF (PR \#8) & 2 / +128\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{longtable}{@{}p{2.6cm}p{13.6cm}@{}}\toprule
+Member & Contributions in detail\\\midrule\endhead
+\textbf{Ayush Verma} (av3334) &
+\textbf{Repository and harness hardening.} Created the repository (12 Oct). In \texttt{21488c7} (6 Nov) Ayush rebuilt the checkpoint-replay runtime (\texttt{recover/runtime/}). It added explicit project, user and session ids, and checkpoints that record prompts, model settings, memory version and code hashes. A branch now refuses to resume if any of these changed. The commit also sandboxed MetaAgent's code executor so agent code cannot import the evaluator.\newline
+\textbf{Learning and acquisition.} Wrote the learning and acquisition pipeline (\texttt{recover/learn/}). This includes the corrected decision-aware (EVSI) scorer with expected rather than realized costs, the cost-weighted random control and the single budget ledger. Ayush also ran it on a scripted stand-in team, a contribution credited by name in \texttt{HANDOFF.md} and \texttt{README.md}.\newline
+\textbf{Post-seal review.} Led the review of pass 2 (\texttt{experiments/review/}, \texttt{protocol\_changes.json}), which found the label-count and realized-cost confounds and led to withdrawing the acquisition claim as stated.\newline
+\textbf{Pass-3 protocol and writing.} Designed the pass-3 protocol: \texttt{recover/heldout.py}, the readiness audit, the preregistration draft and the pilot-headroom script. Rewrote \texttt{report/report.tex} as a measurement study and updated README and GETTING\_STARTED (\texttt{41979dd}).\\\midrule
+\textbf{Arya Shidore} (as7870) &
+\textbf{MetaAgent setup and pass 1.} Set up MetaAgent for the project (PR \#1, fixes recorded in \texttt{MetaAgent/UPSTREAM.md}). Built the original \texttt{recover} package: task generator, hidden checker, event encoder, typed memory, checkpointable team, replay bank and controllers. Ran pass 1 (PR \#2).\newline
+\textbf{Pass 2 and the live app} (PR \#3). Wrote the pass-2 plan and the encoder fixes (JSON mode, id repair, normalization), and handled the two training-gate failures. Ran the sealed pass 2 with 20 seeds and produced the 11 figures. Built the live prompt app (plain-English intake, PostgreSQL, trained controller, MCP) with its comparison on fresh prompts, and wrote the setup guide. Passes 1--2 ran on the course key, and their replay data lives in Arya's database (\texttt{HANDOFF.md}, \texttt{midterm.md}).\newline
+\textbf{Preparing pass 3} (PR \#4). Wrote the first report draft and set up the database routes that pass 3 used (the 3.8M-row flight database). Ran the hard-cases headroom study and wrote the hedge-labelling sheet, the pass-3 run script and \texttt{HANDOFF.md}.\newline
+\textbf{Parts 2 and 3} (PR \#7). Designed and ran passes 4 and 5 on a new API key (\$30.94): the restaurant and full-trip domains and tools (\texttt{recover/multi/}), the Schema Agent and the fixed-schema comparison. Fixed the incidents in Appendix~\ref{app:decisions}, added 22 offline tests, and wrote the pass-4 and pass-5 reports and \texttt{report\_extended}. Their data lives in Arya's databases.\newline
+\textbf{Documentation and presentation.} Wrote the test inventory in README and HANDOFF (PR \#8). Prepared the mid-review presentation and this final report with its figures (\texttt{report/figs/}). Merged pull requests \#1--\#4, \#7 and \#8.\\\midrule
+\textbf{Sriya Rallabandi} (sr4326) &
+\textbf{Midterm reruns} (PR \#5, \texttt{midterm.md}, 815 lines, about \$0.05 on a personal key). On a fresh setup Sriya reran:
+\begin{itemize}
+\item the setup checks;
+\item the live app with firm vs.\ flexible deadlines;
+\item one trip end to end through the harness, inspecting memory, checkpoints and the event log;
+\item caching and the firm-budget key test;
+\item further live-app behaviours: cancellations, must-fly-together, refusals and three travelers.
+\end{itemize}
+The same document holds Sriya's pass-3 readiness check and a recomputation of the sealed pass-2 numbers from the stored rows.\newline
+\textbf{Evaluator separation} (\texttt{3d18125}). Fixed it for the pass-3 audit: \texttt{setup.sh} no longer installs \texttt{recover} into the agents' environment, and the flight tables live outside \texttt{data/}.\newline
+\textbf{Pass 3, run end to end} (PR \#6) on Sriya's API key (\$14.00), with the replay data in Sriya's database (\texttt{HANDOFF.md}). This covered the capped development pilot (\$1.63, NO-GO) and the completed preregistration, the freeze manifest, the train and final replay banks and the ablations. Sriya also ran the sealed analysis and produced the pass-3 results, figures and README/HANDOFF write-up.\\\midrule
+\emph{Shared account} & Commit \texttt{847329f} (7 Nov) was made from the shared organization account and is not attributed to a member here.\\\bottomrule
+\end{longtable}
+
+%% AI-tool disclosure: check the course policy and keep, edit or delete before submitting.
+%% \paragraph{Use of AI tools.} Parts of the code, analysis scripts and documentation were written with the help of an AI coding assistant under the direction of the team member who owned that part. All experimental design decisions, runs and results were reviewed by the team.
+
+\section{Every Test We Ran}\label{app:tests}
+There are 19 entries: 18 distinct experiments, plus the per-type breakdown of the pass-5 run, and 129 offline code tests. Intervals are 95\% bootstraps; $J$ is the recovery loss (lower is better).
+
+{\small
+\begin{longtable}{@{}p{3.0cm}p{3.0cm}p{3.8cm}p{5.5cm}@{}}\toprule
+Test & Size & What it checked & Result\\\midrule\endhead
+\multicolumn{4}{@{}l}{\textbf{Part 1: flights only}}\\
+First pass (24 Oct) & 80 train + 80 held-out tasks, 5 seeds & Does decision-aware selection beat random? Does the learned coordinator beat baselines? & Partly supported. Learned $J$ 0.316 tied full-history LLM 0.321. Held-out tasks were seen before changes, so they are burned.\\
+First-pass ablations & 17--41 cases each & Summarized and role-scoped context, single agent, \texttt{gpt-4o} & Summarized context: $-12$ points on retrieve \ci{-19}{-5}. Single agent: 83\% valid first plans vs.\ 100\%. \texttt{gpt-4o}: $+18$ points on retrieve \ci{0}{+37} ($n=17$) at more than ten times the cost.\\
+\textbf{Second pass, sealed} (4 Nov) & 69 unseen tasks, 251 changes, 20 seeds & Same questions with a written plan, fixed encoder, two-way intervals & Primary $-0.0163$\ci{-0.0200}{-0.0124} (later found confounded). Ours $J$ 0.207 vs.\ original team 0.453 ($-0.246$), full-history 0.286. Probes 100\%/0\% vs.\ 78\%/34\%.\\
+Live app (4 Nov) & 30 free-form prompts, 48 changes & Does the pipeline work on new wording? & 29/30 understood, 27/30 valid, 48/48 updates read. $J$ 0.177 vs.\ 0.434; vs.\ full-history $-0.037$\ci{-0.117}{+0.059}.\\
+Post-seal review (6 Nov) & Reanalysis, no new runs & Does the acquisition gain hold up? & Confounded: 2.8$\times$ random's labels, uncertainty captured 84\%. A five-fact rule matched the learned controller on 251/251.\\
+Corrected acquisition, stand-in & Scripted team, 10 seeds, no API & Does the equal-cost method run end to end with controls? & Runs; development curves only, not evidence about LLM agents.\\
+Hard-cases headroom & 480 simulated cases & Can learning beat a rule on harder cases (hedges, changed requirements, three travelers, clarify/escalate)? & No: learned 0.186 vs.\ rule 0.160. Simulated, so no paid run followed.\\
+Midterm reruns (10 Nov) & Live app and harness, a few trips & Firm vs.\ flexible end to end, caching, refusals, cancellations, three travelers & Firm trip rebooks, flexible continues at \$0; extra behaviours as documented. Three travelers: 1 success, 1 failure.\\
+Pass-3 capped pilot & \$1.63 & Enough headroom for learning to beat the rule? & NO-GO: $+0.029$\ci{+0.016}{+0.046} vs.\ required lower bound 0.05. Ran anyway with a declared null.\\
+\textbf{Third pass, sealed} (16 Nov) & 150 + 150 database routes, 538 changes & Decision-aware vs.\ random at equal cost & Not supported: $-0.0010$\ci{-0.0108}{+0.0088}. Rule $J$ 0.212 vs.\ original team 0.403 ($-0.192$) and full-history 0.279 ($-0.067$); learned $+0.080$ vs.\ rule.\\
+Pass-3 ablations & 28--69 cases each & Summarized and role-scoped context, single agent & None conclusive; summarized context matched full at 52--59\% of tokens.\\
+\multicolumn{4}{@{}l}{\textbf{Part 2: flights, hotels and restaurants}}\\
+Capped pilot & 6 histories per domain, \$0.35 & Does the setup work before paying for training? & Found 3 problems (infeasible changes, encoder slips, ambiguous relays), fixed; data discarded.\\
+\textbf{Restaurants} & 60 + 60 cities; 59 tasks, 327 changes & Does memory with the rule carry over? & Rule 99.9\% success, $J$ 0.171 vs.\ 0.428 ($-0.273$); decision 92.0\% vs.\ LLM 39.1\%.\\
+\textbf{Full trips} & 100 + 100 routes; 99 tasks, 497 changes & Same, when one part's change can break a whole-trip limit & Rule 95.1\% success, $J$ 0.149 vs.\ 0.419 ($-0.277$); learned 0--20\% on cancellations.\\
+Replay-selection simulation & Train banks, 10 seeds, CPU & Decision-aware vs.\ random, cost-weighted random, uncertainty & Beat random only by buying cheap labels; vs.\ cost-weighted random tied (restaurants) and lost (trips).\\
+\multicolumn{4}{@{}l}{\textbf{Part 3: Schema Agent}}\\
+Pilots, both systems & 14 requests per round, 3 rounds & Are harness and prompts fair to both systems? & 3 artifacts found and fixed for both (example list, part names, parser).\\
+Schema v1 (superseded) & 210 requests & First full Schema Agent run & A tool crashed on an unneeded table; all 210 rerun after the fix.\\
+\textbf{Fixed vs.\ Schema Agent} & 210 requests per system; 293 / 332 changes & Does reading the request first help, for any mix? & Valid 82.4\%$\rightarrow$94.3\% (+11.9\ci{+6.7}{+17.6}); end-to-end 77.4\%$\rightarrow$88.7\%; recovery $J$ 0.228$\rightarrow$0.195.\\
+By request type & 30 per type & Where does the gain come from? & Hotel + dinner 43\%$\rightarrow$100\%, hotel 73\%$\rightarrow$90\%, flight + hotel 93\%$\rightarrow$100\%; three ties; hotel-only recovery weaker.\\
+\multicolumn{4}{@{}l}{\textbf{Offline code tests} (no API calls; \texttt{PYTHONPATH=\$PWD .venv/bin/python -m pytest -q})}\\
+129 tests pass & about 2 minutes & Multi-part domains and Schema Agent (22), acquisition (36), learning (20), harness, runtime and end-to-end (14), protocol, held-out split and pilot (14), live app, tasks and MCP (12), MetaAgent (11) & All pass (rechecked 1 Dec).\\\bottomrule
+\end{longtable}}
+
+\section{Decision Log}\label{app:decisions}
+{\small
+\begin{longtable}{@{}p{0.4cm}p{4.9cm}p{5.8cm}p{4.5cm}@{}}\toprule
+\# & Decision & Why & Effect or evidence\\\midrule\endhead
+\multicolumn{4}{@{}l}{\textbf{Design (all parts)}}\\
+1 & Use a fixed MetaAgent team; train no LLM; decide only the first recovery action & Isolates the intervention decision; cheap and reproducible; any controller can be scored from the replay bank & Every system compared on identical change points\\
+2 & \texttt{gpt-4o-mini} at temperature 0.2 for every role & Cost; the pass-1 \texttt{gpt-4o} ablation gave an uncertain gain ($+18$ points \ci{0}{+37}, $n=17$) at more than ten times the cost & Whole project cost about \$66.56\\
+3 & Three actions (continue, retrieve + validate, revise + validate); drop changes with no valid plan & Clarify and escalate need a user simulator; with infeasible changes removed, escalation is never correct & Stated as a limitation\\
+4 & Checkpoint after a valid plan; replay every action, twice for LLM actions & Measures which action was best per change; oracle chooses on rep 1, scored on rep 2, to avoid optimistic bias & Replicates agreed on success 96--98\% of the time\\
+5 & Loss $J=1-U+0.25\,C/c_0$, fixed before any pilot; report $U$ and $C$ separately; $\lambda$ sweep & Prevents tuning the trade-off after seeing results & Break-even with always-retrieve at $\lambda=0.023$ (pass 2)\\
+6 & Typed memory records with a firm/flexible flag and source ids in PostgreSQL, not summaries & Summaries erased the deciding fact in pass 1 ($-12$ points on retrieve) & Encoder 97--100\% accurate on every field from pass 2 on\\
+7 & Paired histories that differ in one statement & Tests directly whether the remembered fact changes the right response & Probes 100\%/0\% vs.\ 78\%/34\% for full-history LLM\\
+8 & Hand-designed yes/no facts as the decision state (22/23/29) & Small, inspectable state that both a rule and trees can use & A rule over them matched or beat learning\\
+9 & Hidden checker outside the agents' sandbox; no credentials in agent code & Agents must not see answers or the evaluator & 0 flagged tool calls in passes 3--5\\
+\multicolumn{4}{@{}l}{\textbf{Part 1: flights}}\\
+10 & Route-grouped splits, one task per route; treat pass-1 held-out as burned & Avoid leakage between similar tasks; pass-1 test results were seen before changes & Pass 2 used 69 untouched routes\\
+11 & Encoder in JSON mode with id repair and normalization (pass 2) & Unquoted ids silently dropped sessions in about 145 of 320 histories & Encoder fields 97--100\%\\
+12 & Keep training gates at 95\% completion; hand memory limits to agents; refuse a repeat search & Two gate failures traced to agents misreading limits and re-searching; fixes apply to every system & Recoveries finished 95.7--96.8\%\\
+13 & Seal pass 2 with a code fingerprint and score once & Fixes were developed on training data & Sealed 4 Nov\\
+14 & Post-seal review; withdraw the acquisition claim as stated & Label-count and realized-cost confounds & Recorded in \texttt{protocol\_changes.json}\\
+15 & Correct the method: equal dollars, predicted costs, cost-weighted random control & Remove both confounds before a new test & Used in passes 3--4\\
+16 & New data for pass 3: unused database routes, pre-registration, 9-check audit, freeze & A test nobody had seen, on routes no query uses & Audit passed; manifest froze commit \texttt{e956d8f}\\
+17 & Run pass 3 despite a NO-GO pilot, declaring a null expected & A pre-registered negative result is still informative & Primary $-0.0010$\ci{-0.0108}{+0.0088}\\
+18 & Make the pre-declared dependency rule the deployable coordinator & Learned trees equaled it (pass 2) and lost to it by 0.080 (pass 3) & Rule used in passes 3--5\\
+19 & Do not run the hard-case study for real & Simulation showed no headroom for learning & Saved the cost of a paid run\\
+\multicolumn{4}{@{}l}{\textbf{Part 2: flights, hotels and restaurants}}\\
+20 & Two domains: restaurants alone and full trips & Separate transfer to a new domain from cross-part limits (total budget) & Both domains beat every benchmark\\
+21 & Exclude all 582 earlier routes; city-grouped restaurant splits & No overlap with any earlier pass & Clean unseen test splits\\
+22 & Port the flight encoder's normalization; use explicit relay templates; keep only feasible changes & Found in the \$0.35 pilot & Encoder 98.7--100\% on test histories\\
+23 & Let tools and the plan reader accept exact restaurant names, then reset and rerun dinner training & Agents quoted names instead of ids; about 30\% of plans looped & Aborted run about \$1.07, kept on record\\
+24 & Create the spending ledger before starting threads; deduplicate & A race created duplicate ``untracked'' rows (not extra calls) & Raw file kept; no duplicates after the fix\\
+25 & Fix the learner's settings in advance (pass-3 values) & Avoid tuning on the test split & Nothing selected on the final split\\
+26 & Add a cost-weighted random control after first results & Decision-aware bought 4--5$\times$ more labels at low budgets & Decision-aware tied or lost against it\\
+27 & Freeze each domain (code, rule, learner hashes) before its test run & Same discipline as pass 3 & \texttt{manifest.json} per domain\\
+\multicolumn{4}{@{}l}{\textbf{Part 3: Schema Agent}}\\
+28 & One JSON-mode call, with a fixed prompt and a fallback to the full schema if unparseable & Cheap (\$0.0001 per request) and inspectable; no training & Named exactly the right parts in 98.1\% of requests\\
+29 & Same coordinator, tools, model and requests in both arms & Isolate request understanding & Recovery success and decision accuracy identical\\
+30 & 7 request types $\times$ 30 on unused routes; paired bootstrap & Cover every mix; paired intervals & 210 requests per system\\
+31 & Fix pilot artifacts for both systems before the full run & The fixed team copied an example parts list; tools needed exact names; parser read one traveler & Pilots fair: 12/14 vs.\ 11/14 after the fixes\\
+32 & Rerun all 210 Schema Agent requests after the tool crash, not just the failures & Avoid selective reruns & v2 results reported; v1 kept as superseded\\
+33 & Keep the hotel-only Planner error as is & A model error, not a harness artifact & Reported as the one weakness\\
+34 & Do not freeze or pre-register pass 5; say so & Time and budget; it is a paired comparison & Stated in limitations\\
+\multicolumn{4}{@{}l}{\textbf{Process}}\\
+35 & Hard spending caps per ledger; API keys only in an untracked \texttt{.env} & Protect shared keys and budget & No cap breached\\\bottomrule
+\end{longtable}}
+
+\section{Spend, Scale and Reproduction}\label{app:repro}
+\begin{center}\small
+\begin{tabular}{@{}lrp{9.2cm}@{}}\toprule
+Stage & Recorded spend & Notes\\\midrule
+Passes 1--2 (incl.\ live-demo checks) & \$21.62 & about \$1 of early setup tests was not recorded\\
+Pass 3 & \$14.00 & pilot \$1.63, train \$4.72, final \$7.02, ablations \$0.62\\
+Pass 4 & \$20.97 & restaurants \$7.61 (incl.\ about \$1.07 aborted run), trips \$13.36\\
+Pass 5 & \$9.97 & fixed arm \$3.65, Schema Agent v2 \$2.99, the rest pilots and the superseded v1 run\\\midrule
+Total & \$66.56 & \\\bottomrule
+\end{tabular}
+\end{center}
+Passes 4--5 alone ran 1,268 histories, 2,601 change points, 13,829 replays and 80,894 LLM calls.
+
+\textbf{Reproduction.} Set up with \texttt{setup.sh} (Docker PostgreSQL, Python 3.12 virtual environment; \texttt{recover} is deliberately not installed into \texttt{.venv}) and run with \texttt{PYTHONPATH=\$PWD}.
+\begin{itemize}
+\item Offline tests: \texttt{.venv/bin/python -m pytest -q} (129 tests, no API calls).
+\item Pass 2 reanalysis: \texttt{python experiments/review/pass2\_reanalysis.py}.
+\item Pass 3: \texttt{python -m recover.heldout} (audit, freeze, train, final, analyze).
+\item Pass 4: \texttt{python -m recover.multi.run \{build,bank,freeze,analyze\} --domain \{dinner,trip\}}, then \texttt{python -m recover.multi.report}.
+\item Pass 5: \texttt{python -m recover.multi.general\_run \{build,bank,analyze\}}, then \texttt{python -m recover.multi.general\_report}.
+\item Report figures: \texttt{.venv/bin/python report/figs/make\_figures.py} (reads stored results; no API calls).
+\end{itemize}
+Results: \texttt{experiments/results\_second\_pass.log}, \texttt{experiments/heldout/results/}, \texttt{experiments/pass4/\{dinner,trip\}/results.json}, \texttt{experiments/pass5/results.json}.
+
+\section{Detailed Results}\label{app:detail}
+These are the remaining result tables from the stored analyses, which the main text summarizes.
+\begin{center}\footnotesize
+\begin{minipage}[t]{0.48\textwidth}\centering
+\textbf{E.1 Pass 2 acquisition (sealed).}\\[2pt]
+\begin{tabular}{@{}lc@{}}\toprule
+Contrast (flat controller) & Difference in $J$\\\midrule
+Decision-aware $-$ random (primary) & $-0.0163$\ci{-0.0200}{-0.0124}\\
+Decision-aware $-$ passive & $-0.0139$\ci{-0.0184}{-0.0097}\\
+Decision-aware $-$ uncertainty & $-0.0016$\ci{-0.0049}{+0.0015}\\
+Primary, overhead at 100$\times$ price & $-0.0131$\ci{-0.0169}{-0.0089}\\
+Mealy: decision-aware $-$ random & $+0.0000$\ci{-0.0059}{+0.0059}\\\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize Later found confounded by label count and realized cost (\S\ref{sec:p1}).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\textbf{E.2 Pass 3 acquisition (pre-registered, sealed).}\\[2pt]
+\begin{tabular}{@{}lc@{}}\toprule
+Decision-aware minus & Difference in $J$\\\midrule
+random, argmin (\textbf{primary}) & $-0.0010$\ci{-0.0108}{+0.0088}\\
+cost-weighted random, argmin & $-0.0091$\ci{-0.0204}{+0.0013}\\
+uncertainty, argmin & $-0.0132$\ci{-0.0223}{-0.0048}\\
+passive, argmin & $-0.0344$\ci{-0.0440}{-0.0252}\\
+random, deployed & $-0.0013$\ci{-0.0082}{+0.0058}\\
+cost-weighted random, deployed & $-0.0004$\ci{-0.0111}{+0.0097}\\
+uncertainty, deployed & $+0.0017$\ci{-0.0062}{+0.0093}\\
+passive, deployed & $-0.0084$\ci{-0.0149}{-0.0018}\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{minipage}[t]{0.52\textwidth}\centering
+\textbf{E.3 Pass 3: every system on the final split (538 changes).}\\[2pt]
+\begin{tabular}{@{}lcccc@{}}\toprule
+System & $J$ & Success & Cost/change & Unneeded\\\midrule
+Cross-fit oracle & 0.192 & 96.7\% & \$0.00097 & 0\%\\
+\textbf{Dependency rule (ours)} & \textbf{0.212} & 96.7\% & \$0.00109 & 0.2\%\\
+Learned compact & 0.266 & 94.6\% & \$0.00130 & 6\%\\
+Living-spec LLM & 0.276 & 95.4\% & \$0.00141 & 14\%\\
+Full-history LLM & 0.279 & 92.8\% & \$0.00127 & 12\%\\
+Rule, retrieve when firing & 0.281 & 96.7\% & \$0.00152 & 0.2\%\\
+Learned flat, compact's facts & 0.289 & 96.9\% & \$0.00158 & 15\%\\
+Learned flat & 0.292 & 96.7\% & \$0.00159 & 7\%\\
+Learned flat, top 4 & 0.305 & 92.4\% & \$0.00140 & 10\%\\
+Always retrieve & 0.363 & 96.7\% & \$0.00202 & 54\%\\
+Always revise & 0.387 & 96.7\% & \$0.00217 & 54\%\\
+Original team & 0.403 & 92.6\% & \$0.00202 & 54\%\\
+Always continue & 0.461 & 53.9\% & \$0 & 0\%\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\centering
+\textbf{E.4 Pass 3 ablations (success, variant minus full).}\\[2pt]
+\begin{tabular}{@{}lcc@{}}\toprule
+Ablation & $n$ & Difference\\\midrule
+Summarized, retrieve & 69 & $0.000$\ci{-0.043}{+0.042}\\
+Summarized, revise & 69 & $0.000$\ci{0.000}{0.000}\\
+Role-scoped, retrieve & 69 & $-0.029$\ci{-0.071}{0.000}\\
+Role-scoped, revise & 69 & $-0.015$\ci{-0.046}{0.000}\\
+Single agent, retrieve & 28 & $+0.036$\ci{0.000}{+0.107}\\
+Single agent, revise & 28 & $-0.071$\ci{-0.182}{0.000}\\\bottomrule
+\end{tabular}\\[8pt]
+\textbf{E.5 Live app on free-form prompts (48 changes).}\\[2pt]
+\begin{tabular}{@{}lccc@{}}\toprule
+System & Valid & $J$ & Ours minus\\\midrule
+\textbf{Ours} & 93.8\% & \textbf{0.177} & \\
+Full-history LLM & 91.7\% & 0.214 & $-0.037$\ci{-0.117}{+0.059}\\
+Always retrieve & 93.8\% & 0.325 & $-0.148$\ci{-0.208}{-0.103}\\
+Always continue & 68.8\% & 0.313 & $-0.136$\ci{-0.251}{-0.009}\\
+Always revise & 91.7\% & 0.427 & $-0.250$\ci{-0.334}{-0.189}\\
+Original team & 91.7\% & 0.434 & $-0.257$\ci{-0.355}{-0.170}\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{minipage}[t]{0.38\textwidth}\centering
+\textbf{E.6 Pass 4 decision accuracy by change type} (rule / learned / oracle, \%).\\[2pt]
+\begin{tabular}{@{}lrc@{}}\toprule
+Change & $n$ & Rule / learned / oracle\\\midrule
+\multicolumn{3}{@{}l}{\emph{Restaurants}}\\
+Closed & 65 & 90.8 / 90.8 / 95.4\\
+Cuisine & 38 & 81.6 / 52.6 / 92.1\\
+Price & 132 & 93.9 / 93.9 / 97.7\\
+Rating & 92 & 94.6 / 94.6 / 95.7\\
+\multicolumn{3}{@{}l}{\emph{Full trips}}\\
+Dinner closed & 30 & 93.3 / 93.3 / 96.7\\
+Dinner cuisine & 46 & 93.5 / 47.8 / 97.8\\
+Dinner price & 66 & 100 / 100 / 100\\
+Flight cancel & 13 & 92.3 / 0.0 / 100\\
+Flight delay & 161 & 95.0 / 93.7 / 98.8\\
+Flight fee & 27 & 92.6 / 91.9 / 100\\
+Hotel cancel & 20 & 100 / 20.0 / 100\\
+Hotel price & 102 & 96.1 / 95.3 / 99.0\\
+Hotel pet rule & 32 & 78.1 / 59.4 / 93.8\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.60\textwidth}\centering
+\textbf{E.7 Pass 5 by request type} (fixed / Schema Agent; 30 requests each).\\[2pt]
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Type & Valid & Missed part & End-to-end & Rec.\ success & Rec.\ $J$\\\midrule
+F & 86.7 / 86.7 & 10.0 / 6.7 & 81.7 / 85.8 & 93.3 / 98.8 & 0.205 / 0.116\\
+H & 73.3 / 90.0 & 23.3 / 10.0 & 66.7 / 70.8 & 88.9 / 70.0 & 0.242 / 0.410\\
+D & 90.0 / 90.0 & 10.0 / 10.0 & 84.2 / 84.2 & 93.5 / 93.5 & 0.240 / 0.190\\
+F+H & 93.3 / 100 & 3.3 / 0.0 & 87.5 / 98.3 & 92.0 / 98.0 & 0.230 / 0.139\\
+F+D & 96.7 / 96.7 & 0.0 / 0.0 & 93.3 / 92.5 & 96.1 / 95.1 & 0.286 / 0.250\\
+H+D & 43.3 / 100 & 50.0 / 0.0 & 36.7 / 93.3 & 81.8 / 91.7 & 0.332 / 0.210\\
+F+H+D & 93.3 / 96.7 & 6.7 / 3.3 & 91.7 / 95.8 & 98.0 / 99.0 & 0.122 / 0.105\\\midrule
+All & 82.4 / 94.3 & 14.8 / 4.3 & 77.4 / 88.7 & 93.2 / 93.2 & 0.228 / 0.195\\\bottomrule
+\end{tabular}\\[4pt]
+{\footnotesize Within each system, recovery $J$ for always retrieve / always revise / oracle was 0.400 / 0.492 / 0.193 (fixed) and 0.333 / 0.407 / 0.159 (Schema Agent). Memory found 100\% of requirements in both systems, with firmness right in 98.6\% (fixed) and 97.6\% (Schema Agent).}
+\end{minipage}
+\end{center}
+
+\section{Additional Figures}\label{app:figs}
+These are the remaining figures from passes 1--3 and the live app, as stored in \texttt{experiments/}, each with a CSV of its numbers where available.
+
+\newcommand{\figpair}[4]{\noindent\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{#1}\\[-1pt]{\footnotesize #2}\end{minipage}\hfill\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{#3}\\[-1pt]{\footnotesize #4}\end{minipage}\par\vspace{9pt}}
+
+\figpair{../experiments/figures/fig1_learning_curves.pdf}{\textbf{F.1} Pass 2 learning curves: final-split $J$ of the flat controller against acquisition budget, with encoded memory (primary) and gold memory (diagnostic).}%
+{../experiments/figures/fig2_acquisition_effects.pdf}{\textbf{F.2} Pass 2 acquisition contrasts, decision-aware minus each alternative, for the flat, flat-4 and Mealy controllers. The top row is the pre-registered primary.}
+\figpair{../experiments/review/fig_labels.pdf}{\textbf{F.3} Pass 2 review: labels bought at each budget (left) and final-split $J$ against labels bought (right). This revealed the label-count confound.}%
+{../experiments/figures/fig3_tradeoff.pdf}{\textbf{F.4} Pass 2 success against recovery cost; gray lines have equal $J$.}
+\figpair{../experiments/figures/fig4_learned_vs_baselines.pdf}{\textbf{F.5} Pass 2: learned flat and Mealy controllers minus each baseline in $J$ (left of zero favours learned).}%
+{../experiments/figures/fig5_best_action.pdf}{\textbf{F.6} Pass 2: the best first action depends on the change type.}
+\figpair{../experiments/figures/fig7_success_by_change.pdf}{\textbf{F.7} Pass 2 full-task success by change type and system. The LLM coordinators lose most on delays.}%
+{../experiments/figures/fig8_encoder_accuracy.pdf}{\textbf{F.8} Encoder accuracy before (pass 1) and after (pass 2) the JSON-mode and normalization fix.}
+\figpair{../experiments/figures/fig9_recovery.pdf}{\textbf{F.9} Recovery success of the two LLM actions, pass 1 against pass 2 (different task sets).}%
+{../experiments/figures/fig10_ablations.pdf}{\textbf{F.10} Pass 1 ablations: change in success against the main team (summarized and role-scoped context, single agent, \texttt{gpt-4o}).}
+\figpair{../experiments/figures/fig11_live_comparison.pdf}{\textbf{F.11} Live app on free-form prompts: valid plan after the change and mean recovery cost per system.}%
+{../experiments/heldout/figures/outcome_vs_acquisition_cost.png}{\textbf{F.12} Pass 3: held-out $J$ against cumulative acquisition cost per strategy, for the deployed policy and the model argmin (primary).}
+\noindent\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=0.82\linewidth]{../experiments/heldout/figures/deployment_cost_vs_loss.png}\\[-1pt]{\footnotesize \textbf{F.13} Pass 3: held-out $J$ against deployment cost per decision for every system. The dependency rule sits next to the oracle.}\end{minipage}
+
+
+\end{document}
