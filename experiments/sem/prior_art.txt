@@ -1,0 +1,73 @@
+SEM prior art (adversarial searches, 2026-12-13). Tags: [F] full text read (often partial), [A] abstract, [S] snippet.
+Verify every 2026 arXiv ID and venue before citing; several of the closest items appeared Aug-Dec 2026.
+
+CLOSEST TO SEM'S CORE CLAIM (abstention inside generated programs)
+- SEED, arXiv 2310.00749 [F partial]: LLM-as-compiler; generated code is PROMPTED to refrain on uncertain cases and fall
+  through to cache / small model / LLM; thresholds searched on validation; no statistical guarantee; i.i.d. records.
+  -> In-program abstention + LLM fallback + compile-once is prior art. SEM differs only by TRAINING the generator, the
+  stream-of-changes setting and clustered certification. Baseline B7.
+- PAJAMA "Codifying the Judge", 2607.22561 [F partial]: LLM-written Python judges with a per-program abstention margin,
+  Snorkel aggregation, escalation by vote variance; no training, no guarantee. -> post-hoc alternative (B8/B9).
+- Snuba/Reef (Varma & Re, VLDB 2018) [F partial]: synthesized heuristics with abstain margin beta fit after synthesis.
+- EVAPORATE (2304.09433) [F partial], ALCHEmist (2407.11004) [F]: many LLM-written functions, weak-supervision
+  aggregation, 110x/500x cheaper; no fallback per item, no training. -> B8.
+- Snorkel; ScriptoriumWS; Alfred; DataSculpt; Language Models in the Loop; PRBoost: LFs with ABSTAIN, prompted.
+- User as Code: Executable Memory for Personalized Agents, 2606.16707 [F partial]: conversation -> typed dataclasses +
+  executable constraint functions; no abstention, no cost objective, no training; RL-trained constraint generation
+  listed as future work. -> same "executable memory" wording: framing risk; cite as closest setting.
+- Validated Intent Compilation, 2604.07264 [F partial]: prompted compiler into a typed DSL, validator returns
+  ACCEPT/REJECT/ABSTAIN (ABSTAIN = unsupported combination); no training, no guarantee, no event stream.
+- PAC prediction sets as partial programs (Khakhar et al., ICML 2023) [A]: uncertainty over WHICH program; holes, not
+  runtime abstention.
+- Trained generators with binary rewards: RFT/ReST-EM, RLEF, MBR-exec; ternary reward for answers: TruthRL.
+  -> No found work trains a generator of three-valued programs.
+- Feng et al., ICLR 2023 [S]: integrated abstention does not beat a well-tuned post-hoc softmax threshold. -> the main
+  reviewer objection; SEM must show in-program conditions use information post-hoc scores cannot see.
+
+SELECTIVE CLASSIFICATION / RISK CONTROL
+- Chow 1970; El-Yaniv & Wiener 2010 JMLR [F pp.1605-1610]: Consistent Selective Strategy (reject unless all version-
+  space hypotheses agree) with a coverage-optimality theorem among zero-risk strategies. -> B5 IS CSS / certain answers.
+- SGR (Geifman & El-Yaniv 2017) [A]; SelectiveNet (ICML 2019) [A]; Cortes-DeSalvo-Mohri (ALT 2016) [A]; Franc et al.
+  (JMLR 2023) [A]; Yao three-way decisions [S].
+- Two-constraint selective prediction: Kalan et al. 2609.22632 [A]; Sahin & Mert 2026 [F partial] (class-conditional
+  only; SEM's FA conditions on the decision).
+- Learn-then-Test [F partial] (assumes i.i.d. calibration points; max-p for several risks; fixed-sequence); RCPS [A];
+  Waudby-Smith & Ramdas betting [A]; Dunn-Wasserman-Ramdas hierarchical conformal (JASA 2023) [A]; Lee-Barber-Willett
+  [A]; Lee & Ren 2025 hierarchical FDR [A]; Jin & Candes conformal selection [A]; Task Abstention for code LLMs
+  2605.17029 [F partial] (task = unit); Conformal Language Modeling [A].
+- Agent risk control (crowded): ToolChain-CRC 2606.18467 [A], G-CARB (step bounds fail at episode level) [S], CompCRC
+  2611.11114 [A], Conformal Policy Control 2603.02196 [A], CCPO 2511.11828 [F], Conformal Selective Acting [A], CORA
+  [A], FactorRoute 2612.12473 [A], BARGAIN 2509.02896 [F partial] (i.i.d. records; union bound), SemReuse 2610.16035
+  [A], vCache (ICLR 2026) [S], Safe-to-Omit 2611.23570 [A].
+
+THREE-VALUED SEMANTICS / CERTAIN ANSWERS / ROBUST CSP
+- Kleene 1952; Cousot & Cousot 1977; Sagiv-Reps-Wilhelm TVLA; Bruns & Godefroid CAV 1999 vs generalized model checking
+  CONCUR 2000 [A]; Imielinski & Lipski 1984 certain answers [S]; Libkin ICDT 2015 [A] (SQL 3VL can be unsound: never
+  collapse unknown to false); consistent query answering (Arenas-Bertossi-Chomicki 1999) [S]; supervaluation [S].
+  -> B6 (Kleene, sound but incomplete) vs B5 (certain answers over a given interpretation set).
+- Mixed CSP (Fargier-Lang-Schiex 1996) [A]; stochastic CSP (Walsh 2002) [S]; possibilistic CSP [S]; robust
+  feasibility (Ben-Tal & Nemirovski 1998) [S]; minimax-regret elicitation (Boutilier et al. 2006) [A]. Uncertainty set
+  given; SEM infers it.
+- LTL3 runtime verification (true/false/inconclusive) [S].
+
+UNCERTAINTY-AWARE SEMANTIC PARSING
+- Stengel-Eskin & Van Durme TACL 2023 [A], "Did you mean" [S]; AmP [A], AmbiQT [A], Ambrosia [A]; TrustSQL 2403.15879
+  (5-sample unanimity abstention = our B1 unanimity) [A]; RTS 2501.10858; conformal text-to-SQL 2611.31190 [S];
+  selective-prediction study 2607.06799 [S] (sampling agreement is a weak correctness signal). All per-query.
+
+EXECUTABLE CONSTRAINTS FROM CONVERSATION / TRAVEL
+- Hao et al. NAACL 2025 (2404.11891) [F]: NL -> Z3, unsat-core repair, 93.9% TravelPlanner, prompting only.
+- OaK 2608.22974 [F]; ChinaTravel DSL; MeetMate [A]; Holy Grail 2.0; CP-Bench; CP-Agent; IC-DST; SMCalFlow dataflow
+  (revise operator); Semantic Context Handoff 2611.24357 [A].
+- Replan, Repair, or Edit? 2609.19654 [F]: classical repair 96.8% with 0 LLM calls on single travel disruptions.
+- NL guardrail compilers: GuardAgent, AgentSpec, Progent, Conseca, VeriGuard, ShieldAgent, NOMOS 2610.11030 [F partial]
+  (compile once, allow/block, 5-sample majority, no guarantee).
+
+AGENT MEMORY / INCREMENTAL / ORCHESTRATION (from the selection round)
+- Mstar 2604.11811 (NeurIPS 2026): offline per-task evolution of an executable memory harness.
+- Situated Memory 2611.37601 [A] (structure beat the learned estimator; did not replicate on new families);
+  Compact State Abstractions 2611.31800 [A]; Memory-R1; Mem-alpha; ACE; A-MEM; Mem0; G-Memory; Collaborative Memory.
+- IVM (DBSP), triggers, LazyAgent 2609.23058 [F], Execution Lineage 2605.06365 [F], ALAS, BoardroomAI 2608.13046 [F],
+  BRIDGE 2610.17805 [A], StateGuard 2609.34134 [F], HALO 2606.21740 [F], LW2S 2609.30734 [F], VoS 2610.09115 [F],
+  Trace Triage 2612.09291 [F], Teaching a Tree to Recover 2610.39775 [F] (distilled tree ties expert rules).
+- Counterfactual replay as supervision is prior art (VoS, AgentBlackBox, CRR, PCCC-RL): the harness is infrastructure.

@@ -1,0 +1,514 @@
+{
+ "run": "smoke_sem",
+ "delta": 0.05,
+ "alpha": 0.05,
+ "estimand": "pooled ratio (primary, betting)",
+ "splits": {
+  "test_id": {
+   "single": {
+    "P_V": 0.0,
+    "P_B": 0.24,
+    "P_A": 0.76,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.09322033898305085,
+    "zero_call_recovery": 0.1,
+    "silent_failures": 0.135,
+    "cost_c0_per_event": 1.3908507326007327,
+    "cost_CI95": [
+     0.9783022843518272,
+     1.9332458132314838
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": false,
+    "raw_FA": 0.13725490196078433,
+    "raw_MV": 0.17073170731707318
+   },
+   "majority": {
+    "P_V": 0.0,
+    "P_B": 0.2,
+    "P_A": 0.8,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.09322033898305085,
+    "zero_call_recovery": 0.075,
+    "silent_failures": 0.12,
+    "cost_c0_per_event": 1.3843563164477797,
+    "cost_CI95": [
+     1.013229029862414,
+     1.920167399267399
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": false,
+    "raw_FA": 0.15384615384615385,
+    "raw_MV": 0.17073170731707318
+   },
+   "unanimity": {
+    "P_V": 0.0,
+    "P_B": 0.2,
+    "P_A": 0.8,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.09322033898305085,
+    "zero_call_recovery": 0.075,
+    "silent_failures": 0.12,
+    "cost_c0_per_event": 1.3843563164477797,
+    "cost_CI95": [
+     1.013229029862414,
+     1.920167399267399
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": false,
+    "raw_FA": 0.15384615384615385,
+    "raw_MV": 0.17073170731707318
+   },
+   "syntactic": {
+    "P_V": 0.0,
+    "P_B": 0.2,
+    "P_A": 0.8,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.0423728813559322,
+    "zero_call_recovery": 0.1,
+    "silent_failures": 0.095,
+    "cost_c0_per_event": 1.2742793933708567,
+    "cost_CI95": [
+     0.9783022843518272,
+     1.5885530186277135
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": false,
+    "raw_FA": 0.06521739130434782,
+    "raw_MV": 0.036585365853658534
+   },
+   "always_A": {
+    "P_V": 0.0,
+    "P_B": 0.0,
+    "P_A": 1.0,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.0,
+    "zero_call_recovery": 0.0,
+    "silent_failures": 0.0,
+    "cost_c0_per_event": 1.1394601089966943,
+    "cost_CI95": [
+     1.1260242115607968,
+     1.154575493612079
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": null
+   },
+   "always_V": {
+    "P_V": 1.0,
+    "P_B": 0.0,
+    "P_A": 0.0,
+    "FA": 0.41,
+    "MV": 1.0,
+    "UI": 0.0,
+    "zero_call_recovery": 0.59,
+    "silent_failures": 0.0,
+    "cost_c0_per_event": 1.64,
+    "cost_CI95": [
+     1.48,
+     1.82
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": null
+   },
+   "always_resolve": {
+    "P_V": 0.0,
+    "P_B": 1.0,
+    "P_A": 0.0,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 1.0,
+    "zero_call_recovery": 0.505,
+    "silent_failures": 0.49,
+    "cost_c0_per_event": 1.973949767711963,
+    "cost_CI95": [
+     0.9339497677119628,
+     2.9673236280487805
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": null
+   },
+   "ref_gold": {
+    "P_V": 0.495,
+    "P_B": 0.255,
+    "P_A": 0.25,
+    "FA": 0.0,
+    "MV": 0.0,
+    "UI": 0.0,
+    "zero_call_recovery": 0.72,
+    "silent_failures": 0.0,
+    "cost_c0_per_event": 0.3861982489055661,
+    "cost_CI95": [
+     0.2702492785669615,
+     0.5003039583891717
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": false,
+    "raw_FA": 0.0,
+    "raw_MV": 0.0
+   },
+   "ref_abstain_oracle": {
+    "P_V": 0.425,
+    "P_B": 0.23,
+    "P_A": 0.345,
+    "FA": 0.0,
+    "MV": 0.0,
+    "UI": 0.0,
+    "zero_call_recovery": 0.625,
+    "silent_failures": 0.0,
+    "cost_c0_per_event": 0.4897611900294828,
+    "cost_CI95": [
+     0.38277484365228276,
+     0.5841391461181096
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": false,
+    "raw_FA": 0.0,
+    "raw_MV": 0.0
+   },
+   "ref_hindsight_selection": {
+    "P_V": 0.51,
+    "P_B": 0.24,
+    "P_A": 0.25,
+    "FA": 0.13725490196078433,
+    "MV": 0.17073170731707318,
+    "UI": 0.09322033898305085,
+    "zero_call_recovery": 0.54,
+    "silent_failures": 0.135,
+    "cost_c0_per_event": 1.1364494103457519,
+    "cost_CI95": [
+     0.6061858427141965,
+     1.7482268359689084
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": null
+   },
+   "random": {
+    "P_V": 0.46,
+    "P_B": 0.19,
+    "P_A": 0.35,
+    "FA": 0.42391304347826086,
+    "MV": 0.47560975609756095,
+    "UI": 0.2033898305084746,
+    "zero_call_recovery": 0.365,
+    "silent_failures": 0.09,
+    "cost_c0_per_event": 1.5393148843026894,
+    "cost_CI95": [
+     1.2343758599124453,
+     1.8678654940587862
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": null
+   },
+   "B3": {
+    "P_V": 0.0,
+    "P_B": 0.24,
+    "P_A": 0.76,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.09322033898305085,
+    "zero_call_recovery": 0.1,
+    "silent_failures": 0.135,
+    "cost_c0_per_event": 1.3908507326007327,
+    "cost_CI95": [
+     0.9783022843518272,
+     1.9332458132314838
+    ],
+    "n_events": 200,
+    "n_conversations": 10,
+    "certified": false,
+    "raw_FA": 0.0,
+    "raw_MV": 0.0
+   }
+  },
+  "calib": {
+   "single": {
+    "P_V": 0.0,
+    "P_B": 0.185,
+    "P_A": 0.815,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.04878048780487805,
+    "zero_call_recovery": 0.1,
+    "silent_failures": 0.0775,
+    "cost_c0_per_event": 1.2246009224515322,
+    "cost_CI95": [
+     0.9793039910546771,
+     1.5737137027606536
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": false,
+    "raw_FA": 0.13917525773195877,
+    "raw_MV": 0.17532467532467533
+   },
+   "majority": {
+    "P_V": 0.0,
+    "P_B": 0.185,
+    "P_A": 0.815,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.04878048780487805,
+    "zero_call_recovery": 0.1,
+    "silent_failures": 0.0775,
+    "cost_c0_per_event": 1.2246009224515322,
+    "cost_CI95": [
+     0.9793039910546771,
+     1.5737137027606536
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": false,
+    "raw_FA": 0.13917525773195877,
+    "raw_MV": 0.17532467532467533
+   },
+   "unanimity": {
+    "P_V": 0.0,
+    "P_B": 0.185,
+    "P_A": 0.815,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.04878048780487805,
+    "zero_call_recovery": 0.1,
+    "silent_failures": 0.0775,
+    "cost_c0_per_event": 1.2246009224515322,
+    "cost_CI95": [
+     0.9793039910546771,
+     1.5737137027606536
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": false,
+    "raw_FA": 0.13917525773195877,
+    "raw_MV": 0.17532467532467533
+   },
+   "syntactic": {
+    "P_V": 0.0,
+    "P_B": 0.1575,
+    "P_A": 0.8425,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.024390243902439025,
+    "zero_call_recovery": 0.0975,
+    "silent_failures": 0.0525,
+    "cost_c0_per_event": 1.1563475498079157,
+    "cost_CI95": [
+     0.9861917872777629,
+     1.3546953522849101
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": false,
+    "raw_FA": 0.024096385542168676,
+    "raw_MV": 0.012987012987012988
+   },
+   "always_A": {
+    "P_V": 0.0,
+    "P_B": 0.0,
+    "P_A": 1.0,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.0,
+    "zero_call_recovery": 0.0,
+    "silent_failures": 0.0,
+    "cost_c0_per_event": 1.1310626730992583,
+    "cost_CI95": [
+     1.1213846282274635,
+     1.1402998525864378
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": null
+   },
+   "always_V": {
+    "P_V": 1.0,
+    "P_B": 0.0,
+    "P_A": 0.0,
+    "FA": 0.385,
+    "MV": 1.0,
+    "UI": 0.0,
+    "zero_call_recovery": 0.615,
+    "silent_failures": 0.0,
+    "cost_c0_per_event": 1.54,
+    "cost_CI95": [
+     1.42475,
+     1.65
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": null
+   },
+   "always_resolve": {
+    "P_V": 0.0,
+    "P_B": 1.0,
+    "P_A": 0.0,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 1.0,
+    "zero_call_recovery": 0.475,
+    "silent_failures": 0.4175,
+    "cost_c0_per_event": 1.873503339140534,
+    "cost_CI95": [
+     1.266290697590012,
+     2.5586241724738676
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": null
+   },
+   "ref_gold": {
+    "P_V": 0.5075,
+    "P_B": 0.2375,
+    "P_A": 0.255,
+    "FA": 0.0,
+    "MV": 0.0,
+    "UI": 0.0,
+    "zero_call_recovery": 0.7,
+    "silent_failures": 0.0,
+    "cost_c0_per_event": 0.4305370320736175,
+    "cost_CI95": [
+     0.3268970525663362,
+     0.5494108195412312
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": false,
+    "raw_FA": 0.0,
+    "raw_MV": 0.0
+   },
+   "ref_abstain_oracle": {
+    "P_V": 0.4025,
+    "P_B": 0.17,
+    "P_A": 0.4275,
+    "FA": 0.0,
+    "MV": 0.0,
+    "UI": 0.0,
+    "zero_call_recovery": 0.5375,
+    "silent_failures": 0.0,
+    "cost_c0_per_event": 0.5981110962208525,
+    "cost_CI95": [
+     0.45502219886312884,
+     0.7498275453966766
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": false,
+    "raw_FA": 0.0,
+    "raw_MV": 0.0
+   },
+   "ref_hindsight_selection": {
+    "P_V": 0.52,
+    "P_B": 0.185,
+    "P_A": 0.295,
+    "FA": 0.1346153846153846,
+    "MV": 0.18181818181818182,
+    "UI": 0.04878048780487805,
+    "zero_call_recovery": 0.55,
+    "silent_failures": 0.0775,
+    "cost_c0_per_event": 0.9601821785937639,
+    "cost_CI95": [
+     0.6843758520950595,
+     1.3610541697377825
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": null
+   },
+   "random": {
+    "P_V": 0.53,
+    "P_B": 0.19,
+    "P_A": 0.28,
+    "FA": 0.38207547169811323,
+    "MV": 0.525974025974026,
+    "UI": 0.21138211382113822,
+    "zero_call_recovery": 0.425,
+    "silent_failures": 0.0675,
+    "cost_c0_per_event": 1.4491340793352987,
+    "cost_CI95": [
+     1.305830550343965,
+     1.599262824979898
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": null
+   },
+   "B3": {
+    "P_V": 0.0,
+    "P_B": 0.185,
+    "P_A": 0.815,
+    "FA": null,
+    "MV": 0.0,
+    "UI": 0.04878048780487805,
+    "zero_call_recovery": 0.1,
+    "silent_failures": 0.0775,
+    "cost_c0_per_event": 1.2246009224515322,
+    "cost_CI95": [
+     0.9793039910546771,
+     1.5737137027606536
+    ],
+    "n_events": 400,
+    "n_conversations": 20,
+    "certified": false,
+    "raw_FA": 0.018867924528301886,
+    "raw_MV": 0.012987012987012988
+   }
+  }
+ },
+ "certification": {
+  "single": {
+   "param": null,
+   "p": 1.0
+  },
+  "majority": {
+   "param": null,
+   "p": 1.0
+  },
+  "unanimity": {
+   "param": null,
+   "p": 1.0
+  },
+  "syntactic": {
+   "param": null,
+   "p": 0.9045465405710962
+  },
+  "ref_gold": {
+   "param": null,
+   "p": 0.7507865653700476
+  },
+  "ref_abstain_oracle": {
+   "param": null,
+   "p": 0.7507865653700476
+  },
+  "B3": {
+   "param": null,
+   "p": [
+    0.8847784024627965
+   ],
+   "path": [
+    0.2,
+    0.1,
+    0.3,
+    0.05,
+    0.02,
+    0.01,
+    0.5,
+    1.01
+   ]
+  }
+ }
+}

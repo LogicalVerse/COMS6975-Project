@@ -1,0 +1,395 @@
+SEM offline feasibility plan, as approved by the team on 2026-12-13 (copied verbatim from the planning session).
+Deviations after results are listed in findings.txt, section DEVIATIONS.
+
+# SEM (Selective Executable Memory): corrected formulation and offline feasibility plan
+
+**Decision record (2026-12-13):**
+- The user selected **D1 SEM** for ICML 2027 (main conference). D2 (learned semantic early cutoff) and D3
+  (behavioral-commutation edits) were not chosen.
+- **Authorized:** offline feasibility work only.
+- **Not authorized:**
+  - paid API calls;
+  - full LoRA training;
+  - edits to frozen historical artifacts or code;
+  - new Markdown files;
+  - a `.env` with live credentials.
+- **Budget:** $25 in total for the future. A separate approval is needed for the first paid feasibility test, proposed
+  at ≤ $3.
+- **The deliverable** is offline code, test results, the revised hypothesis and mathematics, cost estimates, and a
+  recommendation on whether the paid test is justified. If the deterministic controls eliminate the headroom, say so.
+
+The prior-art grounding from the selection round (Mstar, Hao et al., OaK, text-to-SQL abstention, LTT, etc.) still
+stands. The targeted second search is done: SEED, EVAPORATE, Snorkel/Snuba, LF generation, synthesized UDFs, code+LLM
+cascades, selective classification, clustered risk control, three-valued and certain-answer semantics,
+uncertainty-aware parsing, robust CSP, NL guardrail compilers. Its conclusions are in §1-§3, and the full list with
+evidence tags goes into `experiments/sem/prior_art.txt`.
+
+---
+
+## 1. Revised hypothesis (to be tested, not assumed)
+
+**H-SEM.** A program generator trained, from pre-event inputs only (conversation + public tool catalog), to emit typed
+executable requirements, dependencies **and event-level abstention conditions** lowers total execution cost over a
+conversation's future event stream. It does so at certified false-approval and missed-violation risk under the
+evaluated distribution, compared with:
+- (a) the same programs plus post-hoc aggregation, thresholds or a separate confidence classifier;
+- (b) deterministic uncertainty propagation over plausible interpretations;
+- (c) extraction plus a solver with explicit unknown fields.
+
+It is *falsified* if any of these reaches the same certified cost, or if learning abstention inside the generator adds
+nothing over a post-hoc event classifier with matched inputs and budget.
+
+**Prior art fixes what is not novel:**
+- in-program abstention (SEED, prompted; LF generators with ABSTAIN branches);
+- per-program abstain thresholds (Snuba, PAJAMA);
+- post-hoc ensemble aggregation (EVAPORATE, ALCHEmist);
+- three-valued verdicts (LTL3 runtime verification);
+- executable memory from conversation ("User as Code").
+
+**What remains claimable, not as a combination:**
+- (i) *training* the generator by execution reward on simulated future events, so that it writes abstention
+  conditions;
+- (ii) for programs reused on a stream of changes to one plan;
+- (iii) with conversation-level (clustered) certified risk.
+
+(i) is the core. (ii) and (iii) are the setting and the evaluation.
+
+**Further positioning needed** (from the second search):
+- Validated Intent Compilation (2604.07264): a prompted compiler into a typed DSL with ACCEPT/REJECT/ABSTAIN, where
+  ABSTAIN means an unsupported combination.
+- NL-rule guardrail compilers: GuardAgent, AgentSpec, NOMOS (compiled once, allow/block, 5-sample majority vote).
+- PAC prediction sets as partial programs (Khakhar et al., ICML'23): uncertainty over *which* program, not inside it.
+- SelectiveNet and Cortes-DeSalvo-Mohri: trained selection scores, not programs.
+- RFT/ReST-EM and RLEF: trained program generators, but with binary rewards.
+- TruthRL: ternary rewards, but for answers.
+- No found work trains a generator of three-valued programs.
+
+## 2. Mathematical corrections (items 1-3 of the review)
+
+**Setup.**
+- Conversation i ~ P, with catalog T, hidden spec σ_i, plan p_i (independent oracle) and tables D_i.
+- Events e_ij ~ Q_i, j = 1..m.
+- Label y_ij = 1 if the plan is still valid after the event (independent checker), 0 if it is broken.
+- A system with parameters λ outputs d_ij ∈ {V, B, ⊥}.
+- Downstream actions:
+  - V → continue (0 LLM calls);
+  - B → repair: either a deterministic re-solve (0 calls, may fail) or `revise_validate`;
+  - ⊥ → `retrieve_validate`.
+- **None of these paths is safe by construction:** repair and retrieval can fail, can return invalid plans, or can
+  change valid plans.
+
+**Risks, each with a stated status:**
+
+| Quantity | Definition | Status |
+|---|---|---|
+| Conditional false approval | FA = P(y=0 \| d=V) | **Controlled** ≤ δ_A (LTT, cluster level) |
+| Missed violation | MV = P(d=V \| y=0) | **Controlled** ≤ δ_M (LTT, cluster level) |
+| Unnecessary intervention | UI = P(d=B \| y=1); also P(y=1 \| d=B) | τ_B is **calibrated** so that P(y=1 \| d=B) ≤ δ_B (a cost constraint); UI is reported |
+| Abstention | P(d=⊥) | Reported |
+| End-to-end failure | P(final plan invalid) = Σ_d P(d)·P(fail \| d, y) | **Estimated** (offline: priors from pass 4; paid: replay). Reported with interval, never guaranteed |
+
+**Ratio risks with clustered data: linearized test.**
+- Per conversation c:
+  - N_c = #{d=V};
+  - B_c = #{y=0};
+  - X_c = #{d=V ∧ y=0}.
+- The k programs are drawn **fresh per calibration conversation**, so the generator's randomness is inside the
+  guarantee.
+- FA ≤ δ_A is equivalent to E[X_c − δ_A·N_c] ≤ 0, and MV ≤ δ_M is equivalent to E[X_c − δ_M·B_c] ≤ 0.
+  - Each variable is bounded in [−δ·m, m], so each null "mean > 0" is tested with Hoeffding-Bentkus or a
+    Waudby-Smith-Ramdas betting p-value over **conversations**, which are the exchangeable units. Betting is
+    variance-adaptive.
+  - The τ_B constraint P(y=1 | d=B) ≤ δ_B linearizes the same way.
+- Joint p-value per threshold pair: p = max(p_A, p_M, p_B) (LTT §2.4).
+- Events and programs are nested inside conversations, so 300 conversations × 20 events are **300 units**, not 6,000.
+- This construction is ours, adapted from LTT and the agent's reduction. It gets a property test (simulated coverage
+  ≤ α) and should be **reviewed by a statistician** before any claim.
+
+**Zero accepted examples.** If ΣN_c = 0 on calibration, the FA statistic is identically 0. That threshold is then
+*rejected by rule*: certification requires ΣN_c ≥ n_min (fixed in advance from §4). If no threshold is certified, set
+τ_V = ∞ (never approve). The guarantee then holds trivially, and zero-call coverage is 0, reported as such.
+
+**Multiplicity.**
+- Fixed-sequence testing along a pre-ordered threshold path (conservative → permissive), stopping at the first
+  failure.
+- Several risks per threshold are handled by the max-p rule, so no α split is needed.
+- Ensemble size k, aggregation family and classifier are chosen on the **dev** split only. If anything is selected on
+  calibration data, it enters the Bonferroni family.
+
+**Guarantee statement (the only one made).** With probability ≥ 1 − α over the draw of calibration conversations, the
+selected (τ_V, τ_B) satisfy FA ≤ δ_A and MV ≤ δ_M under the calibration distribution (same generator, paraphrase
+process and event sampler). **There is no claim under shift.** Held-out kinds, calendar and free-form text are reported
+descriptively.
+
+**Objective (replaces CZR).** Minimize E[Cost_i(m)] subject to FA ≤ δ_A and MV ≤ δ_M, where
+Cost_i(m) = K_i(k) + Σ_{j≤m} [ c(d_ij) + c_fail · 1{fail_ij} ]
+- K = compile cost of all k sampled programs (tokens, $, seconds);
+- c(V) = 0, c(B) = repair cost, c(⊥) = retrieve cost.
+
+**Reported for every system:**
+- correct zero-call approvals P(d=V ∧ y=1)/P(y=1);
+- false approvals;
+- unnecessary interventions;
+- abstention;
+- actual downstream LLM calls;
+- final success;
+- execution cost.
+
+**Zero-call classification** (the decision needs no LLM) is reported separately from **zero-call recovery** (the whole
+event is handled with no LLM call: d=V∧y=1, or d=B followed by a successful deterministic re-solve).
+
+**Degenerate baselines are mandatory:** always-V, always-B, always-⊥, and random with matched rates. Always-B has
+"100% zero-call classification" and is caught by the cost objective, not by a coverage metric.
+
+**Symmetric three-way ensemble.**
+- From k programs, count votes n_V, n_B, n_⊥.
+- d = V if n_V/k ≥ τ_V; d = B if n_B/k ≥ τ_B (τ_V, τ_B > ½, so the two are mutually exclusive); otherwise ⊥.
+- Compared variants:
+  - single program (k=1);
+  - unanimity (τ=1);
+  - majority;
+  - calibrated (τ_V, τ_B);
+  - learned event-level abstention (classifier on vote and event features).
+- Compile overhead is recorded per sampled program.
+
+## 3. Baselines (matched model size, training data, candidate count k and inference budget)
+
+| ID | System | Offline implementation |
+|---|---|---|
+| D0 | Always-V, always-B, always-⊥, random | Exact |
+| B1 | k generated programs + unanimity or majority + syntactic abstention (TrustSQL-style) | Over supplied programs |
+| B2 | Slot baseline: fixed-vocabulary slot extraction + fixed evaluator; ⊥ when samples disagree or a requirement falls outside the vocabulary | Over supplied extractions |
+| B3 | Standard generated program + separately trained event-level confidence classifier | Logistic/GBDT on event + program features |
+| B4 | Complete structured schema (every catalog kind as a slot) + lightweight learned risk estimator | Same |
+| B5 | Deterministic uncertainty propagation: evaluate every plausible interpretation; V iff all valid, B iff all broken, else ⊥ | Interpretations come from a deterministic ambiguity expander over hedge, relay and scope cues, and/or from the k samples. **This is certain answers** (Imielinski-Lipski 1984; generalized model checking, Bruns-Godefroid 2000) **and El-Yaniv-Wiener's CSS,** which has a coverage-optimality theorem among zero-risk strategies. SEM can only beat it by accepting δ > 0 or with a tighter interpretation set |
+| B6 | Extraction + solver with explicit UNKNOWN/AMBIGUOUS fields, using Kleene three-valued evaluation | Same interpreter, unknown-valued fields. Kleene is sound but incomplete: it answers ⊥ more often than B5. It must never collapse unknown to false (Libkin 2015) |
+| B7 | **SEED-style:** an *untrained* generator *prompted* to write abstention conditions (SEED 2310.00749 does this verbatim, with LLM fallback) | Over supplied programs. **This is the ablation the claim depends on** |
+| B8 | Post-hoc label-model aggregation of k programs (EVAPORATE / ALCHEmist / Snorkel: Dawid-Skene EM), plus PAJAMA escalation (⊥ when vote variance or posterior exceeds t) | Over supplied programs |
+| B9 | Snuba-style per-program abstain margin β fit on labelled events | Over supplied programs |
+| B10 | Same thresholds calibrated i.i.d. per event (BARGAIN-style) vs cluster-level LTT | Separates the gain from clustering-aware calibration from the gain from training |
+| SEM | Generator trained with in-program abstention | **Not trained now.** Offline: a hindsight candidate-selection reference only |
+| SEM−abst | The same trained generator with abstention removed from the DSL, plus post-hoc thresholds (B3/B9) | Later, with training |
+
+**Implication of Feng et al. (ICLR 2023)** [S]: integrated abstention did not beat a well-tuned post-hoc threshold.
+- SEM has a case only if in-program conditions use information that post-hoc scores cannot see: which requirement
+  parse is ambiguous, catalog attributes the program cannot check, or event kinds the DSL cannot express.
+- The diagnostics therefore measure how much of the error is attributable to that information (§5, row
+  "localized").
+
+**Framing risk:** "User as Code" (2606.16707) [F partial] already uses "executable memory" for conversation → typed
+dataclasses + executable constraint functions.
+- It has no abstention, no cost objective and no training, and it lists RL-trained constraint generation as future work.
+- Use distinct terminology, and cite it as the closest setting.
+
+**Program inputs offline.**
+- **Freeze first.** The B5 ambiguity expander, the B4 slot schema and the error model are committed to disk, with a
+  hash recorded in `experiments/sem/frozen_baselines.json`, **before any model output is read.**
+  - B4 gets slots for every *public catalog* kind, including held-out supported kinds.
+  - B4 gets no slots for attributes introduced only at test time.
+- **(1) Gold programs:** used for correctness tests only.
+- **(2) Error model, used only as a sensitivity map, never as evidence of headroom.** Sweep the share of errors that
+  fall *outside* B5's interpretation set and report the share at which any headroom over B5, B6, B3 or B4 appears.
+  The paid test later measures that share on real outputs.
+- **(3) Mandatory local-model pilot:** MLX, for example Qwen2.5-Coder-1.5B or 3B in 4-bit, at $0.
+  - It produces real DSL programs (with and without prompted abstention: B7 vs B1), slot extractions (B2/B4) and
+    unknown-field extractions (B6), for about 60-100 conversations.
+  - This is the only offline basis for rule (b), the B7 vs B1/B3 question, and per-program compile overhead.
+  - **If the local model cannot produce usable DSL programs, offline headroom is reported as UNDETERMINED,** not GO or
+    NO-GO.
+- **Independent paraphrases without API calls:** a second, disjoint template family, written separately and frozen,
+  plus local-model paraphrases.
+
+## 4. Statistical protocol (item 8)
+
+- **Partitions by conversation family:** train / dev / calibration / final, disjoint, at about 40/15/25/20.
+- **Reserved for final only:** held-out requirement kinds, held-out event types and compositions, and independent
+  paraphrases.
+- **Intervals:** cluster bootstrap over conversations, with programs and events nested.
+- **Calibration feasibility simulation. Run it FIRST: it sets δ, n_min and every data size.**
+  - Simulate clustered errors (beta-binomial per conversation, ICC sweep), acceptance rate π_A, broken rate, and
+    m ∈ {5, 10, 20} events per conversation.
+  - Apply the §2 procedure exactly: linearized betting/HB test, max-p over risks, fixed-sequence grid.
+  - Output the certifiable δ_A and δ_M against the number of calibration conversations.
+  - Fix n_min from this output.
+- **Reference sample sizes:** Clopper-Pearson, α = 0.05, effectively independent VALID decisions, roughly
+  events / (1 + (m̄−1)·ICC).
+
+  | δ | 0 failures | True rate δ/2 | True rate 0.7δ |
+  |---|---|---|---|
+  | 1% | 299 | ~780 | ~2,550 |
+  | 3% | 99 | ~260 | ~850 |
+  | 5% | 59 | ~190 | ~510 |
+
+  - **A 1% target is infeasible at our scale.** The simulation decides between 3% and 5%.
+  - For δ_M, the counts refer to *broken* events.
+- **Learnability reference:** **hindsight candidate selection** (not an upper bound).
+  - Pick the best of K samples on E_sel; evaluate on a disjoint E_eval with held-out event types, compositions and an
+    independent paraphrase.
+  - "Learnable from pre-event inputs" is shown by fitting abstention (B3 / SEM-style features from H and the catalog
+    only) on *other* conversations and testing on unseen conversations' future events.
+
+## 5. Headroom diagnostics (item 9): the questions the feasibility work must answer
+
+| Question | Measurement |
+|---|---|
+| Does deterministic uncertainty propagation solve it? | B5/B6 certified cost vs reference, per error type |
+| Does a lightweight classifier solve it? | B3/B4 certified cost |
+| Is the uncertainty localized to particular events? | Share of ⊥/errors by event type and touched constraint; within-conversation concentration (Gini) |
+| Is program-level abstention too conservative? | Conversation-level ⊥ (abstain on all events if uncertain) vs event-level ⊥ |
+| Is there an advantage to learning abstention inside the generator? | Hindsight reference vs B3 at matched k and budget; **real answer needs LLM outputs** (local pilot or paid test) |
+| Are savings preserved after compile and repair costs? | Cost model at m ∈ {1, 3, 5, 10, 20, 50} events per conversation; **break-even m\*** vs always-retrieve, always-revise, B5, B6 |
+
+**Unit-cost priors,** measured on pass-4 trips (`experiments/pass4/trip/results.json`), gpt-4o-mini on the
+joint-solver team:
+- retrieve: $0.0023 per change, 97.4% success;
+- revise: $0.0030 per change, 88.4% success;
+- median initial plan c0: $0.0023.
+
+**These are not identifiable as P(fail | action, y).** Success is unconditional, over a 69/31 valid/broken mix.
+- So break-even m\* is reported as a **range** over every conditional failure split consistent with those marginals.
+- Ask Arya for the pass-4 per-change rows, which would pin the split down.
+- Compile cost and action costs are re-priced at the verified replacement model, with token counts from the local
+  pilot's prompts.
+- Every prior is labelled as coming from a different domain and model.
+
+## 6. Implementation (new package `recover/sem/`; nothing frozen is edited)
+
+**Order of work.** Each step is free.
+1. Calibration feasibility simulation (`calibrate.py` + `feasibility.py` + tests). This sets δ, n_min and the data
+   sizes.
+2. Environment and database download, with verified counts.
+3. Catalog, DSL, interpreter, independent checker, oracle and program-side solver, with tests.
+4. Open-requirement generator and event sampler, with tests.
+5. Freeze the B5 expander, B4 slots and error model.
+6. Baseline systems and cost model.
+7. Local throughput benchmark, then the local-model pilot.
+8. Calendar parse check and the calendar domain.
+9. Headroom diagnostics, sensitivity map and break-even ranges.
+10. Model-replacement check and full-study budget.
+11. Recommendation against §8.
+
+**Environment (free, no credentials):**
+- `.venv` on python3.12, with `pip install -r requirements-lock.txt` where compatible.
+- `hypothesis` and `mlx-lm` are pip-installed into `.venv` **without editing tracked requirement files.**
+- Query data via `tp.download()`.
+- **Full database via `travelplanner.download_database()`** (`recover/data/travelplanner.py:112`).
+  - Record the zip's SHA-256 and the CSV row counts in `experiments/sem/env.json`.
+  - **Verify the counts against the repo's stated numbers:** about 3.8M flights, 5,047 hotels, 9,551 restaurants.
+- Freeze safety: the existing freeze and audit fingerprints use explicit file lists (`freeze.py:15`, `heldout.py:34`,
+  `multi/run.py:32`), so a new `recover/sem/` package does not change any frozen fingerprint.
+- **No `.env`, and no `setup.sh` step 2.**
+- Docker is not needed: SEM is pure Python plus SQLite.
+- Confirm the 129 existing tests still pass.
+
+**Modules:**
+- `recover/sem/catalog.py`: public tool catalog (table schemas, attribute descriptions, types) for flights,
+  accommodations and restaurants, plus a calendar catalog. Table loading reuses `recover/multi/data.py` patterns.
+- `recover/sem/dsl.py`: **restricted typed JSON DSL with an allowlisted interpreter.**
+  - Ops: const, attr, event field, arithmetic, sum/min/max, comparisons, and/or/not, contains/in, time.
+  - Node, depth and size limits; a type checker; no `eval`/`exec`.
+  - Kleene three-valued semantics with UNKNOWN.
+  - Program = {travelers, parts, requirements (typed, strength, limit, scope, source ids), constraints (expressions),
+    abstain rules (predicates over the event and the program)}.
+  - Dependencies are derived from attribute references and drive "touches" and the affected subset.
+  - Verdict: an abstain match gives ⊥; else any definite False gives B; else all True gives V; else ⊥.
+- `recover/sem/domain.py`: **open-requirement travel generator.**
+  - Each conversation draws 2-5 kinds, each firm, flexible with fallback, or preference only, from a catalog-grounded
+    set:
+    - arrival deadline, earliest departure, flight price cap;
+    - total budget over any subset of parts;
+    - room type, house-rule needs (pets, smoking, parties, children, visitors);
+    - minimum hotel rating, nightly price cap;
+    - cuisine avoid or include, minimum restaurant rating, dinner cost cap;
+    - same flight.
+  - Variation: 2-3 users, multi-session, relayed statements, conflicting requirements (where a flexible one yields).
+  - Held-out kinds and attributes are fixed by seed.
+  - Templates are reused from `trip.py`/`general.py` style.
+  - The hidden spec is stored separately from any program.
+- `recover/sem/checker.py`: **independent checker,** with plain per-kind Python that is not the DSL interpreter, plus
+  an independent oracle solver (cheapest valid plan). Differential tests compare gold-program verdicts with the checker.
+- `recover/sem/events.py`: **synthetic event sampler.**
+  - Value changes on booked and unbooked rows (price, delay, departure, rule, room type, rating, cuisine, cost).
+  - Cancellations.
+  - **Requirement changes**, reusing the `Change.requirement` pattern from `recover/tasks/generator.py:195`
+    (`spec_after`): deadline moves, budget revisions, a pet added, a new traveler.
+  - 2-3 event compositions and harmless events.
+  - Event types are partitioned for held-out evaluation; the sampler guarantees a valid/broken mix.
+- `recover/sem/solver.py`: **program-side solver.** It enumerates plans over the tables that satisfy a *given
+  program's* constraints, as a three-valued evaluation, and returns the cheapest certainly-valid plan.
+  - It serves B6 (extraction + solver) and **zero-call deterministic repair** after BROKEN.
+  - It is independent of the oracle, which uses the hidden spec through the checker.
+- `recover/sem/errors.py`: the parameterized error model (sensitivity map only) and the deterministic ambiguity
+  expander (for B5). Both are frozen before any model output is read.
+- `recover/sem/systems.py`: D0, B1-B6, the ensemble variants, and the hindsight reference, all with a common decision
+  interface.
+- `recover/sem/calibrate.py`: instance-level Hoeffding-Bentkus / betting bounds, ratio UCB, LTT fixed-sequence, α
+  split, and zero-accept handling.
+- `recover/sem/costmodel.py`: per-conversation cost at m ∈ {1, 3, 5, 10, 20, 50} and break-even m*, with priors read
+  from the pass-4 results JSON.
+- `recover/sem/feasibility.py`: the calibration simulation and the headroom diagnostics run. Writes
+  `experiments/sem/*.json|csv`, all marked SIMULATED where applicable.
+- `recover/sem/calendar.py`: a small heterogeneous calendar domain, with the same DSL and executor.
+  - Kinds: busy intervals, work hours, duration, firm or flexible time preferences, no-meeting days, a maximum number
+    of meetings per day.
+  - **NATURAL PLAN check:** download its calendar data into a new empty folder under `data/`, treat it as untrusted,
+    and measure the rate at which a regex parser recovers its constraints (`experiments/sem/calendar_parse.json`).
+
+**Local throughput benchmark (no full training):**
+- `pip install mlx-lm` and download a 1.5B 4-bit code model.
+- Measure generation tokens/s on DSL prompts and LoRA steps/s over ≤ 20 steps on a toy set.
+- Record the results in `experiments/sem/local_throughput.json`.
+- **Optional, if throughput allows:** a local-model DSL pilot on about 60 conversations (real outputs, $0).
+
+**Model replacement:** verify OpenAI's official deprecation notice for gpt-4o-mini (2027-01-14) and the pricing and
+status of candidate replacements, from official pages only. Record them in `experiments/sem/model_choice.json`. Make
+no API calls.
+
+**Tests:** `tests/test_sem_dsl.py`, `test_sem_domain.py`, `test_sem_calibrate.py`, `test_sem_systems.py`.
+- Unit tests.
+- **Property tests:**
+  - interpreter totality and type safety on random ASTs;
+  - Kleene soundness (a definite verdict with UNKNOWNs equals the verdict under every completion);
+  - gold-program ≡ checker;
+  - the oracle plan is valid;
+  - events change only declared state;
+  - LTT bound coverage on simulated data, i.e. the empirical violation rate is ≤ α.
+
+**Outputs:** `experiments/sem/` only (JSON, CSV, TXT, including `formulation.txt` and `prior_art.txt`). No Markdown, no
+commits unless asked.
+
+## 7. Paid feasibility test, proposed only (≤ $3, needs separate approval)
+
+The design is finalized after the offline results.
+- Draft: about 200 conversations (template + independent paraphrase).
+- k = 5 DSL programs and extractions per conversation from the verified replacement model.
+- 20 + 20 disjoint events each, labelled free.
+- All systems from §3 on identical samples.
+- Ledger cap $3.
+- **It is descriptive, not certifying.** By §4, 200 conversations cannot certify δ = 5% unless errors are near zero.
+  Report results with cluster-bootstrap intervals and make no guarantee claim.
+- The proposal will include a token-level cost estimate from measured prompt sizes.
+- **Full-study budget check, also delivered:**
+  - train/dev/calibration/final conversations (sized by the §4 simulation) × k × per-program compile tokens × the
+    replacement model's price;
+  - plus end-to-end replay on a subset;
+  - all of which must fit the remaining $22 after the $3 test. If it does not fit, say so now.
+
+## 8. Recommendation rule (decided before results)
+
+**Recommend the paid test only if all four hold:**
+- (a) the simulation shows some δ ≤ 5% is certifiable with a calibration set the full-study budget can afford;
+- (b) on the **local-model pilot's real outputs**, B5/B6/B3/B4 do **not** already reach the hindsight reference's
+  cost at matched risk, and a non-trivial share of errors falls outside B5's interpretation set:
+  - if they do, report that the headroom is gone;
+  - if the pilot is unusable, (b) is UNDETERMINED, and the paid test may be proposed *only* to measure that share;
+- (c) the whole of the break-even range m* is ≤ 10 events against always-retrieve;
+- (d) the full-study API cost fits within the $25 total.
+
+Otherwise recommend not to proceed, and say why.
+
+## 9. Verification
+
+- `PYTHONPATH=$PWD .venv/bin/python -m pytest -q` passes: the 129 existing tests plus the new ones.
+- `git status` shows only new files under `recover/sem/`, `tests/test_sem_*`, `experiments/sem/`.
+- The feasibility scripts run end to end offline with fixed seeds, and their outputs reproduce.
+- The ledger shows $0 spent.

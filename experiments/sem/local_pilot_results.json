@@ -1,0 +1,2597 @@
+{
+ "status": "REAL local-model outputs; descriptive only (too few conversations to certify)",
+ "model": "mlx-community/Qwen2.5-Coder-3B-Instruct-4bit",
+ "k": 3,
+ "notes": [
+  "The program prompt gained one line (travelers named in flight attributes) after the first three calibration conversations were inspected with a strict parser that rejected all 6 programs; the full pilot used the revised prompt for both variants.",
+  "PRICE_RATIO for replay actions is an assumption, not a measurement."
+ ],
+ "compile": {
+  "mean_prompt_tokens": 1148.6833333333334,
+  "mean_output_tokens": 229.05833333333334,
+  "mean_seconds_local": 8.133573331435521,
+  "usd_per_program_at_gpt-6-luna": 0.000229,
+  "usable_rate": {
+   "plain": 0.8833333333333333,
+   "abstain": 0.8666666666666667
+  },
+  "mean_dropped_items": {
+   "plain": 1.9,
+   "abstain": 1.8
+  }
+ },
+ "extractions": {
+  "conversations": 60,
+  "mean_records": 2.8,
+  "true_requirements_mean": 3.05
+ },
+ "price_ratio_actions_vs_gpt-4o-mini": 0.7,
+ "results": {
+  "_thresholds": {
+   "as_generated:B3_classifier": 0.1,
+   "as_generated:B4_schema_risk": 1.01,
+   "with_structural_checks:B3_classifier": 0.2,
+   "with_structural_checks:B4_schema_risk": 1.01
+  },
+  "as_generated": {
+   "calib": {
+    "B1_single": {
+     "P_V": 0.31,
+     "P_B": 0.39,
+     "P_A": 0.3,
+     "FA_P(y=0|V)": 0.11290322580645161,
+     "MV_P(V|y=0)": 0.09333333333333334,
+     "UI_P(B|y=1)": 0.364,
+     "zero_call_recovery": 0.415,
+     "silent_failures": 0.13,
+     "MV_cluster_CI95": [
+      0.032318095811473345,
+      0.15445072412575053
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001901,
+     "per_event_success[fail_on_valid]": 0.8186,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001901
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002155,
+     "per_event_total_usd[fail_on_broken]": 0.002011,
+     "per_event_success[fail_on_broken]": 0.8016,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002011
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002264
+    },
+    "B1_majority": {
+     "P_V": 0.3225,
+     "P_B": 0.33,
+     "P_A": 0.3475,
+     "FA_P(y=0|V)": 0.10852713178294573,
+     "MV_P(V|y=0)": 0.09333333333333334,
+     "UI_P(B|y=1)": 0.264,
+     "zero_call_recovery": 0.4,
+     "silent_failures": 0.14,
+     "MV_cluster_CI95": [
+      0.039460868079289134,
+      0.1543884908398331
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001922,
+     "per_event_success[fail_on_valid]": 0.8134,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.001922
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002099,
+     "per_event_total_usd[fail_on_broken]": 0.002055,
+     "per_event_success[fail_on_broken]": 0.7927,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002055
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002232
+    },
+    "B1_unanimity(B5 over samples)": {
+     "P_V": 0.11,
+     "P_B": 0.1425,
+     "P_A": 0.7475,
+     "FA_P(y=0|V)": 0.045454545454545456,
+     "MV_P(V|y=0)": 0.013333333333333334,
+     "UI_P(B|y=1)": 0.092,
+     "zero_call_recovery": 0.1725,
+     "silent_failures": 0.055,
+     "MV_cluster_CI95": [
+      0.0,
+      0.040268456375838924
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001744,
+     "per_event_success[fail_on_valid]": 0.9224,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.001744
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001837,
+     "per_event_total_usd[fail_on_broken]": 0.001833,
+     "per_event_success[fail_on_broken]": 0.9087,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.001833
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001925
+    },
+    "B7_prompted_single": {
+     "P_V": 0.3425,
+     "P_B": 0.38,
+     "P_A": 0.2775,
+     "FA_P(y=0|V)": 0.10948905109489052,
+     "MV_P(V|y=0)": 0.1,
+     "UI_P(B|y=1)": 0.316,
+     "zero_call_recovery": 0.43,
+     "silent_failures": 0.165,
+     "MV_cluster_CI95": [
+      0.03310713663297316,
+      0.16794670846394974
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002016,
+     "per_event_success[fail_on_valid]": 0.7853,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002016
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002261,
+     "per_event_total_usd[fail_on_broken]": 0.002129,
+     "per_event_success[fail_on_broken]": 0.7678,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002129
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002374
+    },
+    "B7_prompted_majority": {
+     "P_V": 0.325,
+     "P_B": 0.2675,
+     "P_A": 0.4075,
+     "FA_P(y=0|V)": 0.06923076923076923,
+     "MV_P(V|y=0)": 0.06,
+     "UI_P(B|y=1)": 0.168,
+     "zero_call_recovery": 0.405,
+     "silent_failures": 0.1025,
+     "MV_cluster_CI95": [
+      0.012984918307498955,
+      0.12162162162162163
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001668,
+     "per_event_success[fail_on_valid]": 0.8629,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.001668
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001801,
+     "per_event_total_usd[fail_on_broken]": 0.001789,
+     "per_event_success[fail_on_broken]": 0.8442,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.001789
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001921
+    },
+    "always_A": {
+     "P_V": 0.0,
+     "P_B": 0.0,
+     "P_A": 1.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.0,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001763,
+     "per_event_success[fail_on_valid]": 0.9762,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.0,
+      0.001763
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001763,
+     "per_event_total_usd[fail_on_broken]": 0.001812,
+     "per_event_success[fail_on_broken]": 0.9685,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.0,
+      0.001812
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001812
+    },
+    "always_resolve": {
+     "P_V": 0.0,
+     "P_B": 1.0,
+     "P_A": 0.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 1.0,
+     "zero_call_recovery": 0.4225,
+     "silent_failures": 0.3625,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002922,
+     "per_event_success[fail_on_valid]": 0.6156,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002922
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.003332,
+     "per_event_total_usd[fail_on_broken]": 0.002985,
+     "per_event_success[fail_on_broken]": 0.606,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002985
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.003394
+    },
+    "B1_syntactic": {
+     "P_V": 0.1825,
+     "P_B": 0.3,
+     "P_A": 0.5175,
+     "FA_P(y=0|V)": 0.0547945205479452,
+     "MV_P(V|y=0)": 0.02666666666666667,
+     "UI_P(B|y=1)": 0.256,
+     "zero_call_recovery": 0.2825,
+     "silent_failures": 0.1075,
+     "MV_cluster_CI95": [
+      0.0,
+      0.06
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001885,
+     "per_event_success[fail_on_valid]": 0.8634,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001885
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002066,
+     "per_event_total_usd[fail_on_broken]": 0.001967,
+     "per_event_success[fail_on_broken]": 0.8506,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001967
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002148
+    },
+    "always_V": {
+     "P_V": 1.0,
+     "P_B": 0.0,
+     "P_A": 0.0,
+     "FA_P(y=0|V)": 0.375,
+     "MV_P(V|y=0)": 1.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.625,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      1.0,
+      1.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002411,
+     "per_event_success[fail_on_valid]": 0.625,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.0,
+      0.002411
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002411,
+     "per_event_total_usd[fail_on_broken]": 0.002411,
+     "per_event_success[fail_on_broken]": 0.625,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.0,
+      0.002411
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002411
+    },
+    "HCS_reference(6 candidates)": {
+     "P_V": 0.2625,
+     "P_B": 0.36,
+     "P_A": 0.3775,
+     "FA_P(y=0|V)": 0.0761904761904762,
+     "MV_P(V|y=0)": 0.05333333333333334,
+     "UI_P(B|y=1)": 0.344,
+     "zero_call_recovery": 0.315,
+     "silent_failures": 0.135,
+     "MV_cluster_CI95": [
+      0.01909722222222227,
+      0.09274634428196805
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002074,
+     "per_event_success[fail_on_valid]": 0.8218,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.001376,
+      0.002074
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002258,
+     "per_event_total_usd[fail_on_broken]": 0.002163,
+     "per_event_success[fail_on_broken]": 0.8079,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.001376,
+      0.002163
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002348
+    },
+    "gold_program": {
+     "P_V": 0.53,
+     "P_B": 0.2375,
+     "P_A": 0.2325,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.6875,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.000566,
+     "per_event_success[fail_on_valid]": 0.9964,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.000566
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.000566,
+     "per_event_total_usd[fail_on_broken]": 0.000807,
+     "per_event_success[fail_on_broken]": 0.9588,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.000807
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.000807
+    },
+    "B2_slots": {
+     "P_V": 0.055,
+     "P_B": 0.02,
+     "P_A": 0.925,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.0675,
+     "silent_failures": 0.0075,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001677,
+     "per_event_success[fail_on_valid]": 0.9708,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001677
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001677,
+     "per_event_total_usd[fail_on_broken]": 0.001729,
+     "per_event_success[fail_on_broken]": 0.9627,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001729
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001729
+    },
+    "B5_certain(cue interpretations)": {
+     "P_V": 0.255,
+     "P_B": 0.4325,
+     "P_A": 0.3125,
+     "FA_P(y=0|V)": 0.0392156862745098,
+     "MV_P(V|y=0)": 0.02666666666666667,
+     "UI_P(B|y=1)": 0.328,
+     "zero_call_recovery": 0.3175,
+     "silent_failures": 0.015,
+     "MV_cluster_CI95": [
+      0.0,
+      0.06002027027027025
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001653,
+     "per_event_success[fail_on_valid]": 0.9339,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001653
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001653,
+     "per_event_total_usd[fail_on_broken]": 0.001796,
+     "per_event_success[fail_on_broken]": 0.9115,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001796
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001796
+    },
+    "B6_unknown": {
+     "P_V": 0.225,
+     "P_B": 0.33,
+     "P_A": 0.445,
+     "FA_P(y=0|V)": 0.03333333333333333,
+     "MV_P(V|y=0)": 0.02,
+     "UI_P(B|y=1)": 0.204,
+     "zero_call_recovery": 0.29,
+     "silent_failures": 0.0075,
+     "MV_cluster_CI95": [
+      0.0,
+      0.047619047619047616
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001544,
+     "per_event_success[fail_on_valid]": 0.9529,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001544
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001544,
+     "per_event_total_usd[fail_on_broken]": 0.001719,
+     "per_event_success[fail_on_broken]": 0.9257,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001719
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001719
+    },
+    "B8_dawid_skene": {
+     "P_V": 0.0,
+     "P_B": 0.0,
+     "P_A": 1.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.0,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001763,
+     "per_event_success[fail_on_valid]": 0.9762,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.001763
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001763,
+     "per_event_total_usd[fail_on_broken]": 0.001812,
+     "per_event_success[fail_on_broken]": 0.9685,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.001812
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001812
+    },
+    "random_matched": {
+     "P_V": 0.35,
+     "P_B": 0.3525,
+     "P_A": 0.2975,
+     "FA_P(y=0|V)": 0.42142857142857143,
+     "MV_P(V|y=0)": 0.3933333333333333,
+     "UI_P(B|y=1)": 0.356,
+     "zero_call_recovery": 0.3575,
+     "silent_failures": 0.1225,
+     "MV_cluster_CI95": [
+      0.31998611111111114,
+      0.4650322607328976
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.00247,
+     "per_event_success[fail_on_valid]": 0.7148,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.00247
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.00261,
+     "per_event_total_usd[fail_on_broken]": 0.002496,
+     "per_event_success[fail_on_broken]": 0.7107,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002496
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002637
+    },
+    "B3_classifier": {
+     "P_V": 0.14,
+     "P_B": 0.39,
+     "P_A": 0.47,
+     "FA_P(y=0|V)": 0.05357142857142857,
+     "MV_P(V|y=0)": 0.02,
+     "UI_P(B|y=1)": 0.364,
+     "zero_call_recovery": 0.2725,
+     "silent_failures": 0.13,
+     "MV_cluster_CI95": [
+      0.0,
+      0.046075812433768966
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002033,
+     "per_event_success[fail_on_valid]": 0.8406,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002033
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002286,
+     "per_event_total_usd[fail_on_broken]": 0.002123,
+     "per_event_success[fail_on_broken]": 0.8267,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002123
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002376
+    },
+    "B4_schema_risk": {
+     "P_V": 0.2775,
+     "P_B": 0.49,
+     "P_A": 0.2325,
+     "FA_P(y=0|V)": 0.036036036036036036,
+     "MV_P(V|y=0)": 0.02666666666666667,
+     "UI_P(B|y=1)": 0.42,
+     "zero_call_recovery": 0.3675,
+     "silent_failures": 0.015,
+     "MV_cluster_CI95": [
+      0.0,
+      0.06002027027027025
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.0016,
+     "per_event_success[fail_on_valid]": 0.9319,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.0016
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001644,
+     "per_event_total_usd[fail_on_broken]": 0.001731,
+     "per_event_success[fail_on_broken]": 0.9115,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001731
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001775
+    },
+    "_paired_cost_CI95[fail_on_broken]": {
+     "units": "mUSD per event: [mean, lo, hi]",
+     "B1_single - always_A": [
+      0.2098,
+      -0.406,
+      0.9407
+     ],
+     "B1_majority - always_A": [
+      0.2769,
+      -0.3438,
+      1.0345
+     ],
+     "B1_unanimity(B5 over samples) - always_A": [
+      0.0547,
+      -0.3331,
+      0.5421
+     ],
+     "B7_prompted_single - always_A": [
+      0.3276,
+      -0.3466,
+      1.1
+     ],
+     "B7_prompted_majority - always_A": [
+      0.0108,
+      -0.4767,
+      0.5992
+     ],
+     "always_resolve - always_A": [
+      1.1836,
+      0.3253,
+      2.12
+     ],
+     "B1_syntactic - always_A": [
+      0.1657,
+      -0.3428,
+      0.749
+     ],
+     "always_V - always_A": [
+      0.5984,
+      0.4953,
+      0.6867
+     ],
+     "HCS_reference(6 candidates) - always_A": [
+      0.4194,
+      -0.2188,
+      1.125
+     ],
+     "gold_program - always_A": [
+      -0.9937,
+      -1.196,
+      -0.7839
+     ],
+     "B2_slots - always_A": [
+      -0.0719,
+      -0.2156,
+      0.0115
+     ],
+     "B5_certain(cue interpretations) - always_A": [
+      -0.0046,
+      -0.393,
+      0.364
+     ],
+     "B6_unknown - always_A": [
+      -0.082,
+      -0.4351,
+      0.2657
+     ],
+     "B8_dawid_skene - always_A": [
+      0.0344,
+      0.0344,
+      0.0344
+     ],
+     "random_matched - always_A": [
+      0.7184,
+      0.4658,
+      1.0003
+     ],
+     "B3_classifier - always_A": [
+      0.3216,
+      -0.2489,
+      0.9775
+     ],
+     "B4_schema_risk - always_A": [
+      -0.0704,
+      -0.4513,
+      0.3105
+     ],
+     "HCS_reference(6 candidates) - B5_certain(cue interpretations)": [
+      0.424,
+      -0.1651,
+      1.2048
+     ],
+     "HCS_reference(6 candidates) - B6_unknown": [
+      0.5014,
+      -0.0863,
+      1.2467
+     ],
+     "HCS_reference(6 candidates) - B4_schema_risk": [
+      0.4898,
+      -0.1057,
+      1.2584
+     ],
+     "HCS_reference(6 candidates) - B3_classifier": [
+      0.0978,
+      -0.6501,
+      0.8315
+     ],
+     "HCS_reference(6 candidates) - B1_majority": [
+      0.1424,
+      -0.7755,
+      0.9916
+     ],
+     "HCS_reference(6 candidates) - B8_dawid_skene": [
+      0.385,
+      -0.2533,
+      1.0906
+     ],
+     "HCS_reference(6 candidates) - B7_prompted_majority": [
+      0.4086,
+      -0.0882,
+      1.0261
+     ]
+    },
+    "_diagnostics": {
+     "events": 400,
+     "broken_events": 150,
+     "conversations": 20,
+     "single_program_false_approvals": 14,
+     "also_made_by_majority_of_samples": 10,
+     "also_made_by_all_samples": 2,
+     "also_made_by_prompted_abstention_single": 14,
+     "also_made_by_cue_interpretations_B5": 3
+    }
+   },
+   "final": {
+    "B1_single": {
+     "P_V": 0.1725,
+     "P_B": 0.4775,
+     "P_A": 0.35,
+     "FA_P(y=0|V)": 0.11594202898550725,
+     "MV_P(V|y=0)": 0.049689440993788817,
+     "UI_P(B|y=1)": 0.4435146443514644,
+     "zero_call_recovery": 0.2175,
+     "silent_failures": 0.0925,
+     "MV_cluster_CI95": [
+      0.012268068232829568,
+      0.0982696240364951
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002227,
+     "per_event_success[fail_on_valid]": 0.8458,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002227
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.00232,
+     "per_event_total_usd[fail_on_broken]": 0.002319,
+     "per_event_success[fail_on_broken]": 0.8315,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002319
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002411
+    },
+    "B1_majority": {
+     "P_V": 0.15,
+     "P_B": 0.3925,
+     "P_A": 0.4575,
+     "FA_P(y=0|V)": 0.1,
+     "MV_P(V|y=0)": 0.037267080745341616,
+     "UI_P(B|y=1)": 0.34309623430962344,
+     "zero_call_recovery": 0.1775,
+     "silent_failures": 0.0525,
+     "MV_cluster_CI95": [
+      0.0,
+      0.08339723926380362
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002061,
+     "per_event_success[fail_on_valid]": 0.8912,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002061
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002089,
+     "per_event_total_usd[fail_on_broken]": 0.002165,
+     "per_event_success[fail_on_broken]": 0.8749,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002165
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002194
+    },
+    "B1_unanimity(B5 over samples)": {
+     "P_V": 0.0075,
+     "P_B": 0.1975,
+     "P_A": 0.795,
+     "FA_P(y=0|V)": 0.6666666666666666,
+     "MV_P(V|y=0)": 0.012422360248447204,
+     "UI_P(B|y=1)": 0.14644351464435146,
+     "zero_call_recovery": 0.015,
+     "silent_failures": 0.0425,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0379746835443038
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002087,
+     "per_event_success[fail_on_valid]": 0.921,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002087
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002111,
+     "per_event_total_usd[fail_on_broken]": 0.002207,
+     "per_event_success[fail_on_broken]": 0.9024,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002207
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002231
+    },
+    "B7_prompted_single": {
+     "P_V": 0.2375,
+     "P_B": 0.4375,
+     "P_A": 0.325,
+     "FA_P(y=0|V)": 0.12631578947368421,
+     "MV_P(V|y=0)": 0.07453416149068323,
+     "UI_P(B|y=1)": 0.3807531380753138,
+     "zero_call_recovery": 0.2475,
+     "silent_failures": 0.1125,
+     "MV_cluster_CI95": [
+      0.012191448721716135,
+      0.14882305194805193
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.00228,
+     "per_event_success[fail_on_valid]": 0.8198,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.00228
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002345,
+     "per_event_total_usd[fail_on_broken]": 0.002358,
+     "per_event_success[fail_on_broken]": 0.8077,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002358
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002422
+    },
+    "B7_prompted_majority": {
+     "P_V": 0.1775,
+     "P_B": 0.49,
+     "P_A": 0.3325,
+     "FA_P(y=0|V)": 0.09859154929577464,
+     "MV_P(V|y=0)": 0.043478260869565216,
+     "UI_P(B|y=1)": 0.4309623430962343,
+     "zero_call_recovery": 0.2,
+     "silent_failures": 0.1575,
+     "MV_cluster_CI95": [
+      0.0,
+      0.09945851250199068
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002521,
+     "per_event_success[fail_on_valid]": 0.7866,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002521
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002634,
+     "per_event_total_usd[fail_on_broken]": 0.002607,
+     "per_event_success[fail_on_broken]": 0.7733,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002607
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.00272
+    },
+    "always_A": {
+     "P_V": 0.0,
+     "P_B": 0.0,
+     "P_A": 1.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.0,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001756,
+     "per_event_success[fail_on_valid]": 0.9772,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.0,
+      0.001756
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001756,
+     "per_event_total_usd[fail_on_broken]": 0.001827,
+     "per_event_success[fail_on_broken]": 0.9662,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.0,
+      0.001827
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001827
+    },
+    "always_resolve": {
+     "P_V": 0.0,
+     "P_B": 1.0,
+     "P_A": 0.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 1.0,
+     "zero_call_recovery": 0.145,
+     "silent_failures": 0.3075,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.003478,
+     "per_event_success[fail_on_valid]": 0.6378,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.003478
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.00382,
+     "per_event_total_usd[fail_on_broken]": 0.003657,
+     "per_event_success[fail_on_broken]": 0.61,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.003657
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.003999
+    },
+    "B1_syntactic": {
+     "P_V": 0.0775,
+     "P_B": 0.3875,
+     "P_A": 0.535,
+     "FA_P(y=0|V)": 0.03225806451612903,
+     "MV_P(V|y=0)": 0.006211180124223602,
+     "UI_P(B|y=1)": 0.3138075313807531,
+     "zero_call_recovery": 0.1375,
+     "silent_failures": 0.0925,
+     "MV_cluster_CI95": [
+      0.0,
+      0.01875
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002186,
+     "per_event_success[fail_on_valid]": 0.87,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002186
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002274,
+     "per_event_total_usd[fail_on_broken]": 0.002307,
+     "per_event_success[fail_on_broken]": 0.8511,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002307
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002395
+    },
+    "always_V": {
+     "P_V": 1.0,
+     "P_B": 0.0,
+     "P_A": 0.0,
+     "FA_P(y=0|V)": 0.4025,
+     "MV_P(V|y=0)": 1.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.5975,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      1.0,
+      1.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002588,
+     "per_event_success[fail_on_valid]": 0.5975,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.0,
+      0.002588
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002588,
+     "per_event_total_usd[fail_on_broken]": 0.002588,
+     "per_event_success[fail_on_broken]": 0.5975,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.0,
+      0.002588
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002588
+    },
+    "HCS_reference(6 candidates)": {
+     "P_V": 0.255,
+     "P_B": 0.3875,
+     "P_A": 0.3575,
+     "FA_P(y=0|V)": 0.0784313725490196,
+     "MV_P(V|y=0)": 0.049689440993788817,
+     "UI_P(B|y=1)": 0.2928870292887029,
+     "zero_call_recovery": 0.2875,
+     "silent_failures": 0.1175,
+     "MV_cluster_CI95": [
+      0.01973361713106295,
+      0.0817739431573919
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002114,
+     "per_event_success[fail_on_valid]": 0.8318,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.001376,
+      0.002114
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.00217,
+     "per_event_total_usd[fail_on_broken]": 0.002193,
+     "per_event_success[fail_on_broken]": 0.8195,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.001376,
+      0.002193
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002249
+    },
+    "gold_program": {
+     "P_V": 0.4625,
+     "P_B": 0.255,
+     "P_A": 0.2825,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.64,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.000651,
+     "per_event_success[fail_on_valid]": 0.9949,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.000651
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.000651,
+     "per_event_total_usd[fail_on_broken]": 0.000882,
+     "per_event_success[fail_on_broken]": 0.9589,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.000882
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.000882
+    },
+    "B2_slots": {
+     "P_V": 0.0275,
+     "P_B": 0.0425,
+     "P_A": 0.93,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.029288702928870293,
+     "zero_call_recovery": 0.0275,
+     "silent_failures": 0.025,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.00183,
+     "per_event_success[fail_on_valid]": 0.954,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.00183
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001858,
+     "per_event_total_usd[fail_on_broken]": 0.00194,
+     "per_event_success[fail_on_broken]": 0.9368,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.00194
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001968
+    },
+    "B5_certain(cue interpretations)": {
+     "P_V": 0.185,
+     "P_B": 0.4225,
+     "P_A": 0.3925,
+     "FA_P(y=0|V)": 0.06756756756756757,
+     "MV_P(V|y=0)": 0.031055900621118012,
+     "UI_P(B|y=1)": 0.3263598326359833,
+     "zero_call_recovery": 0.2575,
+     "silent_failures": 0.11,
+     "MV_cluster_CI95": [
+      0.0,
+      0.07602339181286549
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002078,
+     "per_event_success[fail_on_valid]": 0.8494,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002078
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002206,
+     "per_event_total_usd[fail_on_broken]": 0.002253,
+     "per_event_success[fail_on_broken]": 0.8221,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002253
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002382
+    },
+    "B6_unknown": {
+     "P_V": 0.11,
+     "P_B": 0.4,
+     "P_A": 0.49,
+     "FA_P(y=0|V)": 0.11363636363636363,
+     "MV_P(V|y=0)": 0.031055900621118012,
+     "UI_P(B|y=1)": 0.3263598326359833,
+     "zero_call_recovery": 0.125,
+     "silent_failures": 0.0875,
+     "MV_cluster_CI95": [
+      0.0,
+      0.07602339181286549
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002251,
+     "per_event_success[fail_on_valid]": 0.8657,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002251
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002347,
+     "per_event_total_usd[fail_on_broken]": 0.002488,
+     "per_event_success[fail_on_broken]": 0.8288,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002488
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002584
+    },
+    "B8_dawid_skene": {
+     "P_V": 0.0,
+     "P_B": 0.2825,
+     "P_A": 0.7175,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.19246861924686193,
+     "zero_call_recovery": 0.035,
+     "silent_failures": 0.0475,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002107,
+     "per_event_success[fail_on_valid]": 0.9173,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002107
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002131,
+     "per_event_total_usd[fail_on_broken]": 0.002246,
+     "per_event_success[fail_on_broken]": 0.8957,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002246
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.00227
+    },
+    "random_matched": {
+     "P_V": 0.185,
+     "P_B": 0.4,
+     "P_A": 0.415,
+     "FA_P(y=0|V)": 0.43243243243243246,
+     "MV_P(V|y=0)": 0.19875776397515527,
+     "UI_P(B|y=1)": 0.38493723849372385,
+     "zero_call_recovery": 0.155,
+     "silent_failures": 0.1075,
+     "MV_cluster_CI95": [
+      0.1409848484848485,
+      0.26926100628930816
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002598,
+     "per_event_success[fail_on_valid]": 0.779,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002598
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002719,
+     "per_event_total_usd[fail_on_broken]": 0.002709,
+     "per_event_success[fail_on_broken]": 0.7617,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002709
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.00283
+    },
+    "B3_classifier": {
+     "P_V": 0.0625,
+     "P_B": 0.4775,
+     "P_A": 0.46,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.4435146443514644,
+     "zero_call_recovery": 0.1275,
+     "silent_failures": 0.0925,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002298,
+     "per_event_success[fail_on_valid]": 0.8623,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002298
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.00239,
+     "per_event_total_usd[fail_on_broken]": 0.002378,
+     "per_event_success[fail_on_broken]": 0.8498,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002378
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.00247
+    },
+    "B4_schema_risk": {
+     "P_V": 0.1925,
+     "P_B": 0.5225,
+     "P_A": 0.285,
+     "FA_P(y=0|V)": 0.09090909090909091,
+     "MV_P(V|y=0)": 0.043478260869565216,
+     "UI_P(B|y=1)": 0.4811715481171548,
+     "zero_call_recovery": 0.2675,
+     "silent_failures": 0.11,
+     "MV_cluster_CI95": [
+      0.012345679012345678,
+      0.08823529411764706
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002205,
+     "per_event_success[fail_on_valid]": 0.8329,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002205
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002338,
+     "per_event_total_usd[fail_on_broken]": 0.002306,
+     "per_event_success[fail_on_broken]": 0.8173,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002306
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002438
+    },
+    "_paired_cost_CI95[fail_on_broken]": {
+     "units": "mUSD per event: [mean, lo, hi]",
+     "B1_single - always_A": [
+      0.5029,
+      -0.0199,
+      1.0808
+     ],
+     "B1_majority - always_A": [
+      0.3726,
+      -0.0334,
+      0.7882
+     ],
+     "B1_unanimity(B5 over samples) - always_A": [
+      0.4138,
+      0.1507,
+      0.7358
+     ],
+     "B7_prompted_single - always_A": [
+      0.5422,
+      0.015,
+      1.1019
+     ],
+     "B7_prompted_majority - always_A": [
+      0.8144,
+      0.2077,
+      1.4681
+     ],
+     "always_resolve - always_A": [
+      1.8412,
+      1.0412,
+      2.6719
+     ],
+     "B1_syntactic - always_A": [
+      0.4909,
+      0.0114,
+      1.0368
+     ],
+     "always_V - always_A": [
+      0.7603,
+      0.5984,
+      0.9075
+     ],
+     "HCS_reference(6 candidates) - always_A": [
+      0.4343,
+      -0.1094,
+      1.0437
+     ],
+     "gold_program - always_A": [
+      -0.9339,
+      -1.1822,
+      -0.6425
+     ],
+     "B2_slots - always_A": [
+      0.1245,
+      0.0012,
+      0.3607
+     ],
+     "B5_certain(cue interpretations) - always_A": [
+      0.4373,
+      -0.1197,
+      1.0915
+     ],
+     "B6_unknown - always_A": [
+      0.6719,
+      0.1658,
+      1.2243
+     ],
+     "B8_dawid_skene - always_A": [
+      0.4529,
+      0.1524,
+      0.7904
+     ],
+     "random_matched - always_A": [
+      0.9166,
+      0.5818,
+      1.2456
+     ],
+     "B3_classifier - always_A": [
+      0.5622,
+      0.0719,
+      1.099
+     ],
+     "B4_schema_risk - always_A": [
+      0.4898,
+      -0.0797,
+      1.1478
+     ],
+     "HCS_reference(6 candidates) - B5_certain(cue interpretations)": [
+      -0.003,
+      -0.8724,
+      0.7929
+     ],
+     "HCS_reference(6 candidates) - B6_unknown": [
+      -0.2376,
+      -1.1233,
+      0.5888
+     ],
+     "HCS_reference(6 candidates) - B4_schema_risk": [
+      -0.0555,
+      -0.9488,
+      0.7488
+     ],
+     "HCS_reference(6 candidates) - B3_classifier": [
+      -0.1279,
+      -0.4366,
+      0.1326
+     ],
+     "HCS_reference(6 candidates) - B1_majority": [
+      0.0617,
+      -0.3956,
+      0.6011
+     ],
+     "HCS_reference(6 candidates) - B8_dawid_skene": [
+      -0.0186,
+      -0.4603,
+      0.4993
+     ],
+     "HCS_reference(6 candidates) - B7_prompted_majority": [
+      -0.38,
+      -0.9335,
+      0.1309
+     ]
+    },
+    "_diagnostics": {
+     "events": 400,
+     "broken_events": 161,
+     "conversations": 20,
+     "single_program_false_approvals": 8,
+     "also_made_by_majority_of_samples": 6,
+     "also_made_by_all_samples": 2,
+     "also_made_by_prompted_abstention_single": 7,
+     "also_made_by_cue_interpretations_B5": 1
+    }
+   }
+  },
+  "with_structural_checks": {
+   "calib": {
+    "B1_single": {
+     "P_V": 0.31,
+     "P_B": 0.43,
+     "P_A": 0.26,
+     "FA_P(y=0|V)": 0.11290322580645161,
+     "MV_P(V|y=0)": 0.09333333333333334,
+     "UI_P(B|y=1)": 0.364,
+     "zero_call_recovery": 0.4375,
+     "silent_failures": 0.0975,
+     "MV_cluster_CI95": [
+      0.032318095811473345,
+      0.15445072412575053
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001757,
+     "per_event_success[fail_on_valid]": 0.8473,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001757
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001974,
+     "per_event_total_usd[fail_on_broken]": 0.001886,
+     "per_event_success[fail_on_broken]": 0.8272,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001886
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002103
+    },
+    "B1_majority": {
+     "P_V": 0.3225,
+     "P_B": 0.355,
+     "P_A": 0.3225,
+     "FA_P(y=0|V)": 0.10852713178294573,
+     "MV_P(V|y=0)": 0.09333333333333334,
+     "UI_P(B|y=1)": 0.264,
+     "zero_call_recovery": 0.4375,
+     "silent_failures": 0.105,
+     "MV_cluster_CI95": [
+      0.039460868079289134,
+      0.1543884908398331
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001704,
+     "per_event_success[fail_on_valid]": 0.8484,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.001704
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001841,
+     "per_event_total_usd[fail_on_broken]": 0.001877,
+     "per_event_success[fail_on_broken]": 0.8214,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.001877
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002014
+    },
+    "B1_unanimity(B5 over samples)": {
+     "P_V": 0.11,
+     "P_B": 0.21,
+     "P_A": 0.68,
+     "FA_P(y=0|V)": 0.045454545454545456,
+     "MV_P(V|y=0)": 0.013333333333333334,
+     "UI_P(B|y=1)": 0.092,
+     "zero_call_recovery": 0.205,
+     "silent_failures": 0.06,
+     "MV_cluster_CI95": [
+      0.0,
+      0.040268456375838924
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001731,
+     "per_event_success[fail_on_valid]": 0.9174,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.001731
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001823,
+     "per_event_total_usd[fail_on_broken]": 0.001854,
+     "per_event_success[fail_on_broken]": 0.8982,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.001854
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001947
+    },
+    "B7_prompted_single": {
+     "P_V": 0.3425,
+     "P_B": 0.3975,
+     "P_A": 0.26,
+     "FA_P(y=0|V)": 0.10948905109489052,
+     "MV_P(V|y=0)": 0.1,
+     "UI_P(B|y=1)": 0.316,
+     "zero_call_recovery": 0.4375,
+     "silent_failures": 0.13,
+     "MV_cluster_CI95": [
+      0.03310713663297316,
+      0.16794670846394974
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001885,
+     "per_event_success[fail_on_valid]": 0.8161,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001885
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.00209,
+     "per_event_total_usd[fail_on_broken]": 0.002008,
+     "per_event_success[fail_on_broken]": 0.7968,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002008
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002213
+    },
+    "B7_prompted_majority": {
+     "P_V": 0.325,
+     "P_B": 0.2875,
+     "P_A": 0.3875,
+     "FA_P(y=0|V)": 0.06923076923076923,
+     "MV_P(V|y=0)": 0.06,
+     "UI_P(B|y=1)": 0.168,
+     "zero_call_recovery": 0.4125,
+     "silent_failures": 0.07,
+     "MV_cluster_CI95": [
+      0.012984918307498955,
+      0.12162162162162163
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001549,
+     "per_event_success[fail_on_valid]": 0.8912,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.001549
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001641,
+     "per_event_total_usd[fail_on_broken]": 0.001679,
+     "per_event_success[fail_on_broken]": 0.871,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.001679
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001772
+    },
+    "always_A": {
+     "P_V": 0.0,
+     "P_B": 0.0,
+     "P_A": 1.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.0,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001763,
+     "per_event_success[fail_on_valid]": 0.9762,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.0,
+      0.001763
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001763,
+     "per_event_total_usd[fail_on_broken]": 0.001812,
+     "per_event_success[fail_on_broken]": 0.9685,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.0,
+      0.001812
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001812
+    },
+    "always_resolve": {
+     "P_V": 0.0,
+     "P_B": 1.0,
+     "P_A": 0.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 1.0,
+     "zero_call_recovery": 0.4625,
+     "silent_failures": 0.27,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002468,
+     "per_event_success[fail_on_valid]": 0.7035,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002468
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002781,
+     "per_event_total_usd[fail_on_broken]": 0.00256,
+     "per_event_success[fail_on_broken]": 0.6892,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.00256
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002873
+    },
+    "B1_syntactic": {
+     "P_V": 0.18,
+     "P_B": 0.305,
+     "P_A": 0.515,
+     "FA_P(y=0|V)": 0.05555555555555555,
+     "MV_P(V|y=0)": 0.02666666666666667,
+     "UI_P(B|y=1)": 0.256,
+     "zero_call_recovery": 0.29,
+     "silent_failures": 0.0675,
+     "MV_cluster_CI95": [
+      0.0,
+      0.06
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001717,
+     "per_event_success[fail_on_valid]": 0.9003,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001717
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001869,
+     "per_event_total_usd[fail_on_broken]": 0.001818,
+     "per_event_success[fail_on_broken]": 0.8846,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001818
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001971
+    },
+    "always_V": {
+     "P_V": 1.0,
+     "P_B": 0.0,
+     "P_A": 0.0,
+     "FA_P(y=0|V)": 0.375,
+     "MV_P(V|y=0)": 1.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.625,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      1.0,
+      1.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002411,
+     "per_event_success[fail_on_valid]": 0.625,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.0,
+      0.002411
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002411,
+     "per_event_total_usd[fail_on_broken]": 0.002411,
+     "per_event_success[fail_on_broken]": 0.625,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.0,
+      0.002411
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002411
+    },
+    "HCS_reference(6 candidates)": {
+     "P_V": 0.3275,
+     "P_B": 0.3975,
+     "P_A": 0.275,
+     "FA_P(y=0|V)": 0.06870229007633588,
+     "MV_P(V|y=0)": 0.06,
+     "UI_P(B|y=1)": 0.312,
+     "zero_call_recovery": 0.415,
+     "silent_failures": 0.105,
+     "MV_cluster_CI95": [
+      0.0202668692182115,
+      0.09933774834437085
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.00179,
+     "per_event_success[fail_on_valid]": 0.8501,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.001376,
+      0.00179
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001934,
+     "per_event_total_usd[fail_on_broken]": 0.001911,
+     "per_event_success[fail_on_broken]": 0.8312,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.001376,
+      0.001911
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002056
+    },
+    "gold_program": {
+     "P_V": 0.53,
+     "P_B": 0.2375,
+     "P_A": 0.2325,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.6875,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.000566,
+     "per_event_success[fail_on_valid]": 0.9964,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.000566
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.000566,
+     "per_event_total_usd[fail_on_broken]": 0.000807,
+     "per_event_success[fail_on_broken]": 0.9588,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.000807
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.000807
+    },
+    "B2_slots": {
+     "P_V": 0.055,
+     "P_B": 0.02,
+     "P_A": 0.925,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.0675,
+     "silent_failures": 0.0075,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001677,
+     "per_event_success[fail_on_valid]": 0.9708,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001677
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001677,
+     "per_event_total_usd[fail_on_broken]": 0.001729,
+     "per_event_success[fail_on_broken]": 0.9627,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001729
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001729
+    },
+    "B5_certain(cue interpretations)": {
+     "P_V": 0.255,
+     "P_B": 0.4325,
+     "P_A": 0.3125,
+     "FA_P(y=0|V)": 0.0392156862745098,
+     "MV_P(V|y=0)": 0.02666666666666667,
+     "UI_P(B|y=1)": 0.328,
+     "zero_call_recovery": 0.3175,
+     "silent_failures": 0.015,
+     "MV_cluster_CI95": [
+      0.0,
+      0.06002027027027025
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001653,
+     "per_event_success[fail_on_valid]": 0.9339,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001653
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001653,
+     "per_event_total_usd[fail_on_broken]": 0.001796,
+     "per_event_success[fail_on_broken]": 0.9115,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001796
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001796
+    },
+    "B6_unknown": {
+     "P_V": 0.225,
+     "P_B": 0.33,
+     "P_A": 0.445,
+     "FA_P(y=0|V)": 0.03333333333333333,
+     "MV_P(V|y=0)": 0.02,
+     "UI_P(B|y=1)": 0.204,
+     "zero_call_recovery": 0.29,
+     "silent_failures": 0.0075,
+     "MV_cluster_CI95": [
+      0.0,
+      0.047619047619047616
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001544,
+     "per_event_success[fail_on_valid]": 0.9529,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001544
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001544,
+     "per_event_total_usd[fail_on_broken]": 0.001719,
+     "per_event_success[fail_on_broken]": 0.9257,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001719
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001719
+    },
+    "B8_dawid_skene": {
+     "P_V": 0.0,
+     "P_B": 0.0,
+     "P_A": 1.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.0,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001763,
+     "per_event_success[fail_on_valid]": 0.9762,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.001763
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001763,
+     "per_event_total_usd[fail_on_broken]": 0.001812,
+     "per_event_success[fail_on_broken]": 0.9685,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.001812
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001812
+    },
+    "random_matched": {
+     "P_V": 0.35,
+     "P_B": 0.375,
+     "P_A": 0.275,
+     "FA_P(y=0|V)": 0.42142857142857143,
+     "MV_P(V|y=0)": 0.3933333333333333,
+     "UI_P(B|y=1)": 0.384,
+     "zero_call_recovery": 0.38,
+     "silent_failures": 0.09,
+     "MV_cluster_CI95": [
+      0.31998611111111114,
+      0.4650322607328976
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002302,
+     "per_event_success[fail_on_valid]": 0.7459,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002302
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002419,
+     "per_event_total_usd[fail_on_broken]": 0.002364,
+     "per_event_success[fail_on_broken]": 0.7362,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002364
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002481
+    },
+    "B3_classifier": {
+     "P_V": 0.235,
+     "P_B": 0.43,
+     "P_A": 0.335,
+     "FA_P(y=0|V)": 0.07446808510638298,
+     "MV_P(V|y=0)": 0.04666666666666667,
+     "UI_P(B|y=1)": 0.364,
+     "zero_call_recovery": 0.38,
+     "silent_failures": 0.0975,
+     "MV_cluster_CI95": [
+      0.012987012987012988,
+      0.08610706401766002
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.00178,
+     "per_event_success[fail_on_valid]": 0.8626,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.00178
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001997,
+     "per_event_total_usd[fail_on_broken]": 0.001904,
+     "per_event_success[fail_on_broken]": 0.8432,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001904
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002121
+    },
+    "B4_schema_risk": {
+     "P_V": 0.2775,
+     "P_B": 0.49,
+     "P_A": 0.2325,
+     "FA_P(y=0|V)": 0.036036036036036036,
+     "MV_P(V|y=0)": 0.02666666666666667,
+     "UI_P(B|y=1)": 0.42,
+     "zero_call_recovery": 0.3675,
+     "silent_failures": 0.015,
+     "MV_cluster_CI95": [
+      0.0,
+      0.06002027027027025
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.0016,
+     "per_event_success[fail_on_valid]": 0.9319,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.0016
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001644,
+     "per_event_total_usd[fail_on_broken]": 0.001731,
+     "per_event_success[fail_on_broken]": 0.9115,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.001731
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001775
+    },
+    "_paired_cost_CI95[fail_on_broken]": {
+     "units": "mUSD per event: [mean, lo, hi]",
+     "B1_single - always_A": [
+      0.0854,
+      -0.5072,
+      0.7887
+     ],
+     "B1_majority - always_A": [
+      0.0991,
+      -0.4774,
+      0.7893
+     ],
+     "B1_unanimity(B5 over samples) - always_A": [
+      0.0763,
+      -0.36,
+      0.5939
+     ],
+     "B7_prompted_single - always_A": [
+      0.2071,
+      -0.4524,
+      0.9619
+     ],
+     "B7_prompted_majority - always_A": [
+      -0.0989,
+      -0.5526,
+      0.462
+     ],
+     "always_resolve - always_A": [
+      0.7588,
+      0.0493,
+      1.5519
+     ],
+     "B1_syntactic - always_A": [
+      0.0171,
+      -0.4674,
+      0.6005
+     ],
+     "always_V - always_A": [
+      0.5984,
+      0.4953,
+      0.6867
+     ],
+     "HCS_reference(6 candidates) - always_A": [
+      0.1678,
+      -0.4521,
+      0.9136
+     ],
+     "gold_program - always_A": [
+      -0.9937,
+      -1.196,
+      -0.7839
+     ],
+     "B2_slots - always_A": [
+      -0.0719,
+      -0.2156,
+      0.0115
+     ],
+     "B5_certain(cue interpretations) - always_A": [
+      -0.0046,
+      -0.393,
+      0.364
+     ],
+     "B6_unknown - always_A": [
+      -0.082,
+      -0.4351,
+      0.2657
+     ],
+     "B8_dawid_skene - always_A": [
+      0.0344,
+      0.0344,
+      0.0344
+     ],
+     "random_matched - always_A": [
+      0.5864,
+      0.3607,
+      0.8415
+     ],
+     "B3_classifier - always_A": [
+      0.1031,
+      -0.4805,
+      0.7938
+     ],
+     "B4_schema_risk - always_A": [
+      -0.0704,
+      -0.4513,
+      0.3105
+     ],
+     "HCS_reference(6 candidates) - B5_certain(cue interpretations)": [
+      0.1724,
+      -0.4159,
+      0.9622
+     ],
+     "HCS_reference(6 candidates) - B6_unknown": [
+      0.2498,
+      -0.3251,
+      0.9961
+     ],
+     "HCS_reference(6 candidates) - B4_schema_risk": [
+      0.2382,
+      -0.3363,
+      1.0139
+     ],
+     "HCS_reference(6 candidates) - B3_classifier": [
+      0.0647,
+      -0.7427,
+      0.8546
+     ],
+     "HCS_reference(6 candidates) - B1_majority": [
+      0.0687,
+      -0.7402,
+      0.8654
+     ],
+     "HCS_reference(6 candidates) - B8_dawid_skene": [
+      0.1334,
+      -0.4865,
+      0.8792
+     ],
+     "HCS_reference(6 candidates) - B7_prompted_majority": [
+      0.2667,
+      -0.2925,
+      0.9239
+     ]
+    },
+    "_diagnostics": {
+     "events": 400,
+     "broken_events": 150,
+     "conversations": 20,
+     "single_program_false_approvals": 14,
+     "also_made_by_majority_of_samples": 10,
+     "also_made_by_all_samples": 2,
+     "also_made_by_prompted_abstention_single": 14,
+     "also_made_by_cue_interpretations_B5": 3
+    }
+   },
+   "final": {
+    "B1_single": {
+     "P_V": 0.1625,
+     "P_B": 0.49,
+     "P_A": 0.3475,
+     "FA_P(y=0|V)": 0.06153846153846154,
+     "MV_P(V|y=0)": 0.024844720496894408,
+     "UI_P(B|y=1)": 0.4435146443514644,
+     "zero_call_recovery": 0.2275,
+     "silent_failures": 0.085,
+     "MV_cluster_CI95": [
+      0.0,
+      0.056267800632911376
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002132,
+     "per_event_success[fail_on_valid]": 0.8633,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002132
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002224,
+     "per_event_total_usd[fail_on_broken]": 0.002246,
+     "per_event_success[fail_on_broken]": 0.8455,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002246
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002338
+    },
+    "B1_majority": {
+     "P_V": 0.1425,
+     "P_B": 0.41,
+     "P_A": 0.4475,
+     "FA_P(y=0|V)": 0.05263157894736842,
+     "MV_P(V|y=0)": 0.018633540372670808,
+     "UI_P(B|y=1)": 0.34309623430962344,
+     "zero_call_recovery": 0.1875,
+     "silent_failures": 0.045,
+     "MV_cluster_CI95": [
+      0.0,
+      0.050015822784810114
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.00198,
+     "per_event_success[fail_on_valid]": 0.9062,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.00198
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002008,
+     "per_event_total_usd[fail_on_broken]": 0.002115,
+     "per_event_success[fail_on_broken]": 0.8852,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002115
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002143
+    },
+    "B1_unanimity(B5 over samples)": {
+     "P_V": 0.0075,
+     "P_B": 0.2075,
+     "P_A": 0.785,
+     "FA_P(y=0|V)": 0.6666666666666666,
+     "MV_P(V|y=0)": 0.012422360248447204,
+     "UI_P(B|y=1)": 0.14644351464435146,
+     "zero_call_recovery": 0.0175,
+     "silent_failures": 0.04,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0379746835443038
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002076,
+     "per_event_success[fail_on_valid]": 0.9235,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002076
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.0021,
+     "per_event_total_usd[fail_on_broken]": 0.002214,
+     "per_event_success[fail_on_broken]": 0.902,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002214
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002238
+    },
+    "B7_prompted_single": {
+     "P_V": 0.2275,
+     "P_B": 0.455,
+     "P_A": 0.3175,
+     "FA_P(y=0|V)": 0.08791208791208792,
+     "MV_P(V|y=0)": 0.049689440993788817,
+     "UI_P(B|y=1)": 0.3807531380753138,
+     "zero_call_recovery": 0.27,
+     "silent_failures": 0.055,
+     "MV_cluster_CI95": [
+      0.0,
+      0.1039384528514963
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001966,
+     "per_event_success[fail_on_valid]": 0.8839,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.001966
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001998,
+     "per_event_total_usd[fail_on_broken]": 0.002096,
+     "per_event_success[fail_on_broken]": 0.8638,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002096
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002128
+    },
+    "B7_prompted_majority": {
+     "P_V": 0.17,
+     "P_B": 0.5,
+     "P_A": 0.33,
+     "FA_P(y=0|V)": 0.058823529411764705,
+     "MV_P(V|y=0)": 0.024844720496894408,
+     "UI_P(B|y=1)": 0.4309623430962343,
+     "zero_call_recovery": 0.2375,
+     "silent_failures": 0.08,
+     "MV_cluster_CI95": [
+      0.0,
+      0.057048041797638185
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002098,
+     "per_event_success[fail_on_valid]": 0.8683,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002098
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002154,
+     "per_event_total_usd[fail_on_broken]": 0.002232,
+     "per_event_success[fail_on_broken]": 0.8473,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002232
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002288
+    },
+    "always_A": {
+     "P_V": 0.0,
+     "P_B": 0.0,
+     "P_A": 1.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.0,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001756,
+     "per_event_success[fail_on_valid]": 0.9772,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.0,
+      0.001756
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001756,
+     "per_event_total_usd[fail_on_broken]": 0.001827,
+     "per_event_success[fail_on_broken]": 0.9662,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.0,
+      0.001827
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001827
+    },
+    "always_resolve": {
+     "P_V": 0.0,
+     "P_B": 1.0,
+     "P_A": 0.0,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 1.0,
+     "zero_call_recovery": 0.19,
+     "silent_failures": 0.2525,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.003145,
+     "per_event_success[fail_on_valid]": 0.6928,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.003145
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.003435,
+     "per_event_total_usd[fail_on_broken]": 0.003348,
+     "per_event_success[fail_on_broken]": 0.6613,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.003348
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.003638
+    },
+    "B1_syntactic": {
+     "P_V": 0.0775,
+     "P_B": 0.355,
+     "P_A": 0.5675,
+     "FA_P(y=0|V)": 0.03225806451612903,
+     "MV_P(V|y=0)": 0.006211180124223602,
+     "UI_P(B|y=1)": 0.3138075313807531,
+     "zero_call_recovery": 0.14,
+     "silent_failures": 0.085,
+     "MV_cluster_CI95": [
+      0.0,
+      0.01875
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002132,
+     "per_event_success[fail_on_valid]": 0.8775,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002132
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.00222,
+     "per_event_total_usd[fail_on_broken]": 0.002205,
+     "per_event_success[fail_on_broken]": 0.8661,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002205
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002293
+    },
+    "always_V": {
+     "P_V": 1.0,
+     "P_B": 0.0,
+     "P_A": 0.0,
+     "FA_P(y=0|V)": 0.4025,
+     "MV_P(V|y=0)": 1.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.5975,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      1.0,
+      1.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002588,
+     "per_event_success[fail_on_valid]": 0.5975,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.0,
+      0.002588
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002588,
+     "per_event_total_usd[fail_on_broken]": 0.002588,
+     "per_event_success[fail_on_broken]": 0.5975,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.0,
+      0.002588
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002588
+    },
+    "HCS_reference(6 candidates)": {
+     "P_V": 0.28,
+     "P_B": 0.365,
+     "P_A": 0.355,
+     "FA_P(y=0|V)": 0.05357142857142857,
+     "MV_P(V|y=0)": 0.037267080745341616,
+     "UI_P(B|y=1)": 0.24267782426778242,
+     "zero_call_recovery": 0.355,
+     "silent_failures": 0.0925,
+     "MV_cluster_CI95": [
+      0.006575764006791172,
+      0.06918238993710692
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.001811,
+     "per_event_success[fail_on_valid]": 0.8669,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.001376,
+      0.001811
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001867,
+     "per_event_total_usd[fail_on_broken]": 0.001909,
+     "per_event_success[fail_on_broken]": 0.8515,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.001376,
+      0.001909
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001965
+    },
+    "gold_program": {
+     "P_V": 0.4625,
+     "P_B": 0.255,
+     "P_A": 0.2825,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.0,
+     "zero_call_recovery": 0.64,
+     "silent_failures": 0.0,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.000651,
+     "per_event_success[fail_on_valid]": 0.9949,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.000651
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.000651,
+     "per_event_total_usd[fail_on_broken]": 0.000882,
+     "per_event_success[fail_on_broken]": 0.9589,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.000882
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.000882
+    },
+    "B2_slots": {
+     "P_V": 0.0275,
+     "P_B": 0.0425,
+     "P_A": 0.93,
+     "FA_P(y=0|V)": 0.0,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.029288702928870293,
+     "zero_call_recovery": 0.0275,
+     "silent_failures": 0.025,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.00183,
+     "per_event_success[fail_on_valid]": 0.954,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.00183
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.001858,
+     "per_event_total_usd[fail_on_broken]": 0.00194,
+     "per_event_success[fail_on_broken]": 0.9368,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.00194
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.001968
+    },
+    "B5_certain(cue interpretations)": {
+     "P_V": 0.185,
+     "P_B": 0.4225,
+     "P_A": 0.3925,
+     "FA_P(y=0|V)": 0.06756756756756757,
+     "MV_P(V|y=0)": 0.031055900621118012,
+     "UI_P(B|y=1)": 0.3263598326359833,
+     "zero_call_recovery": 0.2575,
+     "silent_failures": 0.11,
+     "MV_cluster_CI95": [
+      0.0,
+      0.07602339181286549
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002078,
+     "per_event_success[fail_on_valid]": 0.8494,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002078
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002206,
+     "per_event_total_usd[fail_on_broken]": 0.002253,
+     "per_event_success[fail_on_broken]": 0.8221,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002253
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002382
+    },
+    "B6_unknown": {
+     "P_V": 0.11,
+     "P_B": 0.4,
+     "P_A": 0.49,
+     "FA_P(y=0|V)": 0.11363636363636363,
+     "MV_P(V|y=0)": 0.031055900621118012,
+     "UI_P(B|y=1)": 0.3263598326359833,
+     "zero_call_recovery": 0.125,
+     "silent_failures": 0.0875,
+     "MV_cluster_CI95": [
+      0.0,
+      0.07602339181286549
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002251,
+     "per_event_success[fail_on_valid]": 0.8657,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002251
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002347,
+     "per_event_total_usd[fail_on_broken]": 0.002488,
+     "per_event_success[fail_on_broken]": 0.8288,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002488
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002584
+    },
+    "B8_dawid_skene": {
+     "P_V": 0.0,
+     "P_B": 0.3,
+     "P_A": 0.7,
+     "FA_P(y=0|V)": null,
+     "MV_P(V|y=0)": 0.0,
+     "UI_P(B|y=1)": 0.19246861924686193,
+     "zero_call_recovery": 0.0425,
+     "silent_failures": 0.0425,
+     "MV_cluster_CI95": [
+      0.0,
+      0.0
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002078,
+     "per_event_success[fail_on_valid]": 0.9223,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002078
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002102,
+     "per_event_total_usd[fail_on_broken]": 0.002243,
+     "per_event_success[fail_on_broken]": 0.8966,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002243
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002267
+    },
+    "random_matched": {
+     "P_V": 0.18,
+     "P_B": 0.4125,
+     "P_A": 0.4075,
+     "FA_P(y=0|V)": 0.4166666666666667,
+     "MV_P(V|y=0)": 0.18633540372670807,
+     "UI_P(B|y=1)": 0.3891213389121339,
+     "zero_call_recovery": 0.1675,
+     "silent_failures": 0.105,
+     "MV_cluster_CI95": [
+      0.1329018606069849,
+      0.2565151515151514
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002543,
+     "per_event_success[fail_on_valid]": 0.7866,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000688,
+      0.002543
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002651,
+     "per_event_total_usd[fail_on_broken]": 0.002658,
+     "per_event_success[fail_on_broken]": 0.7687,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000688,
+      0.002658
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002766
+    },
+    "B3_classifier": {
+     "P_V": 0.1075,
+     "P_B": 0.49,
+     "P_A": 0.4025,
+     "FA_P(y=0|V)": 0.06976744186046512,
+     "MV_P(V|y=0)": 0.018633540372670808,
+     "UI_P(B|y=1)": 0.4435146443514644,
+     "zero_call_recovery": 0.175,
+     "silent_failures": 0.085,
+     "MV_cluster_CI95": [
+      0.0,
+      0.049689440993788817
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002217,
+     "per_event_success[fail_on_valid]": 0.8638,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002217
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002309,
+     "per_event_total_usd[fail_on_broken]": 0.00232,
+     "per_event_success[fail_on_broken]": 0.8478,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.00232
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002412
+    },
+    "B4_schema_risk": {
+     "P_V": 0.1925,
+     "P_B": 0.5225,
+     "P_A": 0.285,
+     "FA_P(y=0|V)": 0.09090909090909091,
+     "MV_P(V|y=0)": 0.043478260869565216,
+     "UI_P(B|y=1)": 0.4811715481171548,
+     "zero_call_recovery": 0.2675,
+     "silent_failures": 0.11,
+     "MV_cluster_CI95": [
+      0.012345679012345678,
+      0.08823529411764706
+     ],
+     "per_event_total_usd[fail_on_valid]": 0.002205,
+     "per_event_success[fail_on_valid]": 0.8329,
+     "compile_plus_per_event[fail_on_valid]": [
+      0.000229,
+      0.002205
+     ],
+     "per_event_total_usd_churn[fail_on_valid]": 0.002338,
+     "per_event_total_usd[fail_on_broken]": 0.002306,
+     "per_event_success[fail_on_broken]": 0.8173,
+     "compile_plus_per_event[fail_on_broken]": [
+      0.000229,
+      0.002306
+     ],
+     "per_event_total_usd_churn[fail_on_broken]": 0.002438
+    },
+    "_paired_cost_CI95[fail_on_broken]": {
+     "units": "mUSD per event: [mean, lo, hi]",
+     "B1_single - always_A": [
+      0.4299,
+      -0.1346,
+      1.0326
+     ],
+     "B1_majority - always_A": [
+      0.3219,
+      -0.0886,
+      0.7668
+     ],
+     "B1_unanimity(B5 over samples) - always_A": [
+      0.421,
+      0.1608,
+      0.7412
+     ],
+     "B7_prompted_single - always_A": [
+      0.2799,
+      -0.231,
+      0.8339
+     ],
+     "B7_prompted_majority - always_A": [
+      0.4391,
+      -0.1067,
+      1.0281
+     ],
+     "always_resolve - always_A": [
+      1.5325,
+      0.7803,
+      2.3033
+     ],
+     "B1_syntactic - always_A": [
+      0.3892,
+      -0.0795,
+      0.9344
+     ],
+     "always_V - always_A": [
+      0.7603,
+      0.5984,
+      0.9075
+     ],
+     "HCS_reference(6 candidates) - always_A": [
+      0.1507,
+      -0.4261,
+      0.7991
+     ],
+     "gold_program - always_A": [
+      -0.9339,
+      -1.1822,
+      -0.6425
+     ],
+     "B2_slots - always_A": [
+      0.1245,
+      0.0012,
+      0.3607
+     ],
+     "B5_certain(cue interpretations) - always_A": [
+      0.4373,
+      -0.1197,
+      1.0915
+     ],
+     "B6_unknown - always_A": [
+      0.6719,
+      0.1658,
+      1.2243
+     ],
+     "B8_dawid_skene - always_A": [
+      0.4504,
+      0.1562,
+      0.7832
+     ],
+     "random_matched - always_A": [
+      0.8648,
+      0.5226,
+      1.217
+     ],
+     "B3_classifier - always_A": [
+      0.5037,
+      -0.0298,
+      1.0851
+     ],
+     "B4_schema_risk - always_A": [
+      0.4898,
+      -0.0797,
+      1.1478
+     ],
+     "HCS_reference(6 candidates) - B5_certain(cue interpretations)": [
+      -0.2866,
+      -1.1142,
+      0.4851
+     ],
+     "HCS_reference(6 candidates) - B6_unknown": [
+      -0.5212,
+      -1.3746,
+      0.2985
+     ],
+     "HCS_reference(6 candidates) - B4_schema_risk": [
+      -0.3391,
+      -1.1742,
+      0.4325
+     ],
+     "HCS_reference(6 candidates) - B3_classifier": [
+      -0.353,
+      -0.7324,
+      -0.005
+     ],
+     "HCS_reference(6 candidates) - B1_majority": [
+      -0.1712,
+      -0.6895,
+      0.446
+     ],
+     "HCS_reference(6 candidates) - B8_dawid_skene": [
+      -0.2997,
+      -0.7838,
+      0.3106
+     ],
+     "HCS_reference(6 candidates) - B7_prompted_majority": [
+      -0.2884,
+      -0.7141,
+      0.1381
+     ]
+    },
+    "_diagnostics": {
+     "events": 400,
+     "broken_events": 161,
+     "conversations": 20,
+     "single_program_false_approvals": 4,
+     "also_made_by_majority_of_samples": 3,
+     "also_made_by_all_samples": 2,
+     "also_made_by_prompted_abstention_single": 3,
+     "also_made_by_cue_interpretations_B5": 1
+    }
+   }
+  }
+ }
+}

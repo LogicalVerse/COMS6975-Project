@@ -6,6 +6,123 @@ what to do with it and with the open items below.
 
 For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [README.md](README.md), `report/report.tex` and, for passes 4-5, `report/report_extended.pdf`.
 
+## SEM direction (added 2026-12-13): read this first
+
+**Update 2026-12-14: Option B chosen (Ayush).**
+- No fine-tuning; the ICML 2027 SEM paper is shelved.
+- The course final report frames passes 1–5 as a memory-and-state layer (typed PostgreSQL memory, checkpointed state,
+  Schema Agent), with SEM as future work.
+- `report.md` (repo root) is the source pack for the ACL-style paper.
+- Question 1 under "SEM: decisions pending" below is settled by this. The rest of this section is history.
+
+**Decision.** On 2026-12-13 the team (Ayush) chose **SEM, Selective Executable Memory**, as the primary research
+direction for an ICML 2027 method paper.
+- A generator reads the conversation and the public tool catalog, and writes a typed DSL program: constraints,
+  dependencies and abstention conditions.
+- The program is compiled once. For each later event it answers VALID (0 LLM calls), BROKEN (repair) or ABSTAIN
+  (re-validate).
+- The claimed contribution is **training** the generator by execution reward to write abstention conditions, with
+  conversation-level certified risk.
+- Only offline feasibility work was authorized. Paid calls and training were not.
+
+**Where it stands:**
+
+| Item | Status |
+|---|---|
+| Revised hypothesis and math (risks, clustered certification, cost objective, three-way ensemble) | Done: `experiments/sem/formulation.txt` |
+| Targeted prior art | Done: `experiments/sem/prior_art.txt`. SEED, PAJAMA, Snuba, "User as Code" and El-Yaniv-Wiener CSS already own most pieces. |
+| Code: DSL and interpreter, generator, checker, events, solver, baselines B1-B10, calibration, cost model | Done: `recover/sem/`, 52 new tests (41 + 11 for dataset v2), 181 in total |
+| Environment | Python 3.12 `.venv`; full database (3,827,360 / 5,047 / 9,551 rows, matching the repo) |
+| Calibration feasibility (simulated) | 1% infeasible; 5% needs ~400-800 calibration conversations at true risk delta/2 |
+| Simulated headroom (error model = sensitivity map) | Counting compile cost over 20 events, the best certified deployable system is 4.0-8.4% above the gold program (22% at the highest error rate); simulated errors are 20-40x rarer than real ones |
+| Real local-model pilot (Qwen2.5-Coder-3B-4bit, 60 conversations) | Systematic errors. A correct program would be ~55% cheaper than always-retrieve; no deployable system is detectably below always-retrieve. |
+| Calendar (NATURAL PLAN) through the same DSL | 1000/1000 parsed; recompiled programs agree with the checker on 10,000/10,000 events |
+| Model choice | gpt-4o-mini shuts down 2027-01-14 (official). Replacement gpt-6-luna, $0.10/$0.50 per 1M tokens. |
+| **Pre-declared rule: run the ≤ $3 paid test?** | **No.** (a) holds, with a caveat: real false-approval rates exceed 5%. (b) not shown. (c) fails on real outputs. (d) holds: ~$4.8 full study. |
+| Spend | **$0**; the ledger is empty |
+
+**What to say:**
+- We built a certified-selective executable-memory pipeline and tested, before spending, whether learned abstention
+  has room to help.
+- Under modeled errors, simple ensembles leave little room.
+- With a real small model, errors are systematic and no practical system beats always re-validating, although a
+  correct program would save ~55%.
+
+**What not to say:**
+- That SEM works or beats baselines: it has not been trained.
+- That the linearized clustered certification is a new statistical result: it is an elementary reduction applied as
+  in Learn-then-Test.
+- That the 5% guarantee is achievable at our scale.
+- That the local pilot (20 conversations per split, 3B model) generalizes to strong models.
+- That in-program abstention is new: SEED prompts it.
+
+**SEM: decisions pending (team):**
+1. **Continue, reframe or change venue?** The ICML readiness assessment is below.
+2. **Optional ≤ $0.5 descriptive measurement.** Does gpt-6-luna make small random errors, where ensembles suffice,
+   or systematic ones, where a generator-competence gap remains? The rule does not recommend it as a headroom test,
+   so it needs an explicit decision and cap.
+3. **If continuing:** more calibration clusters (several conversations per route, or relaxed route filters), an
+   external language source, and a real trained generator, against B1-B10.
+
+### ICML readiness (assessed 2026-12-13)
+
+**Verdict: not at ICML main-track level.** An independent reviewer agent (one LLM read, not a human review) went
+through the formulation, prior art, raw results and code before reading our conclusions. The ICML 2027 deadline was
+not verified; "6 weeks" assumes the usual late-January date. Its scores:
+- Soundness 1/4;
+- Presentation 2/4;
+- Contribution 1/4;
+- **Overall 2/10 (strong reject)**;
+- Confidence 4/5.
+
+We agree with the verdict. Main reasons:
+1. **No trained method yet.** H-SEM, the paper's only claim, has no evidence.
+2. **The real pilot points against the premise.** No deployable system beats always-retrieve. The large gap to a
+   correct program is about reading requirements correctly, not about abstention. Best-of-6 selection does not
+   recover it, so rejection sampling at small K gives little training signal.
+3. **The domain is templated.** 14 kinds with fixed phrasings, and hedges a regex can detect. The 27% of events that
+   are requirement changes are abstained on by a hand-written rule. Gold programs are free, yet there is no
+   SFT-on-gold baseline.
+4. **Novelty is a combination.** SEED, PAJAMA, Snuba, "User as Code", RLEF/ReST-EM, TruthRL and hierarchical conformal
+   prediction. The abstain grammar is a small mask a post-hoc classifier can also represent, so the Feng et al.
+   objection is structurally hard to answer.
+5. **No in-distribution held-out split.** Costs are assumed rather than measured, and no end-to-end replay was run.
+
+**Minimum to become acceptable** (reviewer, endorsed):
+- a trained generator, with at least 3 seeds, that closes a material share of the gold gap on an in-distribution
+  held-out split with certified risk;
+- ablations at matched compute: SFT on gold programs, the same generator without abstention plus a fairly certified
+  post-hoc classifier (the H-SEM falsifier), binary-reward RL, and a template parser;
+- at least 400-800 calibration conversations;
+- an LLM-paraphrased test set;
+- measured end-to-end replay.
+
+Compute and money are not the limit:
+- about 2.5 h per local iteration, counting generation only (LoRA speed at real sequence lengths was not measured);
+- ~$4.8 for the full study.
+
+The reviewer's estimates, which are one LLM reviewer's guesses:
+- a positive in-distribution result in ~6 weeks: ~50%;
+- one that beats SFT-on-gold and a post-hoc classifier, with a specific benefit from in-program abstention: 10-20%.
+
+**Options for the team:**
+- **(a) Continue toward ICML 2027 (high risk).** First step: the optional ≤ $0.5 gpt-6-luna measurement, then SFT on
+  gold vs execution-reward training.
+- **(b) Reframe as an empirical or negative-result paper** for TMLR or an ICML agents/reliability workshop: "for
+  compile-once executable memory, the bottleneck is requirement reading, not abstention". This is publishable from
+  current materials plus a paid pilot.
+- **(c) A short statistics note** on certifying pooled vs conversation-averaged selective risk under clustering,
+  including the path-ordering issue, for a distribution-free uncertainty workshop.
+- **(d) Retarget a requirement-program RLVR method** with ternary rewards at ACL/EMNLP Findings, if (a)'s first
+  training steps work.
+
+**How to run it:** `GETTING_STARTED.md` section 14. Summary in `experiments/sem/findings.txt`.
+
+**Housekeeping:**
+- `.env.example` showed as deleted in one working tree on 2026-12-13; the cause is unknown. A fresh clone has it.
+- `setup.sh` now also installs `recover`'s own dependencies (scipy, scikit-learn, pytest, hypothesis) and downloads
+  the full database.
+
 ## Where things stand
 
 | Area | Status |
@@ -19,7 +136,7 @@ For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [
 | Pass 5: Schema Agent vs fixed schema | **Done 2026-11-26** (210 requests × 2 systems, 7 request types, $9.97). The Schema Agent raised valid initial plans from 82.4% to 94.3% (+11.9 points [+6.7, +17.6]). See `experiments/pass5/`. |
 | Extended report | `report/report_extended.tex` and `.pdf`, 4 pages: the three approaches compared |
 | Final report | Text rewritten in `report/report.tex`; `report/report.pdf` is out of date |
-| Offline tests | All pass: **129** (118 in `tests/`, 11 in `MetaAgent/tests/`; 22 new for passes 4-5), no API calls, rechecked 2026-12-01. Run with `PYTHONPATH=$PWD`, because `recover` is no longer installed into `.venv`. |
+| Offline tests | All pass: **181** (170 in `tests/`, 11 in `MetaAgent/tests/`; 22 for passes 4-5, 52 for SEM), no API calls, rechecked 2026-12-14. Run with `PYTHONPATH=$PWD`, because `recover` is no longer installed into `.venv`. |
 
 ## Three approaches compared (added 2026-11-26)
 
@@ -96,7 +213,7 @@ memory are built from. It is one prompted `gpt-4o-mini` call, not a trained mode
 | Schema v1 run | 210 requests | Superseded by a tool crash; all 210 rerun. |
 | Fixed schema vs Schema Agent v2 | 210 requests per system, 7 types | Valid plans 82.4% → 94.3% (+11.9 [+6.7, +17.6]); end-to-end 77.4% → 88.7%; recovery J 0.228 → 0.195. Weakness: hotel-only recovery. |
 
-**Offline tests:** 129 pass, no API calls (`PYTHONPATH=$PWD .venv/bin/python -m pytest -q`).
+**Offline tests:** 181 pass, no API calls (`PYTHONPATH=$PWD .venv/bin/python -m pytest -q`).
 
 ## Midterm plan: show half the project
 

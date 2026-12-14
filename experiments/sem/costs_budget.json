@@ -1,0 +1,1009 @@
+{
+ "status": "simulated break-even is SIMULATED; pilot break-even is from real local-model outputs (descriptive)",
+ "price_ratio_assumption": 0.7,
+ "simulated_break_even": {
+  "eps_in=0.1,eps_out=0.0": {
+   "always_V": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "always_resolve": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "always_A": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "random_matched": {
+    "fail_on_valid": 10,
+    "fail_on_valid_churn": 11,
+    "fail_on_broken": 11,
+    "fail_on_broken_churn": 12
+   },
+   "B8_dawid_skene": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_single": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B1_unanimity": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_majority": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_syntactic": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B2_slots": {
+    "fail_on_valid": 22,
+    "fail_on_valid_churn": 22,
+    "fail_on_broken": 17,
+    "fail_on_broken_churn": 17
+   },
+   "B5_certain": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B6_unknown": {
+    "fail_on_valid": 4,
+    "fail_on_valid_churn": 4,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "B7_prompted_abstain": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "HCS_reference": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "gold_program": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B3_classifier": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B4_schema_risk": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "ens_calibrated": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B9_kind_mask": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   }
+  },
+  "eps_in=0.1,eps_out=0.02": {
+   "always_V": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "always_resolve": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "always_A": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "random_matched": {
+    "fail_on_valid": 10,
+    "fail_on_valid_churn": 12,
+    "fail_on_broken": 12,
+    "fail_on_broken_churn": 14
+   },
+   "B8_dawid_skene": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_single": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B1_unanimity": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_majority": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_syntactic": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B2_slots": {
+    "fail_on_valid": 22,
+    "fail_on_valid_churn": 22,
+    "fail_on_broken": 17,
+    "fail_on_broken_churn": 17
+   },
+   "B5_certain": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B6_unknown": {
+    "fail_on_valid": 4,
+    "fail_on_valid_churn": 4,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "B7_prompted_abstain": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "HCS_reference": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "gold_program": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B3_classifier": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B4_schema_risk": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "ens_calibrated": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B9_kind_mask": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   }
+  },
+  "eps_in=0.1,eps_out=0.05": {
+   "always_V": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "always_resolve": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "always_A": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "random_matched": {
+    "fail_on_valid": 11,
+    "fail_on_valid_churn": 13,
+    "fail_on_broken": 12,
+    "fail_on_broken_churn": 14
+   },
+   "B8_dawid_skene": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_single": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B1_unanimity": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_majority": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_syntactic": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B2_slots": {
+    "fail_on_valid": 22,
+    "fail_on_valid_churn": 22,
+    "fail_on_broken": 17,
+    "fail_on_broken_churn": 17
+   },
+   "B5_certain": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B6_unknown": {
+    "fail_on_valid": 4,
+    "fail_on_valid_churn": 4,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "B7_prompted_abstain": {
+    "fail_on_valid": 3,
+    "fail_on_valid_churn": 3,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "HCS_reference": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "gold_program": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B3_classifier": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B4_schema_risk": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "ens_calibrated": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B9_kind_mask": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   }
+  },
+  "eps_in=0.1,eps_out=0.1": {
+   "always_V": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "always_resolve": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "always_A": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "random_matched": {
+    "fail_on_valid": 12,
+    "fail_on_valid_churn": 15,
+    "fail_on_broken": 14,
+    "fail_on_broken_churn": 18
+   },
+   "B8_dawid_skene": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_single": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B1_unanimity": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_majority": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_syntactic": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B2_slots": {
+    "fail_on_valid": 22,
+    "fail_on_valid_churn": 22,
+    "fail_on_broken": 17,
+    "fail_on_broken_churn": 17
+   },
+   "B5_certain": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B6_unknown": {
+    "fail_on_valid": 4,
+    "fail_on_valid_churn": 4,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "B7_prompted_abstain": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 3,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "HCS_reference": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "gold_program": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B3_classifier": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B4_schema_risk": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "ens_calibrated": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B9_kind_mask": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   }
+  },
+  "eps_in=0.1,eps_out=0.2": {
+   "always_V": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "always_resolve": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "always_A": {
+    "fail_on_valid": null,
+    "fail_on_valid_churn": null,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "random_matched": {
+    "fail_on_valid": 19,
+    "fail_on_valid_churn": 33,
+    "fail_on_broken": 23,
+    "fail_on_broken_churn": 49
+   },
+   "B8_dawid_skene": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_single": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_unanimity": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_majority": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B1_syntactic": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B2_slots": {
+    "fail_on_valid": 20,
+    "fail_on_valid_churn": 20,
+    "fail_on_broken": 15,
+    "fail_on_broken_churn": 15
+   },
+   "B5_certain": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B6_unknown": {
+    "fail_on_valid": 8,
+    "fail_on_valid_churn": 8,
+    "fail_on_broken": null,
+    "fail_on_broken_churn": null
+   },
+   "B7_prompted_abstain": {
+    "fail_on_valid": 3,
+    "fail_on_valid_churn": 4,
+    "fail_on_broken": 3,
+    "fail_on_broken_churn": 3
+   },
+   "HCS_reference": {
+    "fail_on_valid": 6,
+    "fail_on_valid_churn": 6,
+    "fail_on_broken": 6,
+    "fail_on_broken_churn": 6
+   },
+   "gold_program": {
+    "fail_on_valid": 1,
+    "fail_on_valid_churn": 1,
+    "fail_on_broken": 1,
+    "fail_on_broken_churn": 1
+   },
+   "B3_classifier": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B4_schema_risk": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "ens_calibrated": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   },
+   "B9_kind_mask": {
+    "fail_on_valid": 2,
+    "fail_on_valid_churn": 2,
+    "fail_on_broken": 2,
+    "fail_on_broken_churn": 2
+   }
+  }
+ },
+ "pilot_break_even": {
+  "calib": {
+   "B1_single": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000303,
+     "3": 0.000451,
+     "5": 0.000599,
+     "10": 0.000969,
+     "20": 0.001709,
+     "50": 0.003929
+    }
+   },
+   "B1_majority": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000753,
+     "3": 0.000883,
+     "5": 0.001013,
+     "10": 0.001338,
+     "20": 0.001988,
+     "50": 0.003938
+    }
+   },
+   "B1_unanimity(B5 over samples)": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.00073,
+     "3": 0.000814,
+     "5": 0.000898,
+     "10": 0.001108,
+     "20": 0.001528,
+     "50": 0.002788
+    }
+   },
+   "B7_prompted_single": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000425,
+     "3": 0.000817,
+     "5": 0.001209,
+     "10": 0.002189,
+     "20": 0.004149,
+     "50": 0.010029
+    }
+   },
+   "B7_prompted_majority": {
+    "m_star": 6,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000555,
+     "3": 0.000289,
+     "5": 2.3e-05,
+     "10": -0.000642,
+     "20": -0.001972,
+     "50": -0.005962
+    }
+   },
+   "always_A": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.0,
+     "3": 0.0,
+     "5": 0.0,
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    }
+   },
+   "always_resolve": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000977,
+     "3": 0.002473,
+     "5": 0.003969,
+     "10": 0.007709,
+     "20": 0.015189,
+     "50": 0.037629
+    }
+   },
+   "B1_syntactic": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000235,
+     "3": 0.000247,
+     "5": 0.000259,
+     "10": 0.000289,
+     "20": 0.000349,
+     "50": 0.000529
+    }
+   },
+   "always_V": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000599,
+     "3": 0.001797,
+     "5": 0.002995,
+     "10": 0.00599,
+     "20": 0.01198,
+     "50": 0.02995
+    }
+   },
+   "HCS_reference(6 candidates)": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.001475,
+     "3": 0.001673,
+     "5": 0.001871,
+     "10": 0.002366,
+     "20": 0.003356,
+     "50": 0.006326
+    }
+   },
+   "gold_program": {
+    "m_star": 1,
+    "cost_by_m_vs_always_A": {
+     "1": -0.000776,
+     "3": -0.002786,
+     "5": -0.004796,
+     "10": -0.009821,
+     "20": -0.019871,
+     "50": -0.050021
+    }
+   },
+   "B2_slots": {
+    "m_star": 3,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000146,
+     "3": -2e-05,
+     "5": -0.000186,
+     "10": -0.000601,
+     "20": -0.001431,
+     "50": -0.003921
+    }
+   },
+   "B5_certain(cue interpretations)": {
+    "m_star": 15,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000213,
+     "3": 0.000181,
+     "5": 0.000149,
+     "10": 6.9e-05,
+     "20": -9.1e-05,
+     "50": -0.000571
+    }
+   },
+   "B6_unknown": {
+    "m_star": 3,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000136,
+     "3": -5e-05,
+     "5": -0.000236,
+     "10": -0.000701,
+     "20": -0.001631,
+     "50": -0.004421
+    }
+   },
+   "B8_dawid_skene": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000688,
+     "3": 0.000688,
+     "5": 0.000688,
+     "10": 0.000688,
+     "20": 0.000688,
+     "50": 0.000688
+    }
+   },
+   "random_matched": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.00124,
+     "3": 0.002344,
+     "5": 0.003448,
+     "10": 0.006208,
+     "20": 0.011728,
+     "50": 0.028288
+    }
+   },
+   "B3_classifier": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000321,
+     "3": 0.000505,
+     "5": 0.000689,
+     "10": 0.001149,
+     "20": 0.002069,
+     "50": 0.004829
+    }
+   },
+   "B4_schema_risk": {
+    "m_star": 3,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000148,
+     "3": -1.4e-05,
+     "5": -0.000176,
+     "10": -0.000581,
+     "20": -0.001391,
+     "50": -0.003821
+    }
+   }
+  },
+  "final": {
+   "B1_single": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000648,
+     "3": 0.001486,
+     "5": 0.002324,
+     "10": 0.004419,
+     "20": 0.008609,
+     "50": 0.021179
+    }
+   },
+   "B1_majority": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000976,
+     "3": 0.001552,
+     "5": 0.002128,
+     "10": 0.003568,
+     "20": 0.006448,
+     "50": 0.015088
+    }
+   },
+   "B1_unanimity(B5 over samples)": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.001075,
+     "3": 0.001849,
+     "5": 0.002623,
+     "10": 0.004558,
+     "20": 0.008428,
+     "50": 0.020038
+    }
+   },
+   "B7_prompted_single": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000498,
+     "3": 0.001036,
+     "5": 0.001574,
+     "10": 0.002919,
+     "20": 0.005609,
+     "50": 0.013679
+    }
+   },
+   "B7_prompted_majority": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.001093,
+     "3": 0.001903,
+     "5": 0.002713,
+     "10": 0.004738,
+     "20": 0.008788,
+     "50": 0.020938
+    }
+   },
+   "always_A": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.0,
+     "3": 0.0,
+     "5": 0.0,
+     "10": 0.0,
+     "20": 0.0,
+     "50": 0.0
+    }
+   },
+   "always_resolve": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.00175,
+     "3": 0.004792,
+     "5": 0.007834,
+     "10": 0.015439,
+     "20": 0.030649,
+     "50": 0.076279
+    }
+   },
+   "B1_syntactic": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000607,
+     "3": 0.001363,
+     "5": 0.002119,
+     "10": 0.004009,
+     "20": 0.007789,
+     "50": 0.019129
+    }
+   },
+   "always_V": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000761,
+     "3": 0.002283,
+     "5": 0.003805,
+     "10": 0.00761,
+     "20": 0.01522,
+     "50": 0.03805
+    }
+   },
+   "HCS_reference(6 candidates)": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.001458,
+     "3": 0.001622,
+     "5": 0.001786,
+     "10": 0.002196,
+     "20": 0.003016,
+     "50": 0.005476
+    }
+   },
+   "gold_program": {
+    "m_star": 1,
+    "cost_by_m_vs_always_A": {
+     "1": -0.000716,
+     "3": -0.002606,
+     "5": -0.004496,
+     "10": -0.009221,
+     "20": -0.018671,
+     "50": -0.047021
+    }
+   },
+   "B2_slots": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000342,
+     "3": 0.000568,
+     "5": 0.000794,
+     "10": 0.001359,
+     "20": 0.002489,
+     "50": 0.005879
+    }
+   },
+   "B5_certain(cue interpretations)": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000655,
+     "3": 0.001507,
+     "5": 0.002359,
+     "10": 0.004489,
+     "20": 0.008749,
+     "50": 0.021529
+    }
+   },
+   "B6_unknown": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.00089,
+     "3": 0.002212,
+     "5": 0.003534,
+     "10": 0.006839,
+     "20": 0.013449,
+     "50": 0.033279
+    }
+   },
+   "B8_dawid_skene": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.001104,
+     "3": 0.001936,
+     "5": 0.002768,
+     "10": 0.004848,
+     "20": 0.009008,
+     "50": 0.021488
+    }
+   },
+   "random_matched": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.001519,
+     "3": 0.003181,
+     "5": 0.004843,
+     "10": 0.008998,
+     "20": 0.017308,
+     "50": 0.042238
+    }
+   },
+   "B3_classifier": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000722,
+     "3": 0.001708,
+     "5": 0.002694,
+     "10": 0.005159,
+     "20": 0.010089,
+     "50": 0.024879
+    }
+   },
+   "B4_schema_risk": {
+    "m_star": null,
+    "cost_by_m_vs_always_A": {
+     "1": 0.000708,
+     "3": 0.001666,
+     "5": 0.002624,
+     "10": 0.005019,
+     "20": 0.009809,
+     "50": 0.024179
+    }
+   }
+  }
+ },
+ "budget": {
+  "usd_per_program": 0.000229,
+  "price_basis": "gpt-6-luna; measured pilot prompt/output tokens",
+  "full_study": {
+   "conversations": {
+    "train": 140,
+    "dev": 60,
+    "calib": 800,
+    "final": 300
+   },
+   "programs_usd": 1.33,
+   "baseline_extractions_usd": 1.19,
+   "optional_api_teacher_samples_usd": 0.77,
+   "paraphrases_usd": 0.3,
+   "end_to_end_replay_usd": 1.21,
+   "total_usd": 4.8
+  },
+  "calibration_clusters_available": 267,
+  "note": "800 calibration conversations can be drawn fresh on the 267 calibration routes (guarantee then covers that route population); a route-level guarantee would need more routes.",
+  "paid_feasibility_test_usd": 0.41
+ }
+}

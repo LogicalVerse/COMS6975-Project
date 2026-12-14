@@ -1,0 +1,43 @@
+{
+ "checked": "2026-12-13, official OpenAI pages only; no API calls",
+ "gpt-4o-mini": {
+  "status": "deprecated",
+  "shutdown": "2027-01-14",
+  "notice": "2026-10-14",
+  "recommended_replacement": "gpt-6-luna",
+  "source": "https://developers.openai.com/api/docs/deprecations"
+ },
+ "candidates": {
+  "gpt-6-luna": {
+   "status": "available",
+   "usd_per_1M_input": 0.1,
+   "usd_per_1M_output": 0.5,
+   "cached_input": 0.01,
+   "batch": "50% of standard",
+   "source": "https://developers.openai.com/api/docs/models/gpt-6-luna.md"
+  },
+  "gpt-5-nano": {
+   "usd_per_1M_input": 0.05,
+   "usd_per_1M_output": 0.4,
+   "note": "current docs recommend GPT-6 Luna for new cost-sensitive workloads",
+   "source": "https://developers.openai.com/api/docs/models/gpt-5-nano"
+  },
+  "gpt-5-mini": {
+   "status": "shut down (model page)",
+   "source": "https://developers.openai.com/api/docs/models/gpt-5-mini"
+  },
+  "gpt-4.1-mini": {
+   "status": "deprecated (model page)",
+   "usd_per_1M_input": 0.4,
+   "usd_per_1M_output": 1.6,
+   "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+  },
+  "gpt-4.1-nano": {
+   "status": "shut down (model page)",
+   "source": "https://developers.openai.com/api/docs/models/gpt-4.1-nano"
+  }
+ },
+ "selected": "gpt-6-luna",
+ "why": "official replacement for gpt-4o-mini; available; $0.10/$0.50 per 1M tokens vs gpt-4o-mini $0.15/$0.60 (input price ratio 0.67, output 0.83). Re-verify status and price on the day of any paid run.",
+ "consequence": "pass 1-5 replay costs were measured on gpt-4o-mini; agent behaviour on gpt-6-luna is unmeasured, so action costs/success priors are re-priced by token ratio only and labelled as such."
+}

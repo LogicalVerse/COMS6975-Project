@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-14",
+ "machine": "MacBook Air M4, 16 GB, fanless",
+ "model": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+ "mlx_lm": "0.32.2",
+ "setup": "SFT on dataset v2 abstain targets (compact prompt ~290 tokens, target ~80-150), batch 4, 16 LoRA layers, grad checkpointing, prompt masked; then batched generation with the adapter",
+ "result": {
+  "iters": 150,
+  "wall_seconds": 1271.1,
+  "returncode": 0,
+  "sec_per_iter_first_reports": [
+   7.68,
+   7.75,
+   6.99
+  ],
+  "sec_per_iter_last_reports": [
+   8.85,
+   8.81,
+   10.02
+  ],
+  "train_loss_first_last": [
+   0.466,
+   0.083
+  ],
+  "peak_rss_gb": 1.18,
+  "programs_per_min_batch8": 51.8,
+  "programs_per_min_batch16": 54.4
+ },
+ "notes": [
+  "Step time rose from ~7.5 s to ~9-10 s over 21 minutes: ~25-30% thermal slowdown on the fanless Air.",
+  "peak_rss_gb is process RSS; MLX unified-memory GPU buffers may not all be counted.",
+  "Training loss fell 0.466 -> 0.083 in 150 steps (benchmark run, not a study run)."
+ ],
+ "projected_hours_one_seed": {
+  "sft (1000 ex x 2 epochs, ~500 steps @ ~9 s)": 1.25,
+  "rft (3 rounds: 1200 samples @ ~53/min + ~100 LoRA steps each)": 2.0,
+  "eval per run (ID splits k=5: ~5.8k programs @ ~53/min)": 1.8,
+  "eval per run (all shift splits k=5: ~4.5k programs)": 1.4,
+  "all five pre-registered runs, one seed": "about 20-22 h"
+ }
+}

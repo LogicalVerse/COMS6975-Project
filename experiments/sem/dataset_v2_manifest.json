@@ -1,0 +1,136 @@
+{
+ "version": "v2",
+ "built_seconds": 112.9,
+ "small": false,
+ "sizes": {
+  "train_routes": 200,
+  "train_per_route": 5,
+  "dev_routes": 60,
+  "dev_per_route": 2,
+  "id_pool_routes": 207,
+  "calib_per_route": 4,
+  "test_id_per_route": 1,
+  "ood_routes_each": 90
+ },
+ "events_per_set": {
+  "reward": 20,
+  "sel": 10,
+  "eval": 20
+ },
+ "generator": "recover/sem/domain_v2.py on the frozen v1 spec generator (recover/sem/domain.py)",
+ "language_note": "Templated (two phrase families) plus TravelPlanner's synthetic queries and NATURAL PLAN templates; test_para adds local-model paraphrases. No real user conversations.",
+ "splits": {
+  "train": {
+   "conversations": 1000,
+   "routes": 200,
+   "eval_events": 0,
+   "eval_broken_share": null,
+   "undetermined_requirements": 313,
+   "sha256": "d8031ab864cd698e135451486e669c4474b92b7b5ccaaadf76919edd6e3b0070"
+  },
+  "dev": {
+   "conversations": 120,
+   "routes": 60,
+   "eval_events": 2400,
+   "eval_broken_share": 0.392,
+   "undetermined_requirements": 47,
+   "sha256": "53b36934c750e77c7be958f2ffbc3ce92aeff79aa6658db429061c7c5b38fe35"
+  },
+  "calib": {
+   "conversations": 828,
+   "routes": 207,
+   "eval_events": 16560,
+   "eval_broken_share": 0.404,
+   "undetermined_requirements": 245,
+   "sha256": "37364420992a29c68bb7804115d28906707c00200866c954ebac769cd9e45c19"
+  },
+  "test_id": {
+   "conversations": 207,
+   "routes": 207,
+   "eval_events": 4140,
+   "eval_broken_share": 0.401,
+   "undetermined_requirements": 77,
+   "sha256": "23593a40a264014c842097518b26db2ab7b04921c98b49ea94d652189fe48fea"
+  },
+  "ood_route": {
+   "conversations": 90,
+   "routes": 90,
+   "eval_events": 1800,
+   "eval_broken_share": 0.396,
+   "undetermined_requirements": 27,
+   "sha256": "e3272a7cdf9ddaad2e90241229ee9d494d536e3b8ba095c3947031b5772d608b"
+  },
+  "ood_lang": {
+   "conversations": 90,
+   "routes": 90,
+   "eval_events": 1800,
+   "eval_broken_share": 0.408,
+   "undetermined_requirements": 35,
+   "sha256": "be1da13e70979421ec5f4cee32b24e9af109f0f76989919431af9e4d3ffd231c"
+  },
+  "ood_kind": {
+   "conversations": 90,
+   "routes": 90,
+   "eval_events": 1800,
+   "eval_broken_share": 0.394,
+   "undetermined_requirements": 40,
+   "sha256": "57bb33a6e16f50201db2a031559c0e700789dd3d814d65b1ad8243a0a1db4855"
+  },
+  "ood_attr": {
+   "conversations": 90,
+   "routes": 90,
+   "eval_events": 1800,
+   "eval_broken_share": 0.389,
+   "undetermined_requirements": 30,
+   "sha256": "d84286c078e973ec73276181a60b3a4c1a6f014bda2a39dd964545afc04ce00f"
+  },
+  "ood_event": {
+   "conversations": 90,
+   "routes": 90,
+   "eval_events": 1800,
+   "eval_broken_share": 0.399,
+   "undetermined_requirements": 33,
+   "sha256": "97bc5eb698890ddcefddf104a590cc4949161c047266e2f597715a5eebf2d010"
+  },
+  "tp3": {
+   "conversations": 56,
+   "routes": 56,
+   "eval_events": 1120,
+   "eval_broken_share": 0.214,
+   "undetermined_requirements": 0,
+   "sha256": "506fc0bc0478f602260092dd7c2d076e663e6e43cde91f3efd0fc7028aa4d090"
+  },
+  "cal_train": {
+   "conversations": 611,
+   "routes": 611,
+   "eval_events": 6110,
+   "eval_broken_share": 0.336,
+   "undetermined_requirements": 0,
+   "sha256": "2efea8fa41d9512236ae57190c5f79e8dcfa41a3be16df97bbf0c57f0ad96586"
+  },
+  "cal_dev": {
+   "conversations": 88,
+   "routes": 88,
+   "eval_events": 880,
+   "eval_broken_share": 0.375,
+   "undetermined_requirements": 0,
+   "sha256": "5f15e1d7f3e3ef0da0eb51efe9f2fafdb35a3c997734414d37073c3f1739a072"
+  },
+  "cal_calib": {
+   "conversations": 196,
+   "routes": 196,
+   "eval_events": 1960,
+   "eval_broken_share": 0.344,
+   "undetermined_requirements": 0,
+   "sha256": "cf6bec80e2550f0648f0b7467b67ddbedc4e619a8090e38492f508c2a135d4a6"
+  },
+  "cal_test": {
+   "conversations": 105,
+   "routes": 105,
+   "eval_events": 1050,
+   "eval_broken_share": 0.344,
+   "undetermined_requirements": 0,
+   "sha256": "8a865a0fbcf8cf33895ad46da8e3c2cc7e46a6b36c046cddb2221f4b758ae177"
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "source": "google-deepmind/natural-plan data/calendar_scheduling.json (untrusted, read-only)",
+ "stats": {
+  "instances": 1000,
+  "gold_satisfies_parsed": 1000,
+  "fully_parsed_and_gold_consistent": 1000,
+  "dsl_booked_valid": 1000,
+  "dsl_events": 10000,
+  "dsl_recompiled_agrees": 10000,
+  "dsl_stale_program_agrees": 7852,
+  "events_broken": 3511,
+  "n_busy_intervals": 16156,
+  "n_preferences": 752
+ },
+ "fully_parsed_rate": 1.0,
+ "top_unmatched_sentence_shapes": [],
+ "gold_failures": [],
+ "constraint_kinds": [
+  "busy interval",
+  "work hours",
+  "duration",
+  "allowed days",
+  "no-meeting day",
+  "not after HH:MM",
+  "not before HH:MM"
+ ],
+ "dsl_check": {
+  "booked_slot_valid_under_gold_program": 1000,
+  "events": 10000,
+  "broken_events": 3511,
+  "recompiled_program_agrees_with_checker": 10000,
+  "stale_compiled_program_agrees_with_checker": 7852,
+  "note": "busy-table events are visible to a compiled program (it reads the busy table); preference events are not, so a stale program errs on them unless it abstains"
+ },
+ "note": "Heterogeneity is low: every instance uses the same few kinds, which fit a fixed slot schema. Use as a program-level control, not as a domain where open-vocabulary induction is needed."
+}

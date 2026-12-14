@@ -5,6 +5,19 @@ COMS6975 (Agentic Capability and Reliability, Fall 2026) — Ayush Verma, Arya S
 **Research question:** at equal acquisition cost, can targeted (decision-aware) replay learn compact memory and
 recovery policies more efficiently than passive collection, random replay, or uncertainty sampling?
 
+**Status (2026-12-13): new research direction, SEM.**
+- **The direction.** The team chose Selective Executable Memory (SEM) as an ICML 2027 method direction. A generator
+  writes typed DSL programs with abstention conditions; each program is compiled once and returns VALID, BROKEN or
+  ABSTAIN for each later event.
+- **What was done.** The offline feasibility study is done ($0, no training).
+- **Outcome.** The pre-declared rule says **do not run the paid test yet**:
+  - headroom for learned abstention is not shown;
+  - on real local-model outputs nothing breaks even against always-retrieve;
+  - real program false-approval rates are mostly above the 5% target.
+- **Independent ICML-style review:** 2/10, strong reject; not at ICML level yet. See `HANDOFF.md`, "ICML readiness".
+- **More detail:** [SEM offline feasibility](#4-sem-offline-feasibility-2026-12-13), `experiments/sem/findings.txt`,
+  and `HANDOFF.md`. Claude Code users: `CLAUDE.md` holds the shared context.
+
 **Status (2026-11-26):** two more passes extend the study beyond flights.
 - **Pass 4:** restaurants only, and flight + hotel + restaurant trips, on fresh TravelPlanner routes and cities.
 - **Pass 5:** a new **Schema Agent**, which reads each request and builds its booking schema, against a fixed-schema
@@ -160,9 +173,30 @@ Pass 5 was **not frozen or pre-registered,** so treat it as a paired comparison,
 | **Fixed schema vs Schema Agent v2** | 210 requests per system (7 request types × 30) on unseen routes; 293 and 332 change points | Does reading the request first give more valid plans, for any mix of flight, hotel and dinner? | Valid first plans 82.4% → **94.3%** (+11.9 points [+6.7, +17.6]). End-to-end success 77.4% → 88.7% (+11.3 [+6.2, +17.1]). Missed parts 14.8% → 4.3%. Recovery J 0.228 → 0.195 (−0.030 [−0.059, −0.004]). The Schema Agent named exactly the right parts 98.1% of the time. | `experiments/pass5/REPORT.md` |
 | By request type | 30 requests per type | Where the gain comes from | Large gains for hotel + dinner (43% → 100% valid), hotel only (73% → 90%) and flight + hotel (93% → 100%). Ties for flight only, dinner only and flight + dinner. One weakness: hotel-only recovery J 0.410 against 0.242. | `experiments/pass5/REPORT.md` |
 
+### 4. SEM offline feasibility (2026-12-13)
+
+**Setup.**
+- **Method:** SEM, a program generator with in-program abstention.
+- **Domains:**
+  - an open-requirement travel generator over the full TravelPlanner tables: 925 routes, 14 requirement kinds (3 held
+    out, plus 1 over a catalog attribute new to the final side), multi-user, multi-session, relayed, revised and
+    hedged statements;
+  - NATURAL PLAN calendar as a control.
+- **Spend:** $0; nothing trained.
+- **Code:** `recover/sem/`. **Outputs:** `experiments/sem/` (start with `findings.txt`).
+- **How to run:** `GETTING_STARTED.md` section 14.
+
+| Test | Size | What it checked | Result | Where |
+|---|---|---|---|---|
+| Certification simulation | 200 reps per setting, clustered errors | Can P(broken \| VALID) and P(VALID \| broken) be certified per conversation at 1/3/5%? | 1% infeasible. At 5% the primary (pooled betting) test needs ~400-800 conversations at true risk delta/2. Validity holds (worst null certification rate ≤ alpha within Monte Carlo error). | `calibration_feasibility.*` |
+| Simulated headroom grid | 140/60/267/300 conversations (train/dev/calib/final), 5 error settings, k=5 | Do deterministic or post-hoc controls already capture what learned abstention could? | Sensitivity map only. Counting compile cost over 20 events, the best certified deployable system is 4.0-8.4% above the gold program at out-of-set error ≤ 10%, and 22% at 20%. Simulated error rates are 20-40x below real ones. | `headroom_simulated.*` |
+| Local-model pilot | Qwen2.5-Coder-3B-4bit via MLX, 60 conversations, k=3, 2 prompt variants plus extractions | The same question on real outputs | Errors are systematic: majority repeats 10/14 false approvals, prompted abstention catches 0/14. A correct program would be ~55% cheaper than always-retrieve, but no deployable system is detectably below always-retrieve. | `local_pilot_*.json` |
+| Calendar through the same DSL | 1,000 NATURAL PLAN instances, 10,000 events | Does the DSL and executor carry over? | 1000/1000 parsed. A recompiled program agrees with the checker on 10,000/10,000 events; a stale one on 78.5%. | `calendar_parse.json` |
+| Pre-declared rule | from the above | Run the ≤ $3 paid test? | **No**: (a) holds with a caveat (real false-approval rates exceed 5%), (b) not shown, (c) fails, (d) holds (full study ~$4.8). | `feasibility_summary.json` |
+
 ### Offline code tests
 
-**129 tests pass**, with no API calls, in about 2 minutes (rechecked 2026-12-01):
+**181 tests pass**, with no API calls, in a few minutes (rechecked 2026-12-14):
 
 ```bash
 export PYTHONPATH="$PWD"
@@ -171,6 +205,7 @@ export PYTHONPATH="$PWD"
 
 | Area | Files | Tests |
 |---|---|---|
+| SEM: DSL, domain, calibration, systems (incl. property tests) | `test_sem_dsl.py`, `test_sem_domain.py`, `test_sem_calibrate.py`, `test_sem_systems.py` | 41 |
 | Passes 4-5: multi-part domains and the Schema Agent | `test_multi.py`, `test_general.py` | 22 |
 | Replay acquisition | `test_acquire.py` | 36 |
 | Learning and controllers | `test_learning.py`, `test_learning_pipeline.py` | 20 |
@@ -379,6 +414,10 @@ experiments/               plan, manifests, seal, results, figures, sample promp
   heldout/                 third-pass preregistration (DRAFT) and readiness audit
   review/                  post-seal exploratory reanalysis; protocol_changes.json logs defects and withdrawn claims
 data/                      (git-ignored) downloads, tables, ledger, working results
+  sem/                     SEM offline feasibility: DSL + interpreter, open-requirement generator, checker, events,
+                           solver, baselines, clustered calibration, cost model, local-model pilot, calendar
+experiments/sem/           SEM results (findings.txt first), frozen baseline hashes, prior art, formulation
+CLAUDE.md                  context Claude Code loads in this repo (direction, rules, commands)
 setup.sh                   one-command setup; GETTING_STARTED.md is the guide for new people
 ```
 
@@ -795,6 +834,14 @@ Learning and evaluation
 - **Live app:** one change at a time from the original checkpoint context, no airline data, and no real booking.
 
 ## Things to be done
+
+**SEM (from 2026-12-13; details in HANDOFF.md, "SEM: decisions pending"):**
+- Decide the next step under the negative feasibility verdict. Options: a ≤ $0.5 descriptive measurement of a strong
+  model's error structure (gpt-6-luna), a reframing, or another venue.
+- If continuing: get more calibration clusters (several conversations per route, or more routes), a real external
+  language source, and an actual trained generator, compared against B1-B10.
+- Have a statistician check the linearized clustered Learn-then-Test construction (`recover/sem/calibrate.py`).
+
 
 1. **Finish the final report.** `report/report.tex` was rewritten after the review as a measurement study.
    `report/report.pdf` is older and must be recompiled. Check it against the course format, and read the cited papers in full.
