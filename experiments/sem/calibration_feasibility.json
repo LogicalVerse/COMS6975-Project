@@ -1,0 +1,1410 @@
+{
+ "power_target": 0.8,
+ "alpha": 0.05,
+ "min_n_conv": [
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 200
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 200
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "FA",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 200
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 200
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 200
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 200
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "FA",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.01,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 200
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 200
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.03,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 1600
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.0,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 100
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 5,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.0,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "betting",
+   "min_n_conv_for_power": 800
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "hb",
+   "min_n_conv_for_power": ">1600"
+  },
+  {
+   "risk": "MV",
+   "delta": 0.05,
+   "risk_over_delta": 0.5,
+   "events_per_conv": 20,
+   "icc": 0.3,
+   "method": "subsample",
+   "min_n_conv_for_power": 400
+  }
+ ],
+ "max_null_cert_rate": {
+  "FA,delta=0.01,x1.0,m=5,icc=0.0,subsample": 0.05,
+  "FA,delta=0.01,x1.0,m=5,icc=0.3,betting": 0.0,
+  "FA,delta=0.01,x1.0,m=5,icc=0.3,hb": 0.0,
+  "FA,delta=0.01,x1.0,m=20,icc=0.0,betting": 0.0,
+  "FA,delta=0.01,x1.0,m=20,icc=0.0,hb": 0.0,
+  "FA,delta=0.01,x1.0,m=20,icc=0.0,subsample": 0.035,
+  "FA,delta=0.01,x1.2,m=5,icc=0.0,betting": 0.0,
+  "FA,delta=0.01,x1.2,m=5,icc=0.0,hb": 0.0,
+  "FA,delta=0.01,x1.2,m=5,icc=0.0,subsample": 0.025,
+  "FA,delta=0.01,x1.2,m=5,icc=0.3,betting": 0.0,
+  "FA,delta=0.01,x1.2,m=5,icc=0.3,hb": 0.0,
+  "FA,delta=0.01,x1.2,m=5,icc=0.3,subsample": 0.05,
+  "FA,delta=0.01,x1.2,m=20,icc=0.0,betting": 0.0,
+  "FA,delta=0.01,x1.2,m=20,icc=0.0,hb": 0.0,
+  "FA,delta=0.01,x1.2,m=20,icc=0.0,subsample": 0.005,
+  "FA,delta=0.01,x1.2,m=20,icc=0.3,betting": 0.0,
+  "FA,delta=0.01,x1.2,m=20,icc=0.3,hb": 0.0,
+  "FA,delta=0.01,x1.2,m=20,icc=0.3,subsample": 0.035,
+  "FA,delta=0.03,x1.0,m=5,icc=0.0,betting": 0.025,
+  "FA,delta=0.03,x1.0,m=5,icc=0.0,hb": 0.0,
+  "FA,delta=0.03,x1.0,m=5,icc=0.0,subsample": 0.06,
+  "FA,delta=0.03,x1.2,m=5,icc=0.0,betting": 0.0,
+  "FA,delta=0.03,x1.2,m=5,icc=0.0,hb": 0.0,
+  "FA,delta=0.03,x1.2,m=5,icc=0.0,subsample": 0.015,
+  "FA,delta=0.03,x1.2,m=5,icc=0.3,betting": 0.0,
+  "FA,delta=0.03,x1.2,m=5,icc=0.3,hb": 0.0,
+  "FA,delta=0.03,x1.2,m=5,icc=0.3,subsample": 0.03,
+  "FA,delta=0.03,x1.2,m=20,icc=0.0,betting": 0.0,
+  "FA,delta=0.03,x1.2,m=20,icc=0.0,hb": 0.0,
+  "FA,delta=0.03,x1.2,m=20,icc=0.0,subsample": 0.025,
+  "FA,delta=0.03,x1.2,m=20,icc=0.3,betting": 0.0,
+  "FA,delta=0.03,x1.2,m=20,icc=0.3,hb": 0.0,
+  "FA,delta=0.03,x1.2,m=20,icc=0.3,subsample": 0.045,
+  "FA,delta=0.05,x1.0,m=5,icc=0.0,betting": 0.025,
+  "FA,delta=0.05,x1.0,m=5,icc=0.0,hb": 0.0,
+  "FA,delta=0.05,x1.0,m=5,icc=0.0,subsample": 0.05,
+  "FA,delta=0.05,x1.0,m=20,icc=0.0,betting": 0.0,
+  "FA,delta=0.05,x1.0,m=20,icc=0.0,hb": 0.0,
+  "FA,delta=0.05,x1.0,m=20,icc=0.0,subsample": 0.055,
+  "FA,delta=0.05,x1.0,m=20,icc=0.3,betting": 0.015,
+  "FA,delta=0.05,x1.0,m=20,icc=0.3,hb": 0.0,
+  "FA,delta=0.05,x1.2,m=5,icc=0.0,betting": 0.0,
+  "FA,delta=0.05,x1.2,m=5,icc=0.0,hb": 0.0,
+  "FA,delta=0.05,x1.2,m=5,icc=0.0,subsample": 0.005,
+  "FA,delta=0.05,x1.2,m=5,icc=0.3,betting": 0.0,
+  "FA,delta=0.05,x1.2,m=5,icc=0.3,hb": 0.0,
+  "FA,delta=0.05,x1.2,m=5,icc=0.3,subsample": 0.035,
+  "FA,delta=0.05,x1.2,m=20,icc=0.0,betting": 0.0,
+  "FA,delta=0.05,x1.2,m=20,icc=0.0,hb": 0.0,
+  "FA,delta=0.05,x1.2,m=20,icc=0.0,subsample": 0.015,
+  "FA,delta=0.05,x1.2,m=20,icc=0.3,betting": 0.0,
+  "FA,delta=0.05,x1.2,m=20,icc=0.3,hb": 0.0,
+  "FA,delta=0.05,x1.2,m=20,icc=0.3,subsample": 0.025,
+  "MV,delta=0.01,x1.0,m=5,icc=0.0,betting": 0.0,
+  "MV,delta=0.01,x1.0,m=5,icc=0.0,hb": 0.0,
+  "MV,delta=0.01,x1.0,m=5,icc=0.3,betting": 0.0,
+  "MV,delta=0.01,x1.0,m=5,icc=0.3,hb": 0.0,
+  "MV,delta=0.01,x1.0,m=5,icc=0.3,subsample": 0.045,
+  "MV,delta=0.01,x1.0,m=20,icc=0.0,betting": 0.0,
+  "MV,delta=0.01,x1.0,m=20,icc=0.0,hb": 0.0,
+  "MV,delta=0.01,x1.0,m=20,icc=0.3,betting": 0.0,
+  "MV,delta=0.01,x1.0,m=20,icc=0.3,hb": 0.0,
+  "MV,delta=0.01,x1.0,m=20,icc=0.3,subsample": 0.04,
+  "MV,delta=0.01,x1.2,m=5,icc=0.0,betting": 0.0,
+  "MV,delta=0.01,x1.2,m=5,icc=0.0,hb": 0.0,
+  "MV,delta=0.01,x1.2,m=5,icc=0.0,subsample": 0.02,
+  "MV,delta=0.01,x1.2,m=5,icc=0.3,betting": 0.0,
+  "MV,delta=0.01,x1.2,m=5,icc=0.3,hb": 0.0,
+  "MV,delta=0.01,x1.2,m=5,icc=0.3,subsample": 0.025,
+  "MV,delta=0.01,x1.2,m=20,icc=0.0,betting": 0.0,
+  "MV,delta=0.01,x1.2,m=20,icc=0.0,hb": 0.0,
+  "MV,delta=0.01,x1.2,m=20,icc=0.0,subsample": 0.02,
+  "MV,delta=0.01,x1.2,m=20,icc=0.3,betting": 0.0,
+  "MV,delta=0.01,x1.2,m=20,icc=0.3,hb": 0.0,
+  "MV,delta=0.01,x1.2,m=20,icc=0.3,subsample": 0.025,
+  "MV,delta=0.03,x1.0,m=5,icc=0.0,subsample": 0.05,
+  "MV,delta=0.03,x1.2,m=5,icc=0.0,betting": 0.0,
+  "MV,delta=0.03,x1.2,m=5,icc=0.0,hb": 0.0,
+  "MV,delta=0.03,x1.2,m=5,icc=0.0,subsample": 0.01,
+  "MV,delta=0.03,x1.2,m=5,icc=0.3,betting": 0.0,
+  "MV,delta=0.03,x1.2,m=5,icc=0.3,hb": 0.0,
+  "MV,delta=0.03,x1.2,m=5,icc=0.3,subsample": 0.02,
+  "MV,delta=0.03,x1.2,m=20,icc=0.0,betting": 0.0,
+  "MV,delta=0.03,x1.2,m=20,icc=0.0,hb": 0.0,
+  "MV,delta=0.03,x1.2,m=20,icc=0.0,subsample": 0.02,
+  "MV,delta=0.03,x1.2,m=20,icc=0.3,betting": 0.0,
+  "MV,delta=0.03,x1.2,m=20,icc=0.3,hb": 0.0,
+  "MV,delta=0.03,x1.2,m=20,icc=0.3,subsample": 0.02,
+  "MV,delta=0.05,x1.2,m=5,icc=0.0,betting": 0.0,
+  "MV,delta=0.05,x1.2,m=5,icc=0.0,hb": 0.0,
+  "MV,delta=0.05,x1.2,m=5,icc=0.0,subsample": 0.02,
+  "MV,delta=0.05,x1.2,m=5,icc=0.3,betting": 0.0,
+  "MV,delta=0.05,x1.2,m=5,icc=0.3,hb": 0.0,
+  "MV,delta=0.05,x1.2,m=5,icc=0.3,subsample": 0.015,
+  "MV,delta=0.05,x1.2,m=20,icc=0.0,betting": 0.0,
+  "MV,delta=0.05,x1.2,m=20,icc=0.0,hb": 0.0,
+  "MV,delta=0.05,x1.2,m=20,icc=0.0,subsample": 0.025,
+  "MV,delta=0.05,x1.2,m=20,icc=0.3,betting": 0.0,
+  "MV,delta=0.05,x1.2,m=20,icc=0.3,hb": 0.0,
+  "MV,delta=0.05,x1.2,m=20,icc=0.3,subsample": 0.005
+ },
+ "worst_null_cert_rate": 0.06,
+ "status": "SIMULATED (error model, not real program outputs)",
+ "seed": 0,
+ "reps": 200,
+ "seconds": 7.9,
+ "model": "per conversation: m events, broken w.p. 0.35, valid events approved w.p. 0.80, broken events approved w.p. q_c ~ Beta(mean, ICC). FA rows set the mean so that the pooled FA = ratio*delta; MV rows set the mean miss rate = ratio*delta. Each risk is tested alone (joint certification needs both)."
+}

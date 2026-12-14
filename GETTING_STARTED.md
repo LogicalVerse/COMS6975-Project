@@ -3,6 +3,10 @@
 For anyone new to this repo. Follow it top to bottom: you will have the system running in about 15 minutes, for about
 3 cents of API credit if you try every sample. For results and research detail, see [README.md](README.md).
 
+**Current research direction (2026-12-13): SEM, an ICML 2027 method paper.** The offline feasibility work is done.
+See [section 14](#14-sem-offline-feasibility-icml-2027-direction) to run it, `experiments/sem/findings.txt` for the
+outcome, and `CLAUDE.md` for the context Claude Code loads in this repo.
+
 ## 1. What this project is
 
 When several AI agents work on a task and something changes partway through, should they carry on, re-check, or redo
@@ -49,8 +53,9 @@ cd COMS6975-Project
 If `python3.11` is not installed, use the version you have: `PYTHON=python3.12 ./setup.sh`.
 
 `setup.sh` is safe to run again. It creates `.venv`, installs everything, creates `.env`, starts PostgreSQL, creates the
-databases, downloads the flight data, and runs the offline tests. It should end with a line like `106 passed` and `Done.` `requirements-lock.txt` lists the exact package versions of a
-fresh Python 3.12 environment that passed every test, if you need to match it.
+databases, downloads the flight data and the full TravelPlanner sandbox database (59 MB, needed by passes 3-5 and
+SEM), and runs the offline tests. It should end with a line like `181 passed` and `Done.` `requirements-lock.txt`
+lists the exact package versions of a fresh Python 3.12 environment that passed every test, if you need to match it.
 
 Then add your key to `.env` (never commit this file):
 
@@ -340,6 +345,9 @@ resumed from a dump.
 | `experiments/` | Plan, manifests, seal, results, figures, sample prompts, controller | Yes |
 | `experiments/heldout/` | Third-pass preregistration (draft) and readiness audit | Yes |
 | `experiments/review/`, `protocol_changes.json` | Post-seal review: exploratory reanalysis, defects, withdrawn claims | Yes |
+| `recover/sem/`, `tests/test_sem_*.py` | SEM offline feasibility code and tests (section 14) | Yes |
+| `experiments/sem/` | SEM results: `findings.txt` first, then `feasibility_summary.json` | Yes |
+| `CLAUDE.md` | Context Claude Code loads automatically in this repo | Yes |
 | `data/` | Downloads, flight tables, ledger, working files | No |
 | `.env` | Your key and settings | **No, never** |
 | `.venv/` | Python environment | No |
@@ -366,7 +374,7 @@ Agent-written code runs in a subprocess on your machine. Its environment is scru
 
 ## 12. You are set up when
 
-- [ ] `./setup.sh` ends with `106 passed` and `Done.` (the count may grow)
+- [ ] `./setup.sh` ends with `181 passed` and `Done.` (the count may grow)
 - [ ] `.env` has your key, and `git status` does not list it
 - [ ] The Ravi and Priya trip gives `"valid": true`
 - [ ] A change to a booked flight gives an `action` and a plan
@@ -460,3 +468,87 @@ uncommitted changes, and `freeze` records the commit.
 
 This flow has been tested end to end offline with a stand-in team (`tests/test_heldout.py`), but never with real model
 calls. Treat the pilot as the first real check before spending more.
+
+## 14. SEM offline feasibility (ICML 2027 direction)
+
+**What it is.** SEM (Selective Executable Memory) is the method direction chosen on 2026-12-13:
+- A generator turns a conversation plus the public tool catalog into a typed DSL program: constraints, dependencies
+  and abstention conditions.
+- The program is compiled once. For every later event it answers VALID (no LLM call), BROKEN (repair) or ABSTAIN
+  (re-validate).
+
+This section runs the offline feasibility study that decides whether a paid test and training are worth it. Everything
+here is free; nothing calls an API.
+
+### Setup (once)
+
+`setup.sh` installs everything and downloads the full database. To do it by hand without Docker (SEM needs no
+PostgreSQL):
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -r MetaAgent/requirements.txt && .venv/bin/pip install -e MetaAgent
+.venv/bin/pip install numpy pandas scipy scikit-learn "sqlalchemy>=2" "psycopg[binary]" mcp matplotlib requests \
+    pytest hypothesis
+export PYTHONPATH="$PWD"
+.venv/bin/python -c "from recover.data import travelplanner as tp; tp.download(); tp.download_database()"
+```
+
+Check the database: about 3.8M flights, 5,047 accommodations, 9,551 restaurants. `experiments/sem/env.json` records
+the counts and the zip hash we used.
+
+**Calendar data (optional, for the calendar check).** NATURAL PLAN is external and untrusted: keep it in its own
+folder and only read it with `json.load`.
+
+```bash
+mkdir -p data/natural_plan_untrusted
+curl -sSL -o data/natural_plan_untrusted/calendar_scheduling.json \
+  https://raw.githubusercontent.com/google-deepmind/natural-plan/main/data/calendar_scheduling.json
+```
+
+### Run it, in this order
+
+| Step | Command | Time | Writes |
+|---|---|---|---|
+| Tests | `.venv/bin/python -m pytest -q` | ~2 min | (181 pass) |
+| 1. Certification power and validity (simulated) | `.venv/bin/python -m recover.sem.feasibility calibration` | ~10 s | `experiments/sem/calibration_feasibility.*` |
+| 2. Simulated headroom grid | `.venv/bin/python -m recover.sem.feasibility headroom` | ~2 min | `experiments/sem/headroom_simulated.*` |
+| 3. Calendar through the same DSL | `.venv/bin/python -m recover.sem.calendar check data/natural_plan_untrusted/calendar_scheduling.json` | ~1 min | `experiments/sem/calendar_parse.json` |
+| 4. Score the local-model pilot | `.venv/bin/python -m recover.sem.pilot` | ~3 min | `experiments/sem/local_pilot_results.json` |
+| 5. Break-even and budget | `.venv/bin/python -m recover.sem.feasibility costs` | seconds | `experiments/sem/costs_budget.json` |
+| 6. Evaluate the pre-declared rule | `.venv/bin/python -m recover.sem.feasibility summary` | seconds | `experiments/sem/feasibility_summary.json` |
+
+**Steps 2 and 4 need the database.** The first call builds `data/sem/tasks.json` (925 route tasks) from it. **The
+tests need the query data:** without `tp.download()` the suite gives 1 failure (`test_app`) and 22 skips instead of
+181 pass.
+
+**Step 4 re-scores the committed local-model outputs** (`local_pilot_programs.json`, `local_pilot_extractions.json`).
+To regenerate them ($0, Apple silicon, about an hour):
+
+```bash
+.venv/bin/pip install mlx-lm                                          # not in the requirements: optional
+.venv/bin/python -m recover.sem.local_model bench                    # throughput; downloads a 1.7 GB model
+.venv/bin/python -m recover.sem.local_model pilot --n 20 --n-train 20 --k 3
+.venv/bin/python -m recover.sem.local_model extract
+```
+
+### Reading the results
+
+Start with `experiments/sem/findings.txt`, then `feasibility_summary.json`. The rule that decides whether to run the
+paid test (`experiments/sem/plan.txt`, section 8) was fixed before any result; deviations are listed in
+`findings.txt`. On 2026-12-13 it said **do not run it**:
+- (a) holds, with a caveat: real false-approval rates exceed the 5% target;
+- (b) abstention headroom is not shown;
+- (c) on real outputs nothing breaks even against always-retrieve.
+
+`formulation.txt` has the corrected mathematics, and `prior_art.txt` the related work with evidence tags.
+
+### Rules
+
+- **No paid calls** without an explicit USD cap from the team. The verified model is gpt-6-luna, because gpt-4o-mini
+  shuts down on 2027-01-14 (`model_choice.json`).
+- **Keep the baseline freeze.** Do not edit the files hashed in `experiments/sem/frozen_baselines.json` when comparing
+  against model outputs. If a change is unavoidable, add an amendment entry there.
+- **Partitions are by route hash** (`recover/sem/headroom.py`). Never pick thresholds or variants on `final`.
+- **Name the estimand.** The pooled ratio and the conversation-averaged risk differ under clustering, so every claim
+  must say which one it certifies.

@@ -14,6 +14,9 @@ echo "1/5 Python environment"
 .venv/bin/pip install -q --upgrade pip
 .venv/bin/pip install -q -r MetaAgent/requirements.txt
 .venv/bin/pip install -q -e MetaAgent
+# recover's own dependencies (pyproject.toml), installed without installing recover itself (see the note below)
+.venv/bin/pip install -q numpy pandas scipy scikit-learn "sqlalchemy>=2" "psycopg[binary]" mcp matplotlib requests pytest \
+    hypothesis
 # recover is not installed into .venv: agents' code runs with this interpreter, and an installed recover would let it
 # import the hidden checker (third-pass audit, "evaluator separated"). Commands run from the repo root find it anyway.
 .venv/bin/pip uninstall -q -y recover >/dev/null 2>&1 || true
@@ -30,7 +33,7 @@ for db in recover2 recover_live; do
 done
 
 echo "4/5 TravelPlanner data"
-.venv/bin/python -c "from recover.data import travelplanner as tp; tp.download()"
+.venv/bin/python -c "from recover.data import travelplanner as tp; tp.download(); tp.download_database()"
 
 echo "5/5 Offline tests"
 .venv/bin/python -m pytest -q | tail -1

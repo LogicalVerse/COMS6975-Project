@@ -1,0 +1,51 @@
+SEM v2 pre-registration (written 2026-12-13, BEFORE any trained model output exists; hash recorded in
+experiments/sem/v2_preregistration.sha256 at the same time). Change nothing here after results are read; deviations go
+in a dated DEVIATIONS section at the end.
+
+QUESTION
+Does training the program generator by execution reward, with abstention conditions inside the program (SEM), lower
+the certified per-event execution cost on unseen conversations, compared with equally trained generators that either
+(a) imitate the abstention oracle (SFT-abstain) or (b) have no in-program abstention but a post-hoc certified event
+classifier (SEM-noabst + B3, and SFT-gold + B3)?
+
+DATA: dataset v2 (experiments/sem/dataset_v2_manifest.json; rebuild with `python -m recover.sem.dataset build`).
+Train on travel/train only (reward events only for SEM). Thresholds and B3 on dev. Certify on calib (828
+conversations, ID route pool). Primary test: travel/test_id (207 fresh conversations from the same route pool).
+
+RUNS (same base model, LoRA config, prompt and decoding for every run; three seeds each: --seed 0,1,2)
+  base        Qwen2.5-Coder-1.5B-Instruct-4bit, no training (compact prompt; expected weak)
+  sft_gold    SFT on gold programs (reads the hidden coin flip: a guesser)
+  sft_abstain SFT on abstention-oracle programs
+  sem         SFT-abstain warm start, then execution-reward training (train.py rft, 3 rounds, K=4, 300 conversations
+              per round, temperature 0.8, lambda 2.0, dual step 20, delta 0.05)
+  sem_noabst  SFT-gold warm start, then the same rft with --no-abstain (abstain rules stripped); evaluated with B3
+
+SYSTEM per run: the certified single program (sample 0 of k=5 at temperature 0.7). If not certified on calib, it never
+approves (V -> A). For sft_gold and sem_noabst the comparison system is B3 on top of single.
+
+PRIMARY ENDPOINT: mean per-event total cost on travel/test_id (units of c0; costmodel.event_cost, fail_on_broken
+split; includes failures, silent re-solve failures and LLM calls).
+
+PRIMARY CONTRAST: sem minus the best of {sft_abstain single, sft_gold + B3, sem_noabst + B3}, paired cluster bootstrap
+over test_id conversations (4,000 resamples), averaged over seeds. H-SEM is SUPPORTED only if the 95% upper bound is
+< 0 AND sem's certified single program has realized FA <= 5% and MV <= 5% on test_id. H-SEM is FALSIFIED if the
+interval includes 0 or is above 0, or if sem is not certified.
+
+SECONDARY (descriptive, no multiplicity correction claimed): every shift split (ood_route, ood_lang, ood_kind,
+ood_attr, ood_event), test_para (local-model paraphrases; firmness hand-audited), tp3 (TravelPlanner, external,
+synthetic), cal_test (calendar; requires the --with-calendar SFT data); distance to ref_abstain_oracle and ref_gold;
+seed variability; compute (wall-clock hours on the M4).
+
+FIXED: delta_A = delta_M = 0.05, alpha = 0.05, n_min = 60, betting test on the pooled estimand (conversation-averaged
+reported as secondary), k = 5, temperature 0.7, max 400 output tokens, LoRA rank defaults of mlx-lm 0.32.2, 16 layers,
+lr 1e-4 (SFT) / 5e-5 (rft), batch 4, max sequence 1024, grad checkpointing, prompt masked.
+
+STOPPING / KILL RULES
+- If sft_abstain's single program is already within the interval of ref_abstain_oracle on test_id, there is no room
+  for execution-reward training: report and stop.
+- If sem's mean best-sample reward does not improve over the warm start after round 1 on train, stop after round 2.
+- No paid API call is part of this protocol. Any paid step (e.g. a stronger-model paraphrase set) needs a separate,
+  explicit USD cap from the team.
+
+DEVIATIONS
+(none yet)

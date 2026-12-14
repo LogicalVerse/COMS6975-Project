@@ -1,0 +1,89 @@
+SEM (Selective Executable Memory): revised hypothesis and mathematical formulation
+Version: 2026-12-13, offline feasibility stage. No paid API calls; no training run.
+
+1. HYPOTHESIS (to be tested, not assumed)
+H-SEM: A program generator trained from pre-event inputs only (conversation + public tool catalog) to emit typed
+executable requirements, dependencies AND event-level abstention conditions lowers total execution cost over a
+conversation's future event stream, at certified false-approval and missed-violation risk under the evaluated
+distribution, relative to (a) the same programs plus post-hoc aggregation, thresholds or a separate confidence
+classifier, (b) deterministic uncertainty propagation over plausible interpretations (certain answers / CSS),
+(c) extraction plus a solver with explicit unknown fields.
+Falsified if any of (a)-(c) reaches the same certified cost, or if learning abstention inside the generator adds
+nothing over a post-hoc event classifier with matched inputs, candidate count and inference budget.
+Claimable novelty (only): (i) TRAINING the generator by execution reward on simulated future events so that it writes
+abstention conditions; (ii) for programs compiled once and reused on a stream of changes to one plan; (iii) with
+conversation-level (clustered) certified risk. In-program abstention itself (SEED), per-program thresholds (Snuba,
+PAJAMA), post-hoc aggregation (EVAPORATE), three-valued verdicts (LTL3) and executable memory from conversation
+("User as Code") are prior art.
+
+2. SETUP
+Conversation i ~ P with catalog T, hidden spec s_i, booked plan p_i, tables D_i. Events e_ij ~ Q_i, j=1..m.
+y_ij = 1 if p_i is still valid after e_ij (independent checker), else 0. A system with parameters lam outputs
+d_ij in {V, B, A}. Downstream: V -> continue (0 LLM calls); B -> repair (deterministic re-solve from the program,
+0 calls, may fail; else revise_validate); A -> retrieve_validate. None of these paths is safe by construction.
+
+3. RISKS AND THEIR STATUS
+  FA  = P(y=0 | d=V)          conditional false approval        CONTROLLED <= delta_A (LTT, conversation level)
+  MV  = P(d=V | y=0)          missed violation                  CONTROLLED <= delta_M (LTT, conversation level)
+  UI  = P(d=B | y=1)          unnecessary intervention          REPORTED; tau_B may be calibrated so that
+        P(y=1 | d=B) <= delta_B (a cost constraint, linearized the same way)
+  P(d=A)                      abstention                        REPORTED
+  E2E = P(final plan invalid) = sum_d P(d) P(fail | d, y)       ESTIMATED (offline: priors; paid: replay), never
+                                                                guaranteed
+Zero-call CLASSIFICATION (decision needs no LLM) is reported separately from zero-call RECOVERY (event handled with no
+LLM call: d=V and y=1, or d=B followed by a deterministic re-solve the checker accepts).
+
+4. CERTIFICATION WITH CLUSTERED DATA (linearized ratio tests)
+Per conversation c: N_c = #{d=V}, B_c = #{y=0}, X_c = #{d=V, y=0}.
+  FA <= dA  <=>  E[X_c - dA N_c] <= 0        MV <= dM  <=>  E[X_c - dM B_c] <= 0
+(ratios of expectations under "draw a conversation, then its events"). Z_c in [-d m, m] is rescaled to
+W in [0,1], null mean w0 = d/(1+d), and tested with a Waudby-Smith-Ramdas betting p-value (primary) or
+Hoeffding-Bentkus. The conversation is the exchangeable unit (events and the k programs, drawn fresh per calibration
+conversation, are nested in it): 300 conversations x 20 events = 300 units, not 6,000.
+Joint p-value per threshold: max over the risks (LTT section 2.4). Thresholds are tested by fixed-sequence testing
+along a path chosen on DEV (conservative to permissive; thresholds whose dev approvals scaled to calibration size fall
+below n_min are dropped). Ensemble size k, aggregation family and classifier are chosen on dev only.
+Secondary estimand: conversation-averaged FA/MV, certified by drawing one approved (resp. broken) event per
+conversation and an exact binomial test (Dunn, Wasserman & Ramdas 2023). It differs from the pooled ratio under
+clustering; every claim names which estimand it certifies.
+Zero accepted examples: if sum N_c < n_min (n_min = ceil(-ln(alpha)/delta) = 60 at delta = 5%), the threshold is not
+certified (p = 1). If nothing is certified the system never approves (tau_V = inf); the guarantee then holds trivially
+and zero-call coverage is 0.
+Guarantee (the only one made): with probability >= 1 - alpha over the draw of calibration conversations, the selected
+thresholds satisfy FA <= dA and MV <= dM under the calibration distribution (same generator, paraphrase process, event
+sampler). No claim under shift: held-out kinds, new attributes, held-out event types, the second template family and
+calendar are reported descriptively. The linearization is an elementary reduction applied as in LTT (not a new
+result); its validity is checked by simulation (tests/test_sem_calibrate.py).
+
+5. OBJECTIVE (replaces the coverage metric CZR, which always-B trivially maximizes)
+  min E[Cost_i(m)]  s.t. FA <= dA, MV <= dM,
+  Cost_i(m) = K_i(k) + sum_{j<=m} [ c(d_ij) + c_fail 1{fail_ij} + c_churn 1{d_ij=B, y_ij=1} ]
+K = compile cost of all k programs; c(V)=0, c(B)=repair cost (0 if the deterministic re-solve succeeds), c(A)=
+retrieval cost; c_fail = 4 c0 (the project's J convention, lambda = 0.25), c_churn = 0 or c0 (sensitivity: changing a
+still-valid plan has a cost). Degenerate baselines always-V, always-B, always-A, random are mandatory.
+P(fail | action, y) is NOT identified by pass-4 aggregates (unconditional success over a 69/31 mix), so costs and
+break-even counts are reported over the two extreme splits consistent with those marginals.
+
+6. SYMMETRIC THREE-WAY ENSEMBLE
+From k programs: d = V if n_V/k >= tau_V; d = B if n_B/k >= tau_B (tau_V, tau_B > 1/2, mutually exclusive); else A.
+Variants: single, unanimity (= certain answers over samples), majority, calibrated (tau_V, tau_B), learned event-level
+abstention (classifier on vote + event features). Compile overhead is counted per sampled program.
+
+7. SAMPLE SIZES (from experiments/sem/calibration_feasibility.json; alpha = 0.05; power 0.8; ICC 0.3)
+  delta = 1%: infeasible at our scale (> 1,600 conversations once the true risk is delta/2).
+  delta = 5%: pooled betting test ~400-800 conversations at true risk delta/2 (200-400 with zero errors);
+              conversation-averaged subsample test ~400.
+  MV is harder than FA (fewer broken events per conversation). With the pooled estimand, power grows with the number
+  of approvals, so threshold paths must be ordered by dev-estimated power (not conservative-first) or selective
+  thresholds block fixed-sequence testing; this is a consequence of the estimand and ordering, not of the problem.
+Chosen targets: delta_A = delta_M = 5%, alpha = 0.05, n_min = 60, >= 400-800 calibration conversations for a
+confirmatory study (drawn fresh on the calibration routes; the guarantee then covers that route population); the
+<= $3 pilot can only be descriptive.
+
+8. WHAT THE GENERATOR WOULD LEARN (not trained yet)
+pi_theta(M | H, T) over DSL programs (constraints, dependencies, abstain rules). Expert iteration: sample K programs
+per training conversation, execute on simulated events (labels free from the checker), reward
+  R_Lambda(M) = -mean_e[ c(d) + Lambda_A 1{d=V, y=0} + Lambda_M-weighted miss terms ],
+keep the best (or preference pairs), LoRA update; dual ascent on Lambda toward (dA, dM). The offline proxy for what
+this could reach is the HINDSIGHT CANDIDATE-SELECTION REFERENCE (best of K on disjoint selection events), which is a
+diagnostic, not an upper bound on a trained generator.

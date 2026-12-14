@@ -1,0 +1,98 @@
+SEM offline feasibility: findings index. Written 2026-12-13, revised after an independent ICML-style review the same
+day. $0 API spend; no training run; nothing frozen was edited.
+
+VERDICT (pre-declared rule: experiments/sem/plan.txt section 8; feasibility_summary.json): the paid feasibility test is NOT recommended.
+  (a) HOLDS as declared: delta = 5% with the primary (pooled, betting) test needs up to 800 calibration conversations
+      at true risk delta/2. That is affordable (~$1) if drawn fresh on the 267 calibration routes, and the guarantee
+      then covers that route population only. Caveat: real pilot programs' raw false-approval rates are mostly above
+      5%, so certification would fail for the local model whatever the sample size.
+  (b) NOT SHOWN: on real outputs the hindsight candidate-selection reference cannot be separated from the
+      deterministic/post-hoc controls. Paired cluster-bootstrap intervals over 20 conversations include 0; the one
+      that does not (reference minus B3 on final, upper bound -0.005) is what chance predicts among ~24 uncorrected
+      intervals.
+  (c) FAILS: on real outputs no deployable system costs less per event than always-retrieve, so none breaks even.
+  (d) HOLDS: a full study would cost ~$4.8 at gpt-6-luna prices.
+
+INDEPENDENT REVIEW (ICML 2027 scale, by a separate reviewer agent reading the materials before our conclusions):
+Soundness 1/4, Presentation 2/4, Contribution 1/4, Overall 2/10 (strong reject), Confidence 4/5. Not at ICML
+main-track level: the method is not trained, the real pilot points against its premise, the domain is templated, and
+the novelty is a combination of existing pieces. Its estimate of the chance of beating SFT-on-gold and a fairly
+certified post-hoc classifier with a specific benefit from in-program abstention within ~6 weeks: 10-20%.
+
+WHAT THE EVIDENCE SAYS
+1. Calibration (calibration_feasibility.*, SIMULATED):
+   - 1% is infeasible at our scale.
+   - 5% needs ~400-800 calibration conversations at true risk delta/2 (pooled betting test); the conversation-
+     averaged test needs ~400 but certifies a different estimand.
+   - The pooled test gains power with more approvals. Threshold paths must therefore be ordered by dev-estimated
+     power, which is now done in recover/sem/headroom.py, not conservative-first.
+   - Validity was checked on the null cells whose Monte Carlo truth is >= delta for the certified estimand: 28 of the
+     72 boundary cells (true risk = delta) and all 72 cells at 1.2 delta (100 of 144). The worst certification rate
+     was 0.06 with 200 reps (within Monte Carlo noise); a 2,000-rep recheck of that cell type gave <= 0.0425. A
+     fuller null study, including MV at delta = 5%, is still to do.
+2. Simulated headroom (headroom_simulated.*, SENSITIVITY MAP ONLY, one seed):
+   - Counting compile cost over m = 20 events, the best certified deployable system is 4.0-8.4% above the gold
+     program for out-of-set error rates up to 10% (a single program; k=5 ensembles do not pay back their compile
+     cost) and 22% at 20%.
+   - Simulated raw false-approval rates (~0.3%) are 20-40x below the real pilot's.
+   - 27% of events are requirement changes, which all program systems abstain on by a shared hand-written rule (not
+     learned).
+   - B10 (per-event i.i.d. calibration) certifies some systems the clustered test does not. Those systems have low
+     raw risk, so this shows the clustered test losing power, NOT the i.i.d. test being anti-conservative; no null
+     simulation of the i.i.d. test was run.
+3. Real local-model pilot (local_pilot_results.json; Qwen2.5-Coder-3B-4bit via MLX, k=3, 20 conversations per split):
+   - Usable programs (>= 1 valid constraint): 88.3% plain, 86.7% with the abstention prompt, after dropping ~1.9
+     invalid items each. About 1,149 prompt and 229 output tokens, $0.00023 per program at gpt-6-luna.
+   - Errors are systematic. Majority voting repeats 10 of 14 single-program false approvals on calibration and 3 of 4
+     on final. Prompted (SEED-style) abstention catches 0 of 14 on calibration and 1 of 4 on final.
+   - The gold program (correct reading, own solver) is ~55% cheaper than always-retrieve (interval excludes 0) with
+     zero silent failures. No deployable system captures a detectable share of that.
+   - Re-solving from a wrong program fails silently on 25-36% of events (always-re-solve).
+4. Calendar (calendar_parse.json):
+   - NATURAL PLAN calendar parses 1000/1000 with 7 fixed constraint kinds.
+   - It runs through the same DSL and executor: a recompiled program agrees with the independent checker on
+     10,000/10,000 events; a stale program on 78.5%, failing on preference changes.
+   - Low heterogeneity, so it is a control, not the main domain.
+
+INTERPRETATION (for the team's decision, not a claim)
+- Where errors are small and random (the error model), a single program or cheap ensembles leave little for learned
+  abstention.
+- Where errors are systematic (the real 3B model), the gap to a correct program is large. But it is a gap in reading
+  requirements correctly (generator competence), not in abstention:
+  - sampling, prompted abstention and post-hoc classifiers do not recover it;
+  - best-of-6 selection does not either, so rejection sampling at small K gives little training signal.
+- The abstain grammar (event kind / touched part / column) is a small per-conversation mask that a post-hoc
+  classifier over conversation x event features can also represent. The Feng et al. objection (integrated abstention
+  does not beat post-hoc thresholds) is structurally hard to answer with this grammar.
+
+KNOWN GAPS
+- The local generator is far weaker than the intended teacher.
+- The pilot is descriptive (20 conversations per split), with ~24 uncorrected intervals per cell.
+- No SFT-on-gold baseline: gold programs are free in this generator, and that is the obvious first competitor of any
+  trained generator.
+- No in-distribution held-out test split: final changes template family, kinds, a catalog attribute and event types
+  at once.
+- Replay-cost priors are gpt-4o-mini measurements re-priced by an ASSUMED ratio of 0.7, and P(fail | action, y) is
+  not identified (reported over extreme splits). No end-to-end replay was run.
+- B5/B6 cue regexes match our own templates exactly, which favours them; an LLM-paraphrased test set is needed.
+- The program prompt was revised once after viewing three pilot conversations.
+- The linearized clustered LTT is an elementary reduction applied correctly, not a new statistical result.
+
+DEVIATIONS FROM THE PLAN (recorded honestly)
+- The evaluation logic for rules (a)-(c) was revised AFTER results, following two reviews:
+  - per-system repair programs replaced a shared one;
+  - paired intervals replaced point comparisons for (b);
+  - real-output break-even was added to (c).
+- Rule (a) changed verdict twice: holds (budget view), then fails (route-cluster view), then holds with a caveat
+  (fresh conversations on calibration routes). The overall verdict was NO under every version.
+- Threshold paths were reordered by dev p-value, and the cheapest certified threshold is now chosen. This was a
+  protocol fix after the review found the conservative-first order handicapped B3/B4.
+- dsl.py (calendar extension) and calibrate.py (docstring) were amended after the baseline freeze; both changes are
+  logged in frozen_baselines.json.
+- The local pilot used k=3 and 20 conversations per split (the plan said 60-100 conversations), because the local
+  model is slow.
+
+FILES: plan.txt (the approved plan), formulation.txt (corrected math), prior_art.txt, calibration_feasibility.*, headroom_simulated.*,
+local_throughput.json, local_pilot_programs.json, local_pilot_extractions.json, local_pilot_results.json,
+calendar_parse.json, costs_budget.json, model_choice.json, env.json, frozen_baselines.json (with amendment),
+feasibility_summary.json.

@@ -1,0 +1,37 @@
+{
+ "model": "mlx-community/Qwen2.5-Coder-3B-Instruct-4bit",
+ "device": "Apple M4, 16 GB",
+ "generation": [
+  {
+   "prompt_tokens": 1131,
+   "output_tokens": 215,
+   "seconds": 8.024864196777344
+  },
+  {
+   "prompt_tokens": 1112,
+   "output_tokens": 158,
+   "seconds": 5.4444921016693115
+  },
+  {
+   "prompt_tokens": 1055,
+   "output_tokens": 168,
+   "seconds": 5.728024959564209
+  },
+  {
+   "prompt_tokens": 1079,
+   "output_tokens": 179,
+   "seconds": 5.908634185791016
+  }
+ ],
+ "generation_tokens_per_second": 28.7,
+ "mean_prompt_tokens": 1094,
+ "mean_output_tokens": 180,
+ "lora_benchmark": {
+  "steps": 20,
+  "wall_seconds": 16.4,
+  "returncode": 0,
+  "reported_it_per_sec": [],
+  "log_tail": ";244m  0.6k\u001b[0m\n  \u001b[38;5;244m  10\u001b[0m    \u001b[1;32m1.388 \u25bc\u001b[0m    \u001b[1m  272\u001b[0m    \u001b[38;5;244m  1.2k\u001b[0m\n  \u001b[38;5;244m  15\u001b[0m    \u001b[1;32m0.628 \u25bc\u001b[0m    \u001b[1m  266\u001b[0m    \u001b[38;5;244m  1.9k\u001b[0m\n  \u001b[38;5;244m  20\u001b[0m    \u001b[1;35mval\u001b[0m \u001b[1m0.254\u001b[0m    \u001b[38;5;244m0.33s\u001b[0m\n  \u001b[38;5;244m  20\u001b[0m    \u001b[1;32m0.319 \u25bc\u001b[0m    \u001b[1m  268\u001b[0m    \u001b[38;5;244m  2.5k\u001b[0m\n\u001b[1;34mtrain\u001b[0m \u001b[34m\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u001b[0m \u001b[1;34m100%\u001b[0m \u001b[38;5;244m\u00b7\u001b[0m \u001b[1;34m   20\u001b[0m\u001b[38;5;244m/20\u001b[0m\n\nFetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]\nFetching 9 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 9/9 [00:00<00:00, 6085.56it/s]\n"
+ },
+ "note": "benchmark only; no training run was performed"
+}

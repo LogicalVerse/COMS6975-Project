@@ -1,0 +1,158 @@
+{
+ "rule": "Recommend the paid test only if (a)-(d) all hold (experiments/sem/plan.txt section 8, fixed before results; evaluation logic revised after results, see findings.txt DEVIATIONS).",
+ "a_certifiable": {
+  "holds": true,
+  "needed_calibration_conversations": [
+   800,
+   400,
+   800,
+   800
+  ],
+  "calibration_routes": 267,
+  "pilot_raw_FA_range_of_approving_systems": [
+   0.0,
+   0.11363636363636363
+  ],
+  "evidence": "primary pooled betting test needs up to 800 calibration conversations at true risk delta/2: affordable (~$1) if drawn fresh on the 267 calibration routes, with the guarantee covering that route population only. Caveat: real pilot approving systems' raw FA spans 0.000-0.114; program-based ones are mostly above delta, so certification would fail for the local model regardless of sample size."
+ },
+ "b_headroom_on_real_outputs": {
+  "holds": false,
+  "status": "not shown",
+  "calib": {
+   "hindsight_reference_minus_controls": {
+    "HCS_reference(6 candidates) - B5_certain(cue interpretations)": [
+     0.1724,
+     -0.4159,
+     0.9622
+    ],
+    "HCS_reference(6 candidates) - B6_unknown": [
+     0.2498,
+     -0.3251,
+     0.9961
+    ],
+    "HCS_reference(6 candidates) - B4_schema_risk": [
+     0.2382,
+     -0.3363,
+     1.0139
+    ],
+    "HCS_reference(6 candidates) - B3_classifier": [
+     0.0647,
+     -0.7427,
+     0.8546
+    ],
+    "HCS_reference(6 candidates) - B1_majority": [
+     0.0687,
+     -0.7402,
+     0.8654
+    ],
+    "HCS_reference(6 candidates) - B8_dawid_skene": [
+     0.1334,
+     -0.4865,
+     0.8792
+    ],
+    "HCS_reference(6 candidates) - B7_prompted_majority": [
+     0.2667,
+     -0.2925,
+     0.9239
+    ]
+   },
+   "deployable_systems_significantly_below_always_retrieve": {},
+   "gold_minus_always_retrieve": [
+    -0.9937,
+    -1.196,
+    -0.7839
+   ],
+   "diagnostics": {
+    "events": 400,
+    "broken_events": 150,
+    "conversations": 20,
+    "single_program_false_approvals": 14,
+    "also_made_by_majority_of_samples": 10,
+    "also_made_by_all_samples": 2,
+    "also_made_by_prompted_abstention_single": 14,
+    "also_made_by_cue_interpretations_B5": 3
+   }
+  },
+  "final": {
+   "hindsight_reference_minus_controls": {
+    "HCS_reference(6 candidates) - B5_certain(cue interpretations)": [
+     -0.2866,
+     -1.1142,
+     0.4851
+    ],
+    "HCS_reference(6 candidates) - B6_unknown": [
+     -0.5212,
+     -1.3746,
+     0.2985
+    ],
+    "HCS_reference(6 candidates) - B4_schema_risk": [
+     -0.3391,
+     -1.1742,
+     0.4325
+    ],
+    "HCS_reference(6 candidates) - B3_classifier": [
+     -0.353,
+     -0.7324,
+     -0.005
+    ],
+    "HCS_reference(6 candidates) - B1_majority": [
+     -0.1712,
+     -0.6895,
+     0.446
+    ],
+    "HCS_reference(6 candidates) - B8_dawid_skene": [
+     -0.2997,
+     -0.7838,
+     0.3106
+    ],
+    "HCS_reference(6 candidates) - B7_prompted_majority": [
+     -0.2884,
+     -0.7141,
+     0.1381
+    ]
+   },
+   "deployable_systems_significantly_below_always_retrieve": {},
+   "gold_minus_always_retrieve": [
+    -0.9339,
+    -1.1822,
+    -0.6425
+   ],
+   "diagnostics": {
+    "events": 400,
+    "broken_events": 161,
+    "conversations": 20,
+    "single_program_false_approvals": 4,
+    "also_made_by_majority_of_samples": 3,
+    "also_made_by_all_samples": 2,
+    "also_made_by_prompted_abstention_single": 3,
+    "also_made_by_cue_interpretations_B5": 1
+   }
+  },
+  "evidence": "20 conversations per split, local 3B model, k=3. Every hindsight-reference-minus-control interval includes 0 except a marginal one against B3 on final, so the reference cannot be separated from the controls: headroom for learned abstention is NOT SHOWN (not 'gone'). The gold program is ~55% cheaper than always-retrieve (interval excludes 0), but no deployable system is below always-retrieve with an interval excluding 0. B5/B6 cue regexes match our own templates exactly, which favours them. calib was used to pick B3/B4 thresholds; final is shifted."
+ },
+ "c_break_even": {
+  "holds": false,
+  "pilot_systems_that_never_break_even": [
+   "B1_majority",
+   "B1_single",
+   "B1_syntactic",
+   "B1_unanimity(B5 over samples)",
+   "B2_slots",
+   "B3_classifier",
+   "B4_schema_risk",
+   "B5_certain(cue interpretations)",
+   "B6_unknown",
+   "B7_prompted_majority",
+   "B7_prompted_single",
+   "B8_dawid_skene",
+   "HCS_reference(6 candidates)"
+  ],
+  "evidence": "simulated break-even is 1-2 events for majority/single programs, but on real outputs most systems cost more per event than always-retrieve and never break even"
+ },
+ "d_budget": {
+  "holds": true,
+  "evidence": "full study ~$4.8 at gpt-6-luna prices (calibration clusters, not dollars, are the binding limit)"
+ },
+ "recommend_paid_feasibility_test": false,
+ "simulated_note": "Under the error model (sensitivity map only), counting compile cost over m=20 events, the best certified deployable system is 4.0-8.4% above the gold program for out-of-set error rates up to 10% (a single program; k=5 ensembles do not pay back their compile cost) and 22% at 20%. Simulated error rates are far below the real pilot's."
+}

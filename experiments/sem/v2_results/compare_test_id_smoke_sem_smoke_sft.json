@@ -1,0 +1,12 @@
+{
+ "split": "test_id",
+ "system": "single",
+ "n_conversations": 10,
+ "pairs": {
+  "smoke_sem - smoke_sft": [
+   0.20999276333422667,
+   0.028329980791566133,
+   0.3870417705262218
+  ]
+ }
+}

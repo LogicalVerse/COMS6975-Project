@@ -7,7 +7,11 @@ name = "recover"
 version = "0.1.0"
 description = "Learning what to remember and when to intervene in multi-agent systems (COMS6975)"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "scikit-learn", "sqlalchemy>=2", "psycopg[binary]", "mcp", "matplotlib", "requests", "pytest"]
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "sqlalchemy>=2", "psycopg[binary]", "mcp", "matplotlib", "requests", "pytest", "hypothesis"]
+
+[project.optional-dependencies]
+# Apple-silicon only: local model generation and LoRA training for SEM (recover/sem/train.py, evaluate.py)
+mlx = ["mlx-lm==0.32.2"]
 
 [tool.setuptools.packages.find]
 include = ["recover*"]
