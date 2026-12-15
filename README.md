@@ -367,7 +367,7 @@ Post-seal review and the next round:
 ```bash
 .venv/bin/python experiments/review/pass2_reanalysis.py   # exploratory reanalysis of the sealed rows; free
 .venv/bin/python -m recover.heldout plan                   # third pass: run counts and projected cost; free
-.venv/bin/python -m recover.heldout audit                  # readiness; currently NOT READY (team decisions pending)
+.venv/bin/python -m recover.heldout audit                  # readiness; passed all 9 checks on 2026-11-16, before the sealed run
 ```
 
 The full third-pass order is in [GETTING_STARTED.md, section 13](GETTING_STARTED.md#13-running-the-next-training-round-third-pass).
