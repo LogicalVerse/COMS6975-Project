@@ -1,0 +1,232 @@
+APPROACH 3, VERSION 2: DYNAMIC TASK SCHEMA + A FAIR, STRONG BASELINE (pass 6)
+Written 2026-12-22. Supersedes sections 2-5 of plan.txt (sections 0-1 there, the pass-5 diagnosis and the review
+comments, still stand). Offline foundation built and tested; NO paid call has been made for pass 6.
+
+======================================================================
+1. THE IDEA IN ONE PARAGRAPH
+======================================================================
+Today the Schema Agent only ticks boxes on a hand-written menu (3 parts, 4 fields). In version 2 the menu itself is
+generated from data: when a dataset arrives, code profiles every table (types, ranges, value lists, sample rows), a
+strong model (Claude Fable 5.2, the "schema coordinator") reads that profile once and writes a typed task catalog
+(bookable parts, attributes, parsers, allowed comparisons, cost sharing, the phrases people use), and code checks the
+catalog against the real data, with at most two repair rounds. Per request, a cheap reader (gpt-4o-mini) maps the
+conversation onto the catalog: parts plus typed constraints, each backed by a verbatim quote. The team's prompts, tools
+and memory are compiled from that per-request schema. The SQL tables stay fixed; only the TASK schema is dynamic.
+The baseline is made genuinely strong: same tools, same raw data access, a way back from zero results, a retry, and
+the same prompt-optimization budget as our system.
+
+======================================================================
+2. WHAT THE RESEARCH SAYS (verified from arXiv abstracts on 2026-12-22)
+======================================================================
+Closest work, and how we differ:
+- SchemaRAG (2607.00008): retrieves parts of a LARGE GIVEN schema for extraction. Schema is given, not built from data.
+- Text2Schema / "SchemaAgent" (2503.23886, v1 titled "SchemaAgent"): multi-agent design of a relational DB schema
+  from TEXT requirements. Builds database schemas from text; we build a task vocabulary from data and keep the
+  database fixed. The name SchemaAgent is taken: rename ours.
+- Hao et al. (2404.11891): LLM formalizes TravelPlanner queries into SMT, 93.9% success; handles an unseen
+  international dataset. Their constraint vocabulary and tool APIs are hand-written. Our tools already solve exactly
+  (show_options enumerates); our question is where the constraint vocabulary comes from.
+- ChinaTravel (2412.13682, ICLR 2026): hand-written DSL for travel constraints; names "unseen concept composition" as
+  the open challenge (neuro-symbolic 37% vs about 4% neural on human queries).
+- AutoDDG (2502.01050): LLM dataset descriptions from a data-driven profile plus a semantic profile; shows that LLMs
+  given only raw samples hallucinate ranges. We copy the lesson: code computes all statistics.
+- ArcheType (2310.18208): LLM column-type annotation from sampled values (sample, serialize, query, remap to allowed
+  labels). We do the same remap by forcing an allowlisted parser / type / comparison set.
+- LLM-Modulo (2405.20625; GPT-4o follow-up 2411.14484): critics plus back-prompting raise the TravelPlanner pass rate
+  (GPT-4-Turbo 4.4% -> 20.6%; GPT-4o 8.3% -> 23.9%). Lesson for the baseline: a fixed system with a verifier and a
+  way back is much stronger than one without, and a reviewer will expect it.
+Gap we claim: an EXECUTABLE task vocabulary derived from data and validated by execution, then used per request by a
+multi-agent team, compared against a fixed team with equal tools, data access and tuning budget.
+
+======================================================================
+3. COMPONENTS
+======================================================================
+3.1 Profile (recover/dyn/profile.py, BUILT, $0)
+    Per table: row count, kind per column (number/time/duration/date/list/category/text/row_index), null rate,
+    distinct count, quantiles, top values, list delimiter and item prefix, unit, 8 sample rows; cross-table join
+    hints. Tables over 50k rows are profiled on a deterministic 50k-row sample (flights: 3.8M rows).
+3.2 Schema coordinator (recover/dyn/coordinator.py, BUILT, not run)
+    Claude Fable 5.2 (claude-fable-5-2, effort high, streamed, max 32k tokens), one call per attempt, single-turn
+    (repairs paste the previous catalog and the validator errors; no thinking blocks are replayed). Server-side
+    refusal fallback is on; the model that actually served is recorded, so a fallback is visible. It sees ONLY a
+    generic task description and the profile: never requests, checker or reference catalog (a test enforces that the
+    prompts name no table, column or held-out part).
+3.3 Catalog + validator (recover/dyn/catalog.py, BUILT)
+    Format documented in the module. Validator: tables and columns exist; the parser is allowlisted and reads >=95%
+    of non-missing values; type and comparison agree; listed values occur in the data and cover >=90% of item
+    occurrences; every comparison runs on the sample rows; cost basis is one of per_traveler, per_person,
+    shared_per_night, shared_total, none. Model text never executes: parsers are a fixed allowlist (parsers.py).
+3.4 Reference catalog (recover/dyn/reference_catalog.json, BUILT): system D's hand-written menu and the yardstick.
+    5 parts (flight, hotel, dinner, attraction, drive), 20 attributes. catalog.agreement() scores a generated catalog:
+    part recall, attribute recall and precision, parser and type match, comparison Jaccard, cost-basis match.
+3.5 Request reader (recover/dyn/reader.py, BUILT, not run; gpt-4o-mini, JSON mode)
+    Input: conversation plus a menu compiled from the catalog. Output: {"parts": {part: count}, "travelers": {name:
+    {"max_total", "constraints": [{part, attribute, op, value, quote}]}}, "notes"}. Only HARD limits become
+    constraints: a stated fallback ("I'd prefer X, but Y works") gives the limit Y; wishes go to notes. Code checks
+    every constraint: part, attribute and comparison must exist in the catalog; the value must type-check (closed
+    vocabularies snapped to a listed value); the quote must occur verbatim (case, spacing and quote marks normalized)
+    in the conversation. Anything failing is dropped with a reason. reader.agreement() scores a reading against the
+    hidden request BY MEANING: per table and traveler, does it keep exactly the rows the hidden limits keep? So a
+    generated catalog with its own names is scored like the reference.
+3.6 Generic tools + teams (recover/dyn/tools.py, teams.py, BUILT)
+    tools.py (agent-visible; copied with parsers.py into a sandbox that cannot import anything else from recover):
+    show_options(context, parts, requirements) prints the cheapest complete bookings with a PLAN_JSON line, or, when
+    nothing qualifies, which part or limit removes the options; check_booking(context, parts, plan, requirements).
+    Both read a per-request context file (catalog + each part's CSV + names + nights; nothing hidden) at an opaque
+    content-addressed path. Per-request tables (world.py) keep RAW column names plus an id column (F/H/R/A/D).
+    teams.py: one Search -> Planner -> Verifier spec per system, with the catalog's menu in the prompts; generic
+    (team writes PARTS + REQUIREMENTS) or specialized (reader's lines given in the input; changed only on the
+    diagnostics, citing the conversation).
+3.7 Recovery: the same rule coordinator, with generic predicates computed by the engine (the change touches a booked
+    row; the new value breaks a firm constraint, or only a flexible one). Secondary outcome.
+
+======================================================================
+4. THE STRONG BASELINE "Fixed+" (BUILT: teams.py auto_catalog + generic team; answers the review)
+======================================================================
+Pass-5 evidence: 29 of the fixed team's 37 failed first plans produced NO plan, mostly after it added an unrequested
+part, hit 0 options and had no step for going back. Fixed+ gets everything except the generated catalog:
+  - the SAME generic typed tools over ALL tables through an AUTO catalog derived by code from the profile (no LLM):
+    every table a part, every column an attribute with the parser its profiled kind implies (lists with their
+    separator and prefix, categories with their values), every comparison its type allows; the three parts pass 5
+    knew keep pass 5's hand-written semantics (one flight per traveler, who pays what). It validates on the real
+    data with no errors (tests/test_dyn_teams.py);
+  - a way back: when a search returns 0 options, the tool prints how many options appear without each part, each
+    limit and each budget, and the FSM has a "the parts or limits must be corrected, search again" transition
+    (bounded by the run's 10 transitions);
+  - one retry when a run ends with no plan (our system gets the same retry);
+  - the SAME prompt-optimization loop as ours: Fable reads failed DEVELOPMENT cases and proposes edits; code keeps an
+    edit only if the development score improves; the same number of rounds for Fixed+ prompts as for our catalog
+    wording and reader prompt. Equal optimizer, equal budget.
+
+======================================================================
+5. SYSTEMS (all use gpt-4o-mini at request time unless noted)
+======================================================================
+  A   pass-5 fixed team, unchanged (continuity; Known requests only)
+  B   Fixed+ (section 4)                                                          <- the baseline that matters
+  C   pass-5 Schema Agent, old 3x4 menu (continuity)
+  D   reader + hand-written reference catalog                                      <- engineer-written reference
+  E   reader + Fable-generated catalog (ours)
+  E0  Fixed+ team given the generated catalog as documentation, no per-request reader (ablation: is the gain the
+      data analysis or the per-request commitment?)
+  F   E with Claude Haiku 5.5 as the reader (optional: how much is the reader model)
+Contrasts: E-B is the headline; E-D asks whether generation matches a hand-written menu; E-E0 separates the
+per-request schema from the catalog alone.
+
+======================================================================
+6. REQUESTS AND SPLITS
+======================================================================
+84 final-side routes never used by passes 1-5 x 3 sets (recover/dyn/requests.py, world.py; BUILT, $0). Routes:
+the trip pool's held-out side after pass 4's first 100 and pass 5's 210 (positions 310-393, checked by replaying
+pass 5's deterministic build). Development: train-side routes after pass 4's first 100 (341 routes).
+  Known       pass 5's 7 part combinations; deadline, pet, cuisine to avoid, budget (firm or with a
+              stated fallback); "taking the train" instead of "driving" (driving is now a part)         84
+  New limits  old parts with 1-2 hard limits pass 5 had no field for: smoking, parties, visitors,
+              entire place, no shared room, hotel rating, restaurant rating, cuisine to include,
+              departure time, time in the air (dinner cost and ticket price only as fallbacks: under a
+              cheapest-plan oracle they cannot bind). Each limit is chosen so the cheapest plan that
+              ignores it violates it (binding); 35% also carry a soft preference that must NOT become
+              a limit                                                                                   84
+  New parts   attractions (2 or 3; half the time "all museums/parks/gardens/zoos/beaches") and the
+              drive instead of flights (half the time with a cap on hours behind the wheel)              83
+              (one route supports no new-parts type)
+Final build: 251 requests, sha16 3a46d0ea8c204360 (requests_final_summary.json); every new limit binding except
+one dinner-cost fallback. Development build: 1,021 requests (requests_dev_summary.json).
+Hidden checker and oracle use their own raw-column code, not the catalog, parsers.py or tools.py; plans are read by
+row id, so a system may name parts anything. On all 251 final requests the oracle plan passes the checker, the
+catalog-driven tools (reference catalog) agree, and their cheapest option has the oracle's cost.
+Development uses train-side routes, and Known + New-limits only: run.py refuses a paid development run that includes
+New parts, so the attraction and drive entries stay zero-shot.
+Wording: templated (pass-5 style). Paraphrasing with a cheap model, then checking every gold limit is still stated,
+is still to do.
+
+======================================================================
+7. MEASURES, PRE-DECLARED
+======================================================================
+Primary: valid first plans, E minus B, on New limits + New parts (168 requests), 95% bootstrap over routes.
+Secondary: the same on Known; end-to-end success; unneeded interventions; cost per request; catalog agreement with
+the reference; catalog stability across 2-3 builds with different sample-row seeds (optional, about $0.5 each).
+Stop rule after development: continue only if (a) the generated catalog's attribute recall against the reference is
+>= 0.90 on the columns development requests use, and (b) E beats B on development. Otherwise stop and report.
+Freeze code, prompts, catalog and this section before the final run; score once.
+
+======================================================================
+8. COST, GATES, KEYS
+======================================================================
+Fable estimate (coordinator_estimate.json): one catalog build about $0.46 expected; hard worst case $1.35 per call,
+$4.05 per build (3 attempts at 32k output). The pass-6 ledger refuses any call whose worst case would cross the cap.
+  Gate 1  one Fable catalog build + 20-request smoke test of reader and Fixed+          cap about $3
+  Gate 2  development and optimization rounds (B and E, equal rounds)                    cap about $6
+  Gate 3  final planning (6-7 systems x 252) + recovery for B, D, E                       cap about $11
+  Proposed total hard cap $20 of the $25 future budget. Nothing runs without an explicit cap in the conversation.
+Keys (checked 2026-12-22 with a free model-list call only): OpenAI key 1 is rejected (401, incorrect key); OpenAI
+key 2 works and still lists gpt-4o-mini and gpt-6-luna. Keys are never written to disk. Fable needs separate
+Anthropic API credentials (`ant auth login` or ANTHROPIC_API_KEY) and `pip install anthropic` (not in
+requirements-lock.txt). Fable inside Claude Code (as a research sub-agent) also needs Claude usage credits; the
+attempted Fable research agent stopped for that reason, so the research above was done with Opus 5.5.
+Deadline: gpt-4o-mini shuts down 2027-01-14; gates 2-3 must finish before then.
+
+======================================================================
+9. STATUS ON 2026-12-22 (all $0; no paid call has been made)
+======================================================================
+Built (recover/dyn/): parsers, profile, catalog (+ reference_catalog.json), costs, coordinator, tools, world,
+requests, reader, teams, run, recovery, continuity, paraphrase, optimize, analyze.
+Tests: tests/test_dyn.py, test_dyn_requests.py, test_dyn_teams.py (72 tests). Full suite 234 passed, 1 skipped, with
+tests/test_sem_dsl.py excluded (needs the `hypothesis` package, missing from .venv; pre-existing, unrelated).
+Ran on the real database ($0): profile.json; reference_check.json; coordinator_prompt.txt; coordinator_estimate.json;
+requests_final_summary.json (251 requests, sha16 3a46d0ea8c204360); requests_dev_summary.json (1,021); mock runs of
+the whole first-plan and recovery pipelines (scripted replies, every row status ok).
+Checked offline:
+  - the auto catalog (Fixed+) validates on the real data; the sandbox runs the tools but cannot import the checker,
+    reader or config, and sees no API keys;
+  - on all 251 final requests the oracle plan passes the independent checker and the catalog tools agree;
+  - change generator on 120 dev requests (oracle plans): every "break" probe invalidates the plan and the rule
+    (gold memory) revises; every "within" probe keeps the plan valid and the rule keeps it; with the preferred value
+    stored as the limit, the rule revises for nothing (the memory effect the recovery outcome measures);
+  - context files written by parallel threads no longer collide (bug found by the mock recovery test, fixed).
+Systems (run.py): A and C (pass 5's teams, unchanged, via continuity.py), B (Fixed+), D (reader + reference), E
+(reader + generated; needs the Fable catalog), E0 (generic team + generated catalog), G (perfect reading).
+Credentials (checked 2026-12-22, nothing printed): no Anthropic credentials and no `anthropic` package; the OpenAI
+key is not in Claude Code's shell (keys are never stored), so paid runs are started by the user in a terminal.
+
+======================================================================
+10. RUNBOOK FOR THE PAID GATES (each needs an explicit USD cap from the user first)
+======================================================================
+In the user's own terminal, from the repo root (the key is typed there, never written to a file):
+  export PYTHONPATH="$PWD" METAAGENT_MODEL=gpt-4o-mini OPENAI_API_KEY=...   RECOVER_BUDGET_USD=<cap>
+The pass-6 ledger (data/pass6/ledger.jsonl) is one running total for all of pass 6: the cap is min(RECOVER_BUDGET_USD,
+--max-usd) on that total, so each gate's cap is the cumulative amount allowed so far.
+  Gate 0  real-pipeline check, OpenAI only (estimate $0.15-0.20; proposed cap $0.50):
+            .venv/bin/python -m recover.dyn.run first --systems B,D,G --side dev --n 5 --label gate0 --max-usd 0.50
+            .venv/bin/python -m recover.dyn.analyze --label gate0 --side dev --systems B,D,G --pairs D-B
+          It measures the real cost per run, which replaces the estimates below.
+  Para    paraphrase final and development (estimate about $0.15-0.30):
+            .venv/bin/python -m recover.dyn.paraphrase dev --max-usd <cum cap>;  ... paraphrase final ...
+  Gate 1  Fable catalog (expected $0.46, worst case $4.05) + E/E0 smoke; needs `pip install anthropic` and
+          `ant auth login` (or ANTHROPIC_API_KEY):
+            .venv/bin/python -m recover.dyn.coordinator build --max-usd <cap>
+            .venv/bin/python -m recover.dyn.run first --systems E,E0 --side dev --n 5 --label gate1 --max-usd <cum cap>
+  Gate 2  equal optimization rounds (B and E, 3 rounds each, Fable proposer; about $2-3), then development runs of
+          every system and the stop rule:
+            .venv/bin/python -m recover.dyn.optimize B --max-usd <cum cap>;  ... optimize E ...
+            .venv/bin/python -m recover.dyn.run first --systems A,B,C,D,E,E0,G --side dev --n 40 --label dev1 --para ...
+            .venv/bin/python -m recover.dyn.analyze --label dev1 --side dev      (stop_rule.decision)
+  Gate 3  only if the stop rule says continue; freeze code, prompts_*.json and catalog first; score once:
+            .venv/bin/python -m recover.dyn.run first --systems A,B,C,D,E,E0,G --side final --n 84 --label final --para ...
+            .venv/bin/python -m recover.dyn.run recover --systems B,D,E --side final --label final --para ...
+            .venv/bin/python -m recover.dyn.analyze --label final --side final
+          Estimate about $9 for first plans plus about $5 for recovery at $0.004-0.006 per run; re-estimate from
+          Gate 0's measured cost before asking for this cap. The total must stay within the $25 future budget.
+Deadline: gpt-4o-mini shuts down 2027-01-14.
+
+======================================================================
+11. RISKS AND HONEST LIMITS
+======================================================================
+- The parser allowlist was written while looking at TravelPlanner's formats. A truly new dataset may need new
+  parsers; say so in the paper.
+- We wrote the reference catalog ourselves; agreement with it measures agreement with us.
+- Attractions are thin (names only), and a drive has no price. "New parts" tests understanding and scoping more than
+  budgeting.
+- Fixed+ may close most of the gap on Known requests; the claim then narrows to "requests nobody planned for".
+- E may only tie D: still useful (no hand-written menu needed); report it as such.
+- Name collision: "coordinator" already means the recovery coordinator in the paper; pick a distinct name for the
+  Fable component before writing.

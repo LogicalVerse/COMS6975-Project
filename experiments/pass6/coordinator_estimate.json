@@ -1,0 +1,8 @@
+{
+ "model": "claude-fable-5-2",
+ "prompt_chars": 20219,
+ "prompt_tokens_upper": 6739,
+ "expected_first_call_usd": 0.46,
+ "worst_case_per_call_usd": 1.351,
+ "worst_case_build_usd": 4.054
+}

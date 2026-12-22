@@ -1,0 +1,98 @@
+{
+ "sets": {
+  "known": {
+   "n": 84,
+   "types": {
+    "F": 12,
+    "H": 12,
+    "D": 12,
+    "FH": 12,
+    "FD": 12,
+    "HD": 12,
+    "FHD": 12
+   },
+   "new_kinds": {},
+   "with_soft_preference": 0,
+   "flexible_budget": 45
+  },
+  "new_limits": {
+   "n": 84,
+   "types": {
+    "FH": 21,
+    "FD": 21,
+    "HD": 21,
+    "FHD": 21
+   },
+   "new_kinds": {
+    "cuisine_in": {
+     "n": 12,
+     "binding": 12
+    },
+    "depart_after": {
+     "n": 11,
+     "binding": 11
+    },
+    "dinner_cost": {
+     "n": 1,
+     "binding": 0
+    },
+    "dinner_rating": {
+     "n": 12,
+     "binding": 12
+    },
+    "entire": {
+     "n": 12,
+     "binding": 12
+    },
+    "flight_time": {
+     "n": 12,
+     "binding": 12
+    },
+    "hotel_rating": {
+     "n": 11,
+     "binding": 11
+    },
+    "parties": {
+     "n": 11,
+     "binding": 11
+    },
+    "smoking": {
+     "n": 12,
+     "binding": 12
+    },
+    "visitors": {
+     "n": 11,
+     "binding": 11
+    }
+   },
+   "with_soft_preference": 35,
+   "flexible_budget": 42
+  },
+  "new_parts": {
+   "n": 83,
+   "types": {
+    "HA": 16,
+    "DA": 13,
+    "HDA": 13,
+    "FHA": 13,
+    "VH": 14,
+    "VHD": 6,
+    "VA": 4,
+    "VHA": 4
+   },
+   "new_kinds": {
+    "attraction_kind": {
+     "n": 30,
+     "binding": 0
+    },
+    "drive_hours": {
+     "n": 14,
+     "binding": 0
+    }
+   },
+   "with_soft_preference": 17,
+   "flexible_budget": 43
+  }
+ },
+ "sha16": "3a46d0ea8c204360"
+}
