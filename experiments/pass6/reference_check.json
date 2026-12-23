@@ -1,0 +1,17 @@
+{
+ "valid": true,
+ "errors": [],
+ "warnings": [],
+ "self_agreement": {
+  "part_recall": 1.0,
+  "attr_recall": 1.0,
+  "attr_precision": 1.0,
+  "parser_match": 1.0,
+  "type_match": 1.0,
+  "ops_jaccard": 1.0,
+  "cost_basis_match": 1.0,
+  "missing": [],
+  "extra": []
+ },
+ "profile_sha": "44b940bdb95392be"
+}

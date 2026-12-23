@@ -1,0 +1,44 @@
+{
+ "system": "B",
+ "rounds": 3,
+ "accepted": {
+  "read": "Read the travelers' messages carefully. A part is booked only if they ask for it. Book ONLY the parts the travelers ask for; leave out anything they already have, do not need, or will arrange themselves (for example, no flights when they travel by train, no place to stay when they stay with friends).\n\nEvery part that is asked for MUST appear in the plan. An empty or partial plan always fails. Book these:\n- Flights: one existing flight row for EACH traveler who flies. Travelers usually share the same flight.\n- Place to stay: exactly ONE place, shared by the group. Each traveler pays an equal share.\n- Dinner: exactly ONE restaurant for the whole group, never one per traveler.\n\nA limit is HARD only if it must hold. These are hard: words such as must, has to, can't, non-negotiable, firm, hard limit, allergic, or a meeting they cannot miss. When a traveler gives a preferred value and a fallback they accept, the hard limit is the fallback. For a budget, this means the higher stretch amount. The following are wishes, not limits:\n- 'would be nice', 'if possible', 'I'd rather', 'not a big fan'\n- 'if not, ...'\n- 'but any ... is fine'\n- 'I can always ...'\n\nIgnore wishes when you decide whether an option is allowed. Use them only to choose between options that already pass every hard limit.\n\nA limit applies only to the traveler who states it and to the parts it concerns. A shared part must satisfy the hard limits of every traveler who shares it. Each traveler's budget covers only their own costs: their own flight, their equal share of the place, and their share of dinner. Do not compare one traveler's budget against the group total.\n\nTo build the plan:\n1. Check each candidate against the hard limits only.\n2. Keep any candidate that passes. Then pick the cheapest combination that keeps every traveler within budget.\n3. If you believe nothing fits, re-check your work. Make sure you did not treat a wish as a hard limit, mix up whose limit applies, or charge one traveler the full price of a shared part.\n4. Still book the closest valid option rather than returning nothing."
+ },
+ "final_valid": 16,
+ "history": [
+  {
+   "round": 0,
+   "valid": 10,
+   "edit": null
+  },
+  {
+   "round": 1,
+   "valid": 16,
+   "edit": {
+    "slot": "read",
+    "why": "Most failures were empty plans or a duplicated dinner, which points to treating wishes as hard limits, applying limits to the wrong traveler or the group total, and not knowing that each requested part must be booked exactly once for the group."
+   },
+   "kept": true
+  },
+  {
+   "round": 2,
+   "valid": 13,
+   "edit": {
+    "slot": "generic_who",
+    "why": "Every failed case returned a completely empty plan even though the requested parts were clear, and the generic_who slot ended with an undefined 'two lines' instruction. Defining those lines and requiring the full plan after them removes the likely cause of the team stopping or emitting malformed, empty output."
+   },
+   "kept": false
+  },
+  {
+   "round": 3,
+   "valid": 15,
+   "edit": {
+    "slot": "generic_who",
+    "why": "In every failed case the plan came back completely empty, and the current slot asks for 'exactly these two lines' without defining them or saying a plan must follow, so this edit spells out both lines and requires a full non-empty plan after them."
+   },
+   "kept": false
+  }
+ ],
+ "n_dev": 20,
+ "spent_usd": 2.1674
+}
