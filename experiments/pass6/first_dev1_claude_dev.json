@@ -1,0 +1,40 @@
+{
+ "side": "dev",
+ "sets": [
+  "known",
+  "new_limits"
+ ],
+ "n_per_set": 40,
+ "model": "claude-haiku-5-5",
+ "backend": "claude",
+ "mock": false,
+ "cap_usd": 14.0,
+ "label": "dev1_claude",
+ "systems": {
+  "B": {
+   "n": 80,
+   "status": {
+    "ok": 80
+   },
+   "known": {
+    "n": 40,
+    "valid": 40,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": null,
+    "usd": 0.223,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 40,
+    "valid": 37,
+    "overbooked": 0,
+    "underbooked": 2,
+    "reading_exact": null,
+    "usd": 0.2718,
+    "flagged": 0
+   }
+  }
+ },
+ "spent_usd": 0.4948
+}

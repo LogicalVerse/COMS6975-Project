@@ -224,3 +224,21 @@ def test_reference_catalog_validates_on_the_real_data():
     assert kinds[("googleDistanceMatrix", "duration")] == "duration"
     assert kinds[("googleDistanceMatrix", "distance")] == "number"
     assert kinds[("accommodations", "house_rules")] == "list" and kinds[("flights", "ArrTime")] == "time"
+
+
+def test_time_limits_accept_minutes_and_unreadable_values_are_reported():
+    """A bare number for a time limit is minutes after midnight (catalogs may state that unit); a value the tools cannot
+    read is an error the agent sees, never a silent 'no row qualifies' (bug found in the gate-1 smoke test)."""
+    from recover.dyn import parsers as P
+    from recover.dyn import tools as T
+    assert P.coerce("time", 750) == P.coerce("time", "12:30") == 750
+    assert P.coerce("time", "750") is None and P.coerce("time", True) is None and P.coerce("time", 2000) is None
+    cat = C.reference()
+    row = {"ArrTime": "10:38"}
+    lim = {"part": "flight", "attribute": "arrival_time", "op": "at_most"}
+    assert T.holds(cat, {**lim, "value": 750}, row) and T.holds(cat, {**lim, "value": "12:30"}, row)
+    assert not T.holds(cat, {**lim, "value": 600}, row)
+    ok = T.norm_requirements(cat, {"Tom": {"limits": [{**lim, "value": 750}]}}, ["Tom"])
+    assert ok["Tom"]["limits"][0]["value"] == 750
+    with pytest.raises(ValueError, match="cannot be read"):
+        T.norm_requirements(cat, {"Tom": {"limits": [{**lim, "value": "half past noon"}]}}, ["Tom"])

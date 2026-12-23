@@ -1,0 +1,42 @@
+{
+ "system": "E",
+ "rounds": 3,
+ "accepted": {},
+ "final_valid": 20,
+ "history": [
+  {
+   "round": 0,
+   "valid": 20,
+   "edit": null
+  },
+  {
+   "round": 1,
+   "valid": 20,
+   "edit": {
+    "slot": "reader_system",
+    "why": "No failed cases were provided, so this is a precautionary edit: it adds rules for counting rows and for using each traveler's final revised position, two common general causes of wrong part counts and outdated limits."
+   },
+   "kept": false
+  },
+  {
+   "round": 2,
+   "valid": 20,
+   "edit": {
+    "slot": "reader_system",
+    "why": "There are no failed cases to diagnose, so this is a preventive edit that adds explicit rules for common general error sources: row counting, final-word revisions, shared-part and on-behalf limits, and exact comparison direction."
+   },
+   "kept": false
+  },
+  {
+   "round": 3,
+   "valid": 20,
+   "edit": {
+    "slot": "reader_system",
+    "why": "No failed development cases were provided, so this is a preventive edit rather than a fix for an observed failure: it targets three likely general error sources the current rules leave ambiguous\u2014miscounted rows, using superseded limits instead of the final ones, and unclear handling of limits on shared parts."
+   },
+   "kept": false
+  }
+ ],
+ "n_dev": 20,
+ "spent_usd": 1.7231
+}

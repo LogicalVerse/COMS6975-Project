@@ -269,6 +269,11 @@ def test_paraphrase_accepts_faithful_and_rejects_lossy():
     assert PA.accept("I'd prefer to land by 15:30, but anything before 18:30 works.",
                      "Land by 15:30 and before 18:30.", r)[0] is False
     assert PA.accept("A room with a view would be nice.", "If possible, a room with a view.", r)[0] is True
+    # numbers: trailing punctuation and thousands commas do not matter; a number never matches inside a larger one
+    assert PA.accept("Under $1180, but I could stretch to $1,300.", "Below $1180, though up to 1300 dollars if needed.", r)[0] is True
+    assert PA.accept("Keep it under $300, please.", "Keep it under $1300, please.", r)[0] is False
+    assert PA.accept("Land by 19:30, firm.", "Landing by 19:30 is firm.", r)[0] is True
+    assert PA.accept("Land by 19:30, firm.", "Landing by 9:30 is firm.", r)[0] is False
 
 
 def test_optimizer_keeps_only_improving_edits():

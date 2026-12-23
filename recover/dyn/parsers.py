@@ -144,6 +144,8 @@ def coerce(typ, value):
     if typ == "duration":
         return duration_minutes(value)
     if typ == "time":
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 1440:
+            return int(value)        # a bare number is minutes after midnight (the unit catalogs may state)
         return time_hhmm(value)
     if typ == "date":
         return date(value)

@@ -11,6 +11,8 @@ Checks per message (original -> paraphrase):
 The hidden request (parts, limits, oracle) is never changed, and nothing hidden is sent to the model.
 
   RECOVER_BUDGET_USD=... PYTHONPATH=$PWD .venv/bin/python -m recover.dyn.paraphrase dev --max-usd 0.30
+  PASS6_BACKEND=claude PYTHONPATH=$PWD .venv/bin/python -m recover.dyn.paraphrase dev --sets known,new_limits --n 40 \
+      --max-usd 1
 """
 import argparse
 import json
@@ -23,8 +25,10 @@ from recover.dyn import world as W
 
 SYSTEM = """You reword messages from a group chat about a trip so they sound like different real people wrote them.
 Keep the meaning EXACTLY: every number, time, price, date, name, city, cuisine, rule and kind of place; whether
-something is required or only a wish; who it applies to. Do not add, drop or soften any requirement, and do not add
-new facts. Vary sentence structure and vocabulary. Return ONLY a JSON object {"messages": [{"id": "<id>",
+something is required or only a wish; who it applies to. Copy every number, date, time and price character for
+character as written (keep "2022-06-05" as "2022-06-05", "2" as "2", "$300" as "$300"), and keep every name and city
+spelled out. Do not add, drop or soften any requirement, and do not add new facts. Vary sentence structure and
+vocabulary around those exact tokens. Return ONLY a JSON object {"messages": [{"id": "<id>",
 "text": "<reworded message>"}]} with one entry per input message, in the same order."""
 FIRM = ("must", "can't", "cannot", "has to", "have to", "hard limit", "non-negotiable", "firm", "won't", "no exceptions",
         "allergic", "need", "can not", "not over", "no more than", "at most", "at least", "only")
@@ -36,7 +40,7 @@ WORDS = ("train", "drive", "driving", "car", "fly", "flying", "flight", "dog", "
 
 def key_tokens(text, req):
     low = text.lower()
-    toks = set(re.findall(r"\$?\d[\d,]*(?::\d{2})?(?:\.\d+)?", text))
+    toks = set(re.findall(r"\$?\d+(?:,\d{3})*(?::\d{2})?(?:\.\d+)?", text))     # no trailing comma or period
     toks |= {n.lower() for n in req["names"] if n.lower() in low}
     toks |= {c.lower() for c in (req["origin"], req["dest"]) if c.lower() in low}
     toks |= {w for w in WORDS if w in low}
@@ -52,10 +56,11 @@ def _cue(text, cues):
 
 def _same_token(tok, text):
     low = text.lower()
+    if tok[:1] == "$" or tok[:1].isdigit():        # "$1,180" may become "1180 dollars"; "300" must not match "1300"
+        num = re.escape(tok.lstrip("$").replace(",", ""))
+        return re.search(rf"(?<![\d.:]){num}(?![\d:]|\.\d)", low.replace(",", "")) is not None
     if tok.lower() in low:
         return True
-    if tok.startswith("$"):                        # "$580" may become "580 dollars"
-        return tok[1:] in low
     if tok in ("fly", "flying", "flight"):
         return any(w in low for w in ("fly", "flight", "plane", "air"))
     if tok in ("drive", "driving", "car"):
@@ -96,10 +101,16 @@ def main(argv=None):
     ap.add_argument("side", choices=["dev", "final"])
     ap.add_argument("--max-usd", type=float, default=None)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--n", type=int, default=None, help="only the first N requests of each set (default: all)")
+    ap.add_argument("--sets", default=None, help="comma-separated sets (default: all)")
     a = ap.parse_args(argv)
     ledger = RUN._ledger(a.max_usd)
     ask = R.openai_ask(os.environ["METAAGENT_MODEL"])
     sets = RUN.load_requests(a.side)
+    if a.sets:
+        sets = {k: v for k, v in sets.items() if k in a.sets.split(",")}
+    if a.n is not None:
+        sets = {k: v[:a.n] for k, v in sets.items()}      # runs take each set's first N, so these are the ones used
     out_path = W.CACHE / f"requests_{a.side}_para.json"
     done = json.loads(out_path.read_text()) if out_path.exists() else {s: [] for s in sets}
     have = {r["request_id"] for rs in done.values() for r in rs}

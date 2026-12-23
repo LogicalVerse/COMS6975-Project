@@ -106,7 +106,7 @@ def main(argv=None):
         with ThreadPoolExecutor(max_workers=a.workers) as pool:
             rows = list(pool.map(lambda r: RUN.run_one(a.system, catalog, spec, r, ledger, ask, None, slots), reqs))
         return sum(bool(r.get("valid")) for r in rows), rows
-    claude = CO.make_claude_ask(ledger, max_tokens=8000)
+    claude = CO.make_ask(ledger, max_tokens=8000)
     result = optimize(a.system, lambda p: claude("You edit agent instructions carefully.", p)[0], evaluate,
                       {r["request_id"]: r for r in reqs}, a.rounds)
     result.update(n_dev=len(reqs), spent_usd=round(ledger.spent_usd, 4))

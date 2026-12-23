@@ -11,6 +11,11 @@ errors are pasted into the new request), so no thinking blocks are replayed betw
 
 `build` needs the anthropic package, Anthropic credentials (`ant auth login` or ANTHROPIC_API_KEY), an explicit
 RECOVER_BUDGET_USD for the pass-6 ledger (data/pass6/ledger.jsonl) and an explicit --max-usd for this build.
+
+With PASS6_BACKEND=claude, `build` instead runs through the Claude Code CLI on a claude.ai subscription
+(claude_cli.py). The model is claude-opus-5-5 by default (PASS6_CLAUDE_SCHEMA_MODEL), because Fable 5.2 is not part of
+a Pro plan. It needs only --max-usd, a cap on the list-price equivalent, and uses data/pass6/ledger_subscription.jsonl.
+  PASS6_BACKEND=claude python -m recover.dyn.coordinator build --max-usd 2
 """
 import argparse
 import hashlib
@@ -22,6 +27,7 @@ from pathlib import Path
 
 from recover import config
 from recover.dyn import catalog as C
+from recover.dyn import claude_cli as CLI
 from recover.dyn import costs
 from recover.dyn import profile as PR
 
@@ -152,6 +158,18 @@ def make_claude_ask(ledger, model=MODEL, effort=EFFORT, max_tokens=MAX_TOKENS, f
     return ask
 
 
+def schema_model():
+    """The coordinator's model under the selected backend."""
+    return CLI.SCHEMA_MODEL if CLI.backend() == "claude" else MODEL
+
+
+def make_ask(ledger, effort=EFFORT, max_tokens=MAX_TOKENS):
+    """The coordinator's ask under the selected backend: the Claude API (default) or the Claude Code CLI."""
+    if CLI.backend() == "claude":
+        return CLI.make_ask(ledger, model=CLI.SCHEMA_MODEL, effort=effort, max_tokens=max_tokens)
+    return make_claude_ask(ledger, effort=effort, max_tokens=max_tokens)
+
+
 def estimate(profile, model=MODEL, max_tokens=MAX_TOKENS):
     """Upper-bound cost of one build: first prompt plus two repairs, each at max_tokens of output."""
     chars = len(SYSTEM) + len(first_prompt(profile))
@@ -192,12 +210,20 @@ def main():
         (OUT / "reference_check.json").write_text(json.dumps(out, indent=1))
         print(json.dumps({k: out[k] for k in ("valid", "errors", "warnings")}, indent=1))
         return
-    if args.max_usd is None or "RECOVER_BUDGET_USD" not in os.environ:
-        raise SystemExit("build is a paid call: set RECOVER_BUDGET_USD and pass --max-usd explicitly.")
-    ledger = costs.install(cap_usd=float(os.environ["RECOVER_BUDGET_USD"]))
+    if CLI.backend() == "claude":
+        if args.max_usd is None:
+            raise SystemExit("pass --max-usd: under PASS6_BACKEND=claude it caps the build's list-price equivalent.")
+        CLI.preflight()
+        costs.Pass6Ledger.billing = "subscription"
+        ledger = costs.install(config.DATA_DIR / "pass6" / "ledger_subscription.jsonl", cap_usd=args.max_usd)
+    else:
+        if args.max_usd is None or "RECOVER_BUDGET_USD" not in os.environ:
+            raise SystemExit("build is a paid call: set RECOVER_BUDGET_USD and pass --max-usd explicitly.")
+        ledger = costs.install(cap_usd=float(os.environ["RECOVER_BUDGET_USD"]))
     with ledger.track("catalog:build", "schema_coordinator", cap_usd=args.max_usd) as spent:
-        record = build(profile, frames, make_claude_ask(ledger))
-    record.update(usd=round(spent["usd"], 4), calls=spent["calls"], model=MODEL, effort=EFFORT,
+        record = build(profile, frames, make_ask(ledger))
+    record.update(usd=round(spent["usd"], 4), calls=spent["calls"], model=schema_model(), effort=EFFORT,
+                  backend=CLI.backend(), billing=ledger.billing,
                   profile_sha=_sha(profile), system_sha=_sha(SYSTEM), date=time.strftime("%Y-%m-%d"),
                   agreement=C.agreement(record["catalog"]) if isinstance(record["catalog"], dict) else None)
     (OUT / "catalog_generated.json").write_text(json.dumps(record, indent=1, default=str))

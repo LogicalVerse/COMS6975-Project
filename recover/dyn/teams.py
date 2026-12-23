@@ -42,6 +42,19 @@ def _ident(s):
     return re.sub(r"[^a-z0-9]+", "_", str(s).lower()).strip("_")
 
 
+def raw_note(column):
+    """Fixed+'s description of a column: how the raw data looks, copied from the profile by code (no model and no
+    interpretation). Added 2026-12-23 after Gate 2 on development: without it the bare item list ("pets, smoking")
+    hid that the data stores prohibitions ("No pets")."""
+    bits = []
+    if column.get("kind") == "list" and column.get("prefix"):
+        bits.append(f"each item is stored in the data as '{column['prefix']}<item>'")
+    examples = [str(e) for e in column.get("examples") or []][:3]
+    if examples:
+        bits.append("raw values look like " + " | ".join(repr(e) for e in examples))
+    return "; ".join(bits)
+
+
 def auto_catalog(profile):
     """Fixed+'s catalog, from the profile alone (no model)."""
     parts = []
@@ -67,6 +80,8 @@ def auto_catalog(profile):
             a["ops"] = list(P.OPS[a["type"]])
             if c.get("unit"):
                 a["unit"] = c["unit"]
+            if raw_note(c):
+                a["meaning"] = raw_note(c)
             attrs.append(a)
         old = OLD.get(t["table"], {})
         parts.append({"name": _ident(t["table"]), "table": t["table"], "label": t["table"], "phrases": [t["table"]],

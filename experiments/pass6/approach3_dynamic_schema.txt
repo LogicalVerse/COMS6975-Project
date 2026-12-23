@@ -230,3 +230,102 @@ Deadline: gpt-4o-mini shuts down 2027-01-14.
 - E may only tie D: still useful (no hand-written menu needed); report it as such.
 - Name collision: "coordinator" already means the recovery coordinator in the paper; pick a distinct name for the
   Fable component before writing.
+
+======================================================================
+12. AMENDMENT A1, 2026-12-23: CLAUDE BACKEND ON A CLAUDE.AI SUBSCRIPTION (declared before any result)
+======================================================================
+Why: the OpenAI project hit its spend limit during Gate 0 ($0 billed, no result). Arya asked to run on their Claude
+Pro plan instead. A claude.ai plan has no API access, so the only route is the Claude Code CLI (`claude -p`).
+Switch: PASS6_BACKEND=claude. The OpenAI backend is unchanged and stays the default.
+What changes under the claude backend:
+  - Request-time model for every system (team, reader, paraphraser, and pass 5's A and C): claude-haiku-5-5 at effort
+    low, instead of gpt-4o-mini (PASS6_CLAUDE_MODEL, PASS6_CLAUDE_EFFORT). Every pass-6 system shares it, so the
+    paired E-B comparison stays fair. Numbers are not comparable with passes 1-5 (gpt-4o-mini); A and C are rerun on
+    the new model, never copied.
+  - Schema coordinator and the optimizer's proposer: claude-opus-5-5 at effort high instead of Fable 5.2, which a Pro
+    plan does not include (PASS6_CLAUDE_SCHEMA_MODEL). The paper must name the model that wrote the catalog.
+    Estimate: first call about $0.23 list-price equivalent; worst case $0.68 per call, $2.03 per build.
+  - How a call is made (recover/dyn/claude_cli.py): one `claude -p` per model call, in an empty folder, with a minimal
+    environment (no API keys reach it), --safe-mode (no CLAUDE.md, skills, plugins, hooks or MCP servers), --tools ""
+    (no file, shell or web tools) and no session persistence. MetaAgent/baseclass/LLM.py is not edited: install()
+    replaces that module's OpenAI client at run time. The CLI takes one prompt, so earlier turns of an agent's
+    conversation are quoted in order inside one user turn (render()).
+  - No temperature control. OpenAI runs used 0.2 for the team and 0 for the reader; the CLI has no sampling flags.
+    JSON mode becomes an instruction in the system prompt.
+  - Money: nothing is billed per call. The ledger records list-price equivalents in data/pass6/ledger_subscription.jsonl,
+    separate from the real-money ledger (data/pass6/ledger.jsonl), and --max-usd caps that equivalent. If "extra
+    usage" is turned on in claude.ai settings, calls past the plan's limit are billed at API rates; keep it off.
+  - Throughput: Pro has usage limits per 5 hours and per week. A limit raises UsageLimit, which stops the batch; rerun
+    after the reset and the errored rows are retried. The final run may need several windows.
+  - Bookkeeping: every row records its model, and run.py refuses to mix models under one label.
+Not changed: requests, splits, hidden checker and oracle, catalog format and validator, systems, measures, stop rule,
+analysis.
+Checked: tests/test_dyn_claude.py, 11 offline tests with a fake CLI (isolation flags, no keys in the CLI's environment,
+empty working folder, usage-limit stop, refusal of a non-subscription login, ledger marking, coordinator path). The
+full suite gives 245 passed, 1 skipped. One live dev request (system D, label smoke_claude) returned a valid plan in
+26 s, using 7 calls, 19,568 prompt and 2,307 completion tokens, $0.0036 list-price equivalent.
+Open: Ayush named gpt-6-luna as the verified replacement for gpt-4o-mini. The team must agree to this amendment before
+any pass-6 result is reported.
+Runbook under the claude backend (no OPENAI_API_KEY, RECOVER_BUDGET_USD, anthropic package or `ant` login needed):
+  export PYTHONPATH="$PWD" PASS6_BACKEND=claude
+  Gate 0  .venv/bin/python -m recover.dyn.run first --systems B,D,G --side dev --n 5 --label gate0_claude --max-usd 0.50
+          .venv/bin/python -m recover.dyn.analyze --label gate0_claude --side dev --systems B,D,G --pairs D-B
+  Gate 1  .venv/bin/python -m recover.dyn.coordinator build --max-usd 3
+  Later   the section-10 commands with labels ending in _claude and --max-usd as a list-price-equivalent cap.
+
+Dev-time fixes, 2026-12-23. Both were found on development requests, apply to every system, and were made before
+Gate 2. Gate 0 and the Gate 1 smoke test predate them and count only as pipeline checks.
+  F1 paraphrase.py. The number check captured a trailing comma ("$1180," counted as lost when the rewording said
+     "$1180 though"), and a number could match inside a larger one ("300" inside "1300"). The fix matches whole numbers
+     only, ignoring thousands commas. The prompt now asks the model to copy numbers, dates, times and prices exactly.
+     On the 80 dev requests used, the share of messages that fell back to the template went from 274/495 to 167/495.
+  F2 parsers.coerce and tools.norm_requirements. A time limit written as a bare number (750) silently matched no row,
+     because only "HH:MM" was read. The Opus catalog states times as "minutes after midnight", so the generic team
+     (E0) wrote 750 and found nothing. The reader (E) dropped such limits as invalid. Now a bare number from 0 to 1440
+     is minutes after midnight, as a bare duration already was, and a value the tools cannot read is reported to the
+     agent as an error instead of matching nothing. The hidden checker (requests.py) does not use this code and is
+     unchanged. B's optimization, which had started under the old tools, was stopped and restarted.
+Gate 1 (claude backend, before F2): the Opus catalog validated on the first attempt (no repair round), at $0.18
+list-price equivalent. Against the reference it had part recall 1.0, attribute recall 0.80, attribute precision 0.94;
+the missing attributes were the name, flight-number and distance columns. On the attributes that dev limits use,
+recall was 1.0 (12 of 12), so stop-rule condition (a) passes. Smoke test, 10 dev requests each: E 10/10 valid, A 9/10,
+C 9/10, E0 3/10. E0's failures came from F2.
+Equal-rounds optimization (claude backend, after F2): Opus 5.5 proposed the edits, with 3 rounds per system on the
+same 20 dev requests (the last 10 of Known and of New limits; dev runs use the first 40, so the sets do not overlap).
+  B (Fixed+): 10/20 valid with the default prompts -> 16/20. Round 1's rewrite of "read" was kept; rounds 2 and 3
+     (generic_who edits, 13 and 15) were rejected. The kept text states booking counts for the known parts (one flight
+     row per traveler, one shared place, one shared dinner) and rules for hard limits versus wishes. That bends the
+     proposer's "no dataset specifics" instruction. It strengthens the baseline on Known and New limits and cannot
+     help New parts, which stay zero-shot. It is kept, because it only makes the baseline harder to beat.
+  E (ours): 20/20 with the default prompts. All three precautionary edits tied, and none was kept.
+  With replies that vary between runs, a gain on 20 requests can be partly chance; both systems face the same noise.
+Gate 2, first pass (dev1_claude: 40 Known + 40 New limits, paraphrased; B as optimized above). Valid first plans,
+with 95% route-bootstrap intervals:
+  Known:      A 0.975, B 0.775, C 0.975, D 0.975, E 1.000, E0 0.950, G 1.000
+  New limits: A 0.500, B 0.625, C 0.325, D 0.975, E 0.950, E0 0.925, G 1.000
+  E-B on dev (Known + New limits) +0.275 [0.175, 0.375]; attribute recall 1.0. The stop rule says continue.
+  Kept in analysis_dev1_claude_dev_Bv1.json and data/pass6/runs/dev1_claude_Bv1_dev.jsonl.
+Why B failed: 22 of 80 runs returned no plan, all on hotel requests. Replays showed the generic team writing "has to
+allow pets" as house_rules includes 'pets'. The code-built catalog lists the bare items ("pets, smoking") after
+stripping the "No " prefix, so nothing tells the team that the column stores prohibitions. The Opus catalog says so
+("Activities the listing forbids ... bringing a dog means excludes pets"). With no option left, the team stalled
+instead of handing on.
+B v2 (baseline strengthened, 2026-12-23): Fixed+ now also shows, for every column, how the raw data looks, copied by
+code from the profile (teams.raw_note). For example: "each item is stored in the data as 'No <item>'; raw values look
+like 'No smoking' | 'No children under 10 & No parties'". No model writes any meaning, so the baseline stays code-only.
+B's optimization was rerun from scratch under the same protocol, and B was rerun on the same 80 dev requests.
+E, D, G, E0, A and C are unchanged, as are their runs.
+Gate 2 with B v2 (analysis_dev1_claude_dev.json). Valid first plans with 95% route-bootstrap intervals, n = 40 per
+set, 40 routes:
+  Known:      A 0.975, B 1.000, C 0.975, D 0.975, E 1.000, E0 0.950, G 1.000
+  New limits: A 0.500, B 0.925 [0.825, 1.000], C 0.325, D 0.975, E 0.950 [0.875, 1.000], E0 0.925, G 1.000
+  B v2's optimization: 20/20 with the default prompts; all three edits scored 19, so none was kept.
+  Paired, dev Known + New limits: E-B +0.0125 [-0.025, 0.050] (one request in 80); E-D -0.025; E0-B 0.000;
+  D-B +0.050 [0.000, 0.125]; B-A on New limits +0.425 [0.250, 0.600].
+  Stop rule as coded: (a) recall 1.0, pass; (b) E-B mean > 0, pass by the letter, so "continue". The interval includes
+  zero: on Known and New limits, once Fixed+ shows the raw data format, there is no evidence that the generated
+  catalog beats it. Risk 4 above came true. The remaining test of the claim is New parts (attractions, drive), which
+  never run on development and are scored once on final. The team should decide whether Gate 3 is worth running with
+  the claim narrowed to New parts, and agree to amendment A1, before any final run.
+Totals for gates 0-2 on the claude backend: 8,464 calls (8,452 Haiku 5.5, 12 Opus 5.5), $7.59 list-price equivalent,
+$0 billed, no subscription limit reached.

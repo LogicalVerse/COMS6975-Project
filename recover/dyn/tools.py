@@ -108,6 +108,11 @@ def norm_requirements(catalog, requirements, names):
                 raise ValueError(f"unknown attribute {lim.get('attribute')!r} of part {lim.get('part')!r}")
             if lim.get("op") not in attr_spec(catalog, lim["part"], lim["attribute"])["ops"]:
                 raise ValueError(f"comparison {lim.get('op')!r} is not allowed for {lim['part']}.{lim['attribute']}")
+            a = attr_spec(catalog, lim["part"], lim["attribute"])
+            want = P.coerce(a["type"], lim.get("value"))
+            if want is None or (isinstance(want, list) and (not want or any(w is None for w in want))):
+                raise ValueError(f"value {lim.get('value')!r} cannot be read for {lim['part']}.{lim['attribute']} "
+                                 f"(type {a['type']}; times as HH:MM, durations in minutes, money as numbers)")
             out[name]["limits"].append(lim)
     return out
 

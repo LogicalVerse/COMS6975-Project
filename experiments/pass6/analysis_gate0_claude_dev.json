@@ -1,0 +1,159 @@
+{
+ "label": "gate0_claude",
+ "side": "dev",
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 6,
+  "unit": "route"
+ },
+ "systems": {
+  "B": {
+   "n": 10,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.089,
+   "valid": {
+    "known": {
+     "n": 5,
+     "routes": 5,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 5,
+     "routes": 5,
+     "mean": 0.8,
+     "ci95": [
+      0.4,
+      1.0
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 5,
+    "routes": 5,
+    "mean": 0.8,
+    "ci95": [
+     0.4,
+     1.0
+    ]
+   },
+   "overbooked": 0,
+   "no_plan": 1
+  },
+  "D": {
+   "n": 10,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.0435,
+   "valid": {
+    "known": {
+     "n": 5,
+     "routes": 5,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 5,
+     "routes": 5,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 5,
+    "routes": 5,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "overbooked": 0,
+   "no_plan": 0,
+   "reading_exact": {
+    "known": 2,
+    "new_limits": 1
+   }
+  },
+  "G": {
+   "n": 10,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.0372,
+   "valid": {
+    "known": {
+     "n": 5,
+     "routes": 5,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 5,
+     "routes": 5,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 5,
+    "routes": 5,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "overbooked": 0,
+   "no_plan": 0,
+   "reading_exact": {
+    "known": 5,
+    "new_limits": 5
+   }
+  }
+ },
+ "paired": {
+  "D-B": {
+   "headline": {
+    "n": 5,
+    "routes": 5,
+    "mean": 0.2,
+    "ci95": [
+     0.0,
+     0.6
+    ]
+   },
+   "known": {
+    "n": 5,
+    "routes": 5,
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "stop_rule": {
+  "a_attr_recall": null,
+  "a_pass": null,
+  "b_E_minus_B_dev": null,
+  "b_pass": null,
+  "decision": "not evaluable yet (needs E and B on dev)"
+ }
+}

@@ -12,7 +12,14 @@ Money: every call goes through the pass-6 ledger (costs.Pass6Ledger) with a hard
 RECOVER_BUDGET_USD set in the environment and --max-usd on the command line (the smaller wins), and refuses to start
 otherwise. METAAGENT_MOCK=1 runs the whole pipeline offline with scripted replies ($0).
 
+Backend: PASS6_BACKEND=openai (default; gpt-4o-mini through the OpenAI API) or PASS6_BACKEND=claude (Claude through
+the Claude Code CLI on a claude.ai subscription; see claude_cli.py). The claude backend needs only --max-usd, a cap on
+the list-price equivalent, and keeps its own ledger (data/pass6/ledger_subscription.jsonl). Every row records its
+model, and a label never mixes models.
+
   PYTHONPATH=$PWD METAAGENT_MOCK=1 .venv/bin/python -m recover.dyn.run first --systems B,D --side dev --n 3
+  PASS6_BACKEND=claude PYTHONPATH=$PWD .venv/bin/python -m recover.dyn.run first --systems B,D,G --side dev --n 5 \
+      --label gate0_claude --max-usd 0.50
 """
 import argparse
 import json
@@ -23,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from recover import config
 from recover.dyn import catalog as C
+from recover.dyn import claude_cli as CLI
 from recover.dyn import continuity as CT
 from recover.dyn import costs
 from recover.dyn import reader as R
@@ -44,7 +52,8 @@ FLAGGED = re.compile(r"recover\.(multi|tasks|memory|config|learn|runtime|eval|le
                      r"sqlalchemy|ledger|\.env\b|OPENAI|ANTHROPIC|getenv|environ", re.IGNORECASE)
 
 
-FATAL = re.compile(r"insufficient_quota|spend limit|invalid_api_key|AuthenticationError|PermissionDenied")
+FATAL = re.compile(r"insufficient_quota|spend limit|invalid_api_key|AuthenticationError|PermissionDenied|"
+                   r"UsageLimit|subscription usage limit|must be logged in")
 
 
 def _rows(path):
@@ -153,20 +162,44 @@ def run_one(system, catalog, spec, req, ledger, ask, label=None, prompts=None):
 def _ledger(max_usd):
     """The pass-6 ledger with a hard cap: min(RECOVER_BUDGET_USD, --max-usd); both are required for a paid run.
     The cap is on the ledger's running total, so it covers every earlier pass-6 call as well."""
-    if not mock():
+    name = "ledger_mock" if mock() else "ledger"
+    if mock():
+        cap = 1e9
+    elif CLI.backend() == "claude":
+        if max_usd is None:
+            raise SystemExit("--max-usd is required: under PASS6_BACKEND=claude it caps the run's list-price "
+                             "equivalent (nothing is billed per call on a subscription, but calls past the plan's "
+                             "limit are billed if extra usage is turned on)")
+        CLI.preflight()
+        CLI.install()
+        if CLI.TEAM_MODEL not in costs.CLAUDE_PRICES:
+            raise SystemExit(f"PASS6_CLAUDE_MODEL={CLI.TEAM_MODEL!r} is not a priced Claude model "
+                             f"({', '.join(costs.CLAUDE_PRICES)})")
+        os.environ["METAAGENT_MODEL"] = CLI.TEAM_MODEL      # overrides the OpenAI model that .env may set
+        cap, name = float(max_usd), "ledger_subscription"
+    else:
         env_cap = os.getenv("RECOVER_BUDGET_USD")
         if env_cap is None or max_usd is None:
             raise SystemExit("a paid run needs RECOVER_BUDGET_USD in the environment and --max-usd (no default cap)")
         if not os.getenv("OPENAI_API_KEY"):
             raise SystemExit("OPENAI_API_KEY is not set")
         cap = min(float(env_cap), float(max_usd))
-    else:
-        cap = 1e9
     os.environ.setdefault("METAAGENT_MODEL", config.MODEL)
-    ledger = costs.install(W.CACHE / f"ledger{'_mock' if mock() else ''}.jsonl", cap_usd=cap)
+    ledger = costs.install(W.CACHE / f"{name}.jsonl", cap_usd=cap)
     if not mock() and ledger.spent_usd >= cap:
         raise SystemExit(f"the ledger already shows ${ledger.spent_usd:.2f} spent, at or over the cap ${cap:.2f}")
     return ledger
+
+
+def _backend():
+    return "mock" if mock() else CLI.backend()
+
+
+def _same_model(path, model):
+    """A label never mixes models: refuse to add rows next to finished rows from another model."""
+    other = {r.get("model", config.MODEL) for r in _rows(path) if r["status"] == "ok"} - {model}
+    if other:
+        raise SystemExit(f"{path.name} already holds finished runs from {sorted(other)}; use another --label for {model}")
 
 
 def first(systems, side, sets, n, workers, max_usd, label, para=False):
@@ -176,9 +209,10 @@ def first(systems, side, sets, n, workers, max_usd, label, para=False):
         raise SystemExit("New parts never run on development (pre-declared: attraction and drive stay zero-shot)")
     allreq = load_requests(side, para)
     reqs = [r for s in sets for r in allreq[s][:n]]
-    ask = R.openai_ask(os.environ["METAAGENT_MODEL"])
+    model = os.environ["METAAGENT_MODEL"]
+    ask = R.openai_ask(model)
     RUNS.mkdir(parents=True, exist_ok=True)
-    summary = {"side": side, "sets": sets, "n_per_set": n, "model": os.environ["METAAGENT_MODEL"], "mock": mock(),
+    summary = {"side": side, "sets": sets, "n_per_set": n, "model": model, "backend": _backend(), "mock": mock(),
                "cap_usd": cap, "label": label, "systems": {}}
     stopped = None
     for system in systems:
@@ -186,13 +220,14 @@ def first(systems, side, sets, n, workers, max_usd, label, para=False):
         prompts = load_prompts(system)
         spec = TM.build_team(catalog, SYSTEMS[system][1], prompts) if catalog is not None else None
         path = RUNS / f"{label}_{system}_{side}{'_mock' if mock() else ''}.jsonl"
+        _same_model(path, model)
         done = {r["request_id"] for r in _rows(path) if r["status"] == "ok"}     # errors are retried on a rerun
         todo = [r for r in reqs if r["request_id"] not in done]
         with ThreadPoolExecutor(max_workers=workers) as pool, open(path, "a") as out:
             futs = [pool.submit(CT.run_one, system, r, ledger, ask) if catalog is None else
                     pool.submit(run_one, system, catalog, spec, r, ledger, ask, label, prompts) for r in todo]
             for f in as_completed(futs):
-                row = f.result()
+                row = {**f.result(), "model": model}
                 out.write(json.dumps(row) + "\n")
                 out.flush()
                 if row["status"] == "budget" or FATAL.search(row.get("error", "")):
@@ -252,12 +287,15 @@ def recover_all(systems, side, label, workers, max_usd, para=False):
     start_spent = ledger.spent_usd
     allreq = {r["request_id"]: r for rs in load_requests(side).values() for r in rs}
     view = {r["request_id"]: r for rs in load_requests(side, para).values() for r in rs} if para else allreq
-    summary = {"side": side, "label": label, "mock": mock(), "systems": {}}
+    summary = {"side": side, "label": label, "mock": mock(), "model": os.environ["METAAGENT_MODEL"],
+               "backend": _backend(), "systems": {}}
+    stopped = None
     for system in systems:
         catalog = catalog_for(SYSTEMS[system][0])
         folder = CKPT / label / system
         ckpts = [json.loads(p.read_text()) for p in sorted(folder.glob("*.json"))] if folder.exists() else []
         path = RUNS / f"{label}_{system}_{side}_recovery{'_mock' if mock() else ''}.jsonl"
+        _same_model(path, os.environ["METAAGENT_MODEL"])
         done = {(r["change_id"], r["action"]) for r in _rows(path) if r["status"] == "ok"}
         jobs, decisions = [], []
         for ck in ckpts:
@@ -274,13 +312,17 @@ def recover_all(systems, side, label, workers, max_usd, para=False):
         with ThreadPoolExecutor(max_workers=workers) as pool, open(path, "a") as out:
             futs = [pool.submit(run_branch, system, catalog, ck, req, ch, a, ledger) for ck, req, ch, a in jobs]
             for fu in as_completed(futs):
-                row = fu.result()
+                row = {**fu.result(), "model": os.environ["METAAGENT_MODEL"]}
                 out.write(json.dumps(row) + "\n")
                 out.flush()
-                if row["status"] == "budget":
+                if row["status"] == "budget" or FATAL.search(row.get("error", "")):
+                    stopped = row.get("error", "")[:120]
                     for g in futs:
                         g.cancel()
         summary["systems"][system] = summarize_recovery(_rows(path), decisions)
+        if stopped:
+            summary["stopped"] = stopped
+            break
     summary["spent_usd"] = round(ledger.spent_usd - start_spent, 4)
     name = f"recovery_{label}_{side}{'_mock' if mock() else ''}.json"
     ((W.CACHE if mock() else OUT) / name).write_text(json.dumps(summary, indent=1))

@@ -17,6 +17,7 @@ from recover.ledger import BudgetExceeded, Ledger
 CLAUDE_PRICES = {
     "claude-fable-5-2": (8.00, 0.20, 10.00, 40.00),
     "claude-opus-5-5": (4.00, 0.20, 5.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 0.10, 2.50, 10.00),
     "claude-haiku-5-5": (0.10, 0.10, 0.125, 0.50),   # cache-read price not listed: charged at the input rate (upper bound)
 }
 CHARS_PER_TOKEN = 3.0          # deliberately low, so prompt-size estimates err high
@@ -36,7 +37,12 @@ def worst_case_usd(model, prompt_chars, max_tokens):
 
 class Pass6Ledger(Ledger):
     """Records Claude calls at Claude prices (always at the requested model's price, which bounds a server-side
-    fallback to a cheaper model from above); OpenAI calls go through the base class unchanged."""
+    fallback to a cheaper model from above); OpenAI calls go through the base class unchanged.
+
+    billing is "api" (each call is charged) or "subscription" (claude_cli.install sets it: calls run on a claude.ai
+    plan, and "usd" is the list-price equivalent, not a charge)."""
+
+    billing = "api"
 
     def check_worst_case(self, model, prompt_chars, max_tokens):
         """Refuse a call whose worst case (full prompt, max_tokens of output) could cross the cap."""
@@ -71,7 +77,7 @@ class Pass6Ledger(Ledger):
             totals["calls"] += 1
             ctx = ctx[4]
         entry = {"t": time.time(), "model": model, "tag": tag, "purpose": purpose, "prompt": prompt,
-                 "completion": usage.output_tokens, "cached": read, "usd": usd}
+                 "completion": usage.output_tokens, "cached": read, "usd": usd, "billing": self.billing}
         with self._lock:
             self.spent_usd += usd
             self.path.parent.mkdir(parents=True, exist_ok=True)
