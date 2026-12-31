@@ -345,3 +345,37 @@ one analysis. Cap: $30 list-price equivalent on the cumulative subscription ledg
 extra usage is off. Errored rows (usage limit, timeout) are retried on resume; finished rows are never rerun.
 Checked: a mock run of all systems on 75 final requests (25 per set) had no errors; the 84 pass-6 tests pass.
 Frozen inputs and code: experiments/pass6/freeze_final.json (SHA-256).
+
+Gate 3 operations log, 2026-12-31 (no result had been looked at when this was written):
+  - First plans: 1,757 of 1,757 finished with no errors.
+  - Recovery is 2,148 model runs, more than the runbook's estimate assumed. It paused at 12:43 PM on the Pro session
+    limit and resumed at 3:52 PM; finished rows were kept and the two limit errors were retried.
+  - Arya raised the cap from $30 to $40 list-price equivalent (cumulative, $0 billed) so that recovery can finish.
+    Code, prompts, catalog, requests and models are unchanged (freeze_final.json).
+
+======================================================================
+14. GATE 3 RESULTS, 2026-12-31 (scored once; analysis_final_claude_final.json, recovery_final_claude_final.json)
+======================================================================
+Complete: 1,757 first plans and all recovery branches, no outstanding errors, frozen files unchanged.
+Valid first plans (Haiku 5.5, 95% route-bootstrap intervals; n = 84 / 84 / 83):
+              Known   New limits             New parts
+  A           0.988   0.583 [0.476, 0.690]   0.000 (no tools for these parts, by construction)
+  C           0.988   0.536 [0.429, 0.643]   0.000 (same)
+  B Fixed+    0.988   0.964 [0.917, 1.000]   0.916 [0.855, 0.964]
+  D           0.988   0.964 [0.917, 1.000]   0.988 [0.964, 1.000]
+  E (ours)    1.000   0.952 [0.905, 0.988]   1.000 (83 of 83)
+  E0          0.988   0.976 [0.940, 1.000]   0.988 [0.964, 1.000]
+  G           1.000   1.000                  1.000
+Primary (declared in section 13): E-B on New parts +0.084 [0.036, 0.145], 83 of 83 against 76 of 83.
+Original headline, New limits + New parts: E-B +0.036 [0.006, 0.071]. New limits alone -0.012 [-0.036, 0.000]; Known
++0.012 [0.000, 0.036]: no evidence of a gain there.
+E-D on New parts +0.012 [0.000, 0.036]: the generated catalog matches our hand-written one.
+E-E0 on New parts +0.012 [0.000, 0.036], on New limits -0.024 [-0.071, 0.024]: no evidence that the reader helps. The
+gain over Fixed+ comes with the generated catalog, not the reader.
+Post hoc: B's 7 New-parts failures are 3 stalls with no plan, 2 double-booked hotels and 2 missing drives.
+Recovery (success after the rule's first action): B 350/355, D 350/350, E 364/369. Always revising: 350/355, 348/350,
+364/369. Each system has its own changes, so these are not paired; they show no recovery advantage for E. In E the rule
+revises 219 of 369 changes, 21 of them needlessly, for the same success as always revising.
+Limits: one dataset, one team model, thin New parts (attractions are names only, drives have no price), 7 requests decide
+the primary result, and the claim was narrowed to New parts after dev and before final. Not comparable with passes 1-5.
+Usage, all of pass 6 on the subscription: $31.92 list-price equivalent, $0 billed if extra usage stayed off.

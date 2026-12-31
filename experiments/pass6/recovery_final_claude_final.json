@@ -1,0 +1,49 @@
+{
+ "side": "final",
+ "label": "final_claude",
+ "mock": false,
+ "model": "claude-haiku-5-5",
+ "backend": "claude",
+ "systems": {
+  "B": {
+   "changes": 355,
+   "probes": 151,
+   "always_continue": 175,
+   "always_retrieve_validate": 345,
+   "always_revise_validate": 350,
+   "rule": 350,
+   "best_action": 354,
+   "rule_revises": 199,
+   "unneeded_revisions": 20,
+   "missed_revisions": 1,
+   "usd": 5.0141
+  },
+  "D": {
+   "changes": 350,
+   "probes": 147,
+   "always_continue": 161,
+   "always_retrieve_validate": 348,
+   "always_revise_validate": 348,
+   "rule": 350,
+   "best_action": 350,
+   "rule_revises": 206,
+   "unneeded_revisions": 17,
+   "missed_revisions": 0,
+   "usd": 4.2203
+  },
+  "E": {
+   "changes": 369,
+   "probes": 167,
+   "always_continue": 171,
+   "always_retrieve_validate": 364,
+   "always_revise_validate": 364,
+   "rule": 364,
+   "best_action": 367,
+   "rule_revises": 219,
+   "unneeded_revisions": 21,
+   "missed_revisions": 0,
+   "usd": 4.7532
+  }
+ },
+ "spent_usd": 1.9153
+}
