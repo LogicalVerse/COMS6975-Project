@@ -1,0 +1,248 @@
+{
+ "side": "final",
+ "sets": [
+  "known",
+  "new_limits",
+  "new_parts"
+ ],
+ "n_per_set": 84,
+ "model": "claude-haiku-5-5",
+ "backend": "claude",
+ "mock": false,
+ "cap_usd": 30.0,
+ "label": "final_claude",
+ "systems": {
+  "A": {
+   "n": 251,
+   "status": {
+    "ok": 251
+   },
+   "known": {
+    "n": 84,
+    "valid": 83,
+    "overbooked": 1,
+    "underbooked": 0,
+    "reading_exact": null,
+    "usd": 0.3478,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 84,
+    "valid": 49,
+    "overbooked": 2,
+    "underbooked": 4,
+    "reading_exact": null,
+    "usd": 0.8983,
+    "flagged": 0
+   },
+   "new_parts": {
+    "n": 83,
+    "valid": 0,
+    "overbooked": 3,
+    "underbooked": 83,
+    "reading_exact": null,
+    "usd": 0.3983,
+    "flagged": 0
+   }
+  },
+  "B": {
+   "n": 251,
+   "status": {
+    "ok": 251
+   },
+   "known": {
+    "n": 84,
+    "valid": 83,
+    "overbooked": 0,
+    "underbooked": 1,
+    "reading_exact": null,
+    "usd": 0.5009,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 84,
+    "valid": 81,
+    "overbooked": 0,
+    "underbooked": 3,
+    "reading_exact": null,
+    "usd": 0.7782,
+    "flagged": 0
+   },
+   "new_parts": {
+    "n": 83,
+    "valid": 76,
+    "overbooked": 0,
+    "underbooked": 7,
+    "reading_exact": null,
+    "usd": 0.5187,
+    "flagged": 0
+   }
+  },
+  "C": {
+   "n": 251,
+   "status": {
+    "ok": 251
+   },
+   "known": {
+    "n": 84,
+    "valid": 83,
+    "overbooked": 0,
+    "underbooked": 1,
+    "reading_exact": null,
+    "usd": 0.3596,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 84,
+    "valid": 45,
+    "overbooked": 0,
+    "underbooked": 5,
+    "reading_exact": null,
+    "usd": 0.8924,
+    "flagged": 0
+   },
+   "new_parts": {
+    "n": 83,
+    "valid": 0,
+    "overbooked": 4,
+    "underbooked": 83,
+    "reading_exact": null,
+    "usd": 0.3739,
+    "flagged": 0
+   }
+  },
+  "D": {
+   "n": 251,
+   "status": {
+    "ok": 251
+   },
+   "known": {
+    "n": 84,
+    "valid": 83,
+    "overbooked": 0,
+    "underbooked": 1,
+    "reading_exact": 21,
+    "usd": 0.4438,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 84,
+    "valid": 81,
+    "overbooked": 0,
+    "underbooked": 3,
+    "reading_exact": 19,
+    "usd": 0.4694,
+    "flagged": 0
+   },
+   "new_parts": {
+    "n": 83,
+    "valid": 82,
+    "overbooked": 0,
+    "underbooked": 1,
+    "reading_exact": 36,
+    "usd": 0.3723,
+    "flagged": 0
+   }
+  },
+  "E": {
+   "n": 251,
+   "status": {
+    "ok": 251
+   },
+   "known": {
+    "n": 84,
+    "valid": 84,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 21,
+    "usd": 0.4332,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 84,
+    "valid": 80,
+    "overbooked": 0,
+    "underbooked": 3,
+    "reading_exact": 20,
+    "usd": 0.5161,
+    "flagged": 0
+   },
+   "new_parts": {
+    "n": 83,
+    "valid": 83,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 34,
+    "usd": 0.494,
+    "flagged": 0
+   }
+  },
+  "E0": {
+   "n": 251,
+   "status": {
+    "ok": 251
+   },
+   "known": {
+    "n": 84,
+    "valid": 83,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": null,
+    "usd": 0.4218,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 84,
+    "valid": 82,
+    "overbooked": 0,
+    "underbooked": 2,
+    "reading_exact": null,
+    "usd": 0.5755,
+    "flagged": 0
+   },
+   "new_parts": {
+    "n": 83,
+    "valid": 82,
+    "overbooked": 1,
+    "underbooked": 0,
+    "reading_exact": null,
+    "usd": 0.4424,
+    "flagged": 0
+   }
+  },
+  "G": {
+   "n": 251,
+   "status": {
+    "ok": 251
+   },
+   "known": {
+    "n": 84,
+    "valid": 84,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 84,
+    "usd": 0.312,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 84,
+    "valid": 84,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 84,
+    "usd": 0.3524,
+    "flagged": 0
+   },
+   "new_parts": {
+    "n": 83,
+    "valid": 83,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 83,
+    "usd": 0.2955,
+    "flagged": 0
+   }
+  }
+ },
+ "spent_usd": 10.1964
+}

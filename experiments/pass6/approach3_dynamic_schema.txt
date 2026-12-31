@@ -329,3 +329,19 @@ set, 40 routes:
   the claim narrowed to New parts, and agree to amendment A1, before any final run.
 Totals for gates 0-2 on the claude backend: 8,464 calls (8,452 Haiku 5.5, 12 Opus 5.5), $7.59 list-price equivalent,
 $0 billed, no subscription limit reached.
+
+======================================================================
+13. AMENDMENT A2, 2026-12-31: GATE 3 PLAN (written before any final request was paraphrased or run)
+======================================================================
+Agreement: Arya reports that Ayush and Sriya agree to amendment A1 (Claude backend) and to running Gate 3.
+Claim: on Known and New limits, dev gave no evidence that E beats Fixed+ (B v2). The claim under test is therefore
+narrowed to New parts: primary comparison E-B on New parts. E-B on New limits + New parts (the original headline),
+on New limits and on Known are also reported, whatever the outcome.
+Corrections before the run:
+  - Section 10's Gate 3 command omitted --sets, whose default leaves out New parts. The run uses all three sets.
+  - analyze.py now also prints each paired difference per set. Nothing else in the analysis changed.
+Run: systems A,B,C,D,E,E0,G on all 251 final requests, paraphrased, label final_claude; recovery for B,D,E;
+one analysis. Cap: $30 list-price equivalent on the cumulative subscription ledger ($7.59 before Gate 3); $0 billed if
+extra usage is off. Errored rows (usage limit, timeout) are retried on resume; finished rows are never rerun.
+Checked: a mock run of all systems on 75 final requests (25 per set) had no errors; the 84 pass-6 tests pass.
+Frozen inputs and code: experiments/pass6/freeze_final.json (SHA-256).

@@ -114,7 +114,8 @@ def analyze(label, side, systems, pairs):
     for x, y in pairs:
         if rows.get(x) and rows.get(y):
             out["paired"][f"{x}-{y}"] = {"headline": bootstrap(paired(rows[x], rows[y], set(HEADLINE_SETS))),
-                                         "known": bootstrap(paired(rows[x], rows[y], {"known"}))}
+                                         **{st: bootstrap(paired(rows[x], rows[y], {st}))
+                                            for st in ("known", "new_limits", "new_parts")}}
     if side == "dev":
         rec = attr_recall_on_used(side)
         dev_sets = {"known", "new_limits"}
