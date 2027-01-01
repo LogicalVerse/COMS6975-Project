@@ -10,15 +10,28 @@ A fixed MetaAgent team (Search → Planner → Verifier, gpt-4o-mini) plans trip
 user requirements lives in PostgreSQL. When a booking changes, a coordinator picks the first recovery action. A
 checkpoint-replay harness scores every action from the same saved state.
 
-**Passes 1-5 are finished and must not be rerun or edited:**
+**Passes 1-6 are finished and must not be rerun or edited:**
 - 2-3 are sealed;
 - 4 is frozen;
-- 5 is a paired comparison.
+- 5 is a paired comparison;
+- 6 was frozen and scored once.
 
-Their outcome: memory plus a pre-declared rule beats every deployable baseline, and learning added nothing over the
+The outcome of passes 1-5: memory plus a pre-declared rule beats every deployable baseline, and learning added nothing over the
 rule.
 
-## Current state (2026-12-14): course final report; SEM shelved as future work
+## Current state (2026-12-31): pass 6 done, paper updated
+
+- **Pass 6** generates Approach 3's task schema from the data tables (`recover/dyn/`, design and results in
+  `experiments/pass6/approach3_dynamic_schema.txt`). Agents use Claude Haiku 5.5 and Claude Opus 5.5 wrote the schema,
+  so never compare its numbers with passes 1-5 (`gpt-4o-mini`).
+- **Result:** valid first plans on new kinds of trip parts, 83/83 against 76/83 for the strengthened fixed team
+  (+8.4 points [+3.6, +14.5]). No gain on known requests, new limits or recovery. Do not claim more than this.
+- **The 251 final requests are spent.** Never rerun or tune on them.
+- **Paper:** edit `report/paper/main_revised.tex` only. `main_acl_submission.tex` builds the anonymous version from it;
+  `main_reviewed.tex` stays unchanged. The main text must fit in 8 pages.
+- **All results:** `experiments/all_results/`. Team to-dos: `HANDOFF.md`, "Start here".
+
+## Earlier state (2026-12-14): course final report; SEM shelved as future work
 
 Ayush chose **Option B: no fine-tuning**. The ICML 2027 SEM paper is shelved. Its offline code stays as a feasibility
 study and as the "vision" of the report.
@@ -111,6 +124,7 @@ section 14). Read it only with `json.load`.
 
 - **Passes 1-3:** `recover/{runtime,memory,learn,eval,tasks,tools,data}`, `recover/heldout.py`.
 - **Passes 4-5:** `recover/multi/*`.
+- **Pass 6:** `recover/dyn/*`; tests in `tests/test_dyn*.py`.
 - **SEM:** `recover/sem/`. Start with its `__init__.py` docstring.
   - `dsl.py`: restricted JSON DSL with an allowlisted Kleene interpreter; never eval/exec model output.
   - `catalog.py`, `domain.py`: open-requirement travel generator and gold program.

@@ -51,6 +51,10 @@ $21.62 by 2026-11-06 after live-demo checks (about $1 of early setup tests was n
 **What each approach is.** All three use the same agents, memory, replay and pre-declared rule coordinator, on unseen
 TravelPlanner data. They differ in what requests they handle and how the request is understood:
 
+**Approach 3 has a newer version.** This section describes pass 5, where we wrote the Schema Agent's menu by hand. In
+pass 6 the menu is generated from the data. Pass 6 used a different model, so its numbers are not in these tables. See
+[Generated task schema (pass 6)](#5-generated-task-schema-pass-6).
+
 | | 1. Flights only | 2. Fixed multi-part teams | 3. Schema Agent |
 |---|---|---|---|
 | Passes | 2, 3 (sealed) | 4 (frozen before testing) | 5 (paired comparison, not frozen) |
