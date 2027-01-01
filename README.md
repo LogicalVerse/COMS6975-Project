@@ -11,6 +11,10 @@ for 83 of 83 requests, against 76 of 83 for a strengthened fixed team (+8.4 poin
 familiar requests or new limits. The final set was scored once and is spent. See
 [Generated task schema (pass 6)](#5-generated-task-schema-pass-6). Teammates: start with `HANDOFF.md`.
 
+- **All results in one place:** `experiments/all_results/` (open `results.html` first; individual runs are in `runs/`).
+- **Paper:** `report/paper/main_revised.pdf` (course version) and `report/paper/main_acl_submission.pdf` (anonymous ACL
+  version).
+
 **Status (2026-12-13): SEM** (shelved as future work on 2026-12-14)**.**
 - **The direction.** The team chose Selective Executable Memory (SEM) as an ICML 2027 method direction. A generator
   writes typed DSL programs with abstention conditions; each program is compiled once and returns VALID, BROKEN or
@@ -470,8 +474,10 @@ recover/
   eval/                    lookup evaluation, bootstrap intervals, LLM coordinators
   dyn/                     pass 6: table profile, menu generator and validator, reader, teams, runs, analysis
 tests/                     offline tests (scripted LLM, stand-in team, SQLite)
+report/paper/              ACL-style paper: source, bibliography, figures and both PDFs
 experiments/               plan, manifests, seal, results, figures, sample prompts, controller
   heldout/                 third-pass preregistration (DRAFT) and readiness audit
+  all_results/             every test and result in one place, with individual runs as CSV files
   review/                  post-seal exploratory reanalysis; protocol_changes.json logs defects and withdrawn claims
 data/                      (git-ignored) downloads, tables, ledger, working results
   sem/                     SEM offline feasibility: DSL + interpreter, open-requirement generator, checker, events,

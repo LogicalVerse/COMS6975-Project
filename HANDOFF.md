@@ -15,11 +15,19 @@ is on branch `Arya/pass6-dynamic-schema` (PR #12), which is not merged.
 
 1. **Read the paper:** `report/paper/main_revised.tex`. Check your own paragraph in Individual Contributions, and the
    pass-6 text (Section 5.3 "Requests nobody planned for", Table 5, Appendix E.8).
-2. **Update Overleaf:** replace its main `.tex` with that file. No new figures or references are needed. Check that the
-   main text still ends on page 8; there are only about 4 spare lines. Our local check used placeholder references.
+2. **Update Overleaf:** copy in everything from `report/paper/` except `main_reviewed.tex` and the PDFs. Compile
+   `main_revised.tex` for the course version. The main text ends on page 8 with about 4 spare lines.
+   - `custom.bib` there is rebuilt: the 2026 entries were checked against arXiv. If Overleaf's own copy has extra
+     entries, merge them instead of overwriting.
+   - Two figures (F.12, F.13) are converted from PNG files. Keep Overleaf's PDF versions if it has them.
 3. **Confirm the model change.** Pass 6 uses Claude Haiku 5.5 because the OpenAI project reached its spending limit.
    Arya recorded your agreement in the design file (section 13). Say so now if that is wrong.
-4. **Review PR #12.**
+4. **Decide on the ACL submission.** `main_acl_submission.tex` builds an anonymous version of the same text: no names, no
+   contributions section, line numbers on. Nothing has been submitted. Before submitting:
+   - agree on the authors, the venue and its deadline;
+   - write the AI-assistance statement. It is commented out at the end of the Ethics Statement, and ACL asks for one;
+   - fill in the Responsible NLP checklist.
+5. **Review PR #12.**
 
 ### The result
 
@@ -70,8 +78,10 @@ budget. Valid first plans:
 
 - **Do not rerun or tune on the final 251 requests.** They are spent.
 - **Design, amendments and full results:** `experiments/pass6/approach3_dynamic_schema.txt`, sections 12-14.
-- **Raw runs are only on Arya's laptop** (`data/pass6/`, not in git). Ask Arya for a copy if you need them. The summary
-  JSON files are in `experiments/pass6/`.
+- **All results in one place:** `experiments/all_results/`. Open `results.html` first. Individual runs for passes 1, 2,
+  4, 5 and 6 are CSV files in `runs/`, and 48 published numbers recomputed from them all match.
+- **Sriya:** pass 3's individual runs are only in your database. Please export them so that the folder is complete.
+- **Saved team states** (checkpoints) are still only on Arya's laptop.
 - **Usage:** $31.92 at list prices on Arya's Claude subscription. The project's recorded API total stays $66.56.
 - **AWS Bedrock is parked.** Arya has an untested draft, not committed, on the local branch `Arya/pass6-bedrock-backend`.
   No AWS call was made.

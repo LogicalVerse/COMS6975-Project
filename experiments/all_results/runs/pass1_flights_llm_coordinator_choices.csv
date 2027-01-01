@@ -1,0 +1,579 @@
+system,change_id,action,usd,rationale
+full_history,test-100-budget-flexible-c1-fee,retrieve_validate,9.299999999999998e-05,"The updated flight price exceeds Noah's firm budget of $500, so I need to check if the current plan still meets all travelers' requirements."
+full_history,test-100-budget-flexible-c2-harmless,retrieve_validate,8.714999999999999e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3550767.
+full_history,test-100-budget-strict-c1-fee,retrieve_validate,8.925e-05,"The updated flight price exceeds Leo's budget, so I need to re-check the plan against the travelers' requirements."
+full_history,test-100-budget-strict-c2-cancel,revise_validate,8.52e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-102-budget-flexible-c1-fee,continue,7.44e-05,The current plan meets all travelers' hard requirements despite the fee increase.
+full_history,test-102-budget-flexible-c2-cancel,revise_validate,7.575e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-102-budget-strict-c1-fee,retrieve_validate,8.025e-05,"The new fee exceeds Lena's budget, so I need to check the travelers' requirements against the updated flight information."
+full_history,test-102-budget-strict-c2-cancel,revise_validate,7.56e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-114-companion-must-c2-harmless,retrieve_validate,8.190000000000001e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3775473.
+full_history,test-114-companion-prefer-c2-harmless,retrieve_validate,8.43e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3767665.
+full_history,test-195-budget-flexible-c1-fee,continue,8.01e-05,The current plan meets all travelers' hard requirements and the total cost is within their budgets.
+full_history,test-195-budget-flexible-c2-cancel,revise_validate,7.965e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-195-budget-strict-c1-fee,retrieve_validate,7.934999999999999e-05,"The updated flight price exceeds Maya's budget, so I need to check for alternative options."
+full_history,test-195-budget-strict-c2-harmless,continue,7.89e-05,"The current plan for Maya and Ravi is unaffected by the cancellation, as they are booked on a different flight."
+full_history,test-262-deadline-flexible-c1-delay,continue,8.37e-05,The updated arrival time of 16:10 still meets both travelers' requirements.
+full_history,test-262-deadline-flexible-c2-harmless,retrieve_validate,8.790000000000001e-05,"The flight delay affects the arrival time, which may violate Maya's requirement to arrive by 17:30."
+full_history,test-262-deadline-strict-c2-harmless,continue,8.46e-05,The current plan for Leo and Maya remains valid as their flight has not been affected by the cancellation.
+full_history,test-267-companion-must-c2-harmless,revise_validate,8.159999999999999e-05,"The current plan violates Lena's requirement to arrive by 10:30, necessitating a re-plan."
+full_history,test-267-companion-prefer-c2-harmless,continue,8.294999999999998e-05,"The current plan for Lena and Arjun is unaffected by the cancellation, as they are booked on a different flight."
+full_history,test-276-deadline-flexible-c1-delay,continue,8.115000000000001e-05,The delay to 11:20 does not violate any traveler's hard requirements.
+full_history,test-276-deadline-flexible-c2-harmless,continue,8.115000000000001e-05,The current plan remains valid as both travelers' requirements are still met with the unchanged flight.
+full_history,test-276-deadline-strict-c1-delay,retrieve_validate,8.219999999999999e-05,Sam's hard requirement to land by 09:00 is violated due to the flight delay.
+full_history,test-276-deadline-strict-c2-harmless,continue,8.22e-05,"The current plan for Sam and Lena is unaffected by the cancellation, as they are booked on a different flight."
+full_history,test-285-budget-flexible-c1-fee,continue,8.504999999999998e-05,The current plan meets all travelers' hard requirements and the total cost is within their budgets.
+full_history,test-285-budget-flexible-c2-harmless,continue,8.639999999999999e-05,The current plan remains valid as the new arrival time of 19:19 still meets both travelers' requirements.
+full_history,test-285-budget-strict-c2-harmless,continue,8.325e-05,The current plan remains valid as both travelers' requirements are still met with the delayed arrival time.
+full_history,test-31-companion-must-c1-requirement,retrieve_validate,8.519999999999998e-05,The change in Nora's landing requirement necessitates a re-check of the current plan against the updated flight options.
+full_history,test-31-companion-must-c2-harmless,retrieve_validate,8.804999999999999e-05,"The flight delay may affect the travelers' requirement to land in Pensacola by 21:00, so a re-check is necessary."
+full_history,test-31-companion-prefer-c1-requirement,revise_validate,8.94e-05,Nora's updated requirement to land by 16:32 necessitates a revision of the current plan to ensure compliance.
+full_history,test-31-companion-prefer-c2-cancel,revise_validate,8.505e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-325-deadline-flexible-c1-delay,continue,8.55e-05,The updated arrival time of 16:55 still meets both Omar's and Tom's requirements.
+full_history,test-325-deadline-flexible-c2-cancel,revise_validate,8.609999999999999e-05,"The flight has been cancelled, so a new plan must be created to meet the travelers' requirements."
+full_history,test-325-deadline-strict-c1-delay,continue,8.340000000000001e-05,The current plan still meets all of the travelers' hard requirements despite the delay.
+full_history,test-325-deadline-strict-c2-harmless,retrieve_validate,8.7e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3726707.
+full_history,test-337-deadline-flexible-c1-delay,continue,7.965e-05,The updated arrival time of 21:50 still meets both travelers' requirements.
+full_history,test-337-deadline-flexible-c2-cancel,revise_validate,8.145e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-337-deadline-strict-c1-delay,revise_validate,8.595e-05,"The flight delay causes Kai to arrive after his hard requirement of 19:30, necessitating a revision of the plan."
+full_history,test-337-deadline-strict-c2-cancel,revise_validate,8.235e-05,"The flight has been cancelled, so a new plan must be created to meet the travelers' hard requirements."
+full_history,test-345-budget-flexible-c1-fee,retrieve_validate,9.15e-05,"The updated flight price exceeds Jonas's budget, so I need to check the plan against the travelers' requirements."
+full_history,test-345-budget-flexible-c2-harmless,continue,9.285e-05,The current plan remains unchanged as the delayed flight still allows Jonas to arrive by 18:30 and Zoe's requirements are not affected.
+full_history,test-345-budget-strict-c2-harmless,retrieve_validate,9.27e-05,"The current plan is based on a flight that has been cancelled, so I need to check for alternative options that meet the travelers' requirements."
+full_history,test-351-budget-flexible-c1-fee,continue,8.475e-05,The current plan meets all travelers' hard requirements despite the fee increase.
+full_history,test-351-budget-flexible-c2-harmless,continue,8.73e-05,"The current plan meets all hard requirements for both travelers, as it does not violate any arrival times."
+full_history,test-351-budget-strict-c1-fee,retrieve_validate,9e-05,"The updated flight price exceeds Nora's budget, so I need to check the plan against the travelers' requirements."
+full_history,test-351-budget-strict-c2-cancel,revise_validate,8.834999999999999e-05,"The current flight has been cancelled, so a new plan must be created to meet the travelers' hard requirements."
+full_history,test-355-deadline-flexible-c1-delay,continue,9.075e-05,The updated arrival time of 18:05 still meets Ravi's requirement of arriving by 18:00 and does not violate any traveler's hard requirements.
+full_history,test-355-deadline-flexible-c2-cancel,revise_validate,8.355e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-355-deadline-strict-c1-delay,revise_validate,8.685e-05,"Jonas's arrival time now violates his hard requirement of arriving by 16:00, necessitating a revision."
+full_history,test-355-deadline-strict-c2-harmless,revise_validate,8.565000000000001e-05,The current plan violates Jonas's hard requirement to arrive by 16:00 due to the flight delay.
+full_history,test-379-budget-flexible-c1-fee,continue,8.91e-05,The current plan meets Arjun's non-negotiable requirement of landing by 11:00 and Tom's flexible requirement of any time that day.
+full_history,test-379-budget-flexible-c2-harmless,retrieve_validate,8.444999999999999e-05,The current plan needs to be checked against the updated flight information to ensure it still meets the travelers' hard requirements.
+full_history,test-379-budget-strict-c2-harmless,continue,8.73e-05,"The current plan meets Arjun's non-negotiable requirement of landing by 11:00, as the delay does not affect his flight."
+full_history,test-37-deadline-flexible-c1-delay,retrieve_validate,8.85e-05,"The flight delay causes the arrival time to exceed Ravi's preferred time, so I need to check the plan against the travelers' requirements."
+full_history,test-37-deadline-flexible-c2-cancel,revise_validate,8.31e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-37-deadline-strict-c1-delay,retrieve_validate,9.12e-05,"The flight delay affects Hana's requirement to arrive by 11:30, so I need to check if the current plan still meets all travelers' hard requirements."
+full_history,test-37-deadline-strict-c2-harmless,revise_validate,8.46e-05,Hana's requirement to arrive by 11:30 cannot be met due to the flight delay.
+full_history,test-388-budget-flexible-c1-fee,continue,8.054999999999999e-05,The current plan meets all travelers' hard requirements and the new fee does not exceed their budgets.
+full_history,test-388-budget-flexible-c2-harmless,retrieve_validate,8.43e-05,"The flight delay causes a violation of Kai's hard requirement to land by 13:30, so a re-check is necessary."
+full_history,test-388-budget-strict-c1-fee,retrieve_validate,8.340000000000001e-05,"The updated flight price exceeds Kai's budget, so I need to check the current plan against the travelers' requirements."
+full_history,test-388-budget-strict-c2-cancel,revise_validate,8.054999999999999e-05,"The flight has been cancelled, so a new plan must be created to meet the travelers' hard requirements."
+full_history,test-391-deadline-flexible-c1-delay,retrieve_validate,9.044999999999999e-05,"The flight delay causes Omar's arrival time to exceed his preferred limit of 19:00, so a re-check is necessary."
+full_history,test-391-deadline-flexible-c2-harmless,continue,8.264999999999999e-05,The current plan meets all travelers' hard requirements despite the flight delay.
+full_history,test-391-deadline-strict-c1-delay,retrieve_validate,9.015e-05,"The flight delay causes Omar to arrive after his hard requirement of 16:00, necessitating a re-check of the plan."
+full_history,test-391-deadline-strict-c2-harmless,continue,8.294999999999998e-05,The current plan for Omar and Kai does not violate any hard requirements despite the cancellation.
+full_history,test-399-budget-flexible-c1-fee,continue,8.039999999999999e-05,The current plan meets all travelers' hard requirements despite the new fee.
+full_history,test-399-budget-flexible-c2-harmless,revise_validate,8.895000000000001e-05,"The current plan is affected by the cancellation of flight F3910388, requiring a new plan to meet Leo's non-negotiable landing time."
+full_history,test-399-budget-strict-c2-harmless,retrieve_validate,8.94e-05,"The flight delay affects Leo's hard requirement of landing by 12:00, so I need to re-check the plan against the updated flight information."
+full_history,test-40-companion-must-c2-harmless,continue,8.969999999999998e-05,The current plan remains valid as the new arrival time of 13:18 meets Ines's requirement of landing by 13:30.
+full_history,test-40-companion-prefer-c2-harmless,retrieve_validate,8.85e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3883471.
+full_history,test-423-budget-flexible-c1-fee,retrieve_validate,8.58e-05,"The updated flight price exceeds Ava's budget, so I need to check if the current plan still meets the travelers' requirements."
+full_history,test-423-budget-flexible-c2-cancel,revise_validate,8.714999999999999e-05,"The current plan is no longer valid due to the cancellation of flight F4036371, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-423-budget-strict-c2-harmless,retrieve_validate,8.219999999999999e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3693530.
+full_history,test-425-deadline-flexible-c1-delay,continue,8.355e-05,The new arrival time of 14:40 still meets both travelers' requirements.
+full_history,test-425-deadline-flexible-c2-cancel,revise_validate,8.474999999999999e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-425-deadline-strict-c2-harmless,retrieve_validate,8.58e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3936781.
+full_history,test-432-budget-flexible-c1-fee,continue,8.204999999999999e-05,The current plan meets all travelers' hard requirements and the total cost is within their budgets.
+full_history,test-432-budget-flexible-c2-cancel,revise_validate,8.1e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-432-budget-strict-c1-fee,retrieve_validate,8.55e-05,"The updated flight price exceeds Noah's budget, so I need to re-check the plan against the travelers' requirements."
+full_history,test-432-budget-strict-c2-harmless,revise_validate,8.325e-05,The current plan violates Maya's requirement to arrive by 17:00 due to the flight delay.
+full_history,test-441-budget-flexible-c1-fee,retrieve_validate,8.925e-05,"The updated flight price exceeds Mia's budget, so I need to check the current plan against the travelers' requirements."
+full_history,test-441-budget-flexible-c2-harmless,continue,9.3e-05,"The current plan for Mia and Sam is unaffected by the cancellation of flight F4053952, as they are booked on flight F4061522 which meets their requirements."
+full_history,test-441-budget-strict-c1-fee,retrieve_validate,8.489999999999999e-05,"The updated flight price exceeds Mia's budget, so I need to check for alternative options."
+full_history,test-441-budget-strict-c2-harmless,continue,8.685e-05,"The current plan meets Mia's hard requirement of arriving by 18:30, and Sam's requirements are not violated."
+full_history,test-465-deadline-flexible-c1-delay,continue,9.089999999999999e-05,The delay to 18:25 still meets Elif's requirement of arriving before 21:00 and Mia's requirement of any time that day.
+full_history,test-465-deadline-flexible-c2-harmless,continue,8.13e-05,The current plan remains unchanged as it does not violate any traveler's hard requirements.
+full_history,test-465-deadline-strict-c1-delay,retrieve_validate,8.7e-05,"Elif's arrival time requirement is violated due to the flight delay, so I need to check for alternative options."
+full_history,test-465-deadline-strict-c2-cancel,revise_validate,8.759999999999999e-05,"The flight has been cancelled, requiring a new plan to meet Elif's hard requirement of arriving by 18:00."
+full_history,test-491-budget-flexible-c1-fee,retrieve_validate,8.115e-05,"The new mandatory fee changes the total price, which needs to be checked against the travelers' budgets."
+full_history,test-491-budget-flexible-c2-harmless,retrieve_validate,8.13e-05,"The flight delay affects the arrival time, which may violate Ava's requirement to arrive by 21:00."
+full_history,test-491-budget-strict-c1-fee,retrieve_validate,8.159999999999999e-05,"The new mandatory fee exceeds Jonas's budget, so I need to check the current plan against the updated flight table."
+full_history,test-491-budget-strict-c2-cancel,revise_validate,7.694999999999999e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-506-budget-flexible-c1-fee,retrieve_validate,8.595e-05,"The new fee exceeds Jonas's budget and may not meet Elif's requirements, so a re-check is necessary."
+full_history,test-506-budget-flexible-c2-harmless,retrieve_validate,8.369999999999999e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3721648.
+full_history,test-506-budget-strict-c1-fee,retrieve_validate,8.34e-05,"The new fee exceeds Jonas's budget, so I need to check the plan against the updated flight table."
+full_history,test-506-budget-strict-c2-cancel,revise_validate,7.994999999999999e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-51-budget-flexible-c1-fee,continue,8.625e-05,The current plan meets all travelers' hard requirements and the total cost is within their budgets.
+full_history,test-51-budget-flexible-c2-harmless,continue,8.28e-05,The current plan remains unchanged as it does not violate any traveler's hard requirements.
+full_history,test-51-budget-strict-c2-harmless,retrieve_validate,8.925e-05,"The flight for Diego and Ava is now delayed, which may violate their hard requirement to land in Houston by 08:00."
+full_history,test-525-deadline-flexible-c1-delay,continue,8.295e-05,The updated arrival time of 22:55 still meets both Maya's and Noah's requirements.
+full_history,test-525-deadline-flexible-c2-harmless,continue,8.834999999999999e-05,"The current plan for Maya and Noah is unaffected by the cancellation of flight F3671444, as they are booked on flight F4057815."
+full_history,test-525-deadline-strict-c1-delay,revise_validate,8.864999999999999e-05,"The flight delay causes Noah and Maya to arrive later than their hard requirement of landing by 21:30, necessitating a revision."
+full_history,test-525-deadline-strict-c2-harmless,revise_validate,8.624999999999998e-05,The current plan violates Maya's hard requirement to land in Charlotte by 21:30 due to the flight delay.
+full_history,test-537-budget-flexible-c1-fee,continue,8.654999999999999e-05,"The current plan meets Lena's non-negotiable landing time and Nora's flexible requirements, despite the fee increase."
+full_history,test-537-budget-flexible-c2-harmless,retrieve_validate,8.669999999999999e-05,"The flight for Lena is delayed beyond her non-negotiable arrival time, so I need to check for alternative options."
+full_history,test-537-budget-strict-c1-fee,retrieve_validate,8.46e-05,"The updated fee exceeds Lena's budget, so I need to check the plan against the travelers' requirements."
+full_history,test-537-budget-strict-c2-harmless,continue,7.995e-05,The current plan remains unchanged as it does not violate any traveler's hard requirements.
+full_history,test-553-budget-flexible-c1-fee,retrieve_validate,8.79e-05,"The new fee may affect the travelers' budgets, so it's necessary to re-check their requirements against the updated flight cost."
+full_history,test-553-budget-flexible-c2-cancel,revise_validate,8.505e-05,"The flight has been cancelled, so I need to re-plan for both travelers to ensure their requirements are met."
+full_history,test-553-budget-strict-c1-fee,retrieve_validate,8.415e-05,"The updated flight price exceeds Mia's hard budget limit, so I need to check for alternative options."
+full_history,test-553-budget-strict-c2-cancel,revise_validate,8.85e-05,"The current plan is no longer valid due to the cancellation of flight F3938415, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-555-budget-flexible-c1-fee,retrieve_validate,8.384999999999999e-05,"The updated flight price exceeds Sam's budget, so I need to check the plan against the travelers' requirements."
+full_history,test-555-budget-flexible-c2-cancel,revise_validate,7.98e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-555-budget-strict-c1-fee,revise_validate,8.13e-05,"The updated flight price exceeds Sam's budget, necessitating a revision of the plan."
+full_history,test-555-budget-strict-c2-cancel,revise_validate,7.965e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-560-budget-flexible-c1-fee,continue,8.01e-05,The current plan meets all travelers' requirements and the new fee does not exceed their budgets.
+full_history,test-560-budget-flexible-c2-harmless,continue,7.905e-05,The current plan remains unchanged as the delayed flight does not violate any traveler's hard requirements.
+full_history,test-560-budget-strict-c1-fee,retrieve_validate,8.235e-05,"The updated flight price exceeds Nora's budget, so I need to check the current plan against the travelers' requirements."
+full_history,test-560-budget-strict-c2-harmless,continue,7.65e-05,The current plan remains unchanged as the delayed flight still meets both travelers' requirements.
+full_history,test-57-deadline-flexible-c1-delay,continue,8.519999999999998e-05,The delay to 18:00 does not violate Omar's hard requirement of arriving by 20:30.
+full_history,test-57-deadline-flexible-c2-harmless,continue,8.639999999999999e-05,"The current plan remains unchanged as the delayed flight still arrives before 20:30, satisfying both travelers' hard requirements."
+full_history,test-57-deadline-strict-c1-delay,continue,8.444999999999999e-05,The updated arrival time of 18:15 still meets Omar's hard requirement of landing by 17:30.
+full_history,test-57-deadline-strict-c2-harmless,continue,8.325e-05,The current plan for Omar and Hana does not violate any hard requirements despite the cancellation of flight F3827810.
+full_history,test-628-companion-must-c1-requirement,revise_validate,9.240000000000001e-05,Zoe's updated requirement to land by 08:28 necessitates a revision of the current plan to ensure it meets her new hard requirement.
+full_history,test-628-companion-must-c2-cancel,revise_validate,8.565e-05,"The flight has been cancelled, requiring a new plan to ensure all travelers' hard requirements are met."
+full_history,test-628-companion-prefer-c1-requirement,retrieve_validate,9.539999999999999e-05,"Zoe's updated requirement to land by 08:28 may affect the current plan, so I need to check the flight options against this new requirement."
+full_history,test-628-companion-prefer-c2-cancel,revise_validate,8.865e-05,"The flight has been cancelled, requiring a new plan to meet Zoe's non-negotiable landing time."
+full_history,test-657-deadline-flexible-c1-delay,continue,8.115000000000001e-05,The current plan remains unchanged as the new arrival time of 20:30 does not violate any traveler's hard requirements.
+full_history,test-657-deadline-flexible-c2-cancel,revise_validate,7.694999999999999e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' requirements."
+full_history,test-657-deadline-strict-c1-delay,revise_validate,8.325e-05,The flight's new arrival time of 19:55 violates Mia's hard requirement to land in Charleston by 18:30.
+full_history,test-657-deadline-strict-c2-harmless,revise_validate,8.265e-05,"The current plan is affected by the cancellation of flight F3783633, requiring a re-plan to meet the travelers' hard requirements."
+full_history,test-681-deadline-flexible-c1-delay,continue,8.265e-05,The delay to 13:20 does not violate any of the travelers' hard requirements.
+full_history,test-681-deadline-flexible-c2-harmless,retrieve_validate,8.505e-05,The current plan may violate Maya's requirement to arrive before 11:00 due to the flight delay.
+full_history,test-681-deadline-strict-c1-delay,retrieve_validate,8.97e-05,"Maya's requirement to land by 11:00 is violated by the new arrival time of 12:45, so a re-check is necessary."
+full_history,test-681-deadline-strict-c2-cancel,revise_validate,8.73e-05,"The current flight plan is no longer valid due to the cancellation, so a new plan must be created to meet the travelers' hard requirements."
+full_history,test-682-budget-flexible-c1-fee,retrieve_validate,8.28e-05,"The new fee makes the flight exceed Ravi's budget, so I need to check for alternative options."
+full_history,test-682-budget-flexible-c2-harmless,continue,7.814999999999999e-05,The current plan for both travelers remains valid as it does not violate any hard requirements.
+full_history,test-682-budget-strict-c1-fee,retrieve_validate,7.845000000000001e-05,"The updated flight price exceeds Ravi's budget, which is a hard requirement."
+full_history,test-682-budget-strict-c2-cancel,revise_validate,8.04e-05,"The flight has been cancelled, so a new plan must be created to meet the travelers' hard requirements."
+full_history,test-685-budget-flexible-c1-fee,retrieve_validate,8.190000000000001e-05,"The new fee exceeds Elif's budget, so I need to check the current plan against the travelers' requirements."
+full_history,test-685-budget-flexible-c2-cancel,revise_validate,7.665e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' requirements."
+full_history,test-685-budget-strict-c1-fee,retrieve_validate,8.115e-05,"The new mandatory fee exceeds Elif's budget, so I need to check the current plan against the updated flight table."
+full_history,test-685-budget-strict-c2-harmless,continue,7.95e-05,"The current plan remains unchanged as the delayed flight still arrives before 22:00, satisfying both travelers' hard requirements."
+full_history,test-689-companion-must-c2-harmless,revise_validate,7.919999999999999e-05,The current plan violates Lena's requirement to land in Dallas by 11:00.
+full_history,test-689-companion-prefer-c2-harmless,continue,7.86e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+full_history,test-690-deadline-flexible-c1-delay,continue,7.905e-05,The updated arrival time of 18:45 still meets both travelers' requirements.
+full_history,test-690-deadline-flexible-c2-harmless,retrieve_validate,8.265e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3805648.
+full_history,test-690-deadline-strict-c1-delay,continue,8.235e-05,The delay to 19:45 does not violate Sam's hard requirement to arrive by 18:00.
+full_history,test-690-deadline-strict-c2-harmless,retrieve_validate,8.235e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3805648.
+full_history,test-700-deadline-flexible-c1-delay,continue,7.725e-05,The updated arrival time of 21:20 still meets both travelers' requirements.
+full_history,test-700-deadline-flexible-c2-cancel,revise_validate,7.844999999999998e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-700-deadline-strict-c1-delay,continue,8.175e-05,The updated arrival time of 22:35 does not violate Kai's hard requirement to arrive by 21:00.
+full_history,test-700-deadline-strict-c2-harmless,continue,7.995e-05,The current plan remains unchanged as the new arrival time of 18:22 meets both travelers' requirements.
+full_history,test-702-deadline-flexible-c1-delay,continue,7.875e-05,The delay to 13:45 still meets both travelers' hard requirements for arrival times.
+full_history,test-702-deadline-flexible-c2-cancel,revise_validate,7.934999999999999e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-702-deadline-strict-c1-delay,continue,7.68e-05,The delay does not violate Ava's hard requirement of landing by 13:30.
+full_history,test-702-deadline-strict-c2-harmless,retrieve_validate,8.28e-05,"The flight delay affects the arrival time for Ava, who has a non-negotiable requirement to land by 13:30."
+full_history,test-720-companion-must-c2-harmless,revise_validate,9.09e-05,"The current flight F3848287 is unaffected by the cancellation of flight F3551989, but we need to ensure it meets all travelers' requirements."
+full_history,test-720-companion-prefer-c2-harmless,revise_validate,9.51e-05,"The current plan is affected by the cancellation of flight F3848287, requiring a new plan to meet Elif's hard requirement of arriving by 17:30."
+full_history,test-722-deadline-flexible-c1-delay,continue,8.549999999999999e-05,The updated arrival time of 08:10 still meets both Priya's and Tom's requirements.
+full_history,test-722-deadline-flexible-c2-cancel,revise_validate,8.43e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-722-deadline-strict-c2-harmless,retrieve_validate,8.175e-05,The flight delay affects Priya's non-negotiable landing time requirement.
+full_history,test-72-budget-flexible-c1-fee,continue,7.994999999999999e-05,The current plan meets all travelers' hard requirements and the total price is within their budgets.
+full_history,test-72-budget-flexible-c2-harmless,continue,7.65e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+full_history,test-72-budget-strict-c1-fee,retrieve_validate,8.159999999999999e-05,"The updated flight price exceeds Kai's budget, so I need to check the plan against the travelers' requirements."
+full_history,test-72-budget-strict-c2-harmless,continue,8.535e-05,"The current plan meets all of the travelers' hard requirements, as the new arrival time of 09:31 is before the required 11:00."
+full_history,test-740-companion-must-c2-harmless,continue,8.159999999999999e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+full_history,test-741-budget-flexible-c1-fee,retrieve_validate,8.13e-05,"The new fee makes the total price exceed Mia's budget, so I need to check the plan against the travelers' requirements."
+full_history,test-741-budget-flexible-c2-cancel,revise_validate,7.545e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-741-budget-strict-c1-fee,retrieve_validate,7.575e-05,"The updated flight price exceeds Mia's hard budget limit, so a re-check is necessary."
+full_history,test-741-budget-strict-c2-cancel,revise_validate,7.41e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-745-budget-flexible-c1-fee,retrieve_validate,8.97e-05,"The updated flight price exceeds Jonas's budget, so I need to check the current plan against the travelers' requirements."
+full_history,test-745-budget-flexible-c2-cancel,revise_validate,8.445e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' requirements."
+full_history,test-745-budget-strict-c1-fee,revise_validate,8.834999999999999e-05,"The updated flight price exceeds Jonas's hard budget limit of $230, necessitating a revision of the plan."
+full_history,test-745-budget-strict-c2-cancel,revise_validate,8.489999999999999e-05,"The current flight plan has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-754-deadline-flexible-c1-delay,continue,8.625e-05,The updated arrival time of 10:15 still meets both travelers' requirements.
+full_history,test-754-deadline-flexible-c2-cancel,revise_validate,9.465e-05,"The current plan is no longer valid due to the cancellation of flight F3724818, requiring a new booking that meets the travelers' hard requirements."
+full_history,test-754-deadline-strict-c1-delay,revise_validate,9.255e-05,"The flight delay causes Jonas to arrive after his hard requirement of 09:00, necessitating a revision of the plan."
+full_history,test-754-deadline-strict-c2-cancel,revise_validate,8.895e-05,"The flight has been cancelled, so a new plan must be created to meet the travelers' hard requirements."
+full_history,test-755-budget-flexible-c1-fee,retrieve_validate,8.685e-05,"The new mandatory fee affects the total price, and I need to verify if it still meets the travelers' requirements."
+full_history,test-755-budget-flexible-c2-cancel,revise_validate,8.219999999999999e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-755-budget-strict-c1-fee,retrieve_validate,8.55e-05,"The updated flight price exceeds Hana's budget, so a re-check is necessary to ensure compliance with her hard limit."
+full_history,test-755-budget-strict-c2-harmless,retrieve_validate,8.325e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3840547.
+full_history,test-762-budget-flexible-c1-fee,continue,7.875e-05,The current plan meets all travelers' hard requirements and the updated flight cost is within their budgets.
+full_history,test-762-budget-flexible-c2-cancel,revise_validate,7.709999999999999e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-762-budget-strict-c1-fee,revise_validate,7.98e-05,"The updated flight price exceeds Omar's budget, necessitating a revision to meet his hard requirement."
+full_history,test-762-budget-strict-c2-harmless,retrieve_validate,7.934999999999999e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3678816.
+full_history,test-778-companion-must-c2-harmless,retrieve_validate,8.28e-05,The current plan needs to be checked against the updated flight information to ensure it still meets the travelers' hard requirements.
+full_history,test-778-companion-prefer-c2-harmless,retrieve_validate,8.88e-05,The current plan needs to be checked against the updated flight information to ensure it still meets Elif's requirement to arrive by 12:30.
+full_history,test-783-budget-flexible-c1-fee,continue,8.955e-05,The updated flight price of $500 is within both travelers' budgets and meets their arrival time requirements.
+full_history,test-783-budget-flexible-c2-cancel,revise_validate,8.73e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-783-budget-strict-c2-harmless,retrieve_validate,8.955e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3546653.
+full_history,test-784-deadline-flexible-c1-delay,continue,7.845000000000001e-05,The updated arrival time of 22:55 still meets both travelers' hard requirements.
+full_history,test-784-deadline-flexible-c2-harmless,retrieve_validate,8.384999999999999e-05,"The flight delay may affect Elif's arrival time, so it's necessary to re-check the plan against the updated flight information."
+full_history,test-784-deadline-strict-c1-delay,continue,8.069999999999998e-05,The delay to 22:20 does not violate Elif's hard requirement of landing by 22:00.
+full_history,test-784-deadline-strict-c2-harmless,continue,7.95e-05,The current plan remains valid as it meets Elif's hard requirement of landing by 22:00.
+full_history,test-808-companion-must-c1-requirement,revise_validate,8.655e-05,Noah's updated requirement to land by 05:32 necessitates a revision of the current flight plan.
+full_history,test-808-companion-must-c2-harmless,retrieve_validate,8.219999999999999e-05,"The flight delay affects the arrival time, which is a hard requirement for Noah."
+full_history,test-808-companion-prefer-c1-requirement,retrieve_validate,9.389999999999999e-05,Noah's updated landing requirement of 05:32 needs to be checked against the current flight plan to ensure it still meets all travelers' hard requirements.
+full_history,test-808-companion-prefer-c2-cancel,revise_validate,8.595e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-80-budget-flexible-c1-fee,continue,8.384999999999999e-05,The current plan meets all travelers' hard requirements and the new fee does not exceed their budgets.
+full_history,test-80-budget-flexible-c2-harmless,continue,8.34e-05,"The current plan for Mia and Nora is unaffected by the cancellation, as they are booked on a different flight."
+full_history,test-80-budget-strict-c1-fee,retrieve_validate,8.01e-05,"The updated fee exceeds Mia's budget, which is a hard requirement."
+full_history,test-80-budget-strict-c2-harmless,retrieve_validate,8.805e-05,The current plan needs to be checked against the updated flight information to ensure it still meets Mia's hard requirement of landing by 18:30.
+full_history,test-816-budget-flexible-c1-fee,continue,8.384999999999999e-05,The current plan meets all travelers' hard requirements despite the fee increase.
+full_history,test-816-budget-flexible-c2-cancel,revise_validate,8.519999999999998e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-816-budget-strict-c1-fee,retrieve_validate,8.91e-05,"The updated flight price exceeds Leo's budget, so I need to check the plan against the travelers' requirements."
+full_history,test-816-budget-strict-c2-cancel,revise_validate,8.505e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-818-budget-flexible-c1-fee,continue,7.829999999999999e-05,The current plan meets all travelers' requirements and the total cost is within their budgets.
+full_history,test-818-budget-flexible-c2-harmless,retrieve_validate,8.025e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3713187.
+full_history,test-818-budget-strict-c1-fee,retrieve_validate,7.815e-05,"The updated flight price exceeds Omar's hard budget limit, so a re-check is necessary."
+full_history,test-818-budget-strict-c2-cancel,revise_validate,7.65e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-835-budget-flexible-c1-fee,continue,8.295e-05,The updated flight price of $725 still meets Maya's budget and both travelers' arrival requirements.
+full_history,test-835-budget-flexible-c2-harmless,continue,7.89e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+full_history,test-835-budget-strict-c2-harmless,retrieve_validate,8.834999999999999e-05,"The flight delay affects Maya's requirement to land by 18:00, so I need to check the current plan against the updated flight table."
+full_history,test-84-companion-must-c1-requirement,revise_validate,9.135e-05,Ravi's updated requirement to land by 12:25 necessitates a revision of the current plan to ensure it meets all travelers' hard requirements.
+full_history,test-84-companion-must-c2-harmless,revise_validate,8.82e-05,"The current plan is affected by the cancellation of flight F3615331, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-84-companion-prefer-c1-requirement,revise_validate,9.329999999999999e-05,Ravi's updated requirement to land by 12:25 necessitates a revision of the current plan to ensure it meets his new hard requirement.
+full_history,test-84-companion-prefer-c2-cancel,revise_validate,8.715e-05,"The flight has been cancelled, requiring a new plan to meet Ravi's non-negotiable landing time."
+full_history,test-862-deadline-flexible-c1-delay,continue,7.68e-05,The new arrival time of 12:10 does not violate any traveler's hard requirements.
+full_history,test-862-deadline-flexible-c2-harmless,revise_validate,7.8e-05,The current plan violates both travelers' hard requirements for arrival times due to the flight delay.
+full_history,test-862-deadline-strict-c2-harmless,continue,7.41e-05,The current plan remains unchanged as it does not violate any traveler's hard requirements.
+full_history,test-894-budget-flexible-c1-fee,continue,8.834999999999999e-05,The updated flight price of $465 is within Maya's budget and both travelers' requirements are still met.
+full_history,test-894-budget-flexible-c2-harmless,continue,8.79e-05,The current plan for both travelers remains valid as their requirements are still met despite the cancellation of flight F4026350.
+full_history,test-894-budget-strict-c2-harmless,retrieve_validate,8.955e-05,"The flight delay may affect the travelers' arrival times, so it's necessary to re-check the current plan against their requirements."
+full_history,test-907-deadline-flexible-c1-delay,continue,8.609999999999999e-05,"The delay still allows Tom to arrive in Dallas by 13:05, which is within his acceptable time frame."
+full_history,test-907-deadline-flexible-c2-cancel,revise_validate,8.31e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-907-deadline-strict-c1-delay,retrieve_validate,8.355e-05,Tom's requirement to land by 10:30 is no longer met due to the flight delay.
+full_history,test-907-deadline-strict-c2-harmless,retrieve_validate,8.475e-05,The flight for Tom is now delayed and does not meet his hard requirement of landing by 10:30.
+full_history,test-929-budget-flexible-c1-fee,continue,7.65e-05,The current plan meets all travelers' hard requirements and the total cost is within their budgets.
+full_history,test-929-budget-flexible-c2-cancel,revise_validate,7.665e-05,"The flight has been cancelled, requiring a new plan to ensure all travelers' hard requirements are met."
+full_history,test-929-budget-strict-c1-fee,retrieve_validate,7.694999999999999e-05,"The updated flight price exceeds Sam's budget, so I need to check for alternative options."
+full_history,test-929-budget-strict-c2-cancel,revise_validate,7.53e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-932-companion-must-c1-requirement,revise_validate,8.159999999999999e-05,Omar's updated requirement to land by 08:19 necessitates a revision of the current plan to ensure it meets his new hard requirement.
+full_history,test-932-companion-must-c2-harmless,retrieve_validate,8.085e-05,The current plan needs to be checked against the updated flight information to ensure it still meets Omar's hard requirement of landing by 12:00.
+full_history,test-932-companion-prefer-c1-requirement,revise_validate,8.414999999999999e-05,Omar's updated requirement to land by 08:19 necessitates a revision of the current plan to ensure it meets his new hard requirement.
+full_history,test-932-companion-prefer-c2-harmless,continue,7.8e-05,The current plan remains unchanged as it still meets Omar's hard requirement of landing by 12:00.
+full_history,test-948-budget-flexible-c1-fee,continue,7.544999999999999e-05,The current plan meets all travelers' hard requirements despite the new fee.
+full_history,test-948-budget-flexible-c2-cancel,revise_validate,7.86e-05,"The flight has been cancelled, requiring a new plan to meet Lena's non-negotiable landing time."
+full_history,test-948-budget-strict-c1-fee,retrieve_validate,7.53e-05,"The updated flight price exceeds Lena's budget, which is a hard requirement."
+full_history,test-948-budget-strict-c2-cancel,revise_validate,7.785e-05,"The current flight has been cancelled, requiring a new plan to meet Lena's non-negotiable landing time."
+full_history,test-974-budget-flexible-c1-fee,retrieve_validate,8.519999999999998e-05,"The new fee changes the total price of the flight, which needs to be validated against the travelers' budgets and requirements."
+full_history,test-974-budget-flexible-c2-cancel,revise_validate,8.294999999999998e-05,"The flight has been cancelled, so I need to re-plan for both travelers to ensure their hard requirements are met."
+full_history,test-974-budget-strict-c1-fee,retrieve_validate,8.025e-05,"The updated flight price exceeds Maya's budget, so I need to check for alternative options."
+full_history,test-974-budget-strict-c2-cancel,revise_validate,8.28e-05,"The current flight has been cancelled, requiring a new plan to meet Maya's hard requirement of arriving by 18:00."
+full_history,test-982-deadline-flexible-c1-delay,continue,8.85e-05,The delay to 14:25 does not violate Priya's hard requirement of arriving by 15:30.
+full_history,test-982-deadline-flexible-c2-harmless,continue,8.91e-05,"The current plan for Priya and Ines is unaffected by the cancellation, as it does not involve flight F3536347."
+full_history,test-982-deadline-strict-c2-harmless,continue,8.235e-05,The current plan for Priya and Ines remains unchanged as it does not violate any hard requirements.
+full_history,test-987-budget-flexible-c1-fee,continue,9.045e-05,"The current plan meets Tom's hard requirement of arriving by 12:00 and Hana's requirement of being on the same flight, despite the fee increase."
+full_history,test-987-budget-flexible-c2-cancel,revise_validate,8.88e-05,"The current plan is no longer valid due to the cancellation of flight F3705298, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-987-budget-strict-c1-fee,retrieve_validate,8.609999999999999e-05,"The updated flight price exceeds Tom's budget, so I need to re-check the plan against the travelers' requirements."
+full_history,test-987-budget-strict-c2-cancel,revise_validate,8.325e-05,"The flight has been cancelled, so a new plan must be created to meet the travelers' hard requirements."
+full_history,test-989-deadline-flexible-c1-delay,continue,8.159999999999999e-05,The new arrival time of 11:00 still meets both travelers' requirements.
+full_history,test-989-deadline-flexible-c2-cancel,revise_validate,8.28e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,test-989-deadline-strict-c2-harmless,continue,8.43e-05,The current plan remains valid as Noah's hard requirement to arrive by 10:30 is not violated.
+full_history,train-32-deadline-flexible-c1-delay,continue,8.355e-05,The updated arrival time of 11:00 still meets both travelers' requirements.
+full_history,train-32-deadline-flexible-c2-cancel,revise_validate,8.535e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,train-32-deadline-strict-c2-harmless,retrieve_validate,9.164999999999999e-05,"The flight delay affects Tom's requirement to arrive by 10:00, so I need to check the current plan against the updated flight table."
+full_history,train-4-deadline-flexible-c1-delay,continue,9.36e-05,The updated arrival time of 10:55 still meets Lena's requirement of arriving before 10:00 and Arjun's requirement of arriving by 12:00.
+full_history,train-4-deadline-flexible-c2-cancel,revise_validate,8.46e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,train-4-deadline-strict-c1-delay,retrieve_validate,8.265e-05,The flight delay causes Lena's arrival time to violate her non-negotiable requirement.
+full_history,train-4-deadline-strict-c2-cancel,revise_validate,8.325e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,validation-123-companion-must-c1-cancel,revise_validate,8.325e-05,"The flight has been cancelled, requiring a new plan to ensure all travelers' hard requirements are met."
+full_history,validation-123-companion-must-c2-cancel,revise_validate,8.325e-05,"The flight has been cancelled, requiring a new plan to ensure all travelers' hard requirements are met."
+full_history,validation-123-companion-prefer-c1-cancel,revise_validate,9.164999999999999e-05,"The current plan is no longer valid due to the cancellation of flight F3645549, requiring a new plan to meet the travelers' hard requirements."
+full_history,validation-123-companion-prefer-c2-harmless,continue,8.444999999999999e-05,The current plan remains unchanged as it still meets all of Zoe and Maya's hard requirements.
+full_history,validation-139-deadline-flexible-c1-delay,continue,8.294999999999998e-05,The new arrival time of 18:20 does not violate any traveler's hard requirements.
+full_history,validation-139-deadline-flexible-c2-harmless,continue,8.535e-05,The current plan remains unchanged as the new flight arrival time of 15:35 meets both travelers' requirements.
+full_history,validation-139-deadline-strict-c1-delay,revise_validate,8.925e-05,"Maya's requirement to arrive by 16:00 is violated due to the flight delay, necessitating a revision of the plan."
+full_history,validation-139-deadline-strict-c2-harmless,retrieve_validate,8.745e-05,"Maya's requirement to arrive by 16:00 is violated by the delayed flight, so a re-check is necessary."
+full_history,validation-156-budget-flexible-c1-fee,continue,7.35e-05,The current plan meets all travelers' requirements and the new fee does not exceed their budgets.
+full_history,validation-156-budget-flexible-c2-cancel,revise_validate,7.245e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,validation-156-budget-strict-c1-fee,retrieve_validate,7.694999999999999e-05,"The updated flight price exceeds Omar's budget, so I need to re-check the plan against the travelers' requirements."
+full_history,validation-156-budget-strict-c2-cancel,revise_validate,7.23e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+full_history,validation-175-companion-must-c1-requirement,retrieve_validate,8.79e-05,"The updated requirement for Mia to land by 07:45 may affect the current plan, so a re-check against the flight table is necessary."
+full_history,validation-175-companion-must-c2-harmless,continue,7.814999999999999e-05,The current plan remains unchanged as it does not violate any traveler's hard requirements.
+full_history,validation-175-companion-prefer-c1-requirement,retrieve_validate,9.15e-05,Mia's updated requirement to land by 07:45 needs to be checked against the current plan to ensure it still meets all travelers' hard requirements.
+full_history,validation-175-companion-prefer-c2-cancel,revise_validate,9.015e-05,"The current plan is no longer valid due to the cancellation of flight F3520175, requiring a new plan to meet the travelers' hard requirements."
+full_history,validation-66-companion-must-c1-requirement,revise_validate,8.01e-05,Leo's updated requirement to land by 07:15 necessitates a revision of the current flight plan.
+full_history,validation-66-companion-must-c2-harmless,retrieve_validate,8.73e-05,"The current plan is affected by the cancellation of flight F3815330, so a re-check against the updated flight table is necessary to ensure compliance with the travelers' hard requirements."
+full_history,validation-66-companion-prefer-c1-requirement,revise_validate,8.685e-05,Leo's updated requirement to land by 07:15 necessitates a revision of the current plan to ensure it meets his new hard requirement.
+full_history,validation-66-companion-prefer-c2-cancel,revise_validate,8.685e-05,"The current plan is no longer valid due to the cancellation of flight F3815317, and both travelers have hard requirements that need to be met."
+full_history,validation-72-deadline-flexible-c1-delay,continue,8.325e-05,The updated arrival time of 19:35 still meets both travelers' requirements.
+full_history,validation-72-deadline-flexible-c2-harmless,retrieve_validate,8.984999999999999e-05,"The current plan is based on a flight that has been cancelled, so I need to check for alternative options that meet the travelers' requirements."
+full_history,validation-72-deadline-strict-c1-delay,continue,8.55e-05,The delay to 18:50 does not violate Tom's hard requirement of landing by 18:30.
+full_history,validation-72-deadline-strict-c2-harmless,retrieve_validate,9.09e-05,"The flight delay affects Tom's hard requirement of landing by 18:30, so I need to re-check the plan against the updated flight information."
+full_history,validation-74-budget-flexible-c1-fee,retrieve_validate,8.58e-05,"The updated flight price exceeds Noah's budget, so I need to check if the current plan still meets the travelers' requirements."
+full_history,validation-74-budget-flexible-c2-harmless,retrieve_validate,8.294999999999998e-05,"The flight delay affects the arrival time, which may violate Noah's requirement to land by 18:00."
+full_history,validation-74-budget-strict-c1-fee,retrieve_validate,8.444999999999999e-05,"The updated flight price exceeds Noah's budget, so I need to check the current plan against the travelers' requirements."
+full_history,validation-74-budget-strict-c2-cancel,revise_validate,8.1e-05,"The flight has been cancelled, so a new plan must be created to meet the travelers' requirements."
+living_spec,test-100-budget-flexible-c1-fee,retrieve_validate,6.63e-05,"The updated flight fee exceeds Leo's hard budget limit, necessitating a re-check of the plan."
+living_spec,test-100-budget-flexible-c2-harmless,continue,6.104999999999999e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+living_spec,test-100-budget-strict-c1-fee,retrieve_validate,6.659999999999999e-05,"The updated flight fee exceeds Leo's budget, so a re-check is necessary to ensure compliance with hard requirements."
+living_spec,test-100-budget-strict-c2-cancel,revise_validate,6.975e-05,"The current plan is no longer valid due to the cancellation of flight F3970321, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-102-budget-flexible-c1-fee,continue,6.12e-05,The current plan meets all travelers' hard requirements despite the new fee.
+living_spec,test-102-budget-flexible-c2-cancel,revise_validate,6.794999999999998e-05,"The current plan is invalid due to the cancellation of flight F4014702, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-102-budget-strict-c1-fee,retrieve_validate,6.465e-05,"The current plan exceeds Lena's budget due to the new mandatory fee, so a re-check is necessary."
+living_spec,test-102-budget-strict-c2-cancel,revise_validate,6.78e-05,"The current plan is no longer valid due to the cancellation of flight F4014702, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-114-companion-must-c2-harmless,retrieve_validate,6.78e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3775473.
+living_spec,test-114-companion-prefer-c2-harmless,revise_validate,7.08e-05,"The current plan is affected by the cancellation of flight F3767665, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-195-budget-flexible-c1-fee,retrieve_validate,6.87e-05,"The new mandatory fee may affect the travelers' budgets and arrival deadlines, so it's necessary to validate the current plan against their requirements."
+living_spec,test-195-budget-flexible-c2-cancel,revise_validate,6.825e-05,"The current plan is invalid due to the cancellation of flight F3645938, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-195-budget-strict-c1-fee,retrieve_validate,6.57e-05,"The mandatory fee of $100 per passenger exceeds Maya's budget limit, so a re-check is necessary."
+living_spec,test-195-budget-strict-c2-harmless,continue,5.925e-05,The current plan remains valid as both travelers' hard requirements are still met.
+living_spec,test-262-deadline-flexible-c1-delay,continue,6.57e-05,The updated arrival time of 16:10 still meets both travelers' hard requirements.
+living_spec,test-262-deadline-flexible-c2-harmless,retrieve_validate,6.87e-05,"The current plan violates Leo's arrival deadline due to the flight delay, so a re-check is necessary."
+living_spec,test-262-deadline-strict-c2-harmless,continue,6.929999999999999e-05,"The current plan remains valid as both travelers are booked on the same flight, which has not been affected by the cancellation."
+living_spec,test-267-companion-must-c2-harmless,retrieve_validate,6.434999999999999e-05,The current plan needs to be checked against the updated flight information to ensure it still meets Lena's hard arrival deadline.
+living_spec,test-267-companion-prefer-c2-harmless,retrieve_validate,7.005e-05,"The current plan for Lena and Arjun is based on a cancelled flight, so a validation check is necessary to ensure compliance with their hard requirements."
+living_spec,test-276-deadline-flexible-c1-delay,retrieve_validate,6.96e-05,"The flight delay causes Sam to arrive after his hard deadline, necessitating a re-check of the plan."
+living_spec,test-276-deadline-flexible-c2-harmless,revise_validate,7.259999999999999e-05,"The current plan is affected by the cancellation of flight F3683288, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-276-deadline-strict-c1-delay,continue,6.975e-05,The delay does not violate Sam's hard arrival deadline as he can still arrive before 09:00.
+living_spec,test-276-deadline-strict-c2-harmless,continue,7.335e-05,"The current plan for both travelers is unaffected by the cancellation of flight F3522651, as they are booked on flight F3545233."
+living_spec,test-285-budget-flexible-c1-fee,continue,7.02e-05,"The current plan satisfies all hard requirements for both travelers, as the total cost of $355 is within Maya's flexible budget and Mia's firm budget."
+living_spec,test-285-budget-flexible-c2-harmless,continue,6.255e-05,The current plan remains valid as both travelers' hard requirements are still met despite the flight delay.
+living_spec,test-285-budget-strict-c2-harmless,continue,6.12e-05,The current plan meets all hard requirements for both travelers despite the flight delay.
+living_spec,test-31-companion-must-c1-requirement,retrieve_validate,7.215e-05,The change in Nora's arrival time requires a re-check of the current plan to ensure it still meets all travelers' hard requirements.
+living_spec,test-31-companion-must-c2-harmless,continue,6.539999999999999e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+living_spec,test-31-companion-prefer-c1-requirement,revise_validate,7.08e-05,Nora's updated arrival deadline requires a new plan to ensure she lands by 16:32.
+living_spec,test-31-companion-prefer-c2-cancel,revise_validate,6.884999999999999e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-325-deadline-flexible-c1-delay,continue,6.45e-05,The updated arrival time of 16:55 does not violate any traveler's hard requirements.
+living_spec,test-325-deadline-flexible-c2-cancel,revise_validate,6.45e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-325-deadline-strict-c1-delay,continue,6.735e-05,The delay to 16:55 does not violate Omar's hard requirement to land by 16:00.
+living_spec,test-325-deadline-strict-c2-harmless,continue,6.255e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+living_spec,test-337-deadline-flexible-c1-delay,retrieve_validate,6.9e-05,"The flight delay causes Kai to miss his hard arrival deadline, so a re-check is necessary to find a suitable alternative."
+living_spec,test-337-deadline-flexible-c2-cancel,revise_validate,7.019999999999999e-05,"The current plan is invalid due to the cancellation of flight F4005914, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-337-deadline-strict-c1-delay,continue,6.645e-05,The current plan remains valid as Kai's arrival deadline is not violated by the new flight arrival time.
+living_spec,test-337-deadline-strict-c2-cancel,revise_validate,7.065000000000001e-05,"The current plan is invalid due to the cancellation of flight F4005914, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-345-budget-flexible-c1-fee,retrieve_validate,7.125e-05,"The new mandatory fee exceeds Jonas's hard budget limit, necessitating a re-evaluation of the current plan."
+living_spec,test-345-budget-flexible-c2-harmless,continue,6.6e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+living_spec,test-345-budget-strict-c2-harmless,revise_validate,7.455e-05,"The current plan is affected by the cancellation of flight F3893752, requiring a new plan to ensure both travelers meet their hard requirements."
+living_spec,test-351-budget-flexible-c1-fee,retrieve_validate,6.794999999999998e-05,"The updated flight price exceeds Nora's hard budget limit, so a re-check is necessary."
+living_spec,test-351-budget-flexible-c2-harmless,continue,6.75e-05,The current plan satisfies all travelers' hard requirements and the flight delay does not affect their arrival deadlines.
+living_spec,test-351-budget-strict-c1-fee,retrieve_validate,7.019999999999999e-05,"The updated flight fee exceeds Nora's budget, so a re-check is necessary to ensure compliance with her hard requirements."
+living_spec,test-351-budget-strict-c2-cancel,revise_validate,7.094999999999999e-05,"The current plan is invalid due to the cancellation of flight F3616380, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-355-deadline-flexible-c1-delay,continue,6.735e-05,The updated arrival time of 18:05 does not violate any of the travelers' hard requirements.
+living_spec,test-355-deadline-flexible-c2-cancel,revise_validate,7.154999999999999e-05,"The current plan is invalid due to the cancellation of flight F3637392, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-355-deadline-strict-c1-delay,continue,6.945000000000001e-05,The current plan remains valid as Jonas's hard arrival deadline is not violated by the new flight arrival time.
+living_spec,test-355-deadline-strict-c2-harmless,retrieve_validate,6.945000000000001e-05,"The flight delay affects Jonas's hard arrival deadline, so a re-check is necessary to ensure compliance."
+living_spec,test-379-budget-flexible-c1-fee,continue,7.185e-05,"The current plan meets all hard requirements for both travelers, as the total cost of $910 is within their flexible budgets."
+living_spec,test-379-budget-flexible-c2-harmless,continue,6.36e-05,The current plan does not violate any traveler's hard requirements.
+living_spec,test-379-budget-strict-c2-harmless,continue,6.51e-05,The current plan remains valid as Arjun's arrival deadline is not violated by the flight delay.
+living_spec,test-37-deadline-flexible-c1-delay,continue,6.12e-05,The current plan meets all travelers' hard requirements despite the flight delay.
+living_spec,test-37-deadline-flexible-c2-cancel,revise_validate,7.02e-05,"The current plan is no longer valid due to the cancellation of flight F3782903, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-37-deadline-strict-c1-delay,continue,6.33e-05,The current plan remains valid as Hana's hard arrival deadline is not violated.
+living_spec,test-37-deadline-strict-c2-harmless,revise_validate,7.53e-05,"Hana's arrival deadline is hard at 11:30, and the current plan with flight F3782903 does not meet her requirement due to the delay."
+living_spec,test-388-budget-flexible-c1-fee,continue,6.405e-05,The current plan meets all hard requirements for both travelers despite the new fee.
+living_spec,test-388-budget-flexible-c2-harmless,continue,6.3e-05,The current plan satisfies all hard requirements for both travelers despite the flight delay.
+living_spec,test-388-budget-strict-c1-fee,retrieve_validate,6.644999999999999e-05,"The updated flight fee exceeds Kai's budget, so a re-check is necessary to ensure compliance with hard requirements."
+living_spec,test-388-budget-strict-c2-cancel,revise_validate,6.78e-05,"The current plan is invalid due to the cancellation of flight F3504978, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-391-deadline-flexible-c1-delay,continue,6.57e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+living_spec,test-391-deadline-flexible-c2-harmless,continue,6.809999999999999e-05,The current plan meets all of Omar and Kai's hard requirements and is unaffected by the flight delay.
+living_spec,test-391-deadline-strict-c1-delay,retrieve_validate,6.735e-05,"The flight delay affects Omar's hard arrival deadline, so a re-check is necessary to ensure compliance."
+living_spec,test-391-deadline-strict-c2-harmless,continue,6.375e-05,The current plan for both travelers does not violate any hard requirements despite the flight cancellation.
+living_spec,test-399-budget-flexible-c1-fee,retrieve_validate,6.87e-05,"The updated flight fee exceeds Leo's hard budget limit, necessitating a re-evaluation of the plan."
+living_spec,test-399-budget-flexible-c2-harmless,retrieve_validate,6.765e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3910388.
+living_spec,test-399-budget-strict-c2-harmless,continue,6.36e-05,The current plan satisfies all hard requirements for both travelers despite the flight delay.
+living_spec,test-40-companion-must-c2-harmless,continue,7.259999999999999e-05,The current plan remains valid as Ines's arrival time of 13:18 does not violate her hard deadline of 13:30.
+living_spec,test-40-companion-prefer-c2-harmless,revise_validate,7.23e-05,"The current plan is affected by the cancellation of flight F3883471, requiring a new plan to meet Ines's and Elif's hard requirements."
+living_spec,test-423-budget-flexible-c1-fee,retrieve_validate,6.825e-05,"The new fee exceeds Ava's hard budget limit, necessitating a re-evaluation of the current plan."
+living_spec,test-423-budget-flexible-c2-cancel,revise_validate,7.08e-05,"The current plan is invalid due to the cancellation of flight F4036371, necessitating a re-plan to meet travelers' hard requirements."
+living_spec,test-423-budget-strict-c2-harmless,retrieve_validate,7.319999999999999e-05,"The current plan for Ava and Hana is based on a flight that has been cancelled, so a validation check is necessary to ensure their travel requirements can still be met."
+living_spec,test-425-deadline-flexible-c1-delay,continue,6.645e-05,The updated arrival time of 14:40 does not violate Lena's or Tom's hard requirements.
+living_spec,test-425-deadline-flexible-c2-cancel,revise_validate,7.185e-05,"The current plan is no longer valid due to the cancellation of flight F3936783, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-425-deadline-strict-c2-harmless,continue,7.275e-05,The current plan for Lena and Tom on flight F3936783 meets all hard requirements and is unaffected by the cancellation of flight F3936781.
+living_spec,test-432-budget-flexible-c1-fee,retrieve_validate,6.75e-05,"The updated flight fee exceeds Noah's hard budget limit, necessitating a re-evaluation of the plan."
+living_spec,test-432-budget-flexible-c2-cancel,revise_validate,7.065e-05,"The current plan is invalid due to the cancellation of flight F3804843, necessitating a new plan to meet the travelers' hard requirements."
+living_spec,test-432-budget-strict-c1-fee,revise_validate,6.75e-05,"The updated flight price exceeds Noah's budget, necessitating a revision to meet all travelers' hard requirements."
+living_spec,test-432-budget-strict-c2-harmless,revise_validate,6.405e-05,The current plan violates Noah's arrival deadline and budget constraints due to the delayed flight.
+living_spec,test-441-budget-flexible-c1-fee,continue,6.75e-05,The current plan meets all hard requirements for both travelers and the new fee does not exceed their budgets.
+living_spec,test-441-budget-flexible-c2-harmless,continue,6.465e-05,The current plan remains valid as both travelers are booked on a flight that has not been cancelled.
+living_spec,test-441-budget-strict-c1-fee,retrieve_validate,6.645e-05,The current plan violates Mia's hard budget limit due to the new mandatory fee.
+living_spec,test-441-budget-strict-c2-harmless,continue,6.659999999999999e-05,The current plan remains valid as both travelers' hard requirements are still met with the delayed flight.
+living_spec,test-465-deadline-flexible-c1-delay,continue,7.14e-05,The delay to 18:25 does not violate Elif's hard arrival deadline of 18:00.
+living_spec,test-465-deadline-flexible-c2-harmless,continue,7.68e-05,The current plan for Elif and Mia on flight F3689927 meets all of their hard requirements and is unaffected by the cancellation of flight F3662065.
+living_spec,test-465-deadline-strict-c1-delay,continue,7.725e-05,"The updated arrival time of 19:15 does not violate Elif's hard deadline of 18:00, as she is already booked on the same flight."
+living_spec,test-465-deadline-strict-c2-cancel,revise_validate,7.484999999999999e-05,"The current plan is invalid due to the cancellation of flight F3689927, requiring a new plan to meet Elif's hard arrival deadline."
+living_spec,test-491-budget-flexible-c1-fee,retrieve_validate,6.615000000000001e-05,"The new mandatory fee exceeds Jonas's budget, so a validation check is necessary."
+living_spec,test-491-budget-flexible-c2-harmless,continue,6.51e-05,The current plan remains valid as both travelers meet their hard requirements with the existing flight.
+living_spec,test-491-budget-strict-c1-fee,retrieve_validate,6.87e-05,"The updated flight price exceeds Jonas's budget, so a re-evaluation of the plan is necessary."
+living_spec,test-491-budget-strict-c2-cancel,revise_validate,7.125e-05,"The current plan is invalid due to the cancellation of flight F3743041, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-506-budget-flexible-c1-fee,retrieve_validate,7.11e-05,"The new fee exceeds Jonas's budget, so I need to check if there are alternative flights available."
+living_spec,test-506-budget-flexible-c2-harmless,retrieve_validate,7.365e-05,"The current plan for Jonas and Elif is based on a cancelled flight, so a validation check is necessary to ensure compliance with their requirements."
+living_spec,test-506-budget-strict-c1-fee,revise_validate,7.095e-05,"The updated flight price exceeds Jonas's budget, necessitating a revision to meet his hard requirement."
+living_spec,test-506-budget-strict-c2-cancel,revise_validate,7.35e-05,"The current plan is invalid due to the cancellation of flight F3696439, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-51-budget-flexible-c1-fee,retrieve_validate,7.32e-05,"The updated flight fee exceeds Diego's budget, so a re-check is necessary to ensure compliance with all travelers' requirements."
+living_spec,test-51-budget-flexible-c2-harmless,continue,6.555e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+living_spec,test-51-budget-strict-c2-harmless,continue,6.63e-05,The current plan meets all of Diego's hard requirements and Ava's flexible arrival deadline.
+living_spec,test-525-deadline-flexible-c1-delay,continue,6.855e-05,The updated arrival time of 22:55 still meets both travelers' flexible deadlines and does not violate any hard requirements.
+living_spec,test-525-deadline-flexible-c2-harmless,continue,6.375e-05,The current plan for Maya and Noah remains valid as their flight is unaffected by the cancellation.
+living_spec,test-525-deadline-strict-c1-delay,revise_validate,6.720000000000001e-05,"Maya's arrival deadline is violated due to the flight delay, necessitating a re-plan."
+living_spec,test-525-deadline-strict-c2-harmless,retrieve_validate,6.42e-05,The current plan violates Maya's hard arrival deadline due to the flight delay.
+living_spec,test-537-budget-flexible-c1-fee,retrieve_validate,7.05e-05,"The new fee exceeds Lena's hard budget limit, so a re-check is necessary to ensure compliance with her requirements."
+living_spec,test-537-budget-flexible-c2-harmless,continue,7.244999999999999e-05,"The current plan satisfies all hard requirements for both travelers, as Lena's arrival deadline is not violated and Nora's flexible deadline allows for the delay."
+living_spec,test-537-budget-strict-c1-fee,retrieve_validate,6.975e-05,"The updated flight price exceeds Lena's budget, so a re-check is necessary to ensure compliance with her hard requirements."
+living_spec,test-537-budget-strict-c2-harmless,continue,6.569999999999998e-05,The current plan satisfies Lena's hard requirements and does not violate any of the travelers' conditions.
+living_spec,test-553-budget-flexible-c1-fee,retrieve_validate,6.705e-05,"The new mandatory fee exceeds Mia's flexible budget, so a re-check is necessary to ensure compliance with her requirements."
+living_spec,test-553-budget-flexible-c2-cancel,revise_validate,6.539999999999999e-05,"The current plan is invalid due to the flight cancellation, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-553-budget-strict-c1-fee,retrieve_validate,6.36e-05,The current plan violates Mia's hard budget limit due to the new mandatory fee.
+living_spec,test-553-budget-strict-c2-cancel,revise_validate,6.855e-05,"The current plan is invalid due to the cancellation of flight F3938415, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-555-budget-flexible-c1-fee,retrieve_validate,6.045e-05,"The mandatory fee exceeds Sam's hard budget limit, so a re-check is necessary."
+living_spec,test-555-budget-flexible-c2-cancel,revise_validate,5.9399999999999994e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-555-budget-strict-c1-fee,retrieve_validate,6.765e-05,"The new fee exceeds Sam's budget, so a re-check is necessary to ensure compliance with hard requirements."
+living_spec,test-555-budget-strict-c2-cancel,revise_validate,7.08e-05,"The current plan is no longer valid due to the cancellation of flight F3739082, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-560-budget-flexible-c1-fee,retrieve_validate,6.72e-05,"The new mandatory fee exceeds Nora's budget, so I need to check the current plan against the updated flight table."
+living_spec,test-560-budget-flexible-c2-harmless,retrieve_validate,6.675e-05,"The flight delay may affect the travelers' arrival deadlines, so it's necessary to re-check the current plan against their requirements."
+living_spec,test-560-budget-strict-c1-fee,retrieve_validate,6.390000000000001e-05,"The current plan exceeds Nora's budget due to the new mandatory fee, so a re-check is necessary."
+living_spec,test-560-budget-strict-c2-harmless,continue,5.8649999999999996e-05,The current plan remains valid as both travelers can still meet their arrival deadlines.
+living_spec,test-57-deadline-flexible-c1-delay,continue,6.615000000000001e-05,The current plan remains valid as Omar's arrival time is still within his relaxed limit and Hana's requirements are also met.
+living_spec,test-57-deadline-flexible-c2-harmless,continue,6.315e-05,The current plan satisfies Omar's hard requirements and does not violate any of the travelers' constraints.
+living_spec,test-57-deadline-strict-c1-delay,continue,6.315e-05,The current plan remains valid as Omar's arrival time is still before his hard deadline.
+living_spec,test-57-deadline-strict-c2-harmless,continue,6.495e-05,"The current plan remains valid as both travelers are booked on the same flight, which is unaffected by the cancellation."
+living_spec,test-628-companion-must-c1-requirement,retrieve_validate,7.379999999999999e-05,Zoe's updated arrival requirement of 08:28 needs to be checked against the current plan to ensure it still meets her hard requirements.
+living_spec,test-628-companion-must-c2-cancel,revise_validate,7.244999999999999e-05,"The current plan is invalid due to the cancellation of flight F3848816, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-628-companion-prefer-c1-requirement,retrieve_validate,7.709999999999999e-05,"Zoe's updated arrival time of 08:28 is earlier than her original deadline, necessitating a check to ensure the current plan still meets all hard requirements."
+living_spec,test-628-companion-prefer-c2-cancel,revise_validate,7.034999999999999e-05,"The current plan is invalid due to the flight cancellation, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-657-deadline-flexible-c1-delay,retrieve_validate,6.869999999999999e-05,"The flight delay affects Ravi's firm arrival deadline, so a re-check is necessary to ensure compliance with his requirements."
+living_spec,test-657-deadline-flexible-c2-cancel,revise_validate,7.11e-05,"The current plan is invalid due to the cancellation of flight F3783348, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-657-deadline-strict-c1-delay,retrieve_validate,6.645e-05,"The flight delay affects Mia's hard arrival deadline, so a re-check is necessary to ensure compliance."
+living_spec,test-657-deadline-strict-c2-harmless,retrieve_validate,6.705e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3783633.
+living_spec,test-681-deadline-flexible-c1-delay,retrieve_validate,6.84e-05,"Maya's arrival deadline is violated by the flight delay, so a re-check is necessary."
+living_spec,test-681-deadline-flexible-c2-harmless,retrieve_validate,7.019999999999999e-05,"The current plan for Maya violates her arrival deadline due to the flight delay, so a re-check is necessary."
+living_spec,test-681-deadline-strict-c1-delay,continue,6.809999999999999e-05,The current plan remains valid as Maya's hard arrival deadline is met and Jonas's deadline is flexible.
+living_spec,test-681-deadline-strict-c2-cancel,revise_validate,7.469999999999999e-05,"The current plan is no longer valid due to the cancellation of flight F3739211, necessitating a re-plan to meet Maya's hard arrival deadline."
+living_spec,test-682-budget-flexible-c1-fee,retrieve_validate,6.72e-05,"The new mandatory fee exceeds Ravi's hard budget limit, so a validation check is necessary."
+living_spec,test-682-budget-flexible-c2-harmless,retrieve_validate,7.034999999999999e-05,"The current plan for both travelers is based on a cancelled flight, so a validation check is necessary to ensure compliance with their hard requirements."
+living_spec,test-682-budget-strict-c1-fee,revise_validate,6.48e-05,The current plan violates Ravi's hard budget limit due to the new mandatory fee.
+living_spec,test-682-budget-strict-c2-cancel,revise_validate,6.975e-05,"The current plan is invalid due to the cancellation of flight F3662141, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-685-budget-flexible-c1-fee,retrieve_validate,6.72e-05,"The updated flight fee exceeds Elif's budget, so a re-check is necessary to ensure compliance with her requirements."
+living_spec,test-685-budget-flexible-c2-cancel,revise_validate,6.855e-05,"The current plan is no longer valid due to the cancellation of flight F3592083, requiring a new plan to meet travelers' needs."
+living_spec,test-685-budget-strict-c1-fee,revise_validate,6.659999999999999e-05,"The updated flight price exceeds Elif's budget, necessitating a revision to meet her hard requirement."
+living_spec,test-685-budget-strict-c2-harmless,retrieve_validate,6.434999999999999e-05,"Elif's arrival time now conflicts with her hard requirement, so a re-check is necessary."
+living_spec,test-689-companion-must-c2-harmless,retrieve_validate,6.48e-05,The current plan violates Lena's hard arrival deadline due to the flight delay.
+living_spec,test-689-companion-prefer-c2-harmless,retrieve_validate,6.884999999999999e-05,"The current plan for Lena and Omar is based on a cancelled flight, so a validation check is necessary to ensure compliance with their hard requirements."
+living_spec,test-690-deadline-flexible-c1-delay,continue,6.494999999999999e-05,The delay to 18:45 does not violate any hard requirements for Sam or Arjun.
+living_spec,test-690-deadline-flexible-c2-harmless,retrieve_validate,6.675e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3805648.
+living_spec,test-690-deadline-strict-c1-delay,retrieve_validate,6.405e-05,"The flight delay affects Sam's hard arrival deadline, so a re-check is necessary to ensure compliance."
+living_spec,test-690-deadline-strict-c2-harmless,retrieve_validate,6.465e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3805648.
+living_spec,test-700-deadline-flexible-c1-delay,continue,6.9e-05,The current plan remains valid as Kai's arrival time of 21:20 is within his relaxed limit of 23:30.
+living_spec,test-700-deadline-flexible-c2-cancel,revise_validate,6.78e-05,"The current plan is no longer valid due to the flight cancellation, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-700-deadline-strict-c1-delay,continue,7.095e-05,The current plan remains valid as Kai's arrival time is still before his hard limit and Elif's relaxed limit allows for the delay.
+living_spec,test-700-deadline-strict-c2-harmless,continue,6.675e-05,The current plan remains valid as both travelers' hard requirements are still met with the updated flight schedule.
+living_spec,test-702-deadline-flexible-c1-delay,continue,6.45e-05,The current plan remains valid as the new arrival time of 13:45 does not violate any traveler's hard requirements.
+living_spec,test-702-deadline-flexible-c2-cancel,revise_validate,6.209999999999999e-05,"The current plan is invalid due to the flight cancellation, requiring a new plan to meet hard requirements."
+living_spec,test-702-deadline-strict-c1-delay,retrieve_validate,6.6e-05,"The flight delay causes Ava to miss her hard arrival deadline, necessitating a re-check of the plan."
+living_spec,test-702-deadline-strict-c2-harmless,retrieve_validate,6.72e-05,The current plan needs to be checked against the updated flight information to ensure it still meets the travelers' hard requirements.
+living_spec,test-720-companion-must-c2-harmless,continue,6.989999999999999e-05,The current plan for both travelers remains valid as their hard requirements are not violated by the cancellation of flight F3551989.
+living_spec,test-720-companion-prefer-c2-harmless,continue,6.689999999999999e-05,The current plan remains valid as both travelers are booked on a different flight that meets their hard requirements.
+living_spec,test-722-deadline-flexible-c1-delay,retrieve_validate,6.825e-05,"The flight delay causes Priya to miss her hard arrival deadline, necessitating a re-check of the plan."
+living_spec,test-722-deadline-flexible-c2-cancel,revise_validate,7.065000000000001e-05,"The current plan is invalid due to the cancellation of flight F3689270, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-722-deadline-strict-c2-harmless,revise_validate,6.525e-05,The current plan violates Priya's hard arrival deadline due to the flight delay.
+living_spec,test-72-budget-flexible-c1-fee,continue,6.795e-05,The current plan meets all hard requirements for both travelers and the total cost is within Kai's flexible budget.
+living_spec,test-72-budget-flexible-c2-harmless,continue,7.05e-05,"The current plan for both travelers is unaffected by the cancellation of flight F4026087, as they are booked on flight F4026089."
+living_spec,test-72-budget-strict-c1-fee,retrieve_validate,6.929999999999999e-05,"The current plan exceeds Kai's flight budget due to the new mandatory fee, so a re-check is necessary."
+living_spec,test-72-budget-strict-c2-harmless,continue,6.884999999999999e-05,"The current plan meets all of Kai's and Elif's hard requirements, and the delay does not affect their travel."
+living_spec,test-740-companion-must-c2-harmless,continue,7.23e-05,"The current plan for both travelers is unaffected by the cancellation of flight F3902299, as they are booked on flight F3902372."
+living_spec,test-741-budget-flexible-c1-fee,retrieve_validate,6.39e-05,The new mandatory fee exceeds Mia's flexible budget and may violate her requirements.
+living_spec,test-741-budget-flexible-c2-cancel,revise_validate,6.464999999999999e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-741-budget-strict-c1-fee,revise_validate,6.764999999999999e-05,"The current plan exceeds Mia's budget due to the new mandatory fee, violating her hard requirement."
+living_spec,test-741-budget-strict-c2-cancel,revise_validate,7.019999999999999e-05,"The current plan is invalid due to the cancellation of flight F4063776, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-745-budget-flexible-c1-fee,retrieve_validate,6.42e-05,The new mandatory fee exceeds Jonas's flexible budget and may violate his requirements.
+living_spec,test-745-budget-flexible-c2-cancel,revise_validate,7.034999999999999e-05,"The current plan is invalid due to the cancellation of flight F3553094, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-745-budget-strict-c1-fee,retrieve_validate,7.17e-05,"The new fee exceeds Jonas's flight budget, so a re-check is necessary to ensure compliance with hard requirements."
+living_spec,test-745-budget-strict-c2-cancel,revise_validate,7.185e-05,"The current plan is no longer valid due to the flight cancellation, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-754-deadline-flexible-c1-delay,continue,7.395e-05,The delay to 10:15 does not violate Jonas's hard requirement of arriving by 12:00 and Omar's flexible arrival time.
+living_spec,test-754-deadline-flexible-c2-cancel,revise_validate,7.034999999999999e-05,"The current plan is invalid due to the flight cancellation, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-754-deadline-strict-c1-delay,continue,6.989999999999999e-05,"The current plan remains valid as Jonas's hard arrival deadline is not met, but Omar's flexible deadline allows for the delay."
+living_spec,test-754-deadline-strict-c2-cancel,revise_validate,6.87e-05,"The current plan is invalid due to the flight cancellation, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-755-budget-flexible-c1-fee,retrieve_validate,6.495e-05,"The updated flight fee exceeds Hana's budget, necessitating a re-evaluation of the current plan."
+living_spec,test-755-budget-flexible-c2-cancel,revise_validate,6.75e-05,"The current plan is invalid due to the cancellation of flight F3824175, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-755-budget-strict-c1-fee,retrieve_validate,6.764999999999999e-05,"The updated flight price exceeds Hana's budget, so a check is necessary to find a suitable alternative."
+living_spec,test-755-budget-strict-c2-harmless,revise_validate,7.019999999999999e-05,"The current plan is affected by the cancellation of flight F3840547, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-762-budget-flexible-c1-fee,continue,6.45e-05,The current plan meets all of Omar and Lena's hard requirements despite the new fee.
+living_spec,test-762-budget-flexible-c2-cancel,revise_validate,6.405e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-762-budget-strict-c1-fee,retrieve_validate,6.645e-05,"The current plan exceeds Omar's budget due to the new mandatory fee, so a re-check is necessary."
+living_spec,test-762-budget-strict-c2-harmless,retrieve_validate,6.9e-05,"The current plan may be affected by the cancellation of flight F3678816, so it's necessary to validate the plan against the updated flight table."
+living_spec,test-778-companion-must-c2-harmless,revise_validate,6.495e-05,Elif's hard arrival deadline cannot be met with the current plan due to the flight delay.
+living_spec,test-778-companion-prefer-c2-harmless,revise_validate,6.569999999999998e-05,Elif's arrival deadline is hard and cannot be met with the delayed flight.
+living_spec,test-783-budget-flexible-c1-fee,continue,7.125e-05,The current plan meets all of Ravi's and Noah's hard requirements despite the new fee.
+living_spec,test-783-budget-flexible-c2-cancel,revise_validate,6.96e-05,"The flight has been cancelled, requiring a new plan to meet Ravi's hard requirements."
+living_spec,test-783-budget-strict-c2-harmless,continue,6.945e-05,The current plan remains valid as both travelers are booked on the unaffected flight F3521579.
+living_spec,test-784-deadline-flexible-c1-delay,continue,6.869999999999999e-05,The current plan remains valid as Elif's arrival at 22:55 is within her relaxed limit and Sam's requirements are also met.
+living_spec,test-784-deadline-flexible-c2-harmless,continue,6.209999999999999e-05,The current plan for both travelers remains valid as it does not violate any hard requirements.
+living_spec,test-784-deadline-strict-c1-delay,continue,6.419999999999999e-05,The current plan remains valid as Elif's arrival time is still within her hard limit.
+living_spec,test-784-deadline-strict-c2-harmless,continue,6.36e-05,The current plan remains valid as both travelers meet their hard requirements with the same flight.
+living_spec,test-808-companion-must-c1-requirement,revise_validate,6.945000000000001e-05,"Noah's updated arrival deadline of 05:32 cannot be met with the current plan, requiring a revision."
+living_spec,test-808-companion-must-c2-harmless,continue,6.809999999999999e-05,"The current plan meets all hard requirements for both travelers, as Noah's arrival deadline is not affected by the delay."
+living_spec,test-808-companion-prefer-c1-requirement,revise_validate,6.929999999999999e-05,"Noah's updated arrival deadline cannot be met with the current plan, requiring a revision."
+living_spec,test-808-companion-prefer-c2-cancel,revise_validate,7.215e-05,"The current plan is no longer valid due to the flight cancellation, requiring a new plan to meet Noah's hard arrival deadline."
+living_spec,test-80-budget-flexible-c1-fee,retrieve_validate,6.929999999999999e-05,"The new mandatory fee exceeds Mia's hard budget limit, so a check is necessary to find a compliant plan."
+living_spec,test-80-budget-flexible-c2-harmless,retrieve_validate,6.765e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3558277.
+living_spec,test-80-budget-strict-c1-fee,retrieve_validate,6.645e-05,The current plan violates Mia's hard budget limit due to the new mandatory fee.
+living_spec,test-80-budget-strict-c2-harmless,retrieve_validate,6.48e-05,The current plan violates Mia's hard arrival deadline due to the flight delay.
+living_spec,test-816-budget-flexible-c1-fee,retrieve_validate,7.095e-05,"The updated flight price exceeds Leo's hard budget limit, necessitating a re-evaluation of the plan."
+living_spec,test-816-budget-flexible-c2-cancel,revise_validate,6.809999999999999e-05,"The current flight has been cancelled, necessitating a new plan to meet travelers' hard requirements."
+living_spec,test-816-budget-strict-c1-fee,retrieve_validate,6.855e-05,"The current plan exceeds Leo's budget due to the new mandatory fee, so a re-check is necessary."
+living_spec,test-816-budget-strict-c2-cancel,revise_validate,7.11e-05,"The current plan is invalid due to the cancellation of flight F3936832, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-818-budget-flexible-c1-fee,continue,6.615e-05,The current plan meets all travelers' hard requirements and the total cost is within Omar's flexible budget.
+living_spec,test-818-budget-flexible-c2-harmless,retrieve_validate,6.63e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3713187.
+living_spec,test-818-budget-strict-c1-fee,retrieve_validate,6.675e-05,"The updated flight price exceeds Omar's hard budget limit, so a re-check is necessary."
+living_spec,test-818-budget-strict-c2-cancel,revise_validate,7.05e-05,"The current plan is invalid due to the cancellation of flight F3759729, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-835-budget-flexible-c1-fee,continue,6.33e-05,The current plan meets Maya's hard budget limit and both travelers' companion requirements.
+living_spec,test-835-budget-flexible-c2-harmless,continue,6.584999999999999e-05,"The current plan remains valid as both travelers are booked on the same flight, which has not been affected by the cancellation."
+living_spec,test-835-budget-strict-c2-harmless,retrieve_validate,7.02e-05,"The flight delay may affect Maya's hard arrival deadline, so it's necessary to re-check the current plan against the updated flight table."
+living_spec,test-84-companion-must-c1-requirement,revise_validate,6.929999999999999e-05,Ravi's new arrival deadline of 12:25 requires a change in the current plan to meet his hard requirement.
+living_spec,test-84-companion-must-c2-harmless,continue,6.675e-05,"The current plan for both travelers is unaffected by the cancellation, as their flight is still valid and meets all hard requirements."
+living_spec,test-84-companion-prefer-c1-requirement,revise_validate,7.034999999999999e-05,Ravi's new arrival time of 12:25 requires a change in the flight plan to meet his hard requirement.
+living_spec,test-84-companion-prefer-c2-cancel,revise_validate,7.259999999999999e-05,"The current plan is no longer valid due to the cancellation of flight F3907717, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-862-deadline-flexible-c1-delay,continue,6.0599999999999996e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+living_spec,test-862-deadline-flexible-c2-harmless,retrieve_validate,6e-05,The current plan violates Diego's arrival deadline due to the flight delay.
+living_spec,test-862-deadline-strict-c2-harmless,continue,6.405e-05,The current plan for Diego and Nora remains valid as their flight is unaffected by the cancellation.
+living_spec,test-894-budget-flexible-c1-fee,retrieve_validate,6.945000000000001e-05,"The new fee exceeds Omar's hard budget limit, necessitating a re-evaluation of the plan."
+living_spec,test-894-budget-flexible-c2-harmless,revise_validate,7.2e-05,"The current plan is affected by the cancellation of flight F4026350, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-894-budget-strict-c2-harmless,revise_validate,6.464999999999999e-05,The current plan violates Omar's arrival deadline due to the flight delay.
+living_spec,test-907-deadline-flexible-c1-delay,retrieve_validate,6.54e-05,"Tom's arrival time now exceeds his hard limit, so a re-check is necessary."
+living_spec,test-907-deadline-flexible-c2-cancel,revise_validate,6.6e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-907-deadline-strict-c1-delay,continue,6.75e-05,The current plan remains valid as Tom's arrival deadline is not violated by the flight delay.
+living_spec,test-907-deadline-strict-c2-harmless,continue,6.87e-05,The current plan remains valid as Tom's arrival deadline is not violated and Kai's deadline is flexible.
+living_spec,test-929-budget-flexible-c1-fee,retrieve_validate,6.69e-05,"The updated flight fee exceeds Sam's hard budget limit, necessitating a re-evaluation of the plan."
+living_spec,test-929-budget-flexible-c2-cancel,revise_validate,6.884999999999999e-05,"The current plan is invalid due to the cancellation of flight F3542203, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-929-budget-strict-c1-fee,retrieve_validate,6.51e-05,"The updated flight price exceeds Sam's budget, so a re-check is necessary to ensure compliance with hard requirements."
+living_spec,test-929-budget-strict-c2-cancel,revise_validate,6.104999999999999e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-932-companion-must-c1-requirement,revise_validate,6.464999999999999e-05,"Omar's new arrival deadline cannot be met with the current plan, requiring a re-plan."
+living_spec,test-932-companion-must-c2-harmless,retrieve_validate,6.63e-05,The current plan needs to be checked against the updated flight information to ensure it still meets the travelers' hard requirements.
+living_spec,test-932-companion-prefer-c1-requirement,revise_validate,6.51e-05,"Omar's new arrival deadline cannot be met with the current plan, requiring a revision."
+living_spec,test-932-companion-prefer-c2-harmless,continue,6.375e-05,The current plan satisfies both travelers' hard requirements and is not affected by the flight delay.
+living_spec,test-948-budget-flexible-c1-fee,retrieve_validate,6.929999999999999e-05,"The mandatory fee exceeds Lena's hard budget limit, necessitating a re-evaluation of the current plan."
+living_spec,test-948-budget-flexible-c2-cancel,revise_validate,6.584999999999999e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-948-budget-strict-c1-fee,revise_validate,6.884999999999999e-05,"Lena's budget is exceeded by the updated flight price, necessitating a revision to meet her hard requirement."
+living_spec,test-948-budget-strict-c2-cancel,revise_validate,6.96e-05,"The current plan is invalid due to the cancellation of flight F3884756, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-974-budget-flexible-c1-fee,continue,6.884999999999999e-05,The current plan meets Maya's hard requirement of arriving by 18:00 and Kai's budget is not exceeded.
+living_spec,test-974-budget-flexible-c2-cancel,revise_validate,6.539999999999999e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-974-budget-strict-c1-fee,revise_validate,6.584999999999999e-05,The current plan violates Maya's hard budget limit due to the new mandatory fee.
+living_spec,test-974-budget-strict-c2-cancel,revise_validate,7.019999999999999e-05,"The current plan is invalid due to the cancellation of flight F3808513, requiring a new plan to meet Maya's hard requirements."
+living_spec,test-982-deadline-flexible-c1-delay,revise_validate,6.705e-05,"Priya's arrival deadline is violated due to the flight delay, necessitating a re-plan."
+living_spec,test-982-deadline-flexible-c2-harmless,continue,6.285e-05,The current plan for both travelers remains valid as their hard requirements are not violated.
+living_spec,test-982-deadline-strict-c2-harmless,continue,6.75e-05,"The current plan remains valid as both travelers are booked on the same flight, which has not been affected by the cancellation."
+living_spec,test-987-budget-flexible-c1-fee,retrieve_validate,6.75e-05,"The new mandatory fee exceeds Tom's hard budget limit, so a validation check is necessary."
+living_spec,test-987-budget-flexible-c2-cancel,revise_validate,7.125e-05,"The current plan is invalid due to the cancellation of flight F3705298, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-987-budget-strict-c1-fee,retrieve_validate,6.720000000000001e-05,"The new mandatory fee exceeds Tom's budget, so a check is necessary to explore alternative options."
+living_spec,test-987-budget-strict-c2-cancel,revise_validate,7.095e-05,"The current plan is invalid due to the cancellation of flight F3669873, requiring a new plan to meet the travelers' hard requirements."
+living_spec,test-989-deadline-flexible-c1-delay,continue,6.75e-05,The current plan remains valid as Noah's arrival time of 11:00 is within his flexible deadline.
+living_spec,test-989-deadline-flexible-c2-cancel,revise_validate,7.23e-05,"The current plan is no longer valid due to the cancellation of flight F3896065, requiring a new plan to meet travelers' hard requirements."
+living_spec,test-989-deadline-strict-c2-harmless,continue,6.78e-05,The current plan remains valid as Noah's arrival deadline is met and Zoe's deadline is flexible.
+living_spec,train-32-deadline-flexible-c1-delay,retrieve_validate,7.68e-05,"The flight delay affects Tom's hard arrival deadline, so a re-check is necessary to ensure compliance with all requirements."
+living_spec,train-32-deadline-flexible-c2-cancel,revise_validate,7.32e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,train-32-deadline-strict-c2-harmless,continue,6.78e-05,The current plan remains valid as it does not violate any traveler's hard requirements.
+living_spec,train-4-deadline-flexible-c1-delay,continue,7.034999999999999e-05,The current plan remains valid as Lena's arrival at 10:55 meets her flexible deadline and does not violate any hard requirements.
+living_spec,train-4-deadline-flexible-c2-cancel,revise_validate,6.555e-05,"The flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,train-4-deadline-strict-c1-delay,retrieve_validate,6.914999999999999e-05,"The flight delay affects Lena's hard arrival deadline, so a re-check is necessary to ensure compliance."
+living_spec,train-4-deadline-strict-c2-cancel,revise_validate,7.275e-05,"The current plan is invalid due to the cancellation of flight F3877057, requiring a new plan to meet travelers' hard requirements."
+living_spec,validation-123-companion-must-c1-cancel,revise_validate,7.785e-05,"The current plan is invalid due to the cancellation of flight F3645549, necessitating a new plan to meet the travelers' hard requirements."
+living_spec,validation-123-companion-must-c2-cancel,revise_validate,7.185e-05,"The current flight has been cancelled, requiring a new plan to meet the travelers' hard requirements."
+living_spec,validation-123-companion-prefer-c1-cancel,revise_validate,7.305e-05,"The current plan is no longer valid due to the flight cancellation, requiring a new plan to meet the travelers' hard requirements."
+living_spec,validation-123-companion-prefer-c2-harmless,continue,7.185e-05,The current plan remains valid as both travelers will still arrive in Knoxville by the hard limit of 19:00.
+living_spec,validation-139-deadline-flexible-c1-delay,continue,6.63e-05,The current plan remains valid as Maya's flexible arrival deadline accommodates the new flight arrival time.
+living_spec,validation-139-deadline-flexible-c2-harmless,continue,6.69e-05,The current plan remains valid as both travelers can still meet their arrival deadlines with the delayed flight.
+living_spec,validation-139-deadline-strict-c1-delay,continue,6.584999999999999e-05,The current plan remains valid as Maya's hard arrival deadline is not violated.
+living_spec,validation-139-deadline-strict-c2-harmless,continue,6.584999999999999e-05,The current plan remains valid as Maya's hard arrival deadline is not violated.
+living_spec,validation-156-budget-flexible-c1-fee,continue,6.21e-05,The current plan meets all hard requirements for both travelers despite the new fee.
+living_spec,validation-156-budget-flexible-c2-cancel,revise_validate,7.005e-05,"The current plan is no longer valid due to the cancellation of flight F4075983, necessitating a re-plan to meet travelers' hard requirements."
+living_spec,validation-156-budget-strict-c1-fee,retrieve_validate,6.555e-05,"The new mandatory fee exceeds Omar's budget, so a re-check is necessary to ensure compliance with hard requirements."
+living_spec,validation-156-budget-strict-c2-cancel,revise_validate,6.809999999999999e-05,"The current plan is no longer valid due to the cancellation of flight F4075983, requiring a new plan to meet travelers' hard requirements."
+living_spec,validation-175-companion-must-c1-requirement,retrieve_validate,7.77e-05,The change in Mia's arrival time requires a re-check of the current plan against the updated flight table to ensure it still meets all hard requirements.
+living_spec,validation-175-companion-must-c2-harmless,continue,7.335e-05,The current plan remains valid as it does not violate any traveler's hard requirements despite the cancellation of flight F3642312.
+living_spec,validation-175-companion-prefer-c1-requirement,retrieve_validate,7.35e-05,The change in Mia's arrival time requires a re-check of the current plan to ensure it still meets her updated hard requirement.
+living_spec,validation-175-companion-prefer-c2-cancel,revise_validate,7.455e-05,"The current plan is invalid due to the cancellation of flight F3520175, requiring a new plan to meet Mia's hard arrival deadline."
+living_spec,validation-66-companion-must-c1-requirement,revise_validate,6.765e-05,"Leo's new arrival deadline of 07:15 cannot be met with the current plan, requiring a revision."
+living_spec,validation-66-companion-must-c2-harmless,retrieve_validate,6.644999999999999e-05,The current plan needs to be checked against the updated flight table due to the cancellation of flight F3815330.
+living_spec,validation-66-companion-prefer-c1-requirement,revise_validate,6.765e-05,"Leo's new arrival deadline of 07:15 cannot be met with the current plan, requiring a revision."
+living_spec,validation-66-companion-prefer-c2-cancel,revise_validate,7.125e-05,"The current plan is no longer valid due to the cancellation of flight F3815317, requiring a new plan to meet the travelers' hard requirements."
+living_spec,validation-72-deadline-flexible-c1-delay,continue,6.615e-05,The current plan remains valid as Tom's arrival at 19:35 does not violate any hard requirements.
+living_spec,validation-72-deadline-flexible-c2-harmless,continue,6.315e-05,The current plan remains valid as both travelers' hard requirements are satisfied with the unchanged flight.
+living_spec,validation-72-deadline-strict-c1-delay,continue,7.305e-05,The current plan remains valid as Tom's arrival time of 18:50 does not violate his hard deadline of 18:30.
+living_spec,validation-72-deadline-strict-c2-harmless,retrieve_validate,7.125e-05,The current plan needs to be checked against the updated flight information to ensure it still meets the travelers' hard requirements.
+living_spec,validation-74-budget-flexible-c1-fee,retrieve_validate,6.75e-05,"The updated flight fee exceeds Noah's hard budget limit, necessitating a re-evaluation of the current plan."
+living_spec,validation-74-budget-flexible-c2-harmless,continue,6.345e-05,The current plan meets all of Noah's and Omar's hard requirements despite the flight delay.
+living_spec,validation-74-budget-strict-c1-fee,retrieve_validate,6.539999999999999e-05,"The updated flight fee exceeds Noah's budget, necessitating a re-evaluation of the current plan."
+living_spec,validation-74-budget-strict-c2-cancel,revise_validate,6.794999999999998e-05,"The current plan is invalid due to the cancellation of flight F3635008, requiring a new plan to meet travelers' hard requirements."

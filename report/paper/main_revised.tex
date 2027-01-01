@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
-\usepackage[final]{acl}
+% main_acl_submission.tex defines \ANONYMOUS: review mode, no author names, no contributions section
+\ifdefined\ANONYMOUS\usepackage[review]{acl}\else\usepackage[final]{acl}\fi
 \usepackage{times,latexsym}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -169,7 +170,7 @@ To judge a change, the coordinator needs each requirement's limit, subject and f
 Changing database tables per request would be fragile and would let a model error reshape stored data, so the dynamic schema is the \emph{task schema}, not the database schema. The SQL database (PostgreSQL in our implementation) has 11 fixed tables (Appendix~\ref{app:arch}). Typed key--value records and JSON snapshots accommodate different requests without a database migration. The model supplies values and never writes SQL. A mistaken extraction can mislead the team but cannot redefine the tables. The store separates user evidence, its interpretation, and the execution that used it. The recovery prompt carries limits and evidence to workers. The separate memory server is an integration interface.
 
 \paragraph{Checkpoints.}
-A fair comparison of recovery actions must start each one from the same state, and a resumed team must find that state intact. We therefore checkpoint the whole team after a valid plan. Only valid initial plans enter recovery. The pass-3 harness hashes the checkpoint contents, including the records' version, agent state, and artifact references. Before a fresh replay, it checks the integrity of the table files and the continuation code. A mismatch stops the branch. Passes 4 and 5 also use content-addressed snapshots. Pass 5 retains the task schema so the restored workers keep their original scope. These safeguards developed over the semester and should not be read back into the earlier sealed test.
+A fair comparison of recovery actions must start each one from the same state, and a resumed team must find that state intact. We therefore checkpoint the whole team after a valid plan. Only valid initial plans enter recovery. The pass-3 harness hashes the checkpoint contents, including the records' version, agent state, and artifact references. Before a fresh replay, it checks the integrity of the table files and the continuation code. A mismatch stops the branch. Passes 4 and 5 also use content-addressed snapshots. Pass 5 retains the task schema so the restored workers keep their original scope. These safeguards developed over the project and should not be read back into the earlier sealed test.
 
 \paragraph{First action.}
 Many changes leave a plan valid, and acting on them wastes calls, while missing a broken requirement leaves a user with an invalid plan. The coordinator therefore acts only when a change touches a booked item and threatens a stored commitment. It sees facts computed from memory, the plan, the pre-change table and the notice. There are 22 for flights, 23 for restaurants, and 29 for trips or mixed requests. A hit means the update touches a booked item. Let $K$ denote cancellation, $V$ a firm-limit violation, and $G$ a memory gap. The dependency rule revises exactly when
@@ -383,6 +384,7 @@ In an offline feasibility study, correct programs gave modeled savings of 51--55
 Typed memory and a pre-declared rule achieved the lowest recovery loss among the deployable alternatives tested prospectively on flights, restaurants, and trips. Configuring the task before planning helped the team cover mixed requests, and generating the task schema from the data extended this to parts we had not planned for. Decision-aware replay selection did not measurably improve on random acquisition. The practical lesson is to check that the team recovers the right commitment before investing in a learned policy.
 
 \clearpage
+\ifdefined\ANONYMOUS\else
 \section*{Individual Contributions}
 
 \paragraph{Ayush Verma (av3334).}
@@ -394,7 +396,7 @@ Typed memory and a pre-declared rule achieved the lowest recovery loss among the
 \paragraph{Sriya Rallabandi (sr4326).}
  Carried out the pre-registered third pass, which retested the acquisition claim under corrected controls on the 3.8M-row TravelPlanner flight database. Fixed an evaluator-separation flaw that let agent code import the hidden checker, keeping later passes isolated. Ran the capped pilot and used its costs to set the 150 + 150 design and spending caps, then finalized and froze the pre-registration. Completed the study with zero failed runs at about half the projected cost, and analyzed and wrote up the sealed results with the baseline comparison. Ran the midterm end-to-end checks, contributed to the report writing, and verified its numbers.
 
-
+\fi
 \section*{Limitations}
 \paragraph{Coverage.}
 We designed the memory and state interfaces to be domain-general. We evaluated the team only on travel planning, using \model{} in passes 1--5 and Claude Haiku 5.5 in pass 6. TravelPlanner supplies sandbox records. The scores are not leaderboard results. Most histories use templates, simulated sessions, and two travelers. The authors wrote the free-form live prompts. The tasks omit infeasible changes, so we cannot assess whether to clarify or escalate. We tested one change per checkpoint. We did not measure recurring failures, real user identity, concurrency, or storage efficiency.
