@@ -1,0 +1,88 @@
+{
+ "side": "dev",
+ "sets": [
+  "known",
+  "new_limits"
+ ],
+ "n_per_set": 5,
+ "model": "claude-haiku-5-5",
+ "backend": "claude",
+ "mock": false,
+ "cap_usd": 0.5,
+ "label": "gate0_claude",
+ "systems": {
+  "B": {
+   "n": 10,
+   "status": {
+    "ok": 10
+   },
+   "known": {
+    "n": 5,
+    "valid": 5,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": null,
+    "usd": 0.0222,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 5,
+    "valid": 4,
+    "overbooked": 0,
+    "underbooked": 1,
+    "reading_exact": null,
+    "usd": 0.0668,
+    "flagged": 0
+   }
+  },
+  "D": {
+   "n": 10,
+   "status": {
+    "ok": 10
+   },
+   "known": {
+    "n": 5,
+    "valid": 5,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 2,
+    "usd": 0.0198,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 5,
+    "valid": 5,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 1,
+    "usd": 0.0237,
+    "flagged": 0
+   }
+  },
+  "G": {
+   "n": 10,
+   "status": {
+    "ok": 10
+   },
+   "known": {
+    "n": 5,
+    "valid": 5,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 5,
+    "usd": 0.0187,
+    "flagged": 0
+   },
+   "new_limits": {
+    "n": 5,
+    "valid": 5,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 5,
+    "usd": 0.0185,
+    "flagged": 0
+   }
+  }
+ },
+ "spent_usd": 0.1697
+}

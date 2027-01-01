@@ -1,0 +1,443 @@
+{
+ "label": "dev1_claude",
+ "side": "dev",
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 6,
+  "unit": "route"
+ },
+ "systems": {
+  "A": {
+   "n": 80,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.6317,
+   "valid": {
+    "known": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.975,
+     "ci95": [
+      0.925,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.5,
+     "ci95": [
+      0.35,
+      0.65
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.5,
+    "ci95": [
+     0.35,
+     0.65
+    ]
+   },
+   "overbooked": 1,
+   "no_plan": 2
+  },
+  "B": {
+   "n": 80,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.7468,
+   "valid": {
+    "known": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.775,
+     "ci95": [
+      0.65,
+      0.9
+     ]
+    },
+    "new_limits": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.625,
+     "ci95": [
+      0.475,
+      0.775
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.625,
+    "ci95": [
+     0.475,
+     0.775
+    ]
+   },
+   "overbooked": 0,
+   "no_plan": 22
+  },
+  "C": {
+   "n": 80,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.6537,
+   "valid": {
+    "known": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.975,
+     "ci95": [
+      0.925,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.325,
+     "ci95": [
+      0.175,
+      0.475
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.325,
+    "ci95": [
+     0.175,
+     0.475
+    ]
+   },
+   "overbooked": 1,
+   "no_plan": 4
+  },
+  "D": {
+   "n": 80,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.4104,
+   "valid": {
+    "known": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.975,
+     "ci95": [
+      0.925,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.975,
+     "ci95": [
+      0.925,
+      1.0
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.975,
+    "ci95": [
+     0.925,
+     1.0
+    ]
+   },
+   "overbooked": 0,
+   "no_plan": 1,
+   "reading_exact": {
+    "known": 10,
+    "new_limits": 10
+   }
+  },
+  "E": {
+   "n": 80,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.4441,
+   "valid": {
+    "known": {
+     "n": 40,
+     "routes": 40,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.95,
+     "ci95": [
+      0.875,
+      1.0
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.95,
+    "ci95": [
+     0.875,
+     1.0
+    ]
+   },
+   "overbooked": 0,
+   "no_plan": 1,
+   "reading_exact": {
+    "known": 12,
+    "new_limits": 10
+   }
+  },
+  "E0": {
+   "n": 80,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.563,
+   "valid": {
+    "known": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.95,
+     "ci95": [
+      0.875,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 40,
+     "routes": 40,
+     "mean": 0.925,
+     "ci95": [
+      0.825,
+      1.0
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.925,
+    "ci95": [
+     0.825,
+     1.0
+    ]
+   },
+   "overbooked": 0,
+   "no_plan": 3
+  },
+  "G": {
+   "n": 80,
+   "errors": 0,
+   "flagged_code": 0,
+   "usd": 0.3012,
+   "valid": {
+    "known": {
+     "n": 40,
+     "routes": 40,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "new_limits": {
+     "n": 40,
+     "routes": 40,
+     "mean": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "valid_headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "overbooked": 0,
+   "no_plan": 0,
+   "reading_exact": {
+    "known": 40,
+    "new_limits": 40
+   }
+  }
+ },
+ "paired": {
+  "E-B": {
+   "headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.325,
+    "ci95": [
+     0.15,
+     0.5
+    ]
+   },
+   "known": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.225,
+    "ci95": [
+     0.1,
+     0.35
+    ]
+   }
+  },
+  "E-D": {
+   "headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": -0.025,
+    "ci95": [
+     -0.075,
+     0.0
+    ]
+   },
+   "known": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.025,
+    "ci95": [
+     0.0,
+     0.075
+    ]
+   }
+  },
+  "E-E0": {
+   "headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.025,
+    "ci95": [
+     0.0,
+     0.075
+    ]
+   },
+   "known": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.05,
+    "ci95": [
+     0.0,
+     0.125
+    ]
+   }
+  },
+  "D-B": {
+   "headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.35,
+    "ci95": [
+     0.175,
+     0.5
+    ]
+   },
+   "known": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.2,
+    "ci95": [
+     0.075,
+     0.35
+    ]
+   }
+  },
+  "E0-B": {
+   "headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.3,
+    "ci95": [
+     0.125,
+     0.475
+    ]
+   },
+   "known": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.175,
+    "ci95": [
+     0.05,
+     0.325
+    ]
+   }
+  },
+  "B-A": {
+   "headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.125,
+    "ci95": [
+     -0.1,
+     0.35
+    ]
+   },
+   "known": {
+    "n": 40,
+    "routes": 40,
+    "mean": -0.2,
+    "ci95": [
+     -0.35,
+     -0.05
+    ]
+   }
+  },
+  "E-C": {
+   "headline": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.625,
+    "ci95": [
+     0.475,
+     0.775
+    ]
+   },
+   "known": {
+    "n": 40,
+    "routes": 40,
+    "mean": 0.025,
+    "ci95": [
+     0.0,
+     0.075
+    ]
+   }
+  }
+ },
+ "stop_rule": {
+  "a_attr_recall": {
+   "used": 12,
+   "recall": 1.0,
+   "missing": []
+  },
+  "a_pass": true,
+  "b_E_minus_B_dev": {
+   "n": 80,
+   "routes": 40,
+   "mean": 0.275,
+   "ci95": [
+    0.175,
+    0.375
+   ]
+  },
+  "b_pass": true,
+  "decision": "continue"
+ }
+}

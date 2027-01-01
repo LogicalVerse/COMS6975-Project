@@ -1,0 +1,28 @@
+{
+ "side": "final",
+ "requests": 251,
+ "messages_checked": 1453,
+ "kept_template": 468,
+ "reasons": [
+  "lost ['2']",
+  "lost ['bbq']",
+  "lost ['desserts']",
+  "lost ['drive', 'driving', 'visit']",
+  "lost ['drive', 'driving']",
+  "lost ['drive']",
+  "lost ['entire', 'shared']",
+  "lost ['entire']",
+  "lost ['flight']",
+  "lost ['fly']",
+  "lost ['los angeles']",
+  "lost ['part']",
+  "lost ['pets']",
+  "lost ['rating']",
+  "lost ['train', 'visit']",
+  "lost ['train']",
+  "lost ['visit']",
+  "lost ['whole']",
+  "lost firmness",
+  "lost hedge"
+ ]
+}

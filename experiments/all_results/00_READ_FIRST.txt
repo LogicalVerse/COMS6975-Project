@@ -1,0 +1,25 @@
+ALL TEST RESULTS, IN ONE PLACE (2026-12-31)
+
+Open first
+  results.html          every test on one page; open it in a browser
+  all_tests.csv         the same table: size, question, result and source file of every test, including negative ones
+  system_results.csv    every system's score in each held-out test (recovery success, loss J, valid first plans)
+
+Individual runs, in runs/
+  passN_..._first_plans.csv             one row per planned request: was the first plan valid, its cost and the plan
+  passN_..._recovery.csv                one row per replay: the change, the first action tried, success and cost
+  passN_..._llm_coordinator_choices.csv what the LLM coordinators chose, and why
+  Passes 1, 2, 4, 5, 6 and the live app are here. Pass 3's individual runs are in Sriya's database; its scores are in
+  experiments/heldout/results/. Training runs are included and marked in the "split" column. The final set is called
+  "heldout" in pass 1 and "final" from pass 2 on.
+  pass5_schema_agent_v1_superseded: the run with a tool crash. All of it was rerun as v2; do not report v1.
+
+How to read it
+  J is recovery loss: failure plus a cost penalty. Lower is better.
+  In passes 1-2, scores use replicate 2 only, because the oracle picks its action on replicate 1.
+  Pass 6 used Claude Haiku 5.5 and passes 1-5 used gpt-4o-mini, so do not compare pass 6 with the others.
+
+Scripts (no API calls)
+  check_runs.py         recomputes 48 published numbers from runs/ and compares them: all match
+  build_index.py        rebuilds the three files at the top
+  export_runs.py        rebuilds runs/ from the local database and data/pass6/ (only works on Arya's laptop)

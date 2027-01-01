@@ -1,0 +1,43 @@
+{
+ "frozen_at": "2026-12-31T10:54:19-05:00",
+ "base_commit": "b4980a95840e7e2396fa180839dab8954220c17d",
+ "team_model": "claude-haiku-5-5",
+ "effort": "low",
+ "label": "final_claude",
+ "cap_list_usd_cumulative": 30,
+ "sha256": {
+  "MetaAgent/baseclass/FSM_Gen.py": "a8383b6587cd8c9ca66eb7a4c70df70e3aa93156ed0659f61135e2aff618a062",
+  "MetaAgent/baseclass/LLM.py": "76847de7d3a7071f26df4c87ebe9b82747c4a59d5035a6aae7dd747ded7d6663",
+  "MetaAgent/baseclass/MultiAgent.py": "28bff53b62bfd490f49686aca54f630674265b2124f79be08e5286976c72314e",
+  "MetaAgent/baseclass/prompts.py": "f4b8a3b1ebfc3b8727c966af26fe0e052f579babbecd73ce455626c04f007e13",
+  "data/pass6/requests_final.json": "4cf43fbb5f539711946e4a0f76434360cf294d85cc6ae422e46a12bfc1deeb76",
+  "experiments/pass6/catalog_generated.json": "ecd38cd7ea9b27237ef939f22d230a45344c0e1e45e1b0ab1cd914ca383351c7",
+  "experiments/pass6/profile.json": "50645079ad00a47c2dbab8dbc6cc9648145d7ed2dc563ec3846573638defefd2",
+  "experiments/pass6/prompts_B.json": "d14c5360b3bdd3d4f7d68434f75cc9e3b29fd14e14e90dca39cb69257b9fc805",
+  "experiments/pass6/prompts_E.json": "fdb2eda1e0987241358d8253929cdbfb1577f8dd13ab2cdc4cfd116a2928c1ea",
+  "recover/config.py": "9832936ca901610d2f31c21e2c4c9a83b168400bb6e3006b4269b97dd391ec79",
+  "recover/dyn/__init__.py": "14c9aba375ff9de50b9e3277787cd6b71744ee91cf68894ec59abdc7eb637321",
+  "recover/dyn/analyze.py": "f0bf515a3153147529ac297bff6838713f7f53cb23ea43f1778930ec6c126211",
+  "recover/dyn/catalog.py": "6c358942fd725afb5b4a8668a813a8f2ab1e344da13956e98a1f97c73e3a2ca5",
+  "recover/dyn/claude_cli.py": "a3296be323dcde81a2c6fa60502509afb009390142563e4461c94adc3712e0bf",
+  "recover/dyn/continuity.py": "d951b1dde044130cf923cc4911677efb05a61bec626ee9da9795b540ed38648d",
+  "recover/dyn/coordinator.py": "f1b3cbb3e7102cda4380580fc346d4c3e8680d041d59c507fa808b1ea653e4ec",
+  "recover/dyn/costs.py": "030fc8df74211bc78ce0467ff6977cfe3996943f643f6c27acbb895422720fa8",
+  "recover/dyn/optimize.py": "5d158057f390926dae0f80d2e1b84004857db0ec89c0e4f0ad8eb7044d560409",
+  "recover/dyn/paraphrase.py": "e267762d4a0a57c5035027958d32fc4e1861b4efa2b5a94ef542f86a59bae31a",
+  "recover/dyn/parsers.py": "9985db842654f6781481f90513f55304f450f7c17ce8d4afed58d52385f600fb",
+  "recover/dyn/profile.py": "9190ea304563a060a994087eedeb680ec7d958d6932247377413db97f2d7b2a9",
+  "recover/dyn/reader.py": "8f567346a92b4ddfe3d16b5dcfae746f9c20b0df082b5fb680ebd94ca6ef2f7b",
+  "recover/dyn/recovery.py": "64437ac0a15b7cb601f853675132b95037b964ce3d47b5a583f0d86996a8640e",
+  "recover/dyn/reference_catalog.json": "a3da93d66a7f0f914e72f0b659728b71101d0059d2b787d3554b2eebeb2d6034",
+  "recover/dyn/requests.py": "bf1308d8b2eca2cb175425fd34a504de8c6a33c052b663a718f6bf9d359d65d4",
+  "recover/dyn/run.py": "9b3d67937af0c9ca46be6b855af0adda339b04e77c36fd4bb35d9ed03495272c",
+  "recover/dyn/teams.py": "c94ae9a2777800e16480e68280361818eecc6fd1cbd15168b36e455679a476ac",
+  "recover/dyn/tools.py": "ee9c58b590e87930f9bd046d442e23ce8a5c4cadbbc0c9730304aa6e1c546a4e",
+  "recover/dyn/world.py": "eea58c63e0545812432ac0197c0c830e5bffdb9f15de8833c4399047f279d2b4",
+  "recover/ledger.py": "be2eb066998e073aaadda130a7d0d4fded55efa37df78c1a88cf24d25380e00a"
+ },
+ "sha256_paraphrased_requests": {
+  "data/pass6/requests_final_para.json": "b24a18c2faf7613a2232c2b37a1228b677003528e13c5fe031b361f2d9f0c7d1"
+ }
+}

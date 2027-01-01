@@ -1,0 +1,1257 @@
+{
+ "version": 1,
+ "max_rows": 50000,
+ "seed": 6,
+ "tables": [
+  {
+   "table": "accommodations",
+   "file": "clean_accommodations_2022.csv",
+   "rows": 5047,
+   "profiled_rows": 5047,
+   "sampled": false,
+   "columns": [
+    {
+     "name": "Unnamed: 0",
+     "null_rate": 0.0,
+     "distinct": 5047,
+     "kind": "row_index",
+     "note": "a saved DataFrame index; not data"
+    },
+    {
+     "name": "NAME",
+     "null_rate": 0.0016,
+     "distinct": 4777,
+     "kind": "text",
+     "avg_len": 37.2,
+     "examples": [
+      "Beautiful room upper manhttn.",
+      "Roomy and Comftable Room",
+      "BIG room with bath & balcony in BK!"
+     ]
+    },
+    {
+     "name": "room type",
+     "null_rate": 0.0,
+     "distinct": 3,
+     "kind": "category",
+     "top": [
+      [
+       "Entire home/apt",
+       2620
+      ],
+      [
+       "Private room",
+       2307
+      ],
+      [
+       "Shared room",
+       120
+      ]
+     ]
+    },
+    {
+     "name": "price",
+     "null_rate": 0.003,
+     "distinct": 1137,
+     "kind": "number",
+     "unit": null,
+     "integer": true,
+     "range": {
+      "min": 50.0,
+      "p10": 168.0,
+      "p50": 624.0,
+      "p90": 1087.0,
+      "max": 1200.0
+     },
+     "examples": [
+      "131.0",
+      "548.0",
+      "1123.0"
+     ]
+    },
+    {
+     "name": "minimum nights",
+     "null_rate": 0.0034,
+     "distinct": 54,
+     "kind": "number",
+     "unit": null,
+     "integer": true,
+     "range": {
+      "min": 1.0,
+      "p10": 1.0,
+      "p50": 3.0,
+      "p90": 28.0,
+      "max": 2645.0
+     },
+     "examples": [
+      "1.0",
+      "10.0",
+      "1.0"
+     ]
+    },
+    {
+     "name": "review rate number",
+     "null_rate": 0.0036,
+     "distinct": 5,
+     "kind": "number",
+     "unit": null,
+     "integer": true,
+     "range": {
+      "min": 1.0,
+      "p10": 1.0,
+      "p50": 3.0,
+      "p90": 5.0,
+      "max": 5.0
+     },
+     "examples": [
+      "2.0",
+      "5.0",
+      "4.0"
+     ]
+    },
+    {
+     "name": "house_rules",
+     "null_rate": 0.1407,
+     "distinct": 85,
+     "kind": "list",
+     "sep": "&",
+     "prefix": "No ",
+     "item_count": 5,
+     "top_items": [
+      [
+       "pets",
+       1509
+      ],
+      [
+       "smoking",
+       1447
+      ],
+      [
+       "children under 10",
+       1429
+      ],
+      [
+       "parties",
+       1423
+      ],
+      [
+       "visitors",
+       1412
+      ]
+     ],
+     "examples": [
+      "No smoking",
+      "No children under 10 & No parties",
+      "No parties"
+     ],
+     "note": "missing values are present"
+    },
+    {
+     "name": "maximum occupancy",
+     "null_rate": 0.0,
+     "distinct": 11,
+     "kind": "number",
+     "unit": null,
+     "integer": true,
+     "range": {
+      "min": 1.0,
+      "p10": 1.0,
+      "p50": 2.0,
+      "p90": 6.0,
+      "max": 11.0
+     },
+     "examples": [
+      "1",
+      "2",
+      "2"
+     ]
+    },
+    {
+     "name": "city",
+     "null_rate": 0.0,
+     "distinct": 355,
+     "kind": "text",
+     "avg_len": 8.7,
+     "examples": [
+      "Christiansted",
+      "Laredo",
+      "Louisville"
+     ]
+    }
+   ],
+   "sample_rows": [
+    {
+     "NAME": "Luxury Upper West Side Studio",
+     "room type": "Entire home/apt",
+     "price": "1136.0",
+     "minimum nights": "30.0",
+     "review rate number": "3.0",
+     "house_rules": "No children under 10",
+     "maximum occupancy": "3",
+     "city": "Stillwater"
+    },
+    {
+     "NAME": "A CLASSIC NYC NEIGHBORHOOD-EAST 86TH/5TH AVENUE",
+     "room type": "Entire home/apt",
+     "price": "1092.0",
+     "minimum nights": "30.0",
+     "review rate number": "2.0",
+     "house_rules": "",
+     "maximum occupancy": "2",
+     "city": "New Orleans"
+    },
+    {
+     "NAME": "Beautiful Studio on Tree-Lined St.",
+     "room type": "Entire home/apt",
+     "price": "761.0",
+     "minimum nights": "4.0",
+     "review rate number": "5.0",
+     "house_rules": "No parties",
+     "maximum occupancy": "3",
+     "city": "Yakutat"
+    },
+    {
+     "NAME": "Private room",
+     "room type": "Private room",
+     "price": "822.0",
+     "minimum nights": "4.0",
+     "review rate number": "2.0",
+     "house_rules": "No visitors & No children under 10",
+     "maximum occupancy": "2",
+     "city": "Florence"
+    },
+    {
+     "NAME": "Gorgeous new apartment with amazing views",
+     "room type": "Entire home/apt",
+     "price": "544.0",
+     "minimum nights": "3.0",
+     "review rate number": "1.0",
+     "house_rules": "No parties & No smoking",
+     "maximum occupancy": "3",
+     "city": "Dillingham"
+    },
+    {
+     "NAME": "Beautiful and big 1BR sublet close by Central Park",
+     "room type": "Private room",
+     "price": "983.0",
+     "minimum nights": "5.0",
+     "review rate number": "5.0",
+     "house_rules": "No parties & No children under 10",
+     "maximum occupancy": "2",
+     "city": "New York"
+    },
+    {
+     "NAME": "Huge, One of A Kind, Artsy Loft in Greenpoint",
+     "room type": "Entire home/apt",
+     "price": "453.0",
+     "minimum nights": "2.0",
+     "review rate number": "1.0",
+     "house_rules": "No parties",
+     "maximum occupancy": "4",
+     "city": "Iron Mountain"
+    },
+    {
+     "NAME": "cozy room /female guests",
+     "room type": "Private room",
+     "price": "91.0",
+     "minimum nights": "1.0",
+     "review rate number": "5.0",
+     "house_rules": "No visitors",
+     "maximum occupancy": "1",
+     "city": "Flint"
+    }
+   ]
+  },
+  {
+   "table": "attractions",
+   "file": "attractions.csv",
+   "rows": 5302,
+   "profiled_rows": 5302,
+   "sampled": false,
+   "columns": [
+    {
+     "name": "Name",
+     "null_rate": 0.0,
+     "distinct": 5140,
+     "kind": "text",
+     "avg_len": 22.7,
+     "examples": [
+      "Cabrillo National Monument",
+      "La Jolla Shores Park",
+      "California Tower"
+     ]
+    },
+    {
+     "name": "Latitude",
+     "null_rate": 0.0,
+     "distinct": 5271,
+     "kind": "number",
+     "unit": null,
+     "integer": false,
+     "range": {
+      "min": -37.8678,
+      "p10": 29.6549,
+      "p50": 39.3767,
+      "p90": 47.5346,
+      "max": 70.5084
+     },
+     "examples": [
+      "32.6722558",
+      "32.8581537",
+      "32.7316093"
+     ]
+    },
+    {
+     "name": "Longitude",
+     "null_rate": 0.0,
+     "distinct": 5270,
+     "kind": "number",
+     "unit": null,
+     "integer": false,
+     "range": {
+      "min": -176.6734,
+      "p10": -122.2958,
+      "p50": -91.2013,
+      "p90": -74.4384,
+      "max": 145.8237
+     },
+     "examples": [
+      "-117.2416094",
+      "-117.2561029",
+      "-117.1521668"
+     ]
+    },
+    {
+     "name": "Address",
+     "null_rate": 0.0,
+     "distinct": 4975,
+     "kind": "text",
+     "avg_len": 41.9,
+     "examples": [
+      "1800 Cabrillo Memorial Dr, San Diego, CA 92106, USA",
+      "8300 Camino Del Oro, La Jolla, CA 92037, USA",
+      "California Tower, 1350 El Prado, San Diego, CA 92101, USA"
+     ]
+    },
+    {
+     "name": "Phone",
+     "null_rate": 0.0,
+     "distinct": 3483,
+     "kind": "text",
+     "avg_len": 12.5,
+     "examples": [
+      "(619) 523-4285",
+      "(619) 221-8899",
+      "(619) 239-2001"
+     ]
+    },
+    {
+     "name": "Website",
+     "null_rate": 0.0,
+     "distinct": 4107,
+     "kind": "text",
+     "avg_len": 35.9,
+     "examples": [
+      "https://www.nps.gov/cabr/index.htm",
+      "https://www.sandiego.gov/lifeguards/beaches/shores",
+      "https://museumofus.org/exhibits/california-tower/"
+     ]
+    },
+    {
+     "name": "City",
+     "null_rate": 0.0,
+     "distinct": 280,
+     "kind": "text",
+     "avg_len": 8.8,
+     "examples": [
+      "San Diego",
+      "San Diego",
+      "San Diego"
+     ]
+    }
+   ],
+   "sample_rows": [
+    {
+     "Name": "Morris Museum of Art",
+     "Latitude": "33.4794159",
+     "Longitude": "-81.9685191",
+     "Address": "1 10th St 2nd Floor, Augusta, GA 30901, USA",
+     "Phone": "(706) 724-7501",
+     "Website": "http://www.themorris.org/",
+     "City": "Augusta"
+    },
+    {
+     "Name": "Idaho Museum of Natural History",
+     "Latitude": "42.86022880000001",
+     "Longitude": "-112.4337638",
+     "Address": "698 E Dillon St, Pocatello, ID 83201, USA",
+     "Phone": "(208) 282-3168",
+     "Website": "http://imnh.isu.edu/",
+     "City": "Pocatello"
+    },
+    {
+     "Name": "Frank Rendon Park",
+     "Latitude": "29.179972",
+     "Longitude": "-80.984123",
+     "Address": "2705 S Atlantic Ave, Daytona Beach, FL 32118, USA",
+     "Phone": "(386) 248-8072",
+     "Website": "http://www.volusia.org/services/public-works/coastal-division/coastal-parks/frank-rendon-park.stml",
+     "City": "Daytona Beach"
+    },
+    {
+     "Name": "Witch's Castle",
+     "Latitude": "45.5283626",
+     "Longitude": "-122.7250661",
+     "Address": "Lower Macleay Trail, Portland, OR 97210, USA",
+     "Phone": "(503) 823-4000",
+     "Website": "https://www.portlandoregon.gov/",
+     "City": "Portland"
+    },
+    {
+     "Name": "Aerial Lift Bridge",
+     "Latitude": "46.77901139999999",
+     "Longitude": "-92.09292",
+     "Address": "601 S Lake Ave, Duluth, MN 55802, USA",
+     "Phone": "Unknown",
+     "Website": "https://www.dot.state.mn.us/historicbridges/L6116.html",
+     "City": "Duluth"
+    },
+    {
+     "Name": "Hackley Park",
+     "Latitude": "43.2337427",
+     "Longitude": "-86.2525624",
+     "Address": "350 W Webster Ave, Muskegon, MI 49440, USA",
+     "Phone": "Unknown",
+     "Website": "http://www.muskegon-mi.gov/departments/parks/hackley-park/",
+     "City": "Muskegon"
+    },
+    {
+     "Name": "Burbank Aviation Museum",
+     "Latitude": "34.1902508",
+     "Longitude": "-118.3538638",
+     "Address": "3898 Valhalla Dr, Burbank, CA 91505, USA",
+     "Phone": "(818) 768-7881",
+     "Website": "https://www.facebook.com/BurbankAviationMuseum/",
+     "City": "Burbank"
+    },
+    {
+     "Name": "Oregon Air and Space Museum",
+     "Latitude": "44.115156",
+     "Longitude": "-123.2125091",
+     "Address": "90377 Boeing Dr, Eugene, OR 97402, USA",
+     "Phone": "(541) 461-1101",
+     "Website": "http://www.oasmuseum.com/",
+     "City": "Eugene"
+    }
+   ]
+  },
+  {
+   "table": "flights",
+   "file": "clean_Flights_2022.csv",
+   "rows": 3827360,
+   "profiled_rows": 50000,
+   "sampled": true,
+   "columns": [
+    {
+     "name": "Flight Number",
+     "null_rate": 0.0,
+     "distinct": 50000,
+     "kind": "text",
+     "avg_len": 8.0,
+     "examples": [
+      "F0000061",
+      "F0000070",
+      "F0000138"
+     ]
+    },
+    {
+     "name": "Price",
+     "null_rate": 0.0,
+     "distinct": 1346,
+     "kind": "number",
+     "unit": null,
+     "integer": true,
+     "range": {
+      "min": 6.0,
+      "p10": 71.0,
+      "p50": 221.0,
+      "p90": 574.0,
+      "max": 2353.0
+     },
+     "examples": [
+      "195",
+      "192",
+      "66"
+     ]
+    },
+    {
+     "name": "DepTime",
+     "null_rate": 0.0,
+     "distinct": 1301,
+     "kind": "time",
+     "examples": [
+      "08:55",
+      "05:55",
+      "07:47"
+     ],
+     "range_minutes": {
+      "min": 1,
+      "p10": 411,
+      "p50": 807,
+      "p90": 1230,
+      "max": 1440
+     }
+    },
+    {
+     "name": "ArrTime",
+     "null_rate": 0.0,
+     "distinct": 1391,
+     "kind": "time",
+     "examples": [
+      "10:47",
+      "07:19",
+      "08:38"
+     ],
+     "range_minutes": {
+      "min": 1,
+      "p10": 479,
+      "p50": 899,
+      "p90": 1313,
+      "max": 1440
+     }
+    },
+    {
+     "name": "ActualElapsedTime",
+     "null_rate": 0.0,
+     "distinct": 478,
+     "kind": "duration",
+     "range_minutes": {
+      "min": 17.0,
+      "p10": 64.0,
+      "p50": 120.0,
+      "p90": 235.0,
+      "max": 686.0
+     },
+     "examples": [
+      "1 hours 52 minutes",
+      "1 hours 24 minutes",
+      "0 hours 51 minutes"
+     ],
+     "formats": [
+      "N hours N minutes"
+     ]
+    },
+    {
+     "name": "FlightDate",
+     "null_rate": 0.0,
+     "distinct": 212,
+     "kind": "date",
+     "examples": [
+      "2022-04-04",
+      "2022-04-04",
+      "2022-04-04"
+     ],
+     "range": {
+      "min": "2022-01-01",
+      "max": "2022-07-31"
+     }
+    },
+    {
+     "name": "OriginCityName",
+     "null_rate": 0.0,
+     "distinct": 307,
+     "kind": "category",
+     "top": [
+      [
+       "Chicago",
+       2629
+      ],
+      [
+       "Atlanta",
+       2411
+      ],
+      [
+       "Dallas",
+       2401
+      ],
+      [
+       "New York",
+       2228
+      ],
+      [
+       "Denver",
+       1838
+      ],
+      [
+       "Washington",
+       1584
+      ],
+      [
+       "Charlotte",
+       1541
+      ],
+      [
+       "Los Angeles",
+       1470
+      ],
+      [
+       "Houston",
+       1378
+      ],
+      [
+       "Phoenix",
+       1279
+      ],
+      [
+       "Las Vegas",
+       1272
+      ],
+      [
+       "Seattle",
+       1263
+      ]
+     ]
+    },
+    {
+     "name": "DestCityName",
+     "null_rate": 0.0,
+     "distinct": 307,
+     "kind": "category",
+     "top": [
+      [
+       "Chicago",
+       2574
+      ],
+      [
+       "Dallas",
+       2344
+      ],
+      [
+       "Atlanta",
+       2326
+      ],
+      [
+       "New York",
+       2071
+      ],
+      [
+       "Denver",
+       1875
+      ],
+      [
+       "Washington",
+       1573
+      ],
+      [
+       "Charlotte",
+       1493
+      ],
+      [
+       "Los Angeles",
+       1411
+      ],
+      [
+       "Houston",
+       1397
+      ],
+      [
+       "Seattle",
+       1269
+      ],
+      [
+       "Phoenix",
+       1242
+      ],
+      [
+       "Las Vegas",
+       1180
+      ]
+     ]
+    },
+    {
+     "name": "Distance",
+     "null_rate": 0.0,
+     "distinct": 1459,
+     "kind": "number",
+     "unit": null,
+     "integer": true,
+     "range": {
+      "min": 31.0,
+      "p10": 223.0,
+      "p50": 651.0,
+      "p90": 1608.0,
+      "max": 5095.0
+     },
+     "examples": [
+      "583.0",
+      "388.0",
+      "177.0"
+     ]
+    }
+   ],
+   "sample_rows": [
+    {
+     "Flight Number": "F0951947",
+     "Price": "80",
+     "DepTime": "11:01",
+     "ArrTime": "12:16",
+     "ActualElapsedTime": "1 hours 15 minutes",
+     "FlightDate": "2022-02-28",
+     "OriginCityName": "Savannah",
+     "DestCityName": "Charlotte",
+     "Distance": "213.0"
+    },
+    {
+     "Flight Number": "F1031296",
+     "Price": "125",
+     "DepTime": "17:35",
+     "ArrTime": "19:52",
+     "ActualElapsedTime": "1 hours 17 minutes",
+     "FlightDate": "2022-02-14",
+     "OriginCityName": "Chicago",
+     "DestCityName": "Marquette",
+     "Distance": "303.0"
+    },
+    {
+     "Flight Number": "F1099879",
+     "Price": "186",
+     "DepTime": "11:42",
+     "ArrTime": "13:30",
+     "ActualElapsedTime": "1 hours 48 minutes",
+     "FlightDate": "2022-02-01",
+     "OriginCityName": "Memphis",
+     "DestCityName": "Houston",
+     "Distance": "468.0"
+    },
+    {
+     "Flight Number": "F1145496",
+     "Price": "307",
+     "DepTime": "20:54",
+     "ArrTime": "23:04",
+     "ActualElapsedTime": "2 hours 10 minutes",
+     "FlightDate": "2022-07-31",
+     "OriginCityName": "Portland",
+     "DestCityName": "Fresno",
+     "Distance": "626.0"
+    },
+    {
+     "Flight Number": "F2325451",
+     "Price": "107",
+     "DepTime": "14:31",
+     "ArrTime": "15:58",
+     "ActualElapsedTime": "1 hours 27 minutes",
+     "FlightDate": "2022-06-18",
+     "OriginCityName": "Charlotte",
+     "DestCityName": "Tallahassee",
+     "Distance": "386.0"
+    },
+    {
+     "Flight Number": "F2426875",
+     "Price": "1082",
+     "DepTime": "00:55",
+     "ArrTime": "09:25",
+     "ActualElapsedTime": "5 hours 30 minutes",
+     "FlightDate": "2022-06-25",
+     "OriginCityName": "Seattle",
+     "DestCityName": "Newark",
+     "Distance": "2402.0"
+    },
+    {
+     "Flight Number": "F2765127",
+     "Price": "87",
+     "DepTime": "12:58",
+     "ArrTime": "14:09",
+     "ActualElapsedTime": "1 hours 11 minutes",
+     "FlightDate": "2022-06-29",
+     "OriginCityName": "Boston",
+     "DestCityName": "New York",
+     "Distance": "184.0"
+    },
+    {
+     "Flight Number": "F3128546",
+     "Price": "51",
+     "DepTime": "11:02",
+     "ArrTime": "11:54",
+     "ActualElapsedTime": "0 hours 52 minutes",
+     "FlightDate": "2022-01-23",
+     "OriginCityName": "Baltimore",
+     "DestCityName": "Pittsburgh",
+     "Distance": "210.0"
+    }
+   ]
+  },
+  {
+   "table": "googleDistanceMatrix",
+   "file": "distance.csv",
+   "rows": 17602,
+   "profiled_rows": 17602,
+   "sampled": false,
+   "columns": [
+    {
+     "name": "origin",
+     "null_rate": 0.0,
+     "distinct": 280,
+     "kind": "text",
+     "avg_len": 8.8,
+     "examples": [
+      "Detroit",
+      "Norfolk",
+      "Minneapolis"
+     ]
+    },
+    {
+     "name": "destination",
+     "null_rate": 0.0,
+     "distinct": 280,
+     "kind": "text",
+     "avg_len": 8.8,
+     "examples": [
+      "Norfolk",
+      "Detroit",
+      "St. Louis"
+     ]
+    },
+    {
+     "name": "cost",
+     "null_rate": 1.0,
+     "distinct": 0,
+     "kind": "text",
+     "examples": []
+    },
+    {
+     "name": "duration",
+     "null_rate": 0.0906,
+     "distinct": 1446,
+     "kind": "duration",
+     "range_minutes": {
+      "min": 6.0,
+      "p10": 219.0,
+      "p50": 777.0,
+      "p90": 1500.0,
+      "max": 3060.0
+     },
+     "examples": [
+      "10 hours 55 mins",
+      "10 hours 49 mins",
+      "8 hours 29 mins"
+     ],
+     "formats": [
+      "N hours N mins",
+      "N day N hours",
+      "N hour N mins",
+      "N day N hour"
+     ]
+    },
+    {
+     "name": "distance",
+     "null_rate": 0.0906,
+     "distinct": 3742,
+     "kind": "number",
+     "unit": "km",
+     "integer": false,
+     "range": {
+      "min": 1.6,
+      "p10": 369.0,
+      "p50": 1386.0,
+      "p90": 2758.0,
+      "max": 5562.0
+     },
+     "examples": [
+      "1,144 km",
+      "1,142 km",
+      "901 km"
+     ]
+    }
+   ],
+   "sample_rows": [
+    {
+     "origin": "San Jose",
+     "destination": "Seattle",
+     "cost": "",
+     "duration": "12 hours 53 mins",
+     "distance": "1,351 km"
+    },
+    {
+     "origin": "Tampa",
+     "destination": "Harrisburg",
+     "cost": "",
+     "duration": "14 hours 57 mins",
+     "distance": "1,632 km"
+    },
+    {
+     "origin": "Pasco",
+     "destination": "Burbank",
+     "cost": "",
+     "duration": "",
+     "distance": ""
+    },
+    {
+     "origin": "Oakland",
+     "destination": "Everett",
+     "cost": "",
+     "duration": "12 hours 47 mins",
+     "distance": "1,335 km"
+    },
+    {
+     "origin": "Monterey",
+     "destination": "Mission",
+     "cost": "",
+     "duration": "",
+     "distance": ""
+    },
+    {
+     "origin": "Amarillo",
+     "destination": "Peoria",
+     "cost": "",
+     "duration": "13 hours 19 mins",
+     "distance": "1,487 km"
+    },
+    {
+     "origin": "Dallas",
+     "destination": "West Palm Beach",
+     "cost": "",
+     "duration": "18 hours 4 mins",
+     "distance": "2,002 km"
+    },
+    {
+     "origin": "St. Louis",
+     "destination": "Austin",
+     "cost": "",
+     "duration": "12 hours 33 mins",
+     "distance": "1,327 km"
+    }
+   ]
+  },
+  {
+   "table": "restaurants",
+   "file": "clean_restaurant_2022.csv",
+   "rows": 9551,
+   "profiled_rows": 9551,
+   "sampled": false,
+   "columns": [
+    {
+     "name": "Unnamed: 0",
+     "null_rate": 0.0,
+     "distinct": 9551,
+     "kind": "row_index",
+     "note": "a saved DataFrame index; not data"
+    },
+    {
+     "name": "Name",
+     "null_rate": 0.0,
+     "distinct": 7446,
+     "kind": "text",
+     "avg_len": 15.2,
+     "examples": [
+      "Le Petit Souffle",
+      "Izakaya Kikufuji",
+      "Heat - Edsa Shangri-La"
+     ]
+    },
+    {
+     "name": "City",
+     "null_rate": 0.0,
+     "distinct": 315,
+     "kind": "text",
+     "avg_len": 8.9,
+     "examples": [
+      "Binghamton",
+      "Niagara Falls",
+      "Los Angeles"
+     ]
+    },
+    {
+     "name": "Cuisines",
+     "null_rate": 0.0,
+     "distinct": 3155,
+     "kind": "list",
+     "sep": ",",
+     "prefix": null,
+     "item_count": 15,
+     "top_items": [
+      [
+       "Tea",
+       3649
+      ],
+      [
+       "BBQ",
+       3637
+      ],
+      [
+       "Seafood",
+       3616
+      ],
+      [
+       "Cafe",
+       3602
+      ],
+      [
+       "Desserts",
+       3542
+      ],
+      [
+       "Pizza",
+       3535
+      ],
+      [
+       "Fast Food",
+       3530
+      ],
+      [
+       "Bakery",
+       3515
+      ],
+      [
+       "Mediterranean",
+       1412
+      ],
+      [
+       "French",
+       1390
+      ],
+      [
+       "Mexican",
+       1374
+      ],
+      [
+       "Chinese",
+       1371
+      ],
+      [
+       "Indian",
+       1354
+      ],
+      [
+       "Italian",
+       1353
+      ],
+      [
+       "American",
+       1339
+      ]
+     ],
+     "examples": [
+      "Tea, Pizza, Indian, Seafood",
+      "Desserts, Pizza, French, Fast Food, Mediterranean, Seafood",
+      "Bakery, BBQ"
+     ],
+     "note": null
+    },
+    {
+     "name": "Average Cost",
+     "null_rate": 0.0,
+     "distinct": 102,
+     "kind": "number",
+     "unit": null,
+     "integer": true,
+     "range": {
+      "min": 10.0,
+      "p10": 19.0,
+      "p50": 55.0,
+      "p90": 91.0,
+      "max": 250.0
+     },
+     "examples": [
+      "46",
+      "66",
+      "148"
+     ]
+    },
+    {
+     "name": "Aggregate Rating",
+     "null_rate": 0.0,
+     "distinct": 33,
+     "kind": "number",
+     "unit": null,
+     "integer": false,
+     "range": {
+      "min": 0.0,
+      "p10": 0.0,
+      "p50": 3.2,
+      "p90": 4.1,
+      "max": 4.9
+     },
+     "examples": [
+      "4.8",
+      "4.5",
+      "4.4"
+     ]
+    }
+   ],
+   "sample_rows": [
+    {
+     "Name": "Mandarin Chinese Restaurant",
+     "City": "Ketchikan",
+     "Cuisines": "Cafe, Fast Food",
+     "Average Cost": "70",
+     "Aggregate Rating": "4.5"
+    },
+    {
+     "Name": "Kamat",
+     "City": "Manhattan",
+     "Cuisines": "French, Pizza, Indian, Seafood",
+     "Average Cost": "64",
+     "Aggregate Rating": "3.9"
+    },
+    {
+     "Name": "Bamboo Boat",
+     "City": "Flagstaff",
+     "Cuisines": "Bakery, Mexican, BBQ, Desserts",
+     "Average Cost": "77",
+     "Aggregate Rating": "3.8"
+    },
+    {
+     "Name": "Brijwasi",
+     "City": "Aberdeen",
+     "Cuisines": "Tea, Pizza, BBQ, Mediterranean, Seafood",
+     "Average Cost": "35",
+     "Aggregate Rating": "0.0"
+    },
+    {
+     "Name": "Amritsari Xpress",
+     "City": "Salisbury",
+     "Cuisines": "Tea, Pizza, Bakery, Mediterranean, Seafood",
+     "Average Cost": "46",
+     "Aggregate Rating": "3.0"
+    },
+    {
+     "Name": "Food Tamasha & Co.",
+     "City": "Hyannis",
+     "Cuisines": "Pizza, French, BBQ, Cafe, Seafood",
+     "Average Cost": "41",
+     "Aggregate Rating": "3.2"
+    },
+    {
+     "Name": "Mr. Flavour",
+     "City": "Bristol",
+     "Cuisines": "Bakery, Pizza, Cafe, Seafood",
+     "Average Cost": "48",
+     "Aggregate Rating": "2.7"
+    },
+    {
+     "Name": "Aadhya Bakery & Foods",
+     "City": "Sault Ste. Marie",
+     "Cuisines": "Cafe, Pizza, Bakery, Chinese, American",
+     "Average Cost": "31",
+     "Aggregate Rating": "0.0"
+    }
+   ]
+  }
+ ],
+ "join_hints": [
+  {
+   "a": "accommodations.city",
+   "b": "attractions.City",
+   "overlap": 1.0,
+   "shared_values": 280
+  },
+  {
+   "a": "accommodations.city",
+   "b": "flights.OriginCityName",
+   "overlap": 1.0,
+   "shared_values": 307
+  },
+  {
+   "a": "accommodations.city",
+   "b": "flights.DestCityName",
+   "overlap": 1.0,
+   "shared_values": 307
+  },
+  {
+   "a": "accommodations.city",
+   "b": "googleDistanceMatrix.origin",
+   "overlap": 1.0,
+   "shared_values": 280
+  },
+  {
+   "a": "accommodations.city",
+   "b": "googleDistanceMatrix.destination",
+   "overlap": 1.0,
+   "shared_values": 280
+  },
+  {
+   "a": "accommodations.city",
+   "b": "restaurants.City",
+   "overlap": 1.0,
+   "shared_values": 315
+  },
+  {
+   "a": "attractions.City",
+   "b": "restaurants.City",
+   "overlap": 1.0,
+   "shared_values": 280
+  },
+  {
+   "a": "flights.OriginCityName",
+   "b": "restaurants.City",
+   "overlap": 1.0,
+   "shared_values": 307
+  },
+  {
+   "a": "flights.DestCityName",
+   "b": "restaurants.City",
+   "overlap": 1.0,
+   "shared_values": 307
+  },
+  {
+   "a": "googleDistanceMatrix.origin",
+   "b": "restaurants.City",
+   "overlap": 1.0,
+   "shared_values": 280
+  },
+  {
+   "a": "googleDistanceMatrix.destination",
+   "b": "restaurants.City",
+   "overlap": 1.0,
+   "shared_values": 280
+  },
+  {
+   "a": "flights.DestCityName",
+   "b": "googleDistanceMatrix.origin",
+   "overlap": 0.986,
+   "shared_values": 276
+  },
+  {
+   "a": "flights.DestCityName",
+   "b": "googleDistanceMatrix.destination",
+   "overlap": 0.986,
+   "shared_values": 276
+  },
+  {
+   "a": "flights.OriginCityName",
+   "b": "googleDistanceMatrix.origin",
+   "overlap": 0.982,
+   "shared_values": 275
+  },
+  {
+   "a": "flights.OriginCityName",
+   "b": "googleDistanceMatrix.destination",
+   "overlap": 0.982,
+   "shared_values": 275
+  },
+  {
+   "a": "attractions.City",
+   "b": "flights.OriginCityName",
+   "overlap": 0.971,
+   "shared_values": 272
+  },
+  {
+   "a": "attractions.City",
+   "b": "flights.DestCityName",
+   "overlap": 0.971,
+   "shared_values": 272
+  },
+  {
+   "a": "attractions.City",
+   "b": "googleDistanceMatrix.origin",
+   "overlap": 0.882,
+   "shared_values": 247
+  },
+  {
+   "a": "attractions.City",
+   "b": "googleDistanceMatrix.destination",
+   "overlap": 0.882,
+   "shared_values": 247
+  }
+ ]
+}

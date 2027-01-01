@@ -1,0 +1,772 @@
+{
+ "catalog": {
+  "parts": [
+   {
+    "name": "flight",
+    "table": "flights",
+    "label": "Outbound flight from the traveler's origin city to the destination on the travel date. Each traveler gets their own ticket.",
+    "phrases": [
+     "flight",
+     "fly",
+     "flying",
+     "plane",
+     "airfare",
+     "plane ticket",
+     "fly there",
+     "outbound flight"
+    ],
+    "per": "traveler",
+    "count": 1,
+    "scope": [
+     {
+      "column": "OriginCityName",
+      "binds": "origin"
+     },
+     {
+      "column": "DestCityName",
+      "binds": "destination"
+     },
+     {
+      "column": "FlightDate",
+      "binds": "date"
+     }
+    ],
+    "cost": {
+     "column": "Price",
+     "parser": {
+      "name": "number"
+     },
+     "unit": "USD per ticket",
+     "basis": "per_traveler"
+    },
+    "attributes": [
+     {
+      "name": "price",
+      "column": "Price",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "USD",
+      "meaning": "Ticket price for one traveler. In the data it ranges from 6 to 2353, with a median of 221.",
+      "phrases": [
+       "flight under $300",
+       "no more than 200 for airfare",
+       "cheap flight",
+       "keep the ticket below"
+      ]
+     },
+     {
+      "name": "departure_time",
+      "column": "DepTime",
+      "parser": {
+       "name": "time_hhmm"
+      },
+      "type": "time",
+      "ops": [
+       "at_most",
+       "at_least"
+      ],
+      "unit": "minutes after midnight",
+      "meaning": "Scheduled local departure time. 24:00 is stored as 1440. at_least means departing at or after the time; at_most means departing by or before it.",
+      "phrases": [
+       "leave after 9am",
+       "no red-eye",
+       "not before 8",
+       "depart by noon",
+       "morning flight",
+       "evening departure"
+      ]
+     },
+     {
+      "name": "arrival_time",
+      "column": "ArrTime",
+      "parser": {
+       "name": "time_hhmm"
+      },
+      "type": "time",
+      "ops": [
+       "at_most",
+       "at_least"
+      ],
+      "unit": "minutes after midnight",
+      "meaning": "Local arrival time on the clock. On overnight flights it can be earlier than the departure time, so it does not imply the same day.",
+      "phrases": [
+       "arrive by 6pm",
+       "land before dinner",
+       "get in after 10am",
+       "arrive no later than"
+      ]
+     },
+     {
+      "name": "flight_duration",
+      "column": "ActualElapsedTime",
+      "parser": {
+       "name": "duration_minutes"
+      },
+      "type": "duration",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "minutes",
+      "meaning": "Total elapsed flight time. In the data it ranges from 17 to 686 minutes, with a median of 120.",
+      "phrases": [
+       "flight under 3 hours",
+       "no long flights",
+       "max 4 hours in the air",
+       "short flight"
+      ]
+     },
+     {
+      "name": "flight_date",
+      "column": "FlightDate",
+      "parser": {
+       "name": "date"
+      },
+      "type": "date",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": null,
+      "meaning": "Date of the flight. The data covers 2022-01-01 to 2022-07-31.",
+      "phrases": [
+       "fly on March 3",
+       "leave no earlier than",
+       "depart by the 10th"
+      ]
+     },
+     {
+      "name": "distance",
+      "column": "Distance",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": null,
+      "meaning": "Route distance between the airports. The magnitudes suggest miles, for example 2402 for Seattle to Newark.",
+      "phrases": [
+       "short-haul only",
+       "under 500 miles"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "return_flight",
+    "table": "flights",
+    "label": "Flight back from the destination to the traveler's home city. Each traveler gets their own ticket.",
+    "phrases": [
+     "return flight",
+     "flight back",
+     "fly back",
+     "fly home",
+     "round trip",
+     "round-trip"
+    ],
+    "per": "traveler",
+    "count": 1,
+    "scope": [
+     {
+      "column": "OriginCityName",
+      "binds": "destination"
+     },
+     {
+      "column": "DestCityName",
+      "binds": "origin"
+     },
+     {
+      "column": "FlightDate",
+      "binds": "date"
+     }
+    ],
+    "cost": {
+     "column": "Price",
+     "parser": {
+      "name": "number"
+     },
+     "unit": "USD per ticket",
+     "basis": "per_traveler"
+    },
+    "attributes": [
+     {
+      "name": "price",
+      "column": "Price",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "USD",
+      "meaning": "Price of the return ticket for one traveler.",
+      "phrases": [
+       "return under $250",
+       "cheap flight home"
+      ]
+     },
+     {
+      "name": "departure_time",
+      "column": "DepTime",
+      "parser": {
+       "name": "time_hhmm"
+      },
+      "type": "time",
+      "ops": [
+       "at_most",
+       "at_least"
+      ],
+      "unit": "minutes after midnight",
+      "meaning": "Local departure time of the return flight. at_least means departing after the time; at_most means departing by it.",
+      "phrases": [
+       "fly back after 3pm",
+       "leave the city in the afternoon",
+       "depart before noon"
+      ]
+     },
+     {
+      "name": "arrival_time",
+      "column": "ArrTime",
+      "parser": {
+       "name": "time_hhmm"
+      },
+      "type": "time",
+      "ops": [
+       "at_most",
+       "at_least"
+      ],
+      "unit": "minutes after midnight",
+      "meaning": "Local arrival time back home. It may be earlier than the departure time on overnight flights.",
+      "phrases": [
+       "home by 9pm",
+       "arrive back before midnight"
+      ]
+     },
+     {
+      "name": "flight_duration",
+      "column": "ActualElapsedTime",
+      "parser": {
+       "name": "duration_minutes"
+      },
+      "type": "duration",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "minutes",
+      "meaning": "Total elapsed time of the return flight.",
+      "phrases": [
+       "return under 3 hours"
+      ]
+     },
+     {
+      "name": "flight_date",
+      "column": "FlightDate",
+      "parser": {
+       "name": "date"
+      },
+      "type": "date",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": null,
+      "meaning": "Date of the return flight, between 2022-01-01 and 2022-07-31.",
+      "phrases": [
+       "come back on",
+       "return no later than"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "accommodation",
+    "table": "accommodations",
+    "label": "Lodging in the destination city, shared by the group.",
+    "phrases": [
+     "place to stay",
+     "accommodation",
+     "lodging",
+     "room",
+     "apartment",
+     "airbnb",
+     "hotel",
+     "rental",
+     "somewhere to sleep"
+    ],
+    "per": "group",
+    "count": 1,
+    "scope": [
+     {
+      "column": "city",
+      "binds": "destination"
+     }
+    ],
+    "cost": {
+     "column": "price",
+     "parser": {
+      "name": "number"
+     },
+     "unit": "USD per night",
+     "basis": "shared_per_night"
+    },
+    "attributes": [
+     {
+      "name": "price",
+      "column": "price",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "USD per night",
+      "meaning": "Nightly price for the whole listing, not per person. In the data it ranges from 50 to 1200, with a median of 624.",
+      "phrases": [
+       "under $500 a night",
+       "no more than 300 per night",
+       "budget place"
+      ]
+     },
+     {
+      "name": "room_type",
+      "column": "room type",
+      "parser": {
+       "name": "category"
+      },
+      "type": "str",
+      "ops": [
+       "equals",
+       "one_of",
+       "not_one_of"
+      ],
+      "values": [
+       "Entire home/apt",
+       "Private room",
+       "Shared room"
+      ],
+      "unit": null,
+      "meaning": "How much of the property the group gets.",
+      "phrases": [
+       "entire place",
+       "whole apartment",
+       "our own place",
+       "private room",
+       "no shared rooms",
+       "don't mind sharing",
+       "shared room is fine"
+      ]
+     },
+     {
+      "name": "minimum_nights",
+      "column": "minimum nights",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "nights",
+      "meaning": "Minimum stay the host requires. To fit a stay of N nights, use at_most N. Some values are extreme (up to 2645).",
+      "phrases": [
+       "we're only staying 3 nights",
+       "short stay",
+       "must allow a 2-night booking"
+      ]
+     },
+     {
+      "name": "review_rating",
+      "column": "review rate number",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_least",
+       "at_most",
+       "equals"
+      ],
+      "unit": "stars (1-5, integer)",
+      "meaning": "Guest review score on a 1-5 integer scale. Higher is better.",
+      "phrases": [
+       "at least 4 stars",
+       "well reviewed",
+       "rating 3 or higher",
+       "highly rated"
+      ]
+     },
+     {
+      "name": "house_rules",
+      "column": "house_rules",
+      "parser": {
+       "name": "prefixed_list",
+       "sep": "&",
+       "prefix": "No "
+      },
+      "type": "set",
+      "ops": [
+       "excludes",
+       "includes",
+       "includes_any"
+      ],
+      "values": [
+       "pets",
+       "smoking",
+       "children under 10",
+       "parties",
+       "visitors"
+      ],
+      "unit": null,
+      "meaning": "Activities the listing forbids. 'smoking' means no smoking is allowed. A missing value means no restrictions are listed. Use excludes X when a traveler needs X allowed, for example bringing a dog means excludes pets. Use includes X when a traveler wants X banned, for example a smoke-free place means includes smoking.",
+      "phrases": [
+       "we're bringing our dog",
+       "pet-friendly",
+       "I smoke",
+       "traveling with my kid",
+       "kids under 10 with us",
+       "having friends over",
+       "we want to throw a party",
+       "smoke-free place",
+       "non-smoking only"
+      ]
+     },
+     {
+      "name": "max_occupancy",
+      "column": "maximum occupancy",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_least",
+       "at_most",
+       "equals"
+      ],
+      "unit": "people",
+      "meaning": "Most guests the listing allows. It must be at least the group size.",
+      "phrases": [
+       "sleeps 2",
+       "room for all of us",
+       "fits 4 people"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "restaurant",
+    "table": "restaurants",
+    "label": "Restaurant for a meal in the destination city.",
+    "phrases": [
+     "restaurant",
+     "dinner",
+     "lunch",
+     "breakfast",
+     "meal",
+     "eat out",
+     "place to eat",
+     "dining"
+    ],
+    "per": "group",
+    "count": 1,
+    "scope": [
+     {
+      "column": "City",
+      "binds": "destination"
+     }
+    ],
+    "cost": {
+     "column": "Average Cost",
+     "parser": {
+      "name": "number"
+     },
+     "unit": "USD per person",
+     "basis": "per_person"
+    },
+    "attributes": [
+     {
+      "name": "cuisines",
+      "column": "Cuisines",
+      "parser": {
+       "name": "list",
+       "sep": ","
+      },
+      "type": "set",
+      "ops": [
+       "includes_any",
+       "includes",
+       "excludes"
+      ],
+      "values": [
+       "Tea",
+       "BBQ",
+       "Seafood",
+       "Cafe",
+       "Desserts",
+       "Pizza",
+       "Fast Food",
+       "Bakery",
+       "Mediterranean",
+       "French",
+       "Mexican",
+       "Chinese",
+       "Indian",
+       "Italian",
+       "American"
+      ],
+      "unit": null,
+      "meaning": "Cuisines the restaurant serves. A restaurant usually lists several.",
+      "phrases": [
+       "I want Italian",
+       "somewhere with seafood",
+       "Mexican or Chinese",
+       "no fast food",
+       "not seafood, I'm allergic",
+       "a cafe",
+       "dessert place"
+      ]
+     },
+     {
+      "name": "average_cost",
+      "column": "Average Cost",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "USD per person",
+      "meaning": "Typical spend per person. In the data it ranges from 10 to 250, with a median of 55.",
+      "phrases": [
+       "under $30 a head",
+       "cheap eats",
+       "no more than 50 per person"
+      ]
+     },
+     {
+      "name": "rating",
+      "column": "Aggregate Rating",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_least",
+       "at_most",
+       "equals"
+      ],
+      "unit": "rating (0-4.9)",
+      "meaning": "Aggregate diner rating. 0.0 appears to mean unrated, about 10% of rows, so at_least excludes unrated places.",
+      "phrases": [
+       "rated 4 or higher",
+       "well reviewed",
+       "good ratings only"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "attraction",
+    "table": "attractions",
+    "label": "Sight or attraction to visit in the destination city.",
+    "phrases": [
+     "attraction",
+     "sightseeing",
+     "things to see",
+     "museum",
+     "park",
+     "landmark",
+     "visit",
+     "tour the sights"
+    ],
+    "per": "group",
+    "count": 1,
+    "scope": [
+     {
+      "column": "City",
+      "binds": "destination"
+     }
+    ],
+    "cost": null,
+    "attributes": [
+     {
+      "name": "name",
+      "column": "Name",
+      "parser": {
+       "name": "text"
+      },
+      "type": "str",
+      "ops": [
+       "contains",
+       "not_contains",
+       "equals"
+      ],
+      "unit": null,
+      "meaning": "Name of the attraction. Keywords such as 'Museum', 'Park' or 'Zoo' in the name are the only hint of its type.",
+      "phrases": [
+       "a museum",
+       "some park",
+       "visit the zoo",
+       "no museums"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "drive",
+    "table": "googleDistanceMatrix",
+    "label": "Ground travel by car (self-drive or taxi) between the origin and destination cities.",
+    "phrases": [
+     "drive",
+     "driving",
+     "road trip",
+     "by car",
+     "self-drive",
+     "rent a car",
+     "taxi",
+     "go by road"
+    ],
+    "per": "group",
+    "count": 1,
+    "scope": [
+     {
+      "column": "origin",
+      "binds": "origin"
+     },
+     {
+      "column": "destination",
+      "binds": "destination"
+     }
+    ],
+    "cost": null,
+    "attributes": [
+     {
+      "name": "drive_duration",
+      "column": "duration",
+      "parser": {
+       "name": "duration_minutes"
+      },
+      "type": "duration",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "minutes",
+      "meaning": "Driving time between the cities. A missing value (9%) means no drivable route is known.",
+      "phrases": [
+       "drive under 5 hours",
+       "no more than a day of driving",
+       "short drive"
+      ]
+     },
+     {
+      "name": "drive_distance",
+      "column": "distance",
+      "parser": {
+       "name": "number"
+      },
+      "type": "num",
+      "ops": [
+       "at_most",
+       "at_least",
+       "equals"
+      ],
+      "unit": "km",
+      "meaning": "Road distance in kilometers. It is missing when no route is known.",
+      "phrases": [
+       "under 500 km",
+       "not too far to drive"
+      ]
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "There are no driving or taxi prices (the cost column is empty), so a budget for ground travel cannot be checked.",
+   "Flights have no airline, number of stops, cabin class, seat or baggage information. Requests for nonstop, a specific airline or business class cannot be expressed.",
+   "Flight data covers only 2022-01-01 to 2022-07-31.",
+   "Accommodations have no availability dates, amenities (wifi, parking, pool, kitchen), neighborhood or bed count. The price is assumed to be per night for the whole listing.",
+   "Accommodation house_rules only cover pets, smoking, children under 10, parties and visitors. A missing value means no rules are listed, not that everything is confirmed allowed.",
+   "Restaurants have no dietary tags (vegetarian, vegan, halal, gluten-free), opening hours or reservation info. Only the 15 listed cuisines can be matched.",
+   "Restaurant rating 0.0 appears to mean unrated.",
+   "Attractions have no category, price, opening hours or rating. Type can only be guessed from the name.",
+   "Distance between attractions and lodging cannot be checked against each other with this catalog (attractions have coordinates, accommodations do not).",
+   "Arrival times are local clock times without dates, so overnight arrivals cannot be checked against the arrival date."
+  ]
+ },
+ "valid": true,
+ "rounds": 1,
+ "attempts": [
+  {
+   "round": 0,
+   "errors": [],
+   "warnings": [],
+   "meta": {
+    "model_requested": "claude-opus-5-5",
+    "model_served": "claude-opus-5-5",
+    "backend": "claude-cli",
+    "fallback": false,
+    "input_tokens": 9903,
+    "output_tokens": 6287,
+    "usd": 0.1753,
+    "billed": "subscription",
+    "seconds": 56.0
+   },
+   "prompt_sha": "d5e878cc905d8f77"
+  }
+ ],
+ "usd": 0.1753,
+ "calls": 1,
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "backend": "claude",
+ "billing": "subscription",
+ "profile_sha": "44b940bdb95392be",
+ "system_sha": "713a41154ee66286",
+ "date": "2026-12-23",
+ "agreement": {
+  "part_recall": 1.0,
+  "attr_recall": 0.8,
+  "attr_precision": 0.941,
+  "parser_match": 1.0,
+  "type_match": 1.0,
+  "ops_jaccard": 0.687,
+  "cost_basis_match": 1.0,
+  "missing": [
+   "accommodations.NAME",
+   "flights.Distance",
+   "flights.Flight Number",
+   "restaurants.Name"
+  ],
+  "extra": [
+   "flights.FlightDate"
+  ]
+ }
+}

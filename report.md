@@ -16,6 +16,10 @@ or LLM) writes the LaTeX.
 
 ---
 
+> **Update, 2026-12-31.** This source pack covers passes 1-5 only. The paper has since been written and includes pass 6,
+> the generated task schema. For current text and numbers, use `report/paper/main_revised.tex` and
+> `experiments/pass6/approach3_dynamic_schema.txt`, section 14.
+
 ## Part 0. Writer's brief (read first)
 
 ### 0.1 Format

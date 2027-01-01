@@ -1,0 +1,24 @@
+system,change_id,action,usd,rationale
+learned_flat,live-07c67b82-u1-delay,continue,0,Flight F3834875 is delayed and will now arrive at 19:30.
+learned_flat,live-15628fbe-u1-cancel,revise_validate,0.0021785999999999997,"Bad news, flight F3527451 was just cancelled by the airline."
+learned_flat,live-1d2b6d0c-u1-cancel,revise_validate,0.00222345,"Bad news, flight F3527451 was just cancelled by the airline."
+learned_flat,live-1d2b6d0c-u2-delay,continue,0,Flight F3912008 is delayed and now lands at 23:10.
+learned_flat,live-1d2b6d0c-u3-requirement,revise_validate,0.0019769999999999996,"Maya: my meeting moved, I now must land by 09:00."
+learned_flat,live-270c6bb2-u1-delay,continue,0,Flight F3566470 is delayed and now lands at 23:30.
+learned_flat,live-270c6bb2-u2-cancel,revise_validate,0.00186525,Flight F3897225 was cancelled.
+learned_flat,live-2ae225ae-u1-fee,revise_validate,0.0020768999999999996,Flight F3688246 now carries a mandatory fee of $122 per passenger.
+learned_flat,live-3080b772-u1-delay,revise_validate,0.00293415,Flight F3985832 is delayed and will now arrive at 20:40.
+learned_flat,live-40a76a25-u1-delay,revise_validate,0.00282585,Flight F3985832 is delayed and will now arrive at 19:30.
+learned_flat,live-4ac6eaea-u1-fee,revise_validate,0.0021321,Flight F3608666 now carries a mandatory fee of $122 per passenger.
+learned_flat,live-4ca3a23d-u1-delay,continue,0,Flight F3834875 is delayed and will now arrive at 20:40.
+learned_flat,live-613a1ee7-u1-delay,revise_validate,0.0029009999999999995,Flight F3985832 is delayed and will now arrive at 19:30.
+learned_flat,live-6a6147a6-u1-cancel,revise_validate,0.0025643999999999997,"Bad news, flight F4004684 was just cancelled by the airline."
+learned_flat,live-76ba7868-u1-requirement,revise_validate,0.0020007,"Mia: my meeting moved, I now must land by 13:00."
+learned_flat,live-85708b9f-u1-fee,revise_validate,0.0020782500000000002,Flight <your flight> now carries a mandatory fee of $122 per passenger.
+learned_flat,live-85708b9f-u2-fee,revise_validate,0.0020739,Flight <your flight> now carries a mandatory fee of $122 per passenger.
+learned_flat,live-8e9d8c37-u1-delay,continue,0,Flight F3834875 is delayed and will now arrive at 20:40.
+learned_flat,live-8f947da1-u1-cancel,revise_validate,0.0018493499999999998,"Bad news, flight F3897225 was just cancelled by the airline."
+learned_flat,live-90f2b558-u1-cancel,revise_validate,0.0021822,"Bad news, flight F3527451 was just cancelled by the airline."
+learned_flat,live-9fc0d86f-u1-delay,continue,0,Flight F3834875 is delayed and will now arrive at 19:30.
+learned_flat,live-c21e84ca-u1-fee,revise_validate,0.002085,Flight F3608666 now carries a mandatory fee of $122 per passenger.
+learned_flat,live-cd94d7c1-u1-delay,continue,0,Flight F3749561 is delayed and now lands at 23:30.

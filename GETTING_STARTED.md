@@ -552,3 +552,22 @@ paid test (`experiments/sem/plan.txt`, section 8) was fixed before any result; d
 - **Partitions are by route hash** (`recover/sem/headroom.py`). Never pick thresholds or variants on `final`.
 - **Name the estimand.** The pooled ratio and the conversation-averaged risk differ under clustering, so every claim
   must say which one it certifies.
+
+## 15. Pass 6 results and the paper
+
+Pass 6 is finished, and its final requests must not be run again. These commands are free and make no API calls:
+
+```bash
+export PYTHONPATH="$PWD"
+.venv/bin/python -m pytest -q tests/test_dyn*.py           # 84 tests, about 30 seconds
+.venv/bin/python experiments/all_results/check_runs.py     # recomputes 48 published numbers from the saved runs
+```
+
+- **See every result:** open `experiments/all_results/results.html` in a browser.
+- **Read the design and results:** `experiments/pass6/approach3_dynamic_schema.txt`, sections 12-14.
+- **Build the paper** (needs LaTeX):
+  ```bash
+  cd report/paper
+  latexmk -pdf main_revised.tex           # course version
+  latexmk -pdf main_acl_submission.tex    # anonymous ACL version
+  ```

@@ -1,0 +1,42 @@
+{
+ "system": "B",
+ "rounds": 3,
+ "accepted": {},
+ "final_valid": 20,
+ "history": [
+  {
+   "round": 0,
+   "valid": 20,
+   "edit": null
+  },
+  {
+   "round": 1,
+   "valid": 19,
+   "edit": {
+    "slot": "read",
+    "why": "With no failures to target, this strengthens the reading step against common general errors: stale limits after a traveler changes their mind, mixing total and per-unit bounds, failing to combine shared travelers' limits, and missing non-numeric necessities."
+   },
+   "kept": false
+  },
+  {
+   "round": 2,
+   "valid": 19,
+   "edit": {
+    "slot": "read",
+    "why": "It makes the reader resolve later corrections, decide whom each limit covers and how strict it is, and keep units consistent, which are common general causes of wrong parts and wrong hard limits."
+   },
+   "kept": false
+  },
+  {
+   "round": 3,
+   "valid": 19,
+   "edit": {
+    "slot": "read",
+    "why": "With no failures to diagnose, this edit targets the most common general misreadings: latest-statement-wins updates, combining shared travelers' limits, and preserving each limit's exact scope."
+   },
+   "kept": false
+  }
+ ],
+ "n_dev": 20,
+ "spent_usd": 7.0985
+}

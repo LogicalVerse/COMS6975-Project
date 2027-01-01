@@ -1,0 +1,30 @@
+{
+ "side": "dev",
+ "sets": [
+  "known"
+ ],
+ "n_per_set": 1,
+ "model": "claude-haiku-5-5",
+ "backend": "claude",
+ "mock": false,
+ "cap_usd": 0.1,
+ "label": "smoke_claude",
+ "systems": {
+  "D": {
+   "n": 1,
+   "status": {
+    "ok": 1
+   },
+   "known": {
+    "n": 1,
+    "valid": 1,
+    "overbooked": 0,
+    "underbooked": 0,
+    "reading_exact": 0,
+    "usd": 0.0036,
+    "flagged": 0
+   }
+  }
+ },
+ "spent_usd": 0.0036
+}

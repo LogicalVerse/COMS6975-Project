@@ -1,0 +1,21 @@
+{
+ "side": "dev",
+ "requests": 80,
+ "messages_checked": 495,
+ "kept_template": 167,
+ "reasons": [
+  "lost ['desserts']",
+  "lost ['entire']",
+  "lost ['flight']",
+  "lost ['fly', 'flying']",
+  "lost ['fly']",
+  "lost ['part']",
+  "lost ['pets']",
+  "lost ['rating']",
+  "lost ['train']",
+  "lost ['visit']",
+  "lost ['whole']",
+  "lost firmness",
+  "lost hedge"
+ ]
+}

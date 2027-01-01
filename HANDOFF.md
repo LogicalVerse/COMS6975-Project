@@ -6,7 +6,88 @@ what to do with it and with the open items below.
 
 For setup, see [GETTING_STARTED.md](GETTING_STARTED.md). For full results, see [README.md](README.md), `report/report.tex` and, for passes 4-5, `report/report_extended.pdf`.
 
-## SEM direction (added 2026-12-13): read this first
+## Start here: pass 6 and the paper (2026-12-31)
+
+**Approach 3 is finished.** We ran the final test once, and the paper, README and this file now include it. Everything
+is on branch `Arya/pass6-dynamic-schema` (PR #12), which is not merged.
+
+### What we need from you
+
+1. **Read the paper:** `report/paper/main_revised.tex`. Check your own paragraph in Individual Contributions, and the
+   pass-6 text (Section 5.3 "Requests nobody planned for", Table 5, Appendix E.8).
+2. **Update Overleaf:** copy in everything from `report/paper/` except `main_reviewed.tex` and the PDFs. Compile
+   `main_revised.tex` for the course version. The main text ends on page 8 with about 4 spare lines.
+   - `custom.bib` there is rebuilt: the 2026 entries were checked against arXiv. If Overleaf's own copy has extra
+     entries, merge them instead of overwriting.
+   - Two figures (F.12, F.13) are converted from PNG files. Keep Overleaf's PDF versions if it has them.
+3. **Confirm the model change.** Pass 6 uses Claude Haiku 5.5 because the OpenAI project reached its spending limit.
+   Arya recorded your agreement in the design file (section 13). Say so now if that is wrong.
+4. **Decide on the ACL submission.** `main_acl_submission.tex` builds an anonymous version of the same text: no names, no
+   contributions section, line numbers on. Nothing has been submitted. Before submitting:
+   - agree on the authors, the venue and its deadline;
+   - write the AI-assistance statement. It is commented out at the end of the Ethics Statement, and ACL asks for one;
+   - fill in the Responsible NLP checklist.
+5. **Review PR #12.**
+
+### The result
+
+Pass 5 used a menu of trip parts and limits that we wrote by hand. Pass 6 has Claude Opus 5.5 write that menu from the
+data tables. We compared it with Fixed+, a fixed team given the same tools, a view of the raw data and the same tuning
+budget. Valid first plans:
+
+| System | Known (84) | New limits (84) | New parts (83) |
+|---|---|---|---|
+| Pass-5 fixed team | 98.8% | 58.3% | 0% (no tools for these parts) |
+| Pass-5 Schema Agent | 98.8% | 53.6% | 0% (same) |
+| **Fixed+**, the strengthened fixed team | 98.8% | 96.4% | 91.6% (76/83) |
+| **Generated schema + reader (ours)** | 100% | 95.2% | **100% (83/83)** |
+| Generated schema, no reader | 98.8% | 97.6% | 98.8% |
+| Hand-written schema + reader | 98.8% | 96.4% | 98.8% |
+| Perfect reading (upper bound) | 100% | 100% | 100% |
+| **Ours minus Fixed+ (points)** | +1.2 [0.0, +3.6] | −1.2 [−3.6, 0.0] | **+8.4 [+3.6, +14.5]** |
+
+### What we can and cannot say
+
+**Can say:**
+- The generated schema handles kinds of requests nobody planned for better than Fixed+.
+- It does as well there as the menu we wrote by hand.
+
+**Cannot say:**
+- That it is better everywhere. Known requests and new limits show no gain.
+- That the per-request reader helps, or that recovery improves.
+- That pass-6 numbers are better or worse than passes 1-5. The models differ.
+- That the *database* schema is dynamic. Only the task schema is.
+- That we "trained" anything. No model weights changed.
+
+**Expect these questions:**
+- *How solid is it?* Seven requests decide the main result, on one dataset with one team model.
+- *Did you change the claim?* Yes. Development showed no gain on familiar requests, so we narrowed the main comparison
+  to new parts before the final run. The original comparison (new limits and new parts together) gives +3.6 points
+  [+0.6, +7.1].
+- *Does pass 5 still hold?* With the newer model, the two pass-5 teams tie on known requests (98.8% each). The pass-5
+  gain may depend on the model.
+
+### What changed in the paper
+
+- Pass 6 is in the abstract, introduction, method, results, discussion, limitations, decision log and spend table.
+- To stay within 8 pages, the pass-4 policy table and the pass-5 bar chart moved to Appendix F. Some rows of the
+  pass-5 table and two pass-4 paragraphs moved to Appendix E.
+- `main_reviewed.tex` is the version Yunan Lu commented on. Leave it unchanged.
+
+### Rules and locations
+
+- **Do not rerun or tune on the final 251 requests.** They are spent.
+- **Design, amendments and full results:** `experiments/pass6/approach3_dynamic_schema.txt`, sections 12-14.
+- **All results in one place:** `experiments/all_results/`. Open `results.html` first. Individual runs for passes 1, 2,
+  4, 5 and 6 are CSV files in `runs/`, and 48 published numbers recomputed from them all match.
+- **Sriya:** pass 3's individual runs are only in your database. Please export them so that the folder is complete.
+- **Saved team states** (checkpoints) are still only on Arya's laptop.
+- **Usage:** $31.92 at list prices on Arya's Claude subscription. The project's recorded API total stays $66.56.
+- **AWS Bedrock is parked.** Arya has an untested draft, not committed, on the local branch `Arya/pass6-bedrock-backend`.
+  No AWS call was made.
+- **Tests:** the 84 pass-6 tests passed on 2026-12-31. The full suite was not rerun that day.
+
+## SEM direction (added 2026-12-13): shelved, kept as history
 
 **Update 2026-12-14: Option B chosen (Ayush).**
 - No fine-tuning; the ICML 2027 SEM paper is shelved.
@@ -134,6 +215,8 @@ The reviewer's estimates, which are one LLM reviewer's guesses:
 | Third pass | **Done and sealed 2026-11-16** (150+150 tasks, $14.00). Primary not supported: -0.0010 [-0.0108, +0.0088]. The dependency rule beat every learned and LLM coordinator. See README, "Third pass: held-out test". |
 | Pass 4: restaurants; flight + hotel + restaurant | **Done 2026-11-25** (60+60 and 100+100 tasks, $20.97). The rule on memory beat the original team in both domains (J -0.273 and -0.277). See `experiments/pass4/`. |
 | Pass 5: Schema Agent vs fixed schema | **Done 2026-11-26** (210 requests × 2 systems, 7 request types, $9.97). The Schema Agent raised valid initial plans from 82.4% to 94.3% (+11.9 points [+6.7, +17.6]). See `experiments/pass5/`. |
+| Pass 6: generated task schema | **Done and scored once 2026-12-31** (251 requests × 7 systems). New parts 91.6% → 100% against Fixed+ (+8.4 [+3.6, +14.5]); no gain elsewhere. See "Start here". |
+| Course paper | `report/paper/main_revised.tex`, updated with pass 6. Needs pasting into Overleaf. |
 | Extended report | `report/report_extended.tex` and `.pdf`, 4 pages: the three approaches compared |
 | Final report | Text rewritten in `report/report.tex`; `report/report.pdf` is out of date |
 | Offline tests | All pass: **181** (170 in `tests/`, 11 in `MetaAgent/tests/`; 22 for passes 4-5, 52 for SEM), no API calls, rechecked 2026-12-14. Run with `PYTHONPATH=$PWD`, because `recover` is no longer installed into `.venv`. |

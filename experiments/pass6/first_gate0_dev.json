@@ -1,0 +1,33 @@
+{
+ "side": "dev",
+ "sets": [
+  "known",
+  "new_limits"
+ ],
+ "n_per_set": 5,
+ "model": "gpt-4o-mini",
+ "mock": false,
+ "cap_usd": 0.5,
+ "label": "gate0",
+ "systems": {
+  "B": {
+   "n": 10,
+   "status": {
+    "error": 10
+   }
+  },
+  "D": {
+   "n": 10,
+   "status": {
+    "error": 10
+   }
+  },
+  "G": {
+   "n": 10,
+   "status": {
+    "error": 10
+   }
+  }
+ },
+ "spent_usd": 0.0
+}

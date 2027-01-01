@@ -5,7 +5,17 @@ COMS6975 (Agentic Capability and Reliability, Fall 2026) — Ayush Verma, Arya S
 **Research question:** at equal acquisition cost, can targeted (decision-aware) replay learn compact memory and
 recovery policies more efficiently than passive collection, random replay, or uncertainty sampling?
 
-**Status (2026-12-13): new research direction, SEM.**
+**Status (2026-12-31): pass 6 is complete.** Approach 3 now generates its *task schema* from the data tables instead of
+using a hand-written menu. On kinds of requests nobody planned for (attractions, driving), it gave valid first plans
+for 83 of 83 requests, against 76 of 83 for a strengthened fixed team (+8.4 points [+3.6, +14.5]). It showed no gain on
+familiar requests or new limits. The final set was scored once and is spent. See
+[Generated task schema (pass 6)](#5-generated-task-schema-pass-6). Teammates: start with `HANDOFF.md`.
+
+- **All results in one place:** `experiments/all_results/` (open `results.html` first; individual runs are in `runs/`).
+- **Paper:** `report/paper/main_revised.pdf` (course version) and `report/paper/main_acl_submission.pdf` (anonymous ACL
+  version).
+
+**Status (2026-12-13): SEM** (shelved as future work on 2026-12-14)**.**
 - **The direction.** The team chose Selective Executable Memory (SEM) as an ICML 2027 method direction. A generator
   writes typed DSL programs with abstention conditions; each program is compiled once and returns VALID, BROKEN or
   ABSTAIN for each later event.
@@ -40,6 +50,10 @@ $21.62 by 2026-11-06 after live-demo checks (about $1 of early setup tests was n
 
 **What each approach is.** All three use the same agents, memory, replay and pre-declared rule coordinator, on unseen
 TravelPlanner data. They differ in what requests they handle and how the request is understood:
+
+**Approach 3 has a newer version.** This section describes pass 5, where we wrote the Schema Agent's menu by hand. In
+pass 6 the menu is generated from the data. Pass 6 used a different model, so its numbers are not in these tables. See
+[Generated task schema (pass 6)](#5-generated-task-schema-pass-6).
 
 | | 1. Flights only | 2. Fixed multi-part teams | 3. Schema Agent |
 |---|---|---|---|
@@ -194,9 +208,62 @@ Pass 5 was **not frozen or pre-registered,** so treat it as a paired comparison,
 | Calendar through the same DSL | 1,000 NATURAL PLAN instances, 10,000 events | Does the DSL and executor carry over? | 1000/1000 parsed. A recompiled program agrees with the checker on 10,000/10,000 events; a stale one on 78.5%. | `calendar_parse.json` |
 | Pre-declared rule | from the above | Run the ≤ $3 paid test? | **No**: (a) holds with a caveat (real false-approval rates exceed 5%), (b) not shown, (c) fails, (d) holds (full study ~$4.8). | `feasibility_summary.json` |
 
+### 5. Generated task schema (pass 6)
+
+Frozen and scored once on 2026-12-31.
+
+**What changed from pass 5.** The pass-5 Schema Agent ticks boxes on a menu we wrote (3 parts, 4 fields). In pass 6:
+- code summarizes every data table;
+- Claude Opus 5.5 reads that summary once, never seeing a request, and writes a typed menu of parts, attributes and
+  allowed comparisons;
+- code checks the menu against the data;
+- a reader call maps each request onto the menu.
+
+Only the *task* schema is dynamic. The database tables are fixed. Nothing is trained or fine-tuned.
+
+**Models.** Every system uses Claude Haiku 5.5, through a Claude subscription. Passes 1-5 used `gpt-4o-mini`, so do not
+compare pass-6 numbers with theirs.
+
+**Valid first plans, 251 unseen requests per system:**
+
+| System | Known (84) | New limits (84) | New parts (83) |
+|---|---|---|---|
+| Pass-5 fixed team | 98.8% | 58.3% | 0% (no tools for these parts) |
+| Pass-5 Schema Agent | 98.8% | 53.6% | 0% (same) |
+| **Fixed+**, the strengthened fixed team | 98.8% | 96.4% | 91.6% (76/83) |
+| **Generated schema + reader (ours)** | 100% | 95.2% | **100% (83/83)** |
+| Generated schema, no reader | 98.8% | 97.6% | 98.8% |
+| Hand-written schema + reader | 98.8% | 96.4% | 98.8% |
+| Perfect reading (upper bound) | 100% | 100% | 100% |
+| **Ours minus Fixed+ (points)** | +1.2 [0.0, +3.6] | −1.2 [−3.6, 0.0] | **+8.4 [+3.6, +14.5]** |
+
+Brackets are 95% bootstrap intervals over routes. New parts is the primary comparison.
+
+**What this shows:**
+- **The gain is on new parts only.** It rests on 7 requests: 3 stalls, 2 double-booked hotels and 2 missing drives.
+- **The generated menu matches our hand-written one** on new parts (+1.2 [0.0, +3.6]).
+- **The reader did not measurably help.** The gain comes with the generated menu.
+- **The pass-5 gain did not reappear.** With this newer model, the pass-5 fixed team and Schema Agent tie on known
+  requests.
+- **Recovery shows no advantage.** Success after the rule's first action was 350/355 for Fixed+ and 364/369 for ours.
+  Always revising gave the same.
+
+**Limits:**
+- one dataset and one team model;
+- attractions are only names, and drives have no price;
+- the claim was narrowed to new parts after development and before the final run.
+
+**Usage:** $31.92 at API list prices, on a flat-rate subscription, so not part of the $66.56 total.
+
+**Where:**
+- [Design, amendments and results](experiments/pass6/approach3_dynamic_schema.txt): sections 12-14 cover the runs
+- `experiments/pass6/analysis_final_claude_final.json` and `recovery_final_claude_final.json`
+- Code: `recover/dyn/`. Tests: `tests/test_dyn*.py` (84)
+
 ### Offline code tests
 
-**181 tests pass**, with no API calls, in a few minutes (rechecked 2026-12-14):
+**181 tests pass**, with no API calls, in a few minutes (rechecked 2026-12-14). Pass 6 adds 84 more in
+`tests/test_dyn*.py`, which passed on 2026-12-31; the full suite was not rerun that day.
 
 ```bash
 export PYTHONPATH="$PWD"
@@ -409,9 +476,12 @@ recover/
   learn/                   replay bank, tree ensemble, flat + Mealy controllers, acquisition (passes 1-2);
                            records.py, policy.py, train.py, acquire.py = harness records, controllers, corrected acquisition
   eval/                    lookup evaluation, bootstrap intervals, LLM coordinators
+  dyn/                     pass 6: table profile, menu generator and validator, reader, teams, runs, analysis
 tests/                     offline tests (scripted LLM, stand-in team, SQLite)
+report/paper/              ACL-style paper: source, bibliography, figures and both PDFs
 experiments/               plan, manifests, seal, results, figures, sample prompts, controller
   heldout/                 third-pass preregistration (DRAFT) and readiness audit
+  all_results/             every test and result in one place, with individual runs as CSV files
   review/                  post-seal exploratory reanalysis; protocol_changes.json logs defects and withdrawn claims
 data/                      (git-ignored) downloads, tables, ledger, working results
   sem/                     SEM offline feasibility: DSL + interpreter, open-requirement generator, checker, events,
@@ -864,6 +934,8 @@ Learning and evaluation
       pass.
     - Freeze and pre-register a confirmatory pass-5-style test.
     - Add an existing-team baseline to the mixed-request setting.
+12. **Pass 6: done (2026-12-31).** Its final set is spent, so do not rerun or tune on it. A stronger follow-up needs a
+    second dataset and richer new parts.
 
 ## Important information
 
