@@ -65,7 +65,7 @@ enlarge x limits=0.15 } }
 \begin{document}
 \maketitle
 \begin{abstract}
-LLM agent teams planning for users across sessions must keep plans valid as circumstances change. The same flight delay can break one traveler's deadline yet be harmless to another. Restarting the team repeats work and disturbs valid plans, while an LLM coordinator given the whole conversation must find the deciding sentence again. We add a memory and state layer to a three-agent team. An encoder stores each requirement as a typed record in an SQL database: whom it concerns, who stated it, its limit and whether it is firm. The team's state is saved after each valid plan. When a booking changes, a rule over the records keeps the plan or resumes the team with the relevant limits. A Schema Agent first lists the parts each request needs, such as hotel and dinner but no flight. With \texttt{gpt-4o-mini} agents on 538 held-out TravelPlanner flight changes, the rule raised recovery success from 92.6\% to 96.7\% ($+4.1$ points\ci{+2.0}{+6.4}) over restarting the team, cut unnecessary interventions from 54\% to 0.2\% and nearly halved recovery cost. On 210 mixed requests, an exploratory test, the Schema Agent raised valid initial plans from 82.4\% to 94.3\%. Learning which outcomes to collect did not beat random selection.
+LLM agent teams planning for users across sessions must keep plans valid as circumstances change. The same flight delay can break one traveler's deadline yet be harmless to another. Restarting the team repeats work and disturbs valid plans, while an LLM coordinator given the whole conversation must find the deciding sentence again. We add a memory and state layer to a three-agent team. An encoder stores each requirement as a typed record in an SQL database: whom it concerns, who stated it, its limit and whether it is firm. The team's state is saved after each valid plan. When a booking changes, a rule over the records keeps the plan or resumes the team with the relevant limits. A Schema Agent first lists the parts each request needs, such as hotel and dinner but no flight. With \texttt{gpt-4o-mini} agents on 538 held-out TravelPlanner flight changes, the rule raised recovery success from 92.6\% to 96.7\% ($+4.1$ points\ci{+2.0}{+6.4}) over restarting the team, cut unnecessary interventions from 54\% to 0.2\% and nearly halved recovery cost. On 210 mixed requests, an exploratory test, the Schema Agent raised valid initial plans from 82.4\% to 94.3\%. In a later test frozen in advance, with Claude Haiku 5.5 agents, a task schema that a language model wrote from the data tables gave valid plans for 100\% of requests of kinds we had never developed on, against 91.6\% for a strengthened fixed team ($+8.4$ points\ci{+3.6}{+14.5}); on familiar kinds we found no gain. Learning which outcomes to collect did not beat random selection.
 \end{abstract}
 
 \section{Introduction}
@@ -75,7 +75,7 @@ Current systems handle such changes in three ways. Restarting the team repeats p
 
 These memory methods ask whether a stored record is correct. In our setting a record can stay correct while the plan that relied on it becomes invalid, and a note such as \emph{plan validated} does not say which requirement the judgment rested on. Comparing responses fairly is also hard: both must start from the same team state, which a log of one live run cannot provide.
 
-We build a memory and state layer for a fixed team of three agents: Search, Planner and Verifier. An encoder turns each conversation into typed records in an SQL database, each keeping a requirement's limit, whom it concerns, who stated it, how firm it is and its source sentence. After the team produces a valid plan, we save its full execution state as a checkpoint. When a change arrives, a coordinator compares it with the stored records and chooses the first response: keep the plan, re-check it, or resume planning with the relevant limits. For requests that mix flights, hotels and dinners, a \emph{Schema Agent}, an LLM call made before planning, lists the parts the request needs and the details to track. Because every response starts from the same checkpoint, we can replay each one and score it with a checker the agents never see. We ask whether typed requirements separate harmful from harmless changes (RQ1), whether checkpoints support fair comparisons of first responses (RQ2), whether setting the task scope before planning helps on mixed requests (RQ3), and whether a learner can choose more informative replays than random selection at equal cost (RQ4). We ran five evaluation rounds, called \emph{passes}, each on new held-out tasks, in three parts: flights (Part 1, passes 1--3), restaurants and full trips (Part 2, pass 4), and mixed requests with the Schema Agent (Part 3, pass 5).
+We build a memory and state layer for a fixed team of three agents: Search, Planner and Verifier. An encoder turns each conversation into typed records in an SQL database, each keeping a requirement's limit, whom it concerns, who stated it, how firm it is and its source sentence. After the team produces a valid plan, we save its full execution state as a checkpoint. When a change arrives, a coordinator compares it with the stored records and chooses the first response: keep the plan, re-check it, or resume planning with the relevant limits. For requests that mix flights, hotels and dinners, a \emph{Schema Agent}, an LLM call made before planning, lists the parts the request needs and the details to track. Because every response starts from the same checkpoint, we can replay each one and score it with a checker the agents never see. We ask whether typed requirements separate harmful from harmless changes (RQ1), whether checkpoints support fair comparisons of first responses (RQ2), whether setting the task scope before planning helps on mixed requests (RQ3), and whether a learner can choose more informative replays than random selection at equal cost (RQ4). We ran six evaluation rounds, called \emph{passes}, each on new held-out tasks, in three parts: flights (Part 1, passes 1--3), restaurants and full trips (Part 2, pass 4), and mixed requests (Part 3), with a hand-written task schema (pass 5) and a generated one (pass 6).
 
 \begin{figure}[t]
 \centering
@@ -103,7 +103,7 @@ We build a memory and state layer for a fixed team of three agents: Search, Plan
 \begin{itemize}
 \item \textbf{Commitment-aware memory.} We store each requirement as a typed, evidence-linked record that separates who stated it, whom it concerns and how firmly it applies. On paired probes where one statement flips the correct response, it acted on every broken plan and on no still-valid one (Figure~\ref{fig:teaser}).
 \item \textbf{Counterfactual checkpoint replay.} We save the whole agent team and replay each possible first response from the same change point. A checker hidden from the agents scores each outcome, so recovery policies are compared on identical situations (Figure~\ref{fig:replay}).
-\item \textbf{Dynamic task scoping.} A Schema Agent identifies the parts and fields each request needs before planning and adapts the team's prompts, tools and memory extraction. On 210 mixed requests it raised valid initial plans over a fixed task schema from 82.4\% to 94.3\%, a gain of $+11.9$ points\ci{+6.7}{+17.6} (Table~\ref{tab:p3}).
+\item \textbf{Dynamic task scoping.} A Schema Agent identifies the parts and fields each request needs before planning and adapts the team's prompts, tools and memory extraction. On 210 mixed requests it raised valid initial plans over a fixed task schema from 82.4\% to 94.3\%, a gain of $+11.9$ points\ci{+6.7}{+17.6} (Table~\ref{tab:p3}). When a language model instead writes the menu of parts and limits from the data tables, the team also handles kinds of requests nobody planned for (Table~\ref{tab:p6}).
 \item \textbf{Empirical findings.} Our memory policy had the lowest recovery loss of all deployable policies on held-out flight, restaurant and trip tests (Figure~\ref{fig:bench}, Table~\ref{tab:score}). On 538 flight changes it raised recovery success from 92.6\% to 96.7\% over restarting the team and cut unnecessary interventions from 54\% to 0.2\%. A pre-registered experiment found no significant gain from choosing replays by expected decision value over random selection at equal cost (Section~\ref{sec:learning}).
 \end{itemize}
 
@@ -157,9 +157,11 @@ This section follows the system in the order it acts (Figure~\ref{fig:arch}): th
 To resume a team, we need its exact progress rather than a model-written summary, which can drop steps, so we keep its state explicit. Search lists options, Planner proposes a booking, and Verifier checks it. Workers sample at temperature 0.2. Their code invokes sandbox tools for candidate search and booking checks against the TravelPlanner tables. An explicit loop tracks the next state, transition count, and each worker's messages, so a team can be restored without asking the model to reconstruct its progress.
 
 \paragraph{Task scope.}
-Mixed requests can ask for any combination of flight, hotel and dinner. A team that must infer the needed parts while it searches can omit a part or book one nobody asked for, so we fix the scope before planning. In Parts 1 and 2, the domain fixes the task. In Part 3, a Schema Agent reads the conversation in a JSON-mode call before Search runs. For travelers who have arranged their own transport but want lodging and dinner, the components are hotel and dinner. Only those components belong in the booking. The agent also returns fields per traveler and the number of nights. Unparseable output falls back to the full component menu.
+Mixed requests can ask for any combination of flight, hotel and dinner. A team that must infer the needed parts while it searches can omit a part or book one nobody asked for, so we fix the scope before planning. In Parts 1 and 2, the domain fixes the task. In Part 3, a Schema Agent reads the conversation in a JSON-mode call before Search runs. For travelers who have arranged their own transport but want lodging and dinner, the components are only hotel and dinner. The agent also returns fields per traveler and the number of nights. Unparseable output falls back to the full component menu.
 
-The builder scopes instructions, tool arguments, and the shared requirements line to the selected components. The fields guide what the encoder extracts. The Schema Agent selects from a travel-specific menu. It does not invent new constraint types.
+The builder scopes instructions, tool arguments, and the shared requirements line to the selected components. The fields guide what the encoder extracts. In pass 5, the Schema Agent selects from a travel-specific menu that we wrote by hand, so it cannot express a part or limit we did not foresee.
+
+Pass 6 generates the menu instead. Code summarizes every data table, and Claude Opus 5.5 reads this summary once, without seeing any request, and writes a typed menu of parts, attributes and allowed comparisons, which code checks against the data. For each request, a \emph{reader} call selects parts and limits from the menu and quotes the sentence behind each limit.
 
 \paragraph{Memory.}
 To judge a change, the coordinator needs each requirement's limit, subject and firmness, which a summary such as \emph{plan validated} loses. A JSON encoder at temperature 0 therefore extracts typed records for each session. It stores subject and speaker separately. A firm arrival deadline is a bound. A preference with a stated fallback uses that fallback as its bound. Normalization repairs errors such as a swapped preference and fallback. A source link lets workers check a record against the original utterance.
@@ -183,7 +185,7 @@ Before fixing a rule, we tested whether a policy learned from replay outcomes co
 
 \section{Methodology}
 \label{sec:method}
-Unless stated otherwise, every result uses \texttt{gpt-\allowbreak 4o-mini} workers on TravelPlanner sandbox data. Table~\ref{tab:bench} lists the held-out tasks. A task can yield several changes, each replayed from its original checkpoint.
+Passes 1--5 use \texttt{gpt-\allowbreak 4o-mini} workers on TravelPlanner sandbox data unless stated otherwise. Pass 6 uses Claude Haiku 5.5 for every system, because our OpenAI project reached its spending limit, so its numbers compare only with each other. Table~\ref{tab:bench} lists the held-out tasks. A task can yield several changes, each replayed from its original checkpoint.
 
 \begin{table*}[t]\centering\small
 \begin{tabularx}{\linewidth}{@{}lYrrl@{}}\toprule
@@ -192,9 +194,10 @@ Flights (P2) & Query flight options & 69 & 251 & Sealed\\
 Flights (P3) & Unused routes from the 3.8M-row flight database & 150 & 538 & Pre-registered, sealed\\
 Restaurants (P4) & Restaurants (9,551 rows), split by city & 59 & 327 & Frozen by domain\\
 Trips (P4) & Flights, accommodations (5,047 rows) and dinner. Excludes 582 earlier routes & 99 & 497 & Frozen by domain\\
-Mixed (P5) & All tables, unused routes, 7 types $\times$ 30 & 210 & 293 / 332 & Paired, unfrozen\\\bottomrule
+Mixed (P5) & All tables, unused routes, 7 types $\times$ 30 & 210 & 293 / 332 & Paired, unfrozen\\
+Mixed (P6) & All tables, 84 unused routes, three request sets & 251 & 355 / 369 & Frozen, scored once\\\bottomrule
 \end{tabularx}
-\caption{Held-out data by evaluation pass (P$n$ is pass $n$; each pass used new tasks). P5 pairs requests across the fixed and Schema Agent systems. Their valid plans generate different change sets, shown in that order. P1 was exploratory.}\label{tab:bench}
+\caption{Held-out data by evaluation pass (P$n$ is pass $n$; each pass used new tasks). P5 and P6 pair requests across a fixed team and our schema-based team. Their valid plans generate different change sets, shown in that order. P1 was exploratory.}\label{tab:bench}
 \end{table*}
 \begin{figure}[t]
 \centering
@@ -234,18 +237,18 @@ We fixed $\lambda$ before the pilot. The hidden checker sets $U$ to full-task su
 For the paired probes, two travelers exchange templated messages across two sessions. Histories differ in a single statement, sometimes relayed by the other traveler. We test that distinction alongside cancellations, harmless notices, price rises, and delays. We exclude changes leaving no feasible booking. We group by route or city and keep derived histories together (Table~\ref{tab:bench} and Appendix~\ref{app:tests}).
 
 \paragraph{Controls.}
-The original team receives the notice and restarts from Search without memory under the same limits. The full-history coordinator reads all messages, the plan, the change, and the booked rows in pass 3. A living-specification coordinator reads a running summary in Part 1. Fixed policies always choose the same action. Part 3 compares a generic team with the Schema Agent under the same recovery rule. Its checker requires exactly the requested parts, valid bookings, and compliance with every hard limit. To our knowledge, no published method targets first-action recovery after a booking change, so we compare against the strongest available alternatives above.
+The original team receives the notice and restarts from Search without memory under the same limits. The full-history coordinator reads all messages, the plan, the change, and the booked rows in pass 3. A living-specification coordinator reads a running summary in Part 1. Fixed policies always choose the same action. Pass 5 compares a generic team with the Schema Agent under the same recovery rule. Pass 6 uses a \emph{strengthened fixed team}: it searches every table with the same tools through a menu derived by code, sees how raw values look, and gets the same retry and prompt-tuning budget as ours. The Part 3 checker requires exactly the requested parts, valid bookings, and compliance with every hard limit. To our knowledge, no published method targets first-action recovery after a booking change, so we compare against the strongest available alternatives above.
 
 \paragraph{Acquisition.}
 Each label records a replay outcome. Decision-aware selection estimates how much a candidate observation could improve the choice of action relative to its cost. We compare it to passive collection, uniform random selection, and uncertainty sampling. In the corrected test, we equalize dollars across budgets, predict costs before purchase, and include a random control weighted toward cheap labels. The primary contrast is decision-aware minus random for the model's minimizing action.
 
 \paragraph{Safeguards.}
-After exposing pass 1, we retired its held-out tasks. We scored passes 2 and 3 once after freezing code, and call these tests \emph{sealed}. Pass 3 added a capped pilot, pre-registration, and a 9-check audit. We froze code, rule, and learner separately for each pass-4 domain. In pass 5, we paired the requests across systems. This comparison was exploratory, since the team had already inspected earlier runs. The isolated executor has tools but no credentials or evaluator imports. Integrity scans flagged 0 of 12,275 calls in pass 3, 0 of 14,813 in pass 4, and 0 of 5,705 in pass 5.
+After exposing pass 1, we retired its held-out tasks. We scored passes 2 and 3 once after freezing code, and call these tests \emph{sealed}. Pass 3 added a capped pilot, pre-registration, and a 9-check audit. We froze code, rule, and learner separately for each pass-4 domain. In pass 5, we paired the requests across systems. This comparison was exploratory, since the team had already inspected earlier runs. We froze pass 6 and scored it once. Development showed no gain on familiar requests, so before the final run we narrowed the primary comparison to new parts. The isolated executor has tools but no credentials or evaluator imports. Integrity scans flagged 0 of 12,275 calls in pass 3, 0 of 14,813 in pass 4, 0 of 5,705 in pass 5, and none in pass 6.
 
 
 \section{Results}
 \label{sec:results}
-Figure~\ref{fig:bench} summarizes the main result. On every held-out test, the memory policy had the lowest recovery loss of the deployable policies and came close to the hindsight oracle.
+Figure~\ref{fig:bench} summarizes the main result. On every held-out test in passes 2--5, the memory policy had the lowest recovery loss of the deployable policies and came close to the hindsight oracle.
 
 \begin{figure}[t]
 \centering
@@ -284,10 +287,10 @@ Original team & 0.453 & 93.6\% & 0.403 & 92.6\%\\\bottomrule
 \end{table}
 \subsection{Part 1. Sealed flights (RQ1)}
 \label{sec:p1}
-The memory policy minimized loss among deployable systems in both sealed tests (Table~\ref{tab:p1}). The distinction between success and loss matters. Always retrieving had the highest pass-2 success. At the fixed weight, the additional checks cost too much. The memory policy spent 0.67 median planning runs per change compared with 1.56 for the original team, a 57\% reduction. The break-even weight was $\lambda=0.023$, equivalent to valuing a failure at about 44 median planning runs. A team facing a much higher penalty for failure could rationally recheck every change.
+The memory policy minimized loss among deployable systems in both sealed tests (Table~\ref{tab:p1}). Always retrieving had the highest pass-2 success, but at the fixed weight the additional checks cost too much. The memory policy spent 0.67 median planning runs per change compared with 1.56 for the original team, a 57\% reduction. The break-even weight was $\lambda=0.023$, equivalent to valuing a failure at about 44 median planning runs.
 
 \paragraph{Did the remembered fact matter?}
-The distinguishing probes ask whether an otherwise similar event should cause a different response. The saved controller intervened on 37/37 broken plans and 0/53 still-valid ones. The full-history coordinator intervened on 78.4\% and 34\%, respectively (Figure~\ref{fig:teaser}; all systems in Figure~\ref{fig:paired}, Appendix~\ref{app:figs}). A rule written after the seal matched the learned choices on 251/251 changes. This diagnostic motivated a prospective comparison.
+The distinguishing probes ask whether an otherwise similar event should cause a different response. The saved controller intervened on 37/37 broken plans and 0/53 still-valid ones. The full-history coordinator intervened on 78.4\% and 34\%, respectively (Figure~\ref{fig:teaser}; all systems in Figure~\ref{fig:paired}, Appendix~\ref{app:figs}). A rule written after the seal matched the learned choices on 251/251 changes.
 
 \begin{table*}[t]\centering\small\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}\toprule
@@ -304,98 +307,80 @@ Oracle & \dci{+0.030}{+0.023}{+0.040} & $+0.020$ & \dci{+0.006}{+0.002}{+0.009} 
 \end{table*}
 
 \paragraph{Prospective test.}
-In pass 3, the pre-declared rule improved success over the full-history coordinator by $+3.8$ points\ci{+2.1}{+5.6}. Against the original team, the share of changes with unnecessary interventions was 0.2\% versus 54\%. Table~\ref{tab:score} reports the corresponding loss contrasts. The full-history comparison is particularly informative here because that coordinator also received the booked rows. The gap to the cross-fit oracle was 0.020 in $J$ for the rule and 0.171 for the best fixed action.
+In pass 3, the pre-declared rule improved success over the full-history coordinator by $+3.8$ points\ci{+2.1}{+5.6}. Against the original team, the share of changes with unnecessary interventions was 0.2\% versus 54\%. Table~\ref{tab:score} reports the corresponding loss contrasts. That coordinator also received the booked rows. The gap to the cross-fit oracle was 0.020 in $J$ for the rule and 0.171 for the best fixed action.
 
-\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
-\fit{\begin{tabular}{@{}lcccccc@{}}\toprule
-& \multicolumn{3}{c}{Restaurants (327)} & \multicolumn{3}{c}{Full trips (497)}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
-System & Dec. & Succ. & $J$ & Dec. & Succ. & $J$\\\midrule
-Oracle & 96.0 & 99.7 & 0.165 & 98.6 & 97.2 & 0.129\\
-\textbf{Rule} & \textbf{92.0} & \textbf{99.9} & \textbf{0.171} & \textbf{94.6} & 95.1 & \textbf{0.149}\\
-Learned trees & 88.7 & 94.3 & 0.205 & 82.9 & 84.5 & 0.218\\
-Full history & 39.1 & 98.8 & 0.279 & 36.2 & 93.9 & 0.269\\
-Retrieve & 8.0 & 98.8 & 0.314 & 4.8 & 97.4 & 0.279\\
-Revise & 40.1 & 99.9 & 0.360 & 25.8 & 88.4 & 0.445\\
-Continue & 52.0 & 52.0 & 0.480 & 69.4 & 68.8 & 0.312\\
-Original team & n/a & 93.9 & 0.428 & n/a & 91.8 & 0.419\\\bottomrule
-\end{tabular}
-}
-\caption{Pass 4. Decision accuracy and recovery success are percentages. Retrieve, revise, and continue are unconditional policies. The original team's restart has no corresponding memory action.}\label{tab:p2}
-\end{table}
+
 
 \subsection{Part 2. Restaurants and full trips}
 Restaurant requests specify a per-person budget, a rating floor, and a cuisine avoidance, which can be an allergy or a dislike. Full trips include a flight per traveler, a shared hotel stay for two nights, and a group dinner. A hotel price increase can violate the total trip budget even if every other booking stays unchanged. The rule tests the updated total against the stored bound.
 
-The rule achieved 100\% intervention accuracy in both domains. Its decision accuracy was lower (Table~\ref{tab:p2}; Figure~\ref{fig:p2acc} in Appendix~\ref{app:figs}). Detecting the need to act does not tell the team whether verification alone would suffice. Recovery cost per change for the rule and original team was \$0.0010 versus \$0.0022 for restaurants and \$0.0009 versus \$0.0031 for full trips.
-
-The two policies shared the same facts, yet differed on rare changes. Learned trees chose a lowest-loss action on 0.0\% of 13 flight cancellations and 20.0\% of 20 hotel cancellations in trips. The rule scored 92.3\% and 100\%, respectively. Appendix~\ref{app:detail} gives the breakdown.
+The rule achieved 100\% intervention accuracy in both domains. Its decision accuracy was lower (Table~\ref{tab:p2} and Figure~\ref{fig:p2acc} in Appendix~\ref{app:figs}). Detecting the need to act does not tell the team whether verification alone would suffice. The learned trees mostly failed on rare cancellations (Appendix~\ref{app:detail}). Recovery cost per change for the rule and original team was \$0.0010 versus \$0.0022 for restaurants and \$0.0009 versus \$0.0031 for full trips.
 
 \subsection{Part 3. Configuring the task (RQ3)}
-The generic team must identify the requested parts while searching. The alternative first commits to a task schema (Figure~\ref{fig:schema} in Appendix~\ref{app:figs}). We corrected a copied example list, strict part names, and a plan parser that read only one traveler per line for both systems. After a tool crashed on an unneeded table, we reran all 210 Schema Agent requests. This comparison was paired but neither frozen nor pre-registered.
+The generic team identifies the requested parts while searching; the alternative first commits to a task schema (Figure~\ref{fig:schema} in Appendix~\ref{app:figs}). Before the full run we fixed three harness problems for both systems, and after a tool crash we reran all 210 Schema Agent requests (Appendix~\ref{app:decisions}). This pass-5 comparison was paired but neither frozen nor pre-registered.
 
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2pt}
 \fit{\begin{tabular}{@{}lccc@{}}\toprule
 Metric & Fixed & Schema & Difference \\\midrule
 Valid initial plan & 82.4\% & \textbf{94.3\%} & $+11.9$\ci{+6.7}{+17.6}\\
 Missed part & 14.8\% & \textbf{4.3\%} & $-10.5$\ci{-15.7}{-5.7}\\
-Extra part & 2.4\% & 0.9\% & $-1.4$\ci{-3.8}{+0.9}\\
-Limits met & 90.7\% & 97.4\% & \\
 End-to-end success & 77.4\% & \textbf{88.7\%} & $+11.3$\ci{+6.2}{+17.1}\\
 Recovery $J$ & 0.228 & \textbf{0.195} & $-0.030$\ci{-0.059}{-0.004}\\
 Recovery success & 93.2\% & 93.2\% & $-0.2$\ci{-2.6}{+2.6}\\
 Decision accuracy & 92.8\% & 92.8\% & $0.0$\ci{-2.6}{+2.9}\\
 Setup (USD) & \$0.0023 & \$0.0020 & $-13\%$\\
-Tokens & 12,786 & 10,794 & \\
-Median time & 20.0\,s & 18.3\,s & \\
-Mean time & 95.1\,s & 19.2\,s & \\\bottomrule
+Median time & 20.0\,s & 18.3\,s & \\\bottomrule
 \end{tabular}
 }
-\caption{Paired requests. Differences are Schema Agent minus fixed, in points except for loss and relative setup cost. Times and tokens refer to planning. Setup includes the encoder and any schema call. Marginal recovery means and paired differences use different aggregations.}\label{tab:p3}
+\caption{Paired requests. Differences are Schema Agent minus fixed, in points except for loss and relative setup cost. Times refer to planning; Appendix~\ref{app:detail} lists more measures. Setup includes the encoder and any schema call.}\label{tab:p3}
 \end{table}
-\begin{figure}[t]
-\centering
-{\sffamily\scriptsize\keybar{cBase} Fixed schema\quad\keybar{cOurs} Schema Agent + coordinator\par}
-\begin{tikzpicture}
-\begin{axis}[icml,scale only axis,width=.795\linewidth,height=2.48cm,ybar=1pt,bar width=7pt,enlarge x limits=.09,ymin=0,ymax=100,ytick={0,25,50,75,100},xtick={1,2,3,4,5,6,7},xticklabels={F,H,D,F+H,F+D,H+D,F+H+D},ylabel={Valid initial plan (\%)},clip=false]
-\addplot[fill=cBase,draw=none] coordinates {(1,86.7)(2,73.3)(3,90)(4,93.3)(5,96.7)(6,43.3)(7,93.3)};
-\addplot[fill=cOurs,draw=none,nodes near coords,point meta=y,every node near coord/.append style={font=\sffamily\tiny,text=cOurs,inner sep=1pt,/pgf/number format/precision=0}] coordinates {(1,86.7)(2,90)(3,90)(4,100)(5,96.7)(6,100)(7,96.7)};
-\draw[cOurs,thin] (axis cs:5.73,111)--(axis cs:5.73,115)--node[above,font=\sffamily\tiny,inner sep=1pt]{+57 pts}(axis cs:6.27,115)--(axis cs:6.27,111);
-\end{axis}
-\end{tikzpicture}\par{\sffamily\scriptsize Request type (F = flight, H = hotel, D = dinner)\par}
-\caption{Valid initial plans by request shape (30 requests each). The largest separation appears when the travelers need lodging and dinner without a flight.}\label{fig:types}
-\end{figure}
+
 
 \paragraph{Where scope helped.}
-The Schema Agent identified the exact component set in 98.1\% of requests for \$0.0001 per request. Fewer omissions account for most of the initial validity difference (Table~\ref{tab:p3}). In hotel-and-dinner requests, the fixed team missed a part in 50.0\% of cases. Validity rose from 43.3\% to 100\% with the Schema Agent. Flight, dinner, and flight-plus-dinner validity tied (Figure~\ref{fig:types}). Long stalls in the generic team affected the mean planning time much more than the median.
+The Schema Agent identified the exact component set in 98.1\% of requests for \$0.0001 per request. Fewer omissions account for most of the validity difference (Table~\ref{tab:p3}). In hotel-and-dinner requests, the fixed team missed a part in 50.0\% of cases, and validity rose from 43.3\% to 100\%. Flight, dinner, and flight-plus-dinner validity tied (Figure~\ref{fig:types}, Appendix~\ref{app:figs}).
 
 \paragraph{Recovery conditional on planning.}
-The intervals for recovery success and decision accuracy both include zero. Each system generates changes from its own valid plans. We therefore compare recovery by averaging within requests that admit recovery in both systems. A difference between the displayed marginal means need not equal the paired estimate. Hotel-only loss was worse with the Schema Agent ($0.410$ versus $0.242$). The Planner sometimes charged the entire hotel cost to each traveler and stalled. We retained these failures.
+The intervals for recovery success and decision accuracy both include zero. Each system generates changes from its own valid plans, so we average within requests that admit recovery in both, and differences of the displayed means need not equal the paired estimates. Hotel-only loss was worse with the Schema Agent ($0.410$ versus $0.242$), because the Planner sometimes charged the entire hotel cost to each traveler and stalled.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\fit{\begin{tabular}{@{}lccc@{}}\toprule
+System & Known & New limits & New parts\\\midrule
+Pass-5 fixed team & 98.8 & 58.3 & 0\\
+Pass-5 Schema Agent & 98.8 & 53.6 & 0\\
+Strengthened fixed team & 98.8 & 96.4 & 91.6\\
+\textbf{Generated schema (ours)} & \textbf{100} & 95.2 & \textbf{100}\\
+Hand-written schema & 98.8 & 96.4 & 98.8\\\midrule
+Ours $-$ strengthened & \dci{+1.2}{0.0}{+3.6} & \dci{-1.2}{-3.6}{0.0} & \dci{+8.4}{+3.6}{+14.5}\\\bottomrule
+\end{tabular}}
+\caption{Pass 6: valid initial plans (\%) on 84 known, 84 new-limits and 83 new-parts requests, with Claude Haiku 5.5 agents. The last row gives paired differences in points; new parts is the primary comparison. The pass-5 teams lack tools for new parts, so they score 0 by construction.}\label{tab:p6}
+\end{table}
+
+\paragraph{Requests nobody planned for.}
+A menu written by hand covers only what its authors foresaw. Pass 6 therefore tests the pass-5 kinds of request (known), limits the pass-5 menu lacks, such as a minimum rating (new limits), and parts it cannot book, attractions and driving (new parts), which we never ran during development. On new parts, the generated schema gave a valid plan for all 83 requests, against 76 for the strengthened fixed team (Table~\ref{tab:p6}). It also matched our hand-written schema ($+1.2$\ci{0.0}{+3.6}). We found no gain on known requests or new limits. The reader did not measurably help: a team given only the generated menu reached 98.8\% on new parts. With this newer model, the two pass-5 teams tied on known requests, so the pass-5 gain may depend on the worker model. Recovery showed no advantage (Appendix~\ref{app:p6}).
 
 \subsection{The corrected learning test (RQ4)}
 \label{sec:learning}
-\textbf{The pre-registered test did not support decision-aware acquisition.} The pass-2 estimate against random was $-0.0163$\ci{-0.0200}{-0.0124}. Our post-seal review found that the method bought $2.8\times$ as many labels at the 5\% budget. Continue labels cost no worker tokens. Uncertainty sampling captured 84\% of the apparent gain. Both scorers had access to realized costs before purchase.
+\textbf{The pre-registered test did not support decision-aware acquisition.} The pass-2 estimate against random was $-0.0163$\ci{-0.0200}{-0.0124}. Our post-seal review found that the method bought $2.8\times$ as many labels at the 5\% budget. Uncertainty sampling captured 84\% of the apparent gain, and both scorers saw realized costs before purchase.
 
 After correcting these problems, the \$1.63 pilot found that the best cross-fit action improved on the rule by only $0.029$ in $J$\ci{0.016}{0.046}; the pre-declared rule required a lower bound above 0.05. We proceeded despite this NO-GO result and pre-registered an expected null. The sealed primary difference was $-0.0010$\ci{-0.0108}{+0.0088}, and the difference against cost-weighted random was $-0.0091$\ci{-0.0204}{+0.0013}. Neither establishes an advantage or equivalence. The learned flat policy incurred $+0.080$ more loss than the rule at the same success, with unnecessary interventions on 7\% versus 0.2\% of changes.
 
-We compared decision-aware selection with cost-weighted random again in pass 4 (Figure~\ref{fig:p2acq}). The restaurant estimate of $-0.002$\ci{-0.007}{+0.004} was inconclusive. For full trips, the difference of $+0.015$\ci{+0.011}{+0.019} favored weighted random. Against uniform random, decision-aware selection led in both domains ($-0.015$ and $-0.013$), consistent with buying cheaper labels. Appendix~\ref{app:detail} gives every pass-4 contrast, and Appendix~\ref{app:figs} the curves. Those intervals resample acquisition seeds only.
+In pass 4, decision-aware selection beat uniform random in both domains, but against cost-weighted random it was inconclusive for restaurants and worse for full trips (Figure~\ref{fig:p2acq}, Appendix~\ref{app:detail}).
 
 \section{Discussion and Vision}\label{sec:discussion}
 
 \paragraph{What makes recovery reliable?}
- Our results suggest that the representation of a commitment is central to deciding when to intervene. The same flight delay can require different responses depending on whether an arrival time was a firm deadline or a preference. Explicitly storing this distinction allows a coordinator to evaluate the change directly. The pre-declared rule achieved the lowest recovery loss among the deployable policies tested prospectively, while the corrected acquisition experiment found no significant advantage over random selection at equal cost. These findings support investing in accurate memory extraction and decision-relevant representations. The experiments do not isolate the contribution of the database itself. 
+ Our results suggest that how a commitment is represented is central to deciding when to intervene: storing whether an arrival time was a firm deadline or a preference lets a coordinator evaluate a delay directly. The pre-declared rule achieved the lowest recovery loss among the deployable policies tested prospectively, while the corrected acquisition experiment found no significant advantage over random selection at equal cost. The experiments do not isolate the contribution of the database itself. 
 
 \paragraph{When to use a dynamic task schema.}
- Dedicated teams remain effective when the structure of a request is known in advance. The Schema Agent provides greater flexibility when requests combine different components. Across the four request types, without a dedicated team, it improved initial validity from 76.7\% to 96.7\% and end-to-end success from 71.1\% to 88.7\% compared to the fixed schema. However, better task scoping did not consistently translate into better recovery. A checkpoint can faithfully preserve an incorrect interpretation, and replay cannot recover evidence that was never stored. These observations motivate treating task scoping, memory extraction, and recovery as separate research problems. 
+ Dedicated teams remain effective when the structure of a request is known in advance. On the four request types without one, the Schema Agent raised initial validity from 76.7\% to 96.7\%. Pass 6 narrows this advice: against a fixed team with equal tools and a view of the raw data, we found a gain only on parts nobody planned for. Better task scoping also did not consistently translate into better recovery. A checkpoint can faithfully preserve an incorrect interpretation, and replay cannot recover evidence that was never stored.
 
 \paragraph{Vision: executable memory schemas.}
- Must an entire agent team respond to every change? We envision extending the Schema Agent to compile conversations and available tools into executable requirements, dependencies, and ownership rules. An incoming event could then be checked against stored commitments without a model call, activating only the agents responsible for a violated constraint and escalating uncertain cases to the Verifier. 
+ Must an entire agent team respond to every change? We envision compiling conversations and tools into executable requirements, dependencies and ownership rules. An event could then be checked without a model call, activating only the agents responsible for a violated constraint and escalating uncertain cases to the Verifier. 
 
-In a separate offline feasibility study, supplying the correct program directly to the interpreter yielded modeled savings of 51--55\% compared with always rechecking. Programs generated by the local model showed no statistically significant savings. This identifies reliable translation of natural-language commitments into executable constraints as a central challenge for future work. 
-
-Appendix~\ref{app:vision} presents the proposed architecture, detailed comparisons, feasibility experiments and remaining research questions.
+In an offline feasibility study, correct programs gave modeled savings of 51--55\% over always rechecking, but programs written by a local model showed no statistically significant savings. Reliable translation of commitments into executable constraints is therefore the central challenge. Appendix~\ref{app:vision} gives the proposed architecture and experiments.
 
 \section{Conclusion}
-Typed memory and a pre-declared rule achieved the lowest recovery loss among the deployable alternatives tested prospectively on flights, restaurants, and trips. Configuring the task before planning helped the team cover mixed requests. The corrected experiment did not establish that decision-aware replay selection improves on random acquisition. The practical lesson is to test whether the team can recover the right commitment before investing in a learned policy.
+Typed memory and a pre-declared rule achieved the lowest recovery loss among the deployable alternatives tested prospectively on flights, restaurants, and trips. Configuring the task before planning helped the team cover mixed requests, and generating the task schema from the data extended this to parts we had not planned for. Decision-aware replay selection did not measurably improve on random acquisition. The practical lesson is to check that the team recovers the right commitment before investing in a learned policy.
 
 \clearpage
 \section*{Individual Contributions}
@@ -404,7 +389,7 @@ Typed memory and a pre-declared rule achieved the lowest recovery loss among the
  Created the repository and rebuilt the runtime with versioned checkpoints, refusal of stale resumes, and a sandboxed executor. Wrote the learning and acquisition pipeline, including the corrected expected-value scorer, the cost-weighted random control and a shared budget ledger. Designed the held-out protocol and pre-registration draft, led the post-seal review that withdrew the initial acquisition claim, and led the executable-schema study. 
 
 \paragraph{Arya Shidore (as7870).}
- Set up MetaAgent and built the core system: the task generator, hidden checker, encoder, typed memory, checkpointable team, replay bank, and controllers. Ran the flight experiments in passes 1 and 2 and built the live planning app. Designed the restaurant and full-trip tasks and the Schema Agent, and ran passes 4 and 5. Wrote the first draft and the extended report, and prepared the figures and the mid-review deck. 
+ Set up MetaAgent and built the core system: the task generator, hidden checker, encoder, typed memory, checkpointable team, replay bank, and controllers. Ran the flight experiments in passes 1 and 2 and built the live planning app. Designed the restaurant and full-trip tasks, the Schema Agent and the generated task schema, and ran passes 4 to 6. Wrote the first draft and the extended report, and prepared the figures and the mid-review deck. 
 
 \paragraph{Sriya Rallabandi (sr4326).}
  Carried out the pre-registered third pass, which retested the acquisition claim under corrected controls on the 3.8M-row TravelPlanner flight database. Fixed an evaluator-separation flaw that let agent code import the hidden checker, keeping later passes isolated. Ran the capped pilot and used its costs to set the 150 + 150 design and spending caps, then finalized and froze the pre-registration. Completed the study with zero failed runs at about half the projected cost, and analyzed and wrote up the sealed results with the baseline comparison. Ran the midterm end-to-end checks, contributed to the report writing, and verified its numbers.
@@ -412,16 +397,16 @@ Typed memory and a pre-declared rule achieved the lowest recovery loss among the
 
 \section*{Limitations}
 \paragraph{Coverage.}
-We designed the memory and state interfaces to be domain-general. We evaluated the team only on travel planning, using \model{} as the main model. TravelPlanner supplies sandbox records. The scores are not leaderboard results. Most histories use templates, simulated sessions, and two travelers. The authors wrote the free-form live prompts. The tasks omit infeasible changes, so we cannot assess whether to clarify or escalate. We tested one change per checkpoint. We did not measure recurring failures, real user identity, concurrency, or storage efficiency.
+We designed the memory and state interfaces to be domain-general. We evaluated the team only on travel planning, using \model{} in passes 1--5 and Claude Haiku 5.5 in pass 6. TravelPlanner supplies sandbox records. The scores are not leaderboard results. Most histories use templates, simulated sessions, and two travelers. The authors wrote the free-form live prompts. The tasks omit infeasible changes, so we cannot assess whether to clarify or escalate. We tested one change per checkpoint. We did not measure recurring failures, real user identity, concurrency, or storage efficiency.
 
 \paragraph{Information and cost.}
-Hand-designed facts encode substantial knowledge. Selecting among them does not establish that the system learned what to store. The task schema has a fixed travel menu and prompt. The scope comparison changes prompts, tool arguments, and memory extraction together. It cannot assign the effect to one of these changes. The shared search and transition limits can constrain the original team. We have no recorded development-tuned sensitivity test for that baseline. Initial plans and repeated branches require paid calls. Cached outcomes lower the cost of reanalysis but do not pay for fresh histories or larger teams.
+Hand-designed facts encode substantial knowledge. Selecting among them does not establish that the system learned what to store. The pass-5 task schema has a fixed travel menu and prompt. The pass-6 menu is generated, but its value parsers come from a fixed list that we wrote while looking at TravelPlanner's formats, so a new dataset may need more. The scope comparison changes prompts, tool arguments, and memory extraction together. It cannot assign the effect to one of these changes. The shared search and transition limits can constrain the original team. We have no recorded development-tuned sensitivity test for that baseline. Initial plans and repeated branches require paid calls. Cached outcomes lower the cost of reanalysis but do not pay for fresh histories or larger teams.
 
 \paragraph{Evidence strength.}
-Pass-3 pre-registration followed the earlier flight experiments. The first sealed test preceded the stronger isolation and information controls. Pass 4 was frozen by domain. Pass 5 was paired and exploratory. Cross-pass comparisons use different tasks. We do not correct exploratory intervals for multiple comparisons. The scheduled \model{} shutdown on 2027-01-14 would require a replacement for fresh runs thereafter.
+Pass-3 pre-registration followed the earlier flight experiments. The first sealed test preceded the stronger isolation and information controls. Pass 4 was frozen by domain. Pass 5 was paired and exploratory. Pass 6 was frozen, but seven requests decide its primary result, we narrowed its claim after development, and its new parts are simple: attractions are only names and drives have no price. Cross-pass comparisons use different tasks. We do not correct exploratory intervals for multiple comparisons. The scheduled \model{} shutdown on 2027-01-14 would require a replacement for fresh runs thereafter.
 
 \section*{Ethics Statement}
-The study used public TravelPlanner sandbox data and synthetic conversations that did not contain personal data. The isolated runner withholds credentials and evaluator access from agent code. A production system retaining original statements would need access controls and retention limits. Our experiments do not establish those protections. We capped and logged API spending. Recorded expenditure was \$66.56, subject to the early setup exception in Appendix~\ref{app:repro}.
+The study used public TravelPlanner sandbox data and synthetic conversations that did not contain personal data. The isolated runner withholds credentials and evaluator access from agent code. A production system retaining original statements would need access controls and retention limits. Our experiments do not establish those protections. We capped and logged API spending. Recorded expenditure was \$66.56 for passes 1--5; pass 6 ran on a flat-rate subscription. The total is subject to the early setup exception in Appendix~\ref{app:repro}.
 % \paragraph{AI assistance.}
 % The authors used AI assistance to prepare and typeset this report from the team's
 % source materials and to check the LaTeX build. AI coding assistance also supported
@@ -465,6 +450,9 @@ The server at \path{recover/memory/mcp_server.py} exposes the MCP tools \texttt{
 \paragraph{Schema interface.}
 The input is the travelers' names and a conversation annotated by session and speaker. The JSON object has \texttt{components} drawn from flight, hotel, and dinner, a \texttt{fields} mapping for each traveler, and \texttt{nights}. The field vocabulary is \texttt{latest\_arrival}, \texttt{max\_total}, \texttt{needs\_pet\_friendly} and \texttt{avoid}. Normalization filters names and fields against the menu. An empty or unparseable component selection falls back to the full set of components. The builder scopes the formatted requirements line by line, component by component, and uses the field union to guide memory extraction. A returned nights field alone does not establish support for variable-length stays.
 
+\paragraph{Generated menu (pass 6).}
+The menu lists parts, each with a source table, a cost rule and attributes. Every attribute names a column, a parser from a fixed list, a type and its allowed comparisons. The validator requires that tables and columns exist, that each parser reads at least 95\% of non-missing values, that listed values occur in the data, and that every comparison runs on sample rows. Text from the model is never executed. The reader's limits are checked the same way: the part, attribute and comparison must be in the menu, the value must have the right type, and the quoted sentence must occur in the conversation. Anything else is dropped. The database tables are the same for every request.
+
 \paragraph{Checkpoint contract.}
 The harness stores agent messages, next state, transition count, prompts, model settings, the plan, table hashes, memory records and their content hash, continuation code hashes and budget state. The pass-5 snapshot includes format, arm, scenario, plan, tables, memory, team snapshot, schema, components, team and configuration hashes, schema and encoder charges, validity, constraint satisfaction, extra and missing bookings, planning cost, tokens, execution path, elapsed time and stalls. Its identifier hashes the saved content.
 
@@ -474,7 +462,7 @@ The pass-3 harness checks project membership, checkpoint integrity, artifact dig
 
 \clearpage
 \section{Every Test and Protocol Check}\label{app:tests}
-All worker comparisons here use \setting{} unless a model ablation, simulation, or offline test is identified. Intervals are paired 95\% bootstraps. Tables~\ref{tab:p1}--\ref{tab:p3} and Appendix~\ref{app:detail} give the full comparisons.
+All worker comparisons here use \setting{} unless a model ablation, simulation, offline test or pass 6 is identified. Intervals are paired 95\% bootstraps. Tables~\ref{tab:p1}--\ref{tab:p3} and Appendix~\ref{app:detail} give the full comparisons.
 \begin{center}\small
 \begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
 Flight split & Source tasks & Change points\\\midrule
@@ -511,6 +499,8 @@ Pilots, both systems & 14 requests per round, 3 rounds & Are the harness and pro
 Schema v1 (superseded) & 210 requests & First full Schema Agent run & A tool crashed on an unneeded table. All 210 rerun after the fix.\\
 \textbf{Fixed vs.\ Schema Agent} & 210 requests per system, 293 / 332 changes & Does reading the request first help, for any mix? & Valid 82.4\%$\rightarrow$94.3\% (+11.9\ci{+6.7}{+17.6}). End-to-end 77.4\%$\rightarrow$88.7\% ($+11.3$\ci{+6.2}{+17.1}). For recovery $J$ see Table~\ref{tab:p3}.\\
 By request type & 30 per type & Where does the gain come from? & Hotel + dinner 43\%$\rightarrow$100\%, hotel 73\%$\rightarrow$90\%, flight + hotel 93\%$\rightarrow$100\%. Three ties in validity. Hotel-only recovery was weaker.\\
+Pass-6 development & 80 requests (known, new limits) & Is the generated schema ready for a final test? & It led the first strengthened team by $+27.5$ points\ci{+17.5}{+37.5}. We then showed that team the raw data format, and the lead fell to $+1.3$\ci{-2.5}{+5.0}.\\
+\textbf{Generated task schema, frozen} (31 Dec) & 251 requests per system, 7 systems & Does a generated menu handle requests nobody planned for? & New parts 91.6\%$\rightarrow$100\% ($+8.4$\ci{+3.6}{+14.5}). No gain on known requests or new limits. See Appendix~\ref{app:p6}.\\
 \bottomrule
 \end{longtable}}
 \subsection{Offline verification and the separate feasibility study}
@@ -526,14 +516,15 @@ Live app, tasks and MCP & 12\\
 MetaAgent & 11\\\midrule
 Original suite (about 2 minutes without API calls) & 129\\
 Executable schema tests (\texttt{tests/test\_sem\_*.py}, 13--14 Dec) & 52\\\midrule
-Complete suite on 14 Dec & 181\\\bottomrule
+Complete suite on 14 Dec & 181\\
+Generated task schema (\texttt{tests/test\_dyn*.py}, 31 Dec) & 84\\\bottomrule
 \end{tabularx}
 \end{center}
 The additional offline checks cover the typed language, interpreter, checker, calibration, baselines and dataset builder. The calendar parsing check and local program-generation pilot are reported separately in the proposed research direction. No team-level calendar experiment followed.
 
 \clearpage
 \section{Decision Log}
-The 35 decisions below cover the main \model{} experiments on the TravelPlanner sandbox, the explicit model ablation and the acquisition controls. The evidence column reports what motivated or followed each choice.
+The 39 decisions below cover the main experiments on the TravelPlanner sandbox, the explicit model ablation and the acquisition controls. The evidence column reports what motivated or followed each choice.
 \label{app:decisions}
 {\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.35}
 \begin{longtable}{@{}L{.45cm}L{4.55cm}L{5.5cm}L{4.4cm}@{}}\toprule
@@ -576,8 +567,12 @@ The 35 decisions below cover the main \model{} experiments on the TravelPlanner 
 32 & Rerun all 210 schema requests after the crash & Avoid selective reruns & Report v2 and retain v1 as superseded\\
 33 & Keep the hotel-only Planner error as is & The Planner misallocated the shared cost & Report the hotel-only failure\\
 34 & Identify pass 5 as unfrozen and exploratory & Time and budget limited the protocol & Use paired, descriptive evidence\\
+35 & Generate the task menu from the data (pass 6) & A hand-written menu cannot express unforeseen parts or limits & Valid on the first attempt, \$0.18 at list price\\
+36 & Strengthen the fixed team twice before the final test & A weak baseline would overstate the gain & Its new-limits validity on development rose from 62.5\% to 92.5\%\\
+37 & Move pass 6 to Claude Haiku 5.5 & The OpenAI project reached its spending limit & Every pass-6 system rerun on the same model\\
+38 & Narrow the primary comparison to new parts before the final run & Development showed no gain elsewhere & All three sets are still reported\\
 \multicolumn{4}{@{}l}{\textbf{Process}}\\
-35 & Cap spending per ledger and keep keys in an untracked \texttt{.env} & Protect shared keys and budget & Log spending by stage\\\bottomrule
+39 & Cap spending per ledger and keep keys in an untracked \texttt{.env} & Protect shared keys and budget & Log spending by stage\\\bottomrule
 \end{longtable}}
 
 \section{Spend}
@@ -590,7 +585,8 @@ Pass 3 & \$14.00 & Pilot \$1.63, training \$4.72, final \$7.02, ablations \$0.62
 Pass 4 & \$20.97 & Restaurants \$7.61 including about \$1.07 for an aborted run. Trips \$13.36.\\
 Pass 5 & \$9.97 & Fixed \$3.65, Schema Agent v2 \$2.99. The balance includes pilots and superseded v1.\\
 Offline, 13--14 Dec & \$0 & Local executable-schema feasibility work only.\\\midrule
-\textbf{Recorded total} & \textbf{\$66.56} & API ledger totals as recorded.\\\bottomrule
+\textbf{Recorded total} & \textbf{\$66.56} & API ledger totals as recorded.\\\midrule
+Pass 6 & not billed per call & Ran on a Claude subscription. The same calls would cost \$31.92 at API list prices. Not in the total.\\\bottomrule
 \end{tabularx}
 \captionof{table}{Recorded API spend includes planning, replay, and the indicated pilots and retries. It excludes unrecorded setup, local compute, and hypothetical purchases from an existing bank. Per-change recovery cost in the results excludes offline training and initial planning.}
 \end{center}
@@ -598,7 +594,7 @@ Passes 4--5, including the superseded Schema Agent v1 run, covered 1,268 histori
 
 
 \section{Detailed Results}\label{app:detail}
-All travel team results here use \setting{}. Brackets are 95\% paired intervals. A negative acquisition contrast favors decision-aware selection. In E.3, costs are recovery USD per change, and unneeded denotes acting on a still-valid plan. In E.5, validity refers to the plan after the change.
+All travel team results here use \setting{}, except Appendix~\ref{app:p6}. Brackets are 95\% paired intervals. A negative acquisition contrast favors decision-aware selection. In E.3, costs are recovery USD per change, and unneeded denotes acting on a still-valid plan. In E.5, validity refers to the plan after the change.
 \begin{center}\footnotesize\setlength{\tabcolsep}{2pt}
 \begin{minipage}[t]{0.49\textwidth}\centering
 \textbf{E.1 Pass 2 acquisition (sealed).}\\[2pt]
@@ -720,10 +716,16 @@ H+D & 43.3 / 100 & 50.0 / 0.0 & 36.7 / 93.3 & 81.8 / 91.7 & 0.332 / 0.210\\
 F+H+D & 93.3 / 96.7 & 6.7 / 3.3 & 91.7 / 95.8 & 98.0 / 99.0 & 0.122 / 0.105\\\midrule
 All & 82.4 / 94.3 & 14.8 / 4.3 & 77.4 / 88.7 & 93.2 / 93.2 & 0.228 / 0.195\\\bottomrule
 \end{tabular}}\\[4pt]
-{\footnotesize Within each system, recovery $J$ for always retrieve / always revise / oracle was 0.400 / 0.492 / 0.193 (fixed) and 0.333 / 0.407 / 0.159 (Schema Agent). Memory found 100\% of requirements in both systems, with firmness right in 98.6\% (fixed) and 97.6\% (Schema Agent).}
+{\footnotesize Within each system, recovery $J$ for always retrieve / always revise / oracle was 0.400 / 0.492 / 0.193 (fixed) and 0.333 / 0.407 / 0.159 (Schema Agent). Memory found 100\% of requirements in both systems, with firmness right in 98.6\% (fixed) and 97.6\% (Schema Agent). Extra parts appeared in 2.4\% and 0.9\% of plans ($-1.4$\ci{-3.8}{+0.9}), and limits were met in 90.7\% and 97.4\%. Planning used 12,786 and 10,794 tokens. Mean planning time was 95.1\,s and 19.2\,s, because long stalls in the generic team affected the mean much more than the median.}
 \end{minipage}
 \end{center}
 
+
+\paragraph{Rare changes in pass 4.}
+The rule and the learned trees shared the same facts, yet differed on rare changes. Learned trees chose a lowest-loss action on 0.0\% of 13 flight cancellations and 20.0\% of 20 hotel cancellations in trips. The rule scored 92.3\% and 100\%, respectively.
+
+\paragraph{Acquisition in pass 4.}
+We compared decision-aware selection with cost-weighted random again in pass 4 (Figure~\ref{fig:p2acq}). The restaurant estimate of $-0.002$\ci{-0.007}{+0.004} was inconclusive. For full trips, the difference of $+0.015$\ci{+0.011}{+0.019} favored weighted random. Against uniform random, decision-aware selection led in both domains ($-0.015$ and $-0.013$), consistent with buying cheaper labels. These intervals resample acquisition seeds only.
 
 \clearpage
 \subsection*{Cross-pass comparisons}
@@ -765,7 +767,37 @@ Shape & System & Valid & Rec.\ succ. & Rec.\ $J$ & E2E\\\midrule
 \end{center}
 The specialized flight and dinner teams have high initial validity. For the corresponding pass-5 shapes, both generic and configured teams tie on initial validity. The full-trip row also uses different tasks between passes. It cannot establish that configuring a team outperforms a dedicated team on identical requests.
 
-\paragraph{When each recovery policy wins.} The memory policy had the lowest deployable $J$ at $\lambda = 0.25$ in every part. The rule matched the learned choices after the pass-2 seal and was pre-declared from pass 3 onward. Always retrieving had the highest pass-2 success (97.2\% versus 96.1\%) and became preferable only below $\lambda = 0.023$, when one failure is worth more than about 44 median planning runs. The full-history coordinator needs no encoder, but it intervened on 34\% of still-valid probe plans, and on free-form prompts its gap to the memory policy was not significant. Learned trees matched the rule on 251/251 pass-2 changes but chose a lowest-loss action on 0 of 13 flight cancellations and 4 of 20 hotel cancellations in trips. In pass 2, continue was best for every harmless update; revise for 96\% of cancellations and every new requirement; and delays and fees were split by firmness. Continue was best for 60\% of delays and 62\% of fee changes. Retrieve and validate was the single best action on only 5 of 251 changes.
+\paragraph{When each recovery policy wins.} The memory policy had the lowest deployable $J$ at $\lambda = 0.25$ in passes 2--5. The rule matched the learned choices after the pass-2 seal and was pre-declared from pass 3 onward. Always retrieving had the highest pass-2 success (97.2\% versus 96.1\%) and became preferable only below $\lambda = 0.023$, when one failure is worth more than about 44 median planning runs. The full-history coordinator needs no encoder, but it intervened on 34\% of still-valid probe plans, and on free-form prompts its gap to the memory policy was not significant. Learned trees matched the rule on 251/251 pass-2 changes but chose a lowest-loss action on 0 of 13 flight cancellations and 4 of 20 hotel cancellations in trips. In pass 2, continue was best for every harmless update; revise for 96\% of cancellations and every new requirement; and delays and fees were split by firmness. Continue was best for 60\% of delays and 62\% of fee changes. Retrieve and validate was the single best action on only 5 of 251 changes.
+
+\clearpage
+\setcounter{subsection}{7}% continues the manual E.1--E.7 table labels
+\subsection{Pass 6: a task schema generated from the data}\label{app:p6}
+Every pass-6 system uses Claude Haiku 5.5 at low effort, run through the Claude Code command line, which has no temperature setting. Claude Opus 5.5 wrote the menu in one call, and it passed validation on the first attempt. All systems answered the same 251 requests, each reworded by Haiku. Code checked that every reworded message kept its limits, and 468 of 1,453 messages failed that check and kept their template wording.
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccc@{}}\toprule
+System & Known (84) & New limits (84) & New parts (83)\\\midrule
+Pass-5 fixed team & 98.8\ci{96.4}{100} & 58.3\ci{47.6}{69.0} & 0\\
+Pass-5 Schema Agent & 98.8\ci{96.4}{100} & 53.6\ci{42.9}{64.3} & 0\\
+Strengthened fixed team & 98.8\ci{96.4}{100} & 96.4\ci{91.7}{100} & 91.6\ci{85.5}{96.4}\\
+Generated schema, with reader (ours) & 100 & 95.2\ci{90.5}{98.8} & 100\\
+Generated schema, no reader & 98.8\ci{96.4}{100} & 97.6\ci{94.0}{100} & 98.8\ci{96.4}{100}\\
+Hand-written schema, with reader & 98.8\ci{96.4}{100} & 96.4\ci{91.7}{100} & 98.8\ci{96.4}{100}\\
+Perfect reading (upper bound) & 100 & 100 & 100\\\midrule
+\multicolumn{4}{@{}l}{\textbf{Paired differences (points)}}\\
+Ours $-$ strengthened fixed team & $+1.2$\ci{0.0}{+3.6} & $-1.2$\ci{-3.6}{0.0} & $\mathbf{+8.4}$\ci{+3.6}{+14.5}\\
+Ours $-$ hand-written schema & $+1.2$\ci{0.0}{+3.6} & $-1.2$\ci{-3.6}{0.0} & $+1.2$\ci{0.0}{+3.6}\\
+Ours $-$ generated schema, no reader & $+1.2$\ci{0.0}{+3.6} & $-2.4$\ci{-7.1}{+2.4} & $+1.2$\ci{0.0}{+3.6}\\
+Hand-written schema $-$ strengthened & $0.0$\ci{-3.6}{+3.6} & $0.0$ & $+7.2$\ci{+2.4}{+13.3}\\\bottomrule
+\end{tabular}
+\captionof{table}{Valid initial plans (\%) in pass 6 with 95\% bootstrap intervals over routes. A system that succeeds on every request has no resampling interval. The pass-5 teams have no tools for attractions or driving.}
+\end{center}
+\paragraph{How the comparison was narrowed.} We first planned to compare ours with the strengthened fixed team on new limits and new parts together. That difference is $+3.6$ points\ci{+0.6}{+7.1}, and all of it comes from new parts. On 80 development requests without new parts, the two systems were nearly tied ($+1.3$\ci{-2.5}{+5.0}), so we declared new parts as the primary comparison before running any final request.
+
+\paragraph{What failed.} The strengthened team missed 7 of 83 new-parts requests: it stalled without a plan on three, booked two hotels on two and left out the drive on two. We classified these after seeing the results.
+
+\paragraph{Recovery.} Each system's own valid plans generate its changes, so these counts are not paired. After the rule's first action, the plan was valid for 350 of 355 changes with the strengthened team, 350 of 350 with the hand-written schema and 364 of 369 with ours. Always revising gave 350, 348 and 364. The rule therefore did not raise success, but in ours it revised on 219 of the 369 changes rather than all of them, 21 times without need.
+
+\paragraph{Cost.} At API list prices, an average initial plan cost \$0.0072 with the strengthened team and \$0.0058 with ours, and took 33 and 27 seconds.
 
 \clearpage
 \section{Additional Figures}\label{app:figs}
@@ -794,7 +826,39 @@ These plots use \setting{} except for the labeled model ablation. Pass-2 acquisi
 \noindent\hfill\aplot{.94}{figs/outcome_vs_acquisition_cost.pdf}{\textbf{F.12} Pass 3 held-out $J$ against cumulative acquisition cost per strategy, for the deployed policy and the model argmin (primary).}\hfill\null\par\vfill
 \noindent\hfill\aplot{.94}{figs/deployment_cost_vs_loss.pdf}{\textbf{F.13} Pass 3 held-out $J$ against deployment cost per decision for every system. The dependency rule is closest to the oracle in loss.}\hfill\null\par
 \clearpage
-\subsection*{Figures moved from the main text}
+\subsection*{Figures and table moved from the main text}
+
+\begin{center}
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\fit{\begin{tabular}{@{}lcccccc@{}}\toprule
+& \multicolumn{3}{c}{Restaurants (327)} & \multicolumn{3}{c}{Full trips (497)}\\\cmidrule(lr){2-4}\cmidrule(l){5-7}
+System & Dec. & Succ. & $J$ & Dec. & Succ. & $J$\\\midrule
+Oracle & 96.0 & 99.7 & 0.165 & 98.6 & 97.2 & 0.129\\
+\textbf{Rule} & \textbf{92.0} & \textbf{99.9} & \textbf{0.171} & \textbf{94.6} & 95.1 & \textbf{0.149}\\
+Learned trees & 88.7 & 94.3 & 0.205 & 82.9 & 84.5 & 0.218\\
+Full history & 39.1 & 98.8 & 0.279 & 36.2 & 93.9 & 0.269\\
+Retrieve & 8.0 & 98.8 & 0.314 & 4.8 & 97.4 & 0.279\\
+Revise & 40.1 & 99.9 & 0.360 & 25.8 & 88.4 & 0.445\\
+Continue & 52.0 & 52.0 & 0.480 & 69.4 & 68.8 & 0.312\\
+Original team & n/a & 93.9 & 0.428 & n/a & 91.8 & 0.419\\\bottomrule
+\end{tabular}
+}
+\captionof{table}{Pass 4. Decision accuracy and recovery success are percentages. Retrieve, revise, and continue are unconditional policies. The original team's restart has no corresponding memory action.}\label{tab:p2}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+\centering
+{\sffamily\scriptsize\keybar{cBase} Fixed schema\quad\keybar{cOurs} Schema Agent + coordinator\par}
+\begin{tikzpicture}
+\begin{axis}[icml,scale only axis,width=.795\linewidth,height=2.48cm,ybar=1pt,bar width=7pt,enlarge x limits=.09,ymin=0,ymax=100,ytick={0,25,50,75,100},xtick={1,2,3,4,5,6,7},xticklabels={F,H,D,F+H,F+D,H+D,F+H+D},ylabel={Valid initial plan (\%)},clip=false]
+\addplot[fill=cBase,draw=none] coordinates {(1,86.7)(2,73.3)(3,90)(4,93.3)(5,96.7)(6,43.3)(7,93.3)};
+\addplot[fill=cOurs,draw=none,nodes near coords,point meta=y,every node near coord/.append style={font=\sffamily\tiny,text=cOurs,inner sep=1pt,/pgf/number format/precision=0}] coordinates {(1,86.7)(2,90)(3,90)(4,100)(5,96.7)(6,100)(7,96.7)};
+\draw[cOurs,thin] (axis cs:5.73,111)--(axis cs:5.73,115)--node[above,font=\sffamily\tiny,inner sep=1pt]{+57 pts}(axis cs:6.27,115)--(axis cs:6.27,111);
+\end{axis}
+\end{tikzpicture}\par{\sffamily\scriptsize Request type (F = flight, H = hotel, D = dinner)\par}
+\captionof{figure}{Valid initial plans by request shape (30 requests each). The largest separation appears when the travelers need lodging and dinner without a flight.}\label{fig:types}
+\end{minipage}
+\end{center}
 \begin{figure}[h]
 \begin{minipage}[t]{.48\linewidth}
 \centering
